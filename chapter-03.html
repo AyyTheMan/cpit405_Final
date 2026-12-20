@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 3: CSS Selectors, Cascade, Box Model, and Units | CPIT-405: Internet Applications</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/topic-tabs.css" />
+</head>
+<body data-course-slug="cpit-405-internet-applications" data-chapter-id="ch-03">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-pill">CPIT-405</span>
+        <span>CPIT-405: Internet Applications</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="btn" href="index.html">All Chapters</a>
+        <button id="quick-review-toggle" class="btn" type="button" aria-pressed="false">Quick Review</button>
+        <button id="theme-toggle" class="btn" type="button" aria-pressed="false">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="toc-sidebar" aria-label="Chapter contents">
+      <h2 class="toc-title">On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#topic-1">1. Rule Structure &amp; Applying CSS</a></li>
+        <li><a href="#topic-2">2. Core, Attribute &amp; Combinator Selectors</a></li>
+        <li><a href="#topic-3">3. Pseudo-Classes &amp; Pseudo-Elements</a></li>
+        <li><a href="#topic-4">4. Properties, Box Model &amp; Units</a></li>
+        <li><a href="#topic-5">5. Cascade, Specificity &amp; !important</a></li>
+        <li><a href="#chapter-checkpoint">Chapter Checkpoint &amp; Mock Exam</a></li>
+      </ul>
+    </aside>
+
+    <main class="chapter-main">
+      <header class="chapter-header">
+        <div class="chapter-eyebrow">
+          <span class="tag tag-cobalt">Chapter 3</span>
+          <span class="tag">25 min read</span>
+        </div>
+        <h1>CSS Selectors, Cascade, Box Model, and Units</h1>
+        <p class="chapter-overview">Master how Cascading Style Sheets (CSS) attach to HTML documents, target elements with attribute selectors, combinators, pseudo-classes, and pseudo-elements, control box spacing and relative units, and resolve style conflicts through the cascade, specificity, and <code>!important</code>.</p>
+      </header>
+
+      <div class="quick-review-banner" role="status">
+        Quick Review mode is on: long reading paragraphs are hidden so you can scan summaries, diagrams, reference cards, and Exam Traps fast. Click "Full Study Mode" anytime to read everything.
+      </div>
+
+      <!-- ==================== TOPIC 1 ==================== -->
+      <section id="topic-1" class="topic-section">
+        <div class="topic-head">
+          <h2>1. CSS Rule Structure and Applying CSS to HTML</h2>
+          <span class="tag tag-tested">Frequently Tested</span>
+        </div>
+        <p class="topic-summary">CSS separates visual presentation from HTML structure using selector-and-declaration rules loaded through external files, internal style blocks, or inline attributes.</p>
+
+        <div class="block-a-prose">
+          <p><strong>Cascading Style Sheets (CSS)</strong> defines the visual presentation of HTML documents, including colors, fonts, spacing, and layout. CSS separates content from presentation: HTML structures the document (headings, paragraphs, lists, tables), while CSS controls how those elements look on screen or in print.</p>
+
+          <p>Every browser renders HTML using a layout engine and applies a built-in <strong>browser default stylesheet</strong> (also called a <strong>user-agent stylesheet</strong>). Because built-in defaults vary slightly between browsers, developers write author CSS rules to override them for a consistent design.</p>
+
+          <p>A <strong>CSS rule</strong> pairs a <strong>selector</strong> (which elements to style) with a <strong>declaration block</strong> in curly braces <code>{ }</code>. Each <strong>declaration</strong> pairs a <strong>property</strong> and a <strong>value</strong> separated by a colon <code>:</code> and ended with a semicolon <code>;</code>. CSS comments sit between <code>/*</code> and <code>*/</code> across one or more lines and are ignored by the browser.</p>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>CSS</span><span>Rule Structure and Comment Syntax</span></div>
+            <pre><code>/* Style level-2 headings on a syllabus page */
+h2 {
+  color: navy;
+  font-size: 20px;
+}</code></pre>
+          </div>
+
+          <p>For example: <code>h2</code> is the selector, <code>color: navy;</code> is the first declaration, and <code>font-size: 20px;</code> is the second. Unlike HTML comments (<code>&lt;!-- ... --&gt;</code>), CSS comments always use <code>/* ... */</code>.</p>
+
+          <p>There are three ways to apply CSS to an HTML document:</p>
+          <ol>
+            <li><strong>External CSS:</strong> Rules live in a separate <code>.css</code> file linked inside <code>&lt;head&gt;</code> via <code>&lt;link rel="stylesheet" href="..."&gt;</code>. One external file styles an entire multi-page site.</li>
+            <li><strong>Internal CSS:</strong> Rules live inside a <code>&lt;style&gt;</code> element inside <code>&lt;head&gt;</code>, styling that single HTML page.</li>
+            <li><strong>Inline CSS:</strong> Declarations go directly on one HTML tag via the <code>style</code> attribute (for example, <code>&lt;p style="color: red;"&gt;</code>), styling only that element without selectors or braces.</li>
+          </ol>
+
+          <p>External CSS also supports conditional loading via the <code>media</code> attribute. For example: a course syllabus page loads <code>syllabus.css</code> normally and loads <code>print-syllabus.css</code> with <code>media="print"</code> only when printing, hiding the footer via <code>footer { visibility: hidden; }</code>.</p>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>HTML + CSS</span><span>Three Ways to Apply CSS (With Print Media Query)</span></div>
+            <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;!-- 1. External CSS (general + print-only) --&gt;
+    &lt;link rel="stylesheet" href="syllabus.css"&gt;
+    &lt;link rel="stylesheet" href="print-syllabus.css" media="print"&gt;
+    &lt;!-- 2. Internal CSS --&gt;
+    &lt;style&gt;
+      body { width: 80%; }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- 3. Inline CSS --&gt;
+    &lt;p style="color: darkred;"&gt;Lab attendance is mandatory.&lt;/p&gt;
+    &lt;footer&gt;&lt;p&gt;Department of Information Technology&lt;/p&gt;&lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+
+/* print-syllabus.css: applied only when printing */
+footer {
+  visibility: hidden;
+}</code></pre>
+          </div>
+        </div>
+
+        <figure class="block-b-figure" data-fig-tabs>
+          <div class="block-b-head">
+            <h3 class="block-b-title">CSS Rule Anatomy and Attachment Scope</h3>
+            <div class="fig-controls">
+              <button type="button" class="fig-pill is-active" data-target="rule-anatomy" data-variant="amber" data-note="Every CSS rule pairs a selector with one or more property: value; declarations inside curly braces.">CSS Rule Anatomy</button>
+              <button type="button" class="fig-pill" data-target="attach-scope" data-variant="cobalt" data-note="External CSS styles an entire site, internal CSS styles one page, and inline CSS styles one tag.">External vs. Internal vs. Inline Scope</button>
+            </div>
+          </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 280" role="img" aria-label="Diagram of CSS rule anatomy and external, internal, and inline attachment scope">
+              <rect x="0" y="0" width="880" height="280" rx="10" fill="var(--svg-bg)" />
+
+              <g data-fig-panel="rule-anatomy">
+                <rect x="45" y="96" width="790" height="72" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="2" />
+                <text x="108" y="140" text-anchor="middle" fill="var(--amber)" font-size="24" font-weight="700" font-family="monospace">h2</text>
+                <text x="160" y="140" text-anchor="middle" fill="var(--svg-muted)" font-size="24" font-weight="700" font-family="monospace">{</text>
+                <text x="236" y="140" text-anchor="middle" fill="var(--cobalt)" font-size="22" font-weight="700" font-family="monospace">color</text>
+                <text x="284" y="140" text-anchor="middle" fill="var(--svg-muted)" font-size="22" font-weight="700" font-family="monospace">:</text>
+                <text x="336" y="140" text-anchor="middle" fill="var(--sage)" font-size="22" font-weight="700" font-family="monospace">navy</text>
+                <text x="380" y="140" text-anchor="middle" fill="var(--svg-muted)" font-size="22" font-weight="700" font-family="monospace">;</text>
+                <text x="498" y="140" text-anchor="middle" fill="var(--cobalt)" font-size="22" font-weight="700" font-family="monospace">font-size</text>
+                <text x="572" y="140" text-anchor="middle" fill="var(--svg-muted)" font-size="22" font-weight="700" font-family="monospace">:</text>
+                <text x="630" y="140" text-anchor="middle" fill="var(--sage)" font-size="22" font-weight="700" font-family="monospace">20px</text>
+                <text x="676" y="140" text-anchor="middle" fill="var(--svg-muted)" font-size="22" font-weight="700" font-family="monospace">;</text>
+                <text x="720" y="140" text-anchor="middle" fill="var(--svg-muted)" font-size="24" font-weight="700" font-family="monospace">}</text>
+
+                <!-- Top callouts -->
+                <rect x="45" y="24" width="130" height="44" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="110" y="51" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">Selector</text>
+                <line x1="110" y1="68" x2="110" y2="96" stroke="var(--amber)" stroke-width="2" />
+
+                <rect x="195" y="24" width="190" height="44" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="290" y="51" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">Declaration #1</text>
+                <line x1="290" y1="68" x2="290" y2="96" stroke="var(--cobalt)" stroke-width="2" />
+
+                <rect x="435" y="24" width="245" height="44" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="557" y="51" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">Declaration #2</text>
+                <line x1="557" y1="68" x2="557" y2="96" stroke="var(--sage)" stroke-width="2" />
+
+                <!-- Bottom callouts -->
+                <rect x="160" y="204" width="150" height="48" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="235" y="226" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">Property</text>
+                <text x="235" y="244" text-anchor="middle" fill="var(--svg-muted)" font-size="12">What to change</text>
+                <line x1="235" y1="168" x2="235" y2="204" stroke="var(--cobalt)" stroke-width="2" />
+
+                <rect x="335" y="204" width="155" height="48" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="412" y="226" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">Value</text>
+                <text x="412" y="244" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Chosen setting</text>
+                <line x1="336" y1="168" x2="390" y2="204" stroke="var(--sage)" stroke-width="2" />
+
+                <rect x="520" y="204" width="265" height="48" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+                <text x="652" y="226" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">Punctuation Check</text>
+                <text x="652" y="244" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Colon (:) pairs, semicolon (;) ends</text>
+                <line x1="676" y1="168" x2="676" y2="204" stroke="var(--coral)" stroke-width="2" />
+              </g>
+
+              <g data-fig-panel="attach-scope" style="display:none">
+                <!-- Card 1: External -->
+                <rect x="30" y="34" width="255" height="212" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="157" y="66" text-anchor="middle" fill="var(--cobalt)" font-size="16" font-weight="700">1. External CSS</text>
+                <text x="157" y="92" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">&lt;link rel="stylesheet"</text>
+                <text x="157" y="112" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">href="garden.css"&gt;</text>
+                <line x1="54" y1="132" x2="260" y2="132" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="157" y="158" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Scope: Whole Site</text>
+                <text x="157" y="182" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Shared across every page</text>
+                <text x="157" y="202" text-anchor="middle" fill="var(--svg-muted)" font-size="12">of Botanical Garden Guide</text>
+                <text x="157" y="226" text-anchor="middle" fill="var(--sage)" font-size="12">Supports media="print"</text>
+
+                <!-- Card 2: Internal -->
+                <rect x="312" y="34" width="255" height="212" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="439" y="66" text-anchor="middle" fill="var(--amber)" font-size="16" font-weight="700">2. Internal CSS</text>
+                <text x="439" y="92" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">&lt;style&gt;</text>
+                <text x="439" y="112" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">h1 { color: green; }&lt;/style&gt;</text>
+                <line x1="336" y1="132" x2="542" y2="132" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="439" y="158" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Scope: One Page</text>
+                <text x="439" y="182" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Placed inside &lt;head&gt;</text>
+                <text x="439" y="202" text-anchor="middle" fill="var(--svg-muted)" font-size="12">of one single HTML file</text>
+                <text x="439" y="226" text-anchor="middle" fill="var(--svg-muted)" font-size="12">No extra .css file needed</text>
+
+                <!-- Card 3: Inline -->
+                <rect x="595" y="34" width="255" height="212" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+                <text x="722" y="66" text-anchor="middle" fill="var(--coral)" font-size="16" font-weight="700">3. Inline CSS</text>
+                <text x="722" y="92" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">&lt;span style=</text>
+                <text x="722" y="112" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">"color: orange;"&gt;</text>
+                <line x1="619" y1="132" x2="825" y2="132" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="722" y="158" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Scope: Single Element</text>
+                <text x="722" y="182" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Written directly on one tag</text>
+                <text x="722" y="202" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Highest normal specificity</text>
+                <text x="722" y="226" text-anchor="middle" fill="var(--coral)" font-size="12">Hard to reuse or maintain</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="block-b-note">Every CSS rule pairs a selector with one or more property: value; declarations inside curly braces.</figcaption>
+        </figure>
+
+        <div class="block-c">
+          <div class="block-c-field">
+            <div class="field-card">
+              <div class="field-top"><h4>External Stylesheet</h4><span class="tag">Multi-Page</span></div>
+              <pre class="field-code">&lt;link rel="stylesheet" href="catalog.css"&gt;</pre>
+              <div class="field-note">Placed inside <code>&lt;head&gt;</code> on a City Library Catalog site; requires both <code>rel="stylesheet"</code> and <code>href</code>.</div>
+            </div>
+            <div class="field-card">
+              <div class="field-top"><h4>Print-Only Stylesheet</h4><span class="tag">Conditional</span></div>
+              <pre class="field-code">&lt;link rel="stylesheet" href="receipt-print.css" media="print"&gt;</pre>
+              <div class="field-note">Loads only when printing or previewing for print, letting you hide navigation bars or footers on paper.</div>
+            </div>
+            <div class="field-card">
+              <div class="field-top"><h4>Internal Style Block</h4><span class="tag">Single Page</span></div>
+              <pre class="field-code">&lt;style&gt;
+  h1 { color: teal; }
+&lt;/style&gt;</pre>
+              <div class="field-note">Lives inside <code>&lt;head&gt;</code> of one HTML file and overrides browser default styles on that page.</div>
+            </div>
+            <div class="field-card">
+              <div class="field-top"><h4>Inline Style &amp; CSS Comment</h4><span class="tag">One Tag</span></div>
+              <pre class="field-code">&lt;p style="color: crimson;"&gt;Overdue&lt;/p&gt;
+/* Comment inside a .css file */</pre>
+              <div class="field-note">Inline CSS uses the <code>style</code> attribute with no selector; CSS comments use <code>/* ... */</code>, never <code>&lt;!-- --&gt;</code>.</div>
+            </div>
+          </div>
+
+          <div class="exam-trap">
+            <div class="exam-trap-head">Exam Trap</div>
+            <h4>Invalid External Link Tags and HTML Inside .css Files</h4>
+            <p><strong>Trap:</strong> Writing <code>&lt;link rel="stylesheet" src="styles.css"&gt;</code> instead of <code>href</code>, or pasting <code>&lt;style&gt; ... &lt;/style&gt;</code> HTML tags inside an external <code>.css</code> file.</p>
+            <p><strong>Rule:</strong> <code>&lt;link&gt;</code> always uses <code>href</code> (never <code>src</code>) plus <code>rel="stylesheet"</code>, and an external <code>.css</code> file contains pure CSS rules and <code>/* */</code> comments only, with zero HTML tags.</p>
+          </div>
+
+          <div class="topic-check" data-correct="1" data-explanation="External stylesheets use the void &lt;link&gt; tag inside &lt;head&gt; with rel=&quot;stylesheet&quot;, href pointing to the CSS path, and media=&quot;print&quot; to load conditionally for printing.">
+            <div class="quiz-eyebrow">Topic Knowledge Check</div>
+            <p class="quiz-question">A Campus Weather Dashboard needs a stylesheet named <code>print-forecast.css</code> to load only when a visitor prints the page. Which HTML tag inside <code>&lt;head&gt;</code> achieves this correctly?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>&lt;style src="print-forecast.css" media="print"&gt;&lt;/style&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>&lt;link rel="stylesheet" href="print-forecast.css" media="print"&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>&lt;link rel="print" src="print-forecast.css"&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>&lt;a rel="stylesheet" href="print-forecast.css" media="print"&gt;&lt;/a&gt;</code></span></button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TOPIC 2 ==================== -->
+      <section id="topic-2" class="topic-section">
+        <div class="topic-head">
+          <h2>2. Core, Attribute, and Combinator Selectors</h2>
+          <span class="tag tag-tested">Frequently Tested</span>
+        </div>
+        <p class="topic-summary">Selectors target HTML elements by tag name, ID, class, attribute patterns, or parent-child and sibling relationships in the document tree.</p>
+
+        <div class="block-a-prose">
+          <p>Before CSS can apply colors or spacing, a selector must match the exact elements you want. The four foundational selectors work on every HTML element:</p>
+          <ol>
+            <li><strong>Universal selector (<code>*</code>):</strong> Matches every element in the document (for example, <code>* { margin: 0; }</code>).</li>
+            <li><strong>Element selector (<code>tag</code>):</strong> Matches all tags of that type (for example, <code>p { color: navy; }</code>).</li>
+            <li><strong>ID selector (<code>#id-name</code>):</strong> Matches the single unique element with that <code>id</code> attribute (for example, <code>#telescope-log</code>). Each ID should appear only once per page.</li>
+            <li><strong>Class selector (<code>.class-name</code>):</strong> Matches every element whose <code>class</code> attribute includes that name (for example, <code>.alert</code>).</li>
+          </ol>
+
+          <p>You can combine selectors in two ways. A <strong>grouping selector</strong> separates unrelated selectors with a comma (for example, <code>h2, h3 { color: slateblue; }</code>). A <strong>compound selector</strong> joins a tag and class with zero spaces (<code>p.alert</code> matches a <code>&lt;p&gt;</code> carrying <code>class="alert"</code>), whereas a space creates a descendant selector (<code>p .alert</code> matches any <code>.alert</code> nested inside a <code>&lt;p&gt;</code>).</p>
+
+          <p><strong>Attribute selectors</strong> match elements by attribute presence or value pattern. The 6 syllabus forms appear below on a Software Release Downloads page:</p>
+
+          <div class="mini-table-wrap">
+            <table class="mini-table">
+              <thead>
+                <tr><th>Selector</th><th>Meaning</th><th>Example on Release Downloads</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>[attr]</code></td><td>Attribute is present (any value)</td><td><code>input[required]</code> matches every required field</td></tr>
+                <tr><td><code>[attr="val"]</code></td><td>Value equals <code>val</code> exactly</td><td><code>a[target="_blank"]</code> matches new-tab links</td></tr>
+                <tr><td><code>[attr~="val"]</code></td><td>Value equals <code>val</code> or contains <code>val</code> as a whole space-separated word</td><td><code>p[class~="featured"]</code> matches <code>class="card featured"</code>, not <code>class="unfeatured"</code></td></tr>
+                <tr><td><code>[attr^="val"]</code></td><td>Value starts with <code>val</code></td><td><code>a[href^="https"]</code> matches secure HTTPS links</td></tr>
+                <tr><td><code>[attr$="val"]</code></td><td>Value ends with <code>val</code></td><td><code>a[href$=".pdf"]</code> matches PDF download links</td></tr>
+                <tr><td><code>[attr*="val"]</code></td><td>Value contains substring <code>val</code> anywhere</td><td><code>a[href*="guide"]</code> matches <code>user-guide-v2.html</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>Combinator selectors</strong> match elements by structural relationship in the HTML tree:</p>
+          <ol>
+            <li><strong>Descendant (<code>A B</code>):</strong> Matches every <code>B</code> nested at any depth inside <code>A</code>.</li>
+            <li><strong>Direct child (<code>A &gt; B</code>):</strong> Matches only direct children <code>B</code> whose immediate parent is <code>A</code>.</li>
+            <li><strong>General sibling (<code>A ~ B</code>):</strong> Matches all <code>B</code> siblings sharing the same parent as <code>A</code> and appearing <em>after</em> <code>A</code>.</li>
+            <li><strong>Adjacent sibling (<code>A + B</code>):</strong> Matches only the single <code>B</code> immediately following <code>A</code> under the same parent.</li>
+          </ol>
+
+          <p>For example: in <code>&lt;div&gt;&lt;h2&gt;Steps&lt;/h2&gt;&lt;p&gt;Mix&lt;/p&gt;&lt;section&gt;&lt;p&gt;Bake&lt;/p&gt;&lt;/section&gt;&lt;p&gt;Serve&lt;/p&gt;&lt;/div&gt;</code>, <code>div p</code> matches all three paragraphs, <code>div &gt; p</code> matches "Mix" and "Serve", <code>h2 + p</code> matches only "Mix", and <code>h2 ~ p</code> matches "Mix" and "Serve" (sibling combinators look forward only).</p>
+        </div>
+
+        <div class="live-preview-box" data-live-preview>
+          <div class="live-preview-bar">
+            <span class="live-preview-title">Live Output: Direct Child (&gt;) vs. Descendant (space) and Adjacent (+) vs. General Sibling (~)</span>
+            <span class="tag">Rendered Preview</span>
+          </div>
+          <div class="live-preview-grid">
+            <pre class="live-preview-code"><code></code></pre>
+            <iframe class="live-preview-frame" title="CSS Combinators Preview"></iframe>
+          </div>
+          <template class="preview-src">
+            <style>
+              body { font-family: system-ui, sans-serif; background: #f8fafc; color: #1e293b; padding: 12px; margin: 0; font-size: 13px; }
+              .workout { border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; background: #ffffff; }
+              .workout p { padding: 4px 8px; margin: 4px 0; border-radius: 4px; background: #e2e8f0; }
+              .workout > p { border-left: 4px solid #2563eb; }
+              .workout h3 + p { background: #fef3c7; font-weight: 700; }
+              .workout h3 ~ p { color: #0f766e; }
+              .nested { padding-left: 14px; border-left: 2px dashed #94a3b8; margin: 6px 0; }
+            </style>
+            <div class="workout">
+              <p>Warmup (direct child of .workout, BEFORE h3: blue left border only)</p>
+              <h3>Main Circuit</h3>
+              <p>Pushups (direct child + adjacent sibling of h3: amber fill, teal text, blue border)</p>
+              <div class="nested">
+                <p>Rest 30s (grandchild inside .nested: matches .workout p only)</p>
+              </div>
+              <p>Plank (direct child + general sibling of h3: teal text, blue border)</p>
+            </div>
+          </template>
+        </div>
+
+        <figure class="block-b-figure" data-fig-tabs>
+          <div class="block-b-head">
+            <h3 class="block-b-title">Combinators and Attribute Matchers Visualized</h3>
+            <div class="fig-controls">
+              <button type="button" class="fig-pill is-active" data-target="comb-tree" data-variant="cobalt" data-note="Child (&gt;) stops at one level deep, while sibling combinators (+ and ~) match forward only within the same parent.">4 Combinators on One HTML Tree</button>
+              <button type="button" class="fig-pill" data-target="attr-match" data-variant="amber" data-note="Compare whole-word (~=), prefix (^=), suffix ($=), and anywhere-substring (*=) matching on class values.">Attribute Matchers (~=, ^=, $=, *=)</button>
+            </div>
+          </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 310" role="img" aria-label="Interactive diagram of CSS combinators and attribute selector matchers">
+              <rect x="0" y="0" width="880" height="310" rx="10" fill="var(--svg-bg)" />
+
+              <g data-fig-panel="comb-tree">
+                <!-- Parent node -->
+                <rect x="355" y="18" width="170" height="40" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="440" y="43" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700" font-family="monospace">&lt;section&gt; (Parent)</text>
+
+                <!-- Tree lines from section -->
+                <line x1="400" y1="58" x2="115" y2="108" stroke="var(--svg-border)" stroke-width="2" />
+                <line x1="425" y1="58" x2="315" y2="108" stroke="var(--svg-border)" stroke-width="2" />
+                <line x1="455" y1="58" x2="515" y2="108" stroke="var(--svg-border)" stroke-width="2" />
+                <line x1="480" y1="58" x2="730" y2="108" stroke="var(--svg-border)" stroke-width="2" />
+
+                <!-- 4 Direct Children -->
+                <rect x="40" y="108" width="150" height="44" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="115" y="135" text-anchor="middle" fill="var(--amber)" font-size="14" font-weight="700" font-family="monospace">&lt;h2&gt; (Anchor)</text>
+
+                <rect x="235" y="108" width="160" height="44" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="315" y="135" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700" font-family="monospace">&lt;p&gt; #1</text>
+
+                <rect x="435" y="108" width="160" height="44" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="2" />
+                <text x="515" y="135" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700" font-family="monospace">&lt;article&gt;</text>
+
+                <rect x="650" y="108" width="160" height="44" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="730" y="135" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700" font-family="monospace">&lt;p&gt; #2</text>
+
+                <!-- Grandchild under article -->
+                <line x1="515" y1="152" x2="515" y2="188" stroke="var(--svg-border)" stroke-width="2" />
+                <rect x="425" y="188" width="180" height="42" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+                <text x="515" y="214" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700" font-family="monospace">&lt;p&gt; #3 (Grandchild)</text>
+
+                <!-- Legend bar -->
+                <rect x="28" y="248" width="196" height="44" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.5" />
+                <text x="126" y="267" text-anchor="middle" fill="var(--cobalt)" font-size="12" font-weight="700" font-family="monospace">section p</text>
+                <text x="126" y="284" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Matches p #1, #2, #3</text>
+
+                <rect x="238" y="248" width="196" height="44" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.5" />
+                <text x="336" y="267" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700" font-family="monospace">section &gt; p</text>
+                <text x="336" y="284" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Matches p #1, #2 only</text>
+
+                <rect x="448" y="248" width="196" height="44" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="546" y="267" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700" font-family="monospace">h2 + p</text>
+                <text x="546" y="284" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Matches p #1 only</text>
+
+                <rect x="658" y="248" width="196" height="44" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.5" />
+                <text x="756" y="267" text-anchor="middle" fill="var(--coral)" font-size="12" font-weight="700" font-family="monospace">h2 ~ p</text>
+                <text x="756" y="284" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Matches p #1, #2 only</text>
+              </g>
+
+              <g data-fig-panel="attr-match" style="display:none">
+                <!-- Column Headers -->
+                <text x="155" y="42" text-anchor="middle" fill="var(--svg-muted)" font-size="13" font-weight="700">Attribute Selector</text>
+                <text x="385" y="42" text-anchor="middle" fill="var(--svg-muted)" font-size="13" font-weight="700">class="box-top"</text>
+                <text x="540" y="42" text-anchor="middle" fill="var(--svg-muted)" font-size="13" font-weight="700">class="nav-box"</text>
+                <text x="690" y="42" text-anchor="middle" fill="var(--svg-muted)" font-size="13" font-weight="700">class="card box"</text>
+                <text x="815" y="42" text-anchor="middle" fill="var(--svg-muted)" font-size="13" font-weight="700">class="inbox"</text>
+
+                <!-- Row 1: ~= -->
+                <rect x="28" y="58" width="824" height="50" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="155" y="88" text-anchor="middle" fill="var(--amber)" font-size="14" font-weight="700" font-family="monospace">[class~="box"]</text>
+                <text x="385" y="88" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">No</text>
+                <text x="540" y="88" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">No</text>
+                <text x="690" y="88" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">MATCH (word)</text>
+                <text x="815" y="88" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">No</text>
+
+                <!-- Row 2: ^= -->
+                <rect x="28" y="118" width="824" height="50" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="155" y="148" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700" font-family="monospace">[class^="box-"]</text>
+                <text x="385" y="148" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">MATCH (starts)</text>
+                <text x="540" y="148" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">No</text>
+                <text x="690" y="148" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">No</text>
+                <text x="815" y="148" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">No</text>
+
+                <!-- Row 3: $= -->
+                <rect x="28" y="178" width="824" height="50" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="155" y="208" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700" font-family="monospace">[class$="-box"]</text>
+                <text x="385" y="208" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">No</text>
+                <text x="540" y="208" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">MATCH (ends)</text>
+                <text x="690" y="208" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">No</text>
+                <text x="815" y="208" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">No</text>
+
+                <!-- Row 4: *= -->
+                <rect x="28" y="238" width="824" height="50" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="155" y="268" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700" font-family="monospace">[class*="box"]</text>
+                <text x="385" y="268" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">MATCH</text>
+                <text x="540" y="268" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">MATCH</text>
+                <text x="690" y="268" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">MATCH</text>
+                <text x="815" y="268" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">MATCH</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="block-b-note">Child (&gt;) stops at one level deep, while sibling combinators (+ and ~) match forward only within the same parent.</figcaption>
+        </figure>
+
+        <div class="block-c">
+          <div class="block-c-pin" data-pin-comparator>
+            <div class="pin-bar">
+              <div class="pin-select-group"><label>Compare A</label><select class="pin-select-a"></select></div>
+              <div class="pin-select-group"><label>Compare B</label><select class="pin-select-b"></select></div>
+            </div>
+            <div class="pin-grid">
+              <div class="pin-col pin-col-a"></div>
+              <div class="pin-col pin-col-b"></div>
+            </div>
+            <script type="application/json" class="pin-data">
+              {
+                "fields": ["Syntax", "What It Matches", "Does NOT Match", "Campus Sports Club Example"],
+                "items": [
+                  {
+                    "name": "Descendant (A B)",
+                    "values": {
+                      "Syntax": "A B (space)",
+                      "What It Matches": "Every B nested at any depth inside A (children, grandchildren, deeper).",
+                      "Does NOT Match": "B elements outside A or siblings of A.",
+                      "Campus Sports Club Example": "nav a styles every link inside a navigation bar, even inside nested ul and li tags."
+                    }
+                  },
+                  {
+                    "name": "Direct Child (A > B)",
+                    "values": {
+                      "Syntax": "A > B",
+                      "What It Matches": "Only B elements whose immediate parent is A.",
+                      "Does NOT Match": "Grandchildren wrapped inside an intermediate element.",
+                      "Campus Sports Club Example": ".roster > li targets top-level team names without touching nested sub-list players."
+                    }
+                  },
+                  {
+                    "name": "Adjacent Sibling (A + B)",
+                    "values": {
+                      "Syntax": "A + B",
+                      "What It Matches": "The single B immediately following A under the same parent.",
+                      "Does NOT Match": "Earlier siblings, later siblings with another tag between them, or nested elements.",
+                      "Campus Sports Club Example": "h2 + p highlights only the lead summary paragraph directly under a match heading."
+                    }
+                  },
+                  {
+                    "name": "General Sibling (A ~ B)",
+                    "values": {
+                      "Syntax": "A ~ B",
+                      "What It Matches": "All B siblings appearing anywhere after A under the same parent.",
+                      "Does NOT Match": "Siblings that appear before A, or elements inside another parent.",
+                      "Campus Sports Club Example": "h2 ~ p styles every paragraph following a tournament title inside the same card."
+                    }
+                  },
+                  {
+                    "name": "Whole-Word Attr ([class~=\"box\"])",
+                    "values": {
+                      "Syntax": "[attr~=\"val\"]",
+                      "What It Matches": "Attribute whose value is val or contains val as a standalone space-separated word.",
+                      "Does NOT Match": "Hyphenated or partial words like box-top, nav-box, or inbox.",
+                      "Campus Sports Club Example": "div[class~=\"vip\"] matches class=\"seat vip\", skipping class=\"vip-lounge\"."
+                    }
+                  },
+                  {
+                    "name": "Substring Attr ([class*=\"box\"])",
+                    "values": {
+                      "Syntax": "[attr*=\"val\"]",
+                      "What It Matches": "Attribute whose value contains val anywhere inside the string.",
+                      "Does NOT Match": "Elements lacking the attribute or missing that substring.",
+                      "Campus Sports Club Example": "a[href*=\"ticket\"] matches /buy-tickets.html and /student-ticket-pass."
+                    }
+                  },
+                  {
+                    "name": "Starts-With Attr ([class^=\"box-\"])",
+                    "values": {
+                      "Syntax": "[attr^=\"val\"]",
+                      "What It Matches": "Attribute whose value begins with the exact prefix val.",
+                      "Does NOT Match": "Values where val appears in the middle or at the end.",
+                      "Campus Sports Club Example": "li[class^=\"team-\"] matches class=\"team-alpha\" but not class=\"away team-alpha\"."
+                    }
+                  },
+                  {
+                    "name": "Ends-With Attr ([class$=\"-box\"])",
+                    "values": {
+                      "Syntax": "[attr$=\"val\"]",
+                      "What It Matches": "Attribute whose value ends with the exact suffix val.",
+                      "Does NOT Match": "Values where val appears only at the start or middle.",
+                      "Campus Sports Club Example": "a[href$=\".png\"] adds an icon only to links ending in .png."
+                    }
+                  }
+                ]
+              }
+            </script>
+          </div>
+
+          <div class="exam-trap">
+            <div class="exam-trap-head">Exam Trap</div>
+            <h4>Compound (p.note) vs. Descendant (p .note) and Whole Word (~=) vs. Substring (*=)</h4>
+            <p><strong>Trap:</strong> Treating <code>p.note</code> and <code>p .note</code> as identical, or expecting <code>[class~="box"]</code> to match <code>class="box-1"</code>.</p>
+            <p><strong>Rule:</strong> No space (<code>p.note</code>) means one <code>&lt;p&gt;</code> element that itself carries <code>class="note"</code>; a space (<code>p .note</code>) means an element with <code>class="note"</code> inside a <code>&lt;p&gt;</code>. Likewise, <code>~=</code> requires spaces around the whole word, while <code>*=</code> matches substrings even inside hyphenated or joined words.</p>
+          </div>
+
+          <div class="topic-check" data-correct="1" data-explanation="li.open (no space) matches an &lt;li&gt; that itself has class=&quot;open&quot; (Tools). li .open (with a space) matches a descendant with class=&quot;open&quot; inside an &lt;li&gt; (Lighting). li[class*=&quot;open&quot;] matches any &lt;li&gt; whose class value contains the substring &quot;open&quot; anywhere (Tools and Plumbing).">
+            <div class="quiz-eyebrow">Topic Knowledge Check</div>
+            <p class="quiz-question">A Hardware Store Aisle Directory uses <code>&lt;ul class="aisles"&gt;&lt;li class="open"&gt;Tools&lt;/li&gt;&lt;li&gt;&lt;span class="open"&gt;Lighting&lt;/span&gt;&lt;/li&gt;&lt;li class="open-late"&gt;Plumbing&lt;/li&gt;&lt;/ul&gt;</code>. What do <code>li.open</code>, <code>li .open</code>, and <code>li[class*="open"]</code> match?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>li.open</code> matches Tools and Lighting; <code>li .open</code> matches Plumbing only; <code>li[class*="open"]</code> matches Tools only.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>li.open</code> matches Tools only; <code>li .open</code> matches Lighting only; <code>li[class*="open"]</code> matches Tools and Plumbing.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>li.open</code> matches Tools and Plumbing; <code>li .open</code> matches Tools and Lighting; <code>li[class*="open"]</code> matches all three.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>li.open</code> and <code>li .open</code> both match Tools and Lighting; <code>li[class*="open"]</code> matches Plumbing only.</span></button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TOPIC 3 ==================== -->
+      <section id="topic-3" class="topic-section">
+        <div class="topic-head">
+          <h2>3. Pseudo-Classes and Pseudo-Elements</h2>
+          <span class="tag tag-tested">Frequently Tested</span>
+        </div>
+        <p class="topic-summary">Pseudo-classes (single colon) target elements by interactive state or sibling position, whereas pseudo-elements (double colon) style a specific part of an element or insert generated content.</p>
+
+        <div class="block-a-prose">
+          <p>A <strong>CSS pseudo-class</strong> is a keyword added after a selector with a single colon (<code>selector:pseudo-class</code>) to match an element in a special state or at a specific position among its siblings. The course slides highlight five interactive and form-state pseudo-classes:</p>
+          <ol>
+            <li><code>:visited</code> matches anchor links that the user has previously visited.</li>
+            <li><code>:hover</code> matches an element while the user moves the mouse pointer over it.</li>
+            <li><code>:focus</code> matches an element (such as a form input) that currently has focus after being clicked or reached with the keyboard <code>Tab</code> key.</li>
+            <li><code>:required</code> matches form elements carrying the HTML <code>required</code> attribute.</li>
+            <li><code>:optional</code> matches form elements that do not carry the <code>required</code> attribute.</li>
+          </ol>
+
+          <p>For example: on a Student Study Portal, <code>a:visited { color: purple; }</code> marks already-read guides, <code>a:hover { color: red; }</code> highlights a link on pointer hover, and <code>input:focus { border-color: blue; }</code> outlines whichever text field the student is currently typing in.</p>
+
+          <p>Three structural pseudo-classes match siblings by 1-based position within the same parent: <code>:first-child</code>, <code>:last-child</code>, and <code>:nth-child(n)</code> (including <code>even</code> and <code>odd</code>). They count <em>all</em> sibling elements of that parent, regardless of tag type.</p>
+
+          <p>In nested lists, structural pseudo-classes evaluate inside each parent separately. For example: in a Course Modules Outline where an outer <code>&lt;ul&gt;</code> holds three items and item 3 nests an inner <code>&lt;ul&gt;</code> of three items, <code>ul li:last-child { border: 1px solid red; }</code> borders <em>both</em> the outer last item and the inner last item.</p>
+
+          <div class="note-box">
+            <strong>Note: Course Slide <code>a:last-child</code> Example Nuance.</strong> In the slide containing two links, a <code>&lt;div&gt;&lt;p&gt;&lt;a&gt;Third Link&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;</code>, and a fourth <code>&lt;a&gt;</code> at the end of <code>&lt;body&gt;</code>, the printed slide claims only the third link matches <code>a:last-child</code>. In actual HTML rendering, both the third link (last child of <code>&lt;p&gt;</code>) and the fourth link (last child of <code>&lt;body&gt;</code>) match <code>a:last-child</code>.
+          </div>
+
+          <p>Three practical patterns built from these pseudo-classes appear repeatedly on exams:</p>
+          <ol>
+            <li><strong>Specific list borders:</strong> <code>li:first-child, li:nth-child(3), li:last-child { border: 1px solid black; }</code> styles only items 1, 3, and last without extra HTML classes.</li>
+            <li><strong>Horizontal hover navigation bar:</strong> <code>nav ul li { display: inline; padding: 8px 14px; }</code> places items in one row, and <code>nav ul li:hover { background-color: grey; }</code> shades hovered items.</li>
+            <li><strong>Bordered striped tables:</strong> <code>table { border-collapse: collapse; }</code> and <code>th, td { border: 1px solid black; }</code> draw crisp single borders, while <code>tbody tr:nth-child(even)</code> and <code>tr:hover</code> add zebra striping and row hover highlights.</li>
+          </ol>
+
+          <p>A <strong>CSS pseudo-element</strong> uses a double colon (<code>selector::pseudo-element</code>) to style part of an element or insert generated content:</p>
+          <ol>
+            <li><code>::first-line</code> styles the first rendered line of a block element (adjusting automatically with width and font size).</li>
+            <li><code>::before</code> inserts a virtual first child inside the element via the <code>content</code> property.</li>
+            <li><code>::after</code> inserts a virtual last child at the end of the element via <code>content</code>.</li>
+            <li><code>::selection</code> styles text highlighted by the user.</li>
+          </ol>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>CSS</span><span>Pseudo-Elements on an Academic Journal Abstract</span></div>
+            <pre><code>article p::first-line { font-weight: bold; }
+a[target="_blank"]::after { content: " [external]"; color: teal; }
+p::selection { background-color: gold; color: black; }</code></pre>
+          </div>
+        </div>
+
+        <div class="live-preview-box" data-live-preview>
+          <div class="live-preview-bar">
+            <span class="live-preview-title">Live Output: Horizontal Hover Navigation Bar and Striped Hoverable Table</span>
+            <span class="tag">Rendered Preview</span>
+          </div>
+          <div class="live-preview-grid">
+            <pre class="live-preview-code"><code></code></pre>
+            <iframe class="live-preview-frame" title="Navigation Bar and Striped Table Preview"></iframe>
+          </div>
+          <template class="preview-src">
+            <style>
+              body { font-family: system-ui, sans-serif; background: #f8fafc; color: #1e293b; padding: 12px; margin: 0; font-size: 13px; }
+              nav ul { list-style: none; padding: 0; margin: 0 0 12px 0; }
+              nav ul li { display: inline; border: 1px solid #334155; padding: 6px 12px; margin-right: 4px; background: #ffffff; cursor: pointer; }
+              nav ul li:hover { background-color: #cbd5e1; }
+              table { border-collapse: collapse; width: 100%; background: #ffffff; }
+              th, td { border: 1px solid #475569; padding: 6px 8px; text-align: left; }
+              th { background-color: #cbd5e1; }
+              tbody tr:nth-child(even) { background-color: #f1f5f9; }
+              tbody tr:hover { background-color: #fde68a; }
+            </style>
+            <nav>
+              <ul>
+                <li>Routes</li>
+                <li>Stops</li>
+                <li>Alerts</li>
+              </ul>
+            </nav>
+            <table>
+              <thead>
+                <tr><th>Bus Line</th><th>Campus Gate</th><th>Interval</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Shuttle A</td><td>North Gate</td><td>10 min</td></tr>
+                <tr><td>Shuttle B</td><td>Engineering</td><td>15 min</td></tr>
+                <tr><td>Shuttle C</td><td>Science Hall</td><td>12 min</td></tr>
+                <tr><td>Shuttle D</td><td>Sports Complex</td><td>20 min</td></tr>
+              </tbody>
+            </table>
+          </template>
+        </div>
+
+        <figure class="block-b-figure" data-fig-tabs>
+          <div class="block-b-head">
+            <h3 class="block-b-title">Structural Pseudo-Classes vs. Pseudo-Elements</h3>
+            <div class="fig-controls">
+              <button type="button" class="fig-pill is-active" data-target="child-list" data-variant="sage" data-note="Child pseudo-classes use 1-based numbering across all siblings sharing the same parent element.">Child Pseudo-Classes on a List</button>
+              <button type="button" class="fig-pill" data-target="pseudo-vs" data-variant="amber" data-note="Pseudo-classes (:) match an entire element by state or position; pseudo-elements (::) style part of an element or insert content.">Pseudo-Class (:) vs. Pseudo-Element (::)</button>
+            </div>
+          </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 280" role="img" aria-label="Diagram comparing child pseudo-classes and pseudo-elements">
+              <rect x="0" y="0" width="880" height="280" rx="10" fill="var(--svg-bg)" />
+
+              <g data-fig-panel="child-list">
+                <text x="440" y="34" text-anchor="middle" fill="var(--svg-text)" font-size="15" font-weight="700">1-Based Sibling Index Inside One &lt;ul&gt; Parent</text>
+
+                <!-- 6 li boxes -->
+                <rect x="34" y="64" width="122" height="90" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2.5" />
+                <text x="95" y="92" text-anchor="middle" fill="var(--amber)" font-size="14" font-weight="700">#1</text>
+                <text x="95" y="116" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">&lt;li&gt; 1&lt;/li&gt;</text>
+                <text x="95" y="140" text-anchor="middle" fill="var(--amber)" font-size="11" font-weight="700">:first-child</text>
+
+                <rect x="172" y="64" width="122" height="90" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="233" y="92" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">#2</text>
+                <text x="233" y="116" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">&lt;li&gt; 2&lt;/li&gt;</text>
+                <text x="233" y="140" text-anchor="middle" fill="var(--cobalt)" font-size="11" font-weight="700">:nth-child(even)</text>
+
+                <rect x="310" y="64" width="122" height="90" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2.5" />
+                <text x="371" y="92" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">#3</text>
+                <text x="371" y="116" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">&lt;li&gt; 3&lt;/li&gt;</text>
+                <text x="371" y="140" text-anchor="middle" fill="var(--sage)" font-size="11" font-weight="700">:nth-child(3)</text>
+
+                <rect x="448" y="64" width="122" height="90" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="509" y="92" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">#4</text>
+                <text x="509" y="116" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">&lt;li&gt; 4&lt;/li&gt;</text>
+                <text x="509" y="140" text-anchor="middle" fill="var(--cobalt)" font-size="11" font-weight="700">:nth-child(even)</text>
+
+                <rect x="586" y="64" width="122" height="90" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="647" y="92" text-anchor="middle" fill="var(--svg-muted)" font-size="14" font-weight="700">#5</text>
+                <text x="647" y="116" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">&lt;li&gt; 5&lt;/li&gt;</text>
+                <text x="647" y="140" text-anchor="middle" fill="var(--svg-muted)" font-size="11">:nth-child(odd)</text>
+
+                <rect x="724" y="64" width="122" height="90" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2.5" />
+                <text x="785" y="92" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">#6</text>
+                <text x="785" y="116" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">&lt;li&gt; 6&lt;/li&gt;</text>
+                <text x="785" y="140" text-anchor="middle" fill="var(--coral)" font-size="11" font-weight="700">:last-child (even)</text>
+
+                <!-- Summary banner -->
+                <rect x="64" y="186" width="752" height="66" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="440" y="214" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700" font-family="monospace">li:first-child, li:nth-child(3), li:last-child { border: 1px solid black; }</text>
+                <text x="440" y="238" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Matches #1, #3, and #6 with zero extra classes or IDs in the HTML</text>
+              </g>
+
+              <g data-fig-panel="pseudo-vs" style="display:none">
+                <!-- Left Panel: Pseudo-Class -->
+                <rect x="34" y="30" width="390" height="220" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="229" y="62" text-anchor="middle" fill="var(--cobalt)" font-size="16" font-weight="700">Pseudo-Class (Single Colon :)</text>
+                <text x="229" y="88" text-anchor="middle" fill="var(--svg-muted)" font-size="13">Selects an ENTIRE element by state or index</text>
+                <rect x="64" y="108" width="330" height="48" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
+                <text x="229" y="137" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-family="monospace">a:hover { color: red; }</text>
+                <text x="229" y="186" text-anchor="middle" fill="var(--svg-text)" font-size="13">States: :visited, :hover, :focus</text>
+                <text x="229" y="208" text-anchor="middle" fill="var(--svg-text)" font-size="13">Forms: :required, :optional</text>
+                <text x="229" y="230" text-anchor="middle" fill="var(--svg-text)" font-size="13">Tree: :first-child, :last-child, :nth-child()</text>
+
+                <!-- Right Panel: Pseudo-Element -->
+                <rect x="456" y="30" width="390" height="220" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="651" y="62" text-anchor="middle" fill="var(--amber)" font-size="16" font-weight="700">Pseudo-Element (Double Colon ::)</text>
+                <text x="651" y="88" text-anchor="middle" fill="var(--svg-muted)" font-size="13">Styles a SUB-PART or inserts virtual content</text>
+                <rect x="486" y="108" width="330" height="48" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="651" y="137" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-family="monospace">a::after { content: " -&gt;"; }</text>
+                <text x="651" y="186" text-anchor="middle" fill="var(--svg-text)" font-size="13">Text parts: ::first-line, ::selection</text>
+                <text x="651" y="208" text-anchor="middle" fill="var(--svg-text)" font-size="13">Generated: ::before, ::after (with content)</text>
+                <text x="651" y="230" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Same low specificity weight as an element tag</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="block-b-note">Child pseudo-classes use 1-based numbering across all siblings sharing the same parent element.</figcaption>
+        </figure>
+
+        <div class="block-c">
+          <div class="block-c-table-wrap">
+            <table class="block-c-table">
+              <thead>
+                <tr><th>Syntax</th><th>Type</th><th>When It Matches</th><th>Music Festival Site Example</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>:visited</code></td><td>Pseudo-class</td><td>Link already opened by the user</td><td><code>a:visited { color: slategray; }</code></td></tr>
+                <tr><td><code>:hover</code></td><td>Pseudo-class</td><td>Mouse pointer rests over element</td><td><code>.stage-btn:hover { background-color: gold; }</code></td></tr>
+                <tr><td><code>:focus</code></td><td>Pseudo-class</td><td>Input clicked or reached via Tab</td><td><code>input:focus { border-color: navy; }</code></td></tr>
+                <tr><td><code>:required</code></td><td>Pseudo-class</td><td>Form control has <code>required</code> attribute</td><td><code>input:required { border-left: 3px solid red; }</code></td></tr>
+                <tr><td><code>:optional</code></td><td>Pseudo-class</td><td>Form control lacks <code>required</code></td><td><code>input:optional { background-color: ivory; }</code></td></tr>
+                <tr><td><code>:first-child</code></td><td>Pseudo-class</td><td>First sibling inside its parent</td><td><code>li:first-child { font-weight: bold; }</code></td></tr>
+                <tr><td><code>:last-child</code></td><td>Pseudo-class</td><td>Last sibling inside its parent</td><td><code>li:last-child { border-bottom: none; }</code></td></tr>
+                <tr><td><code>:nth-child(n)</code></td><td>Pseudo-class</td><td>1-based index, <code>even</code>, or <code>odd</code> sibling</td><td><code>tbody tr:nth-child(even) { background: #eee; }</code></td></tr>
+                <tr><td><code>::first-line</code></td><td>Pseudo-element</td><td>First wrapped line of a block element</td><td><code>p::first-line { color: darkblue; }</code></td></tr>
+                <tr><td><code>::before</code></td><td>Pseudo-element</td><td>Generated content before inner content</td><td><code>.soldout::before { content: "[FULL] "; }</code></td></tr>
+                <tr><td><code>::after</code></td><td>Pseudo-element</td><td>Generated content after inner content</td><td><code>.pdf::after { content: " (PDF)"; }</code></td></tr>
+                <tr><td><code>::selection</code></td><td>Pseudo-element</td><td>Text highlighted by the user</td><td><code>::selection { background: yellow; }</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="exam-trap">
+            <div class="exam-trap-head">Exam Trap</div>
+            <h4><code>p:first-child</code> Failing When Another Tag Comes First, and Single vs. Double Colons</h4>
+            <p><strong>Trap:</strong> Assuming <code>p:first-child</code> matches the first <code>&lt;p&gt;</code> inside an <code>&lt;article&gt;</code> that begins with an <code>&lt;h1&gt;</code>, or writing <code>:after</code> / <code>::hover</code> with the wrong colon count.</p>
+            <p><strong>Rule:</strong> <code>p:first-child</code> matches ONLY if the element is both a <code>&lt;p&gt;</code> AND the very first child of its parent; if <code>&lt;h1&gt;</code> is child #1, then <code>p:first-child</code> matches nothing at all. Use one colon (<code>:</code>) for pseudo-classes (state/position) and two colons (<code>::</code>) for pseudo-elements (parts/generated content).</p>
+          </div>
+
+          <div class="topic-check" data-correct="0" data-explanation="Pseudo-classes use one colon (:required and :focus match a mandatory input that the user clicked or tabbed into), while pseudo-elements use two colons (::first-line styles the first wrapped visual line and ::selection styles highlighted text).">
+            <div class="quiz-eyebrow">Topic Knowledge Check</div>
+            <p class="quiz-question">On a scholarship application page, you want three CSS effects: (1) highlight a mandatory text field when a user clicks or tabs into it, (2) bold only the first wrapped line of an instructions paragraph, and (3) give user-highlighted paragraph text a soft yellow background. Which three selectors match those effects?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>input:required:focus</code>, <code>p::first-line</code>, and <code>p::selection</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>input:optional:hover</code>, <code>p:first-child</code>, and <code>p::after</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>input::required::focus</code>, <code>p::before</code>, and <code>p:visited</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>input:required:hover</code>, <code>p::first-line</code>, and <code>p::before</code></span></button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TOPIC 4 ==================== -->
+      <section id="topic-4" class="topic-section">
+        <div class="topic-head">
+          <h2>4. Core CSS Properties, the Box Model, and CSS Units (rem vs. em)</h2>
+          <span class="tag tag-tested">Frequently Tested</span>
+        </div>
+        <p class="topic-summary">Every HTML element renders as a four-layer rectangular box whose spacing follows clockwise Top-Right-Bottom-Left shorthand and scales with absolute or relative CSS units.</p>
+
+        <div class="block-a-prose">
+          <p>Before measuring boxes, review the core CSS properties covered in the course slides and how each property changes an element's appearance:</p>
+
+          <div class="mini-table-wrap">
+            <table class="mini-table">
+              <thead>
+                <tr><th>Category</th><th>CSS Properties &amp; Core Behavior</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Text &amp; Color</td><td><code>color</code> (text color), <code>background-color</code> (box fill), <code>font-size</code>, <code>font-family</code> (font face), <code>text-align</code>, <code>line-height</code></td></tr>
+                <tr><td>Box &amp; Borders</td><td><code>width</code>, <code>height</code>, <code>padding</code> (inner space), <code>margin</code> (outer space), <code>border</code>, <code>border-radius</code> (rounded corners), <code>border-collapse</code> (merges table cell borders)</td></tr>
+                <tr><td>Display &amp; Visibility</td><td><code>display</code> (<code>block</code>, <code>inline</code>, <code>none</code> removes element and space), <code>visibility</code> (<code>hidden</code> hides element while keeping its empty space), <code>position</code> (<code>static</code>, <code>relative</code>, <code>absolute</code>, <code>fixed</code>, <code>sticky</code>), <code>overflow</code> (handles overflowing content)</td></tr>
+                <tr><td>Visual Effects</td><td><code>opacity</code> (transparency level), <code>transition</code> (speed curve of property changes), <code>transform</code> (2D or 3D rotation, scaling, shifting)</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>The <strong>CSS Box Model</strong> renders every element as four concentric layers from inside to outside:</p>
+          <ol>
+            <li><strong>Content:</strong> Innermost text or media box (sized by <code>width</code> and <code>height</code>).</li>
+            <li><strong>Padding:</strong> Space between <strong>content and border</strong>; displays the element's <code>background-color</code>.</li>
+            <li><strong>Border:</strong> Line wrapping the padding and content.</li>
+            <li><strong>Margin:</strong> Transparent space outside the border, between the <strong>border and outside elements</strong>.</li>
+          </ol>
+
+          <p>By default, <code>width</code> sizes only the content box. Total border-box width equals <code>width + left/right padding + left/right border</code>. For example: a <code>200px</code> box with <code>15px</code> horizontal padding and a <code>2px</code> border spans <code>200 + 15 + 15 + 2 + 2 = 234px</code> across its borders.</p>
+
+          <p>Properties like <code>border-width</code>, <code>padding</code>, and <code>margin</code> accept 1 to 4 values in clockwise <strong>Top, Right, Bottom, Left (TRBL)</strong> order:</p>
+          <ol>
+            <li><strong>1 value</strong> (<code>10px</code>): all four sides.</li>
+            <li><strong>2 values</strong> (<code>10px 20px</code>): top/bottom = <code>10px</code>; right/left = <code>20px</code>.</li>
+            <li><strong>3 values</strong> (<code>10px 20px 30px</code>): top = <code>10px</code>, right/left = <code>20px</code>, bottom = <code>30px</code>.</li>
+            <li><strong>4 values</strong> (<code>20px 3px 15px 10px</code>): top = <code>20px</code>, right = <code>3px</code>, bottom = <code>15px</code>, left = <code>10px</code>.</li>
+          </ol>
+
+          <p><strong>CSS Units</strong> are either <strong>absolute</strong> or <strong>relative</strong>. Absolute units suit print layouts rather than varied screens: <code>px</code> (<code>1px = 1/96in</code>, a device-scaled reference pixel), <code>pt</code> (<code>1pt = 1/72in</code>, used for print fonts), <code>in</code> (<code>1in = 2.54cm = 96px</code>), and <code>cm</code> (<code>1cm = 37.8px</code>).</p>
+
+          <p><strong>Relative units</strong> scale flexibly across screens:</p>
+          <ol>
+            <li><code>%</code>: relative to the <strong>parent element's</strong> size (a <code>50%</code> box inside a <code>50%</code> parent spans 25% of the page).</li>
+            <li><code>vw</code> / <code>vh</code>: 1% of the <strong>viewport's</strong> width or height, ignoring any parent container.</li>
+            <li><code>em</code>: relative to the current element's or <strong>parent's</strong> font size (compounds when nested).</li>
+            <li><code>rem</code>: relative strictly to the <strong>root <code>&lt;html&gt;</code></strong> font size (commonly <code>16px</code>), never compounding.</li>
+          </ol>
+
+          <p>For example: suppose the root <code>&lt;html&gt;</code> element has <code>font-size: 16px;</code> and a container <code>.parent</code> sets <code>font-size: 40px;</code>. The table below traces the exact computed pixel sizes outside and inside <code>.parent</code>:</p>
+
+          <div class="mini-table-wrap">
+            <table class="mini-table">
+              <thead>
+                <tr><th>CSS Rule</th><th>Outside <code>.parent</code> (Parent = <code>16px</code>)</th><th>Inside <code>.parent</code> (Parent = <code>40px</code>)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>font-size: 1rem;</code></td><td><code>1 x 16px = 16px</code></td><td><code>1 x 16px = 16px</code> (follows root)</td></tr>
+                <tr><td><code>font-size: 2rem;</code></td><td><code>2 x 16px = 32px</code></td><td><code>2 x 16px = 32px</code> (follows root)</td></tr>
+                <tr><td><code>font-size: 1em;</code></td><td><code>1 x 16px = 16px</code></td><td><code>1 x 40px = 40px</code> (follows parent)</td></tr>
+                <tr><td><code>font-size: 2em;</code></td><td><code>2 x 16px = 32px</code></td><td><code>2 x 40px = 80px</code> (follows parent)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="live-preview-box" data-live-preview>
+          <div class="live-preview-bar">
+            <span class="live-preview-title">Live Output: Box Model Layers and 4-Value Clockwise Border Width</span>
+            <span class="tag">Rendered Preview</span>
+          </div>
+          <div class="live-preview-grid">
+            <pre class="live-preview-code"><code></code></pre>
+            <iframe class="live-preview-frame" title="Box Model and Border Shorthand Preview"></iframe>
+          </div>
+          <template class="preview-src">
+            <style>
+              body { font-family: system-ui, sans-serif; background: #e2e8f0; color: #0f172a; padding: 10px; margin: 0; font-size: 13px; }
+              .outer-tray { border: 1px dashed #64748b; background: #f8fafc; padding: 2px; }
+              .parcel-label {
+                background-color: #fef3c7;
+                padding: 14px 18px;
+                border-style: solid;
+                border-color: #1d4ed8;
+                border-width: 12px 4px 8px 20px;
+                margin: 14px;
+              }
+            </style>
+            <div class="outer-tray">
+              <div class="parcel-label">
+                <div><strong>Parcel Shipping Label</strong></div>
+                <div>Yellow fill covers content + padding. Blue border is Top 12px, Right 4px, Bottom 8px, Left 20px. White gap outside the border is margin.</div>
+              </div>
+            </div>
+          </template>
+        </div>
+
+        <figure class="block-b-figure" data-fig-tabs>
+          <div class="block-b-head">
+            <h3 class="block-b-title">Box Model Layers, TRBL Shorthand, and Relative Units</h3>
+            <div class="fig-controls">
+              <button type="button" class="fig-pill is-active" data-target="box-trbl" data-variant="amber" data-note="Inside to outside: Content, Padding (inside border), Border, Margin (outside border). Four values run clockwise: Top, Right, Bottom, Left.">Box Model Layers &amp; TRBL Shorthand</button>
+              <button type="button" class="fig-pill" data-target="units-scale" data-variant="cobalt" data-note="em and % depend on the immediate parent; rem depends on root &lt;html&gt;; vw and vh depend on the browser viewport.">em vs. rem &amp; % vs. vw/vh</button>
+            </div>
+          </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 300" role="img" aria-label="Interactive diagram of the CSS Box Model, TRBL shorthand, and relative CSS units">
+              <rect x="0" y="0" width="880" height="300" rx="10" fill="var(--svg-bg)" />
+
+              <g data-fig-panel="box-trbl">
+                <!-- Left: Concentric Box Model -->
+                <rect x="34" y="24" width="460" height="252" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" stroke-dasharray="6 4" />
+                <text x="264" y="48" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">MARGIN (outside border; transparent)</text>
+
+                <rect x="74" y="62" width="380" height="190" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="4" />
+                <text x="264" y="86" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">BORDER (wraps padding + content)</text>
+
+                <rect x="114" y="100" width="300" height="128" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="264" y="124" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">PADDING (shows background-color)</text>
+
+                <rect x="158" y="140" width="212" height="64" rx="6" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="264" y="170" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">CONTENT</text>
+                <text x="264" y="190" text-anchor="middle" fill="var(--svg-muted)" font-size="12">width x height</text>
+
+                <!-- Right: Clockwise TRBL -->
+                <rect x="526" y="24" width="320" height="252" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="686" y="54" text-anchor="middle" fill="var(--svg-text)" font-size="15" font-weight="700">Clockwise 4-Value Order</text>
+                <text x="686" y="76" text-anchor="middle" fill="var(--amber)" font-size="13" font-family="monospace">20px  3px  15px  10px</text>
+
+                <rect x="616" y="124" width="140" height="64" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="686" y="161" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Element Box</text>
+
+                <text x="686" y="110" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">1. Top (20px)</text>
+                <text x="798" y="152" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">2. Right</text>
+                <text x="798" y="169" text-anchor="middle" fill="var(--sage)" font-size="12">(3px)</text>
+                <text x="686" y="212" text-anchor="middle" fill="var(--cobalt)" font-size="13" font-weight="700">3. Bottom (15px)</text>
+                <text x="572" y="152" text-anchor="middle" fill="var(--coral)" font-size="12" font-weight="700">4. Left</text>
+                <text x="572" y="169" text-anchor="middle" fill="var(--coral)" font-size="12">(10px)</text>
+
+                <text x="686" y="252" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Remember: TRBL (Trouble)</text>
+              </g>
+
+              <g data-fig-panel="units-scale" style="display:none">
+                <!-- Left: em vs rem -->
+                <rect x="34" y="26" width="396" height="248" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="232" y="56" text-anchor="middle" fill="var(--amber)" font-size="16" font-weight="700">Font Units: rem vs. em</text>
+                <text x="232" y="82" text-anchor="middle" fill="var(--svg-muted)" font-size="12">html = 16px  |  .parent = 40px</text>
+
+                <rect x="58" y="102" width="348" height="64" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
+                <text x="232" y="128" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">1.5rem = 1.5 x 16px = 24px</text>
+                <text x="232" y="150" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Always anchored to root &lt;html&gt; font size</text>
+
+                <rect x="58" y="182" width="348" height="64" rx="8" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
+                <text x="232" y="208" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">1.5em = 1.5 x 40px = 60px</text>
+                <text x="232" y="230" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Scales from .parent font size (compounds if nested)</text>
+
+                <!-- Right: % vs vw/vh -->
+                <rect x="450" y="26" width="396" height="248" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="648" y="56" text-anchor="middle" fill="var(--sage)" font-size="16" font-weight="700">Box Size: % vs. vw / vh</text>
+                <text x="648" y="82" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Viewport = 1000px wide  |  .parent = 200px wide</text>
+
+                <rect x="474" y="102" width="348" height="64" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="648" y="128" text-anchor="middle" fill="var(--amber)" font-size="14" font-weight="700">width: 50% = 100px</text>
+                <text x="648" y="150" text-anchor="middle" fill="var(--svg-muted)" font-size="12">50% of its immediate .parent box (200px)</text>
+
+                <rect x="474" y="182" width="348" height="64" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
+                <text x="648" y="208" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">width: 50vw = 500px</text>
+                <text x="648" y="230" text-anchor="middle" fill="var(--svg-muted)" font-size="12">50% of viewport width; ignores .parent completely</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="block-b-note">Inside to outside: Content, Padding (inside border), Border, Margin (outside border). Four values run clockwise: Top, Right, Bottom, Left.</figcaption>
+        </figure>
+
+        <div class="block-c">
+          <div class="block-c-bento">
+            <div class="bento-card">
+              <h4>Padding vs. Margin</h4>
+              <p>Padding sits inside the border around content and displays the element's background color; margin sits outside the border and creates transparent gaps between neighboring elements.</p>
+              <div class="bento-foot">Campus Newspaper: padding cushions text inside a headline box; margin separates two articles.</div>
+            </div>
+            <div class="bento-card">
+              <h4>TRBL Shorthand Order</h4>
+              <p>1 value = all sides; 2 values = Top/Bottom, Right/Left; 3 values = Top, Right/Left, Bottom; 4 values = Top, Right, Bottom, Left clockwise.</p>
+              <div class="bento-foot"><code>padding: 8px 16px;</code> sets 8px top/bottom and 16px left/right on a news tag.</div>
+            </div>
+            <div class="bento-card">
+              <h4>display: none vs. visibility: hidden</h4>
+              <p><code>display: none</code> removes the box from layout completely so siblings collapse into its spot; <code>visibility: hidden</code> hides the content while reserving its blank space.</p>
+              <div class="bento-foot">Print stylesheet: <code>footer { visibility: hidden; }</code> hides footer text without shifting page breaks.</div>
+            </div>
+            <div class="bento-card">
+              <h4>em vs. rem</h4>
+              <p><code>em</code> multiplies the element's or parent's font size and compounds across nested boxes; <code>rem</code> always multiplies the root <code>&lt;html&gt;</code> font size consistently.</p>
+              <div class="bento-foot">With <code>html { font-size: 16px; }</code>, a sidebar caption at <code>0.75rem</code> is always <code>12px</code>.</div>
+            </div>
+            <div class="bento-card">
+              <h4>% vs. vw and vh</h4>
+              <p>Percentages size a box relative to its parent container, whereas <code>vw</code> and <code>vh</code> measure 1% of the browser viewport's width or height regardless of parent size.</p>
+              <div class="bento-foot">A breaking-news banner set to <code>100vw</code> spans the full window even inside a narrow column.</div>
+            </div>
+            <div class="bento-card">
+              <h4>Absolute Print Units</h4>
+              <p><code>1in = 2.54cm = 96px = 72pt</code>. Absolute units avoid scaling with screen dimensions, so <code>pt</code> and <code>cm</code> fit print stylesheets rather than responsive screens.</p>
+              <div class="bento-foot"><code>p { font-size: 12pt; }</code> inside a print edition stylesheet sets crisp paper typography.</div>
+            </div>
+          </div>
+
+          <div class="exam-trap">
+            <div class="exam-trap-head">Exam Trap</div>
+            <h4>Scrambling 4-Value TRBL Order and Confusing em with rem</h4>
+            <p><strong>Trap:</strong> Reading 4-value shorthand as Top, Bottom, Left, Right (matching how an exam question lists the numbers!), or calculating <code>rem</code> from a <code>40px</code> parent instead of the <code>16px</code> root.</p>
+            <p><strong>Rule:</strong> Exam prompts intentionally list sides out of order (for example, Top, Bottom, Left, Right). Always re-sort them clockwise into <strong>Top, Right, Bottom, Left</strong> before picking an option. For units, remember the <strong>r</strong> in <strong>rem</strong> stands for <strong>root</strong> (<code>&lt;html&gt;</code>).</p>
+          </div>
+
+          <div class="topic-check" data-correct="0" data-explanation="With 2-value padding (10px top/bottom, 15px left/right) and 2px border on every side, total border-box width equals 240 + 15 + 15 + 2 + 2 = 274px. Outer margin sits outside the border box.">
+            <div class="quiz-eyebrow">Topic Knowledge Check</div>
+            <p class="quiz-question">In a Photo Framing Tool, an image container has <code>width: 240px; padding: 10px 15px; border: 2px solid black; margin: 20px;</code>. What is its total rendered width from left border edge to right border edge?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>274px</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>264px</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>314px</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>240px</span></button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TOPIC 5 ==================== -->
+      <section id="topic-5" class="topic-section">
+        <div class="topic-head">
+          <h2>5. The Cascade, Specificity, and <code>!important</code></h2>
+          <span class="tag tag-tested">Frequently Tested</span>
+        </div>
+        <p class="topic-summary">When multiple CSS rules target the same element, the cascade resolves conflicts step by step using importance, origin, specificity scores, source order, and property merging.</p>
+
+        <div class="block-a-prose">
+          <p>The <strong>cascade</strong> is the browser algorithm that resolves conflicts when multiple CSS rules match one element. It runs in five steps:</p>
+          <ol>
+            <li><strong>Relevance:</strong> Keep only rules whose selector and <code>media</code> type match the element.</li>
+            <li><strong>Origin and importance:</strong> Sort by stylesheet origin and whether declarations carry <code>!important</code>.</li>
+            <li><strong>Specificity:</strong> Compare selector specificity; the higher score wins.</li>
+            <li><strong>Scoping proximity:</strong> Styles defined closer to the element outweigh farther ones.</li>
+            <li><strong>Order of appearance:</strong> On a tie, the declaration written <strong>last</strong> wins.</li>
+          </ol>
+
+          <p>Without <code>!important</code>, <strong>inline styles</strong> outrank both external and internal stylesheets. Between external and internal stylesheets, whichever appears <strong>last</strong> inside <code>&lt;head&gt;</code> wins equal-specificity ties. <strong>Browser default styles</strong> rank lowest.</p>
+
+          <p><strong>Specificity</strong> scores selectors left-to-right using the tuple <code>(ID, Class/Attribute/Pseudo-class, Element/Pseudo-element)</code>:</p>
+          <ol>
+            <li><strong>Inline style</strong> (<code>style="..."</code>): beats every normal stylesheet selector.</li>
+            <li><strong>ID column:</strong> Each <code>#id</code> adds <code>(1, 0, 0)</code>.</li>
+            <li><strong>Class column:</strong> Each <code>.class</code>, <code>[attr]</code>, or <code>:pseudo-class</code> adds <code>(0, 1, 0)</code>.</li>
+            <li><strong>Element column:</strong> Each tag (<code>p</code>, <code>h1</code>) or <code>::pseudo-element</code> adds <code>(0, 0, 1)</code>.</li>
+          </ol>
+
+          <p>Universal <code>*</code> and combinators (space, <code>&gt;</code>, <code>+</code>, <code>~</code>) add <code>(0, 0, 0)</code>. One ID beats any number of classes, and one class beats any number of tags. For example: on <code>&lt;p id="content" class="article"&gt;</code>, <code>#content { color: blue; }</code> <code>(1,0,0)</code> beats <code>.article { color: green; }</code> <code>(0,1,0)</code> and <code>p { color: red; }</code> <code>(0,0,1)</code>, so the text renders <strong>blue</strong>.</p>
+
+          <p>Two rules decide most conflict traces: <strong>non-conflicting properties merge</strong> across matching selectors, and <strong><code>!important</code></strong> overrides normal specificity and inline styles for that single declaration only.</p>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>CSS</span><span>Specificity Override With !important and Property Merging</span></div>
+            <pre><code>/* Score (0, 0, 1), but !important locks ONLY the color property */
+h1 {
+  color: green !important;
+}
+
+/* Score (0, 1, 1): loses color conflict, but background still applies! */
+h1.title {
+  color: red;
+  background-color: silver;
+}</code></pre>
+          </div>
+
+          <p>For example: in the rules above, <code>&lt;h1 class="title"&gt;CPIT 405&lt;/h1&gt;</code> displays <strong>green text on a silver background</strong>. Even though <code>h1.title</code> has higher specificity <code>(0, 1, 1)</code> than <code>h1</code> <code>(0, 0, 1)</code>, the <code>!important</code> flag forces <code>color: green</code> to win while <code>background-color: silver</code> merges cleanly because no other rule conflicts with it.</p>
+        </div>
+
+        <div class="live-preview-box" data-live-preview>
+          <div class="live-preview-bar">
+            <span class="live-preview-title">Live Output: Element vs. Class vs. ID vs. Inline vs. !important</span>
+            <span class="tag">Rendered Preview</span>
+          </div>
+          <div class="live-preview-grid">
+            <pre class="live-preview-code"><code></code></pre>
+            <iframe class="live-preview-frame" title="CSS Specificity and Important Preview"></iframe>
+          </div>
+          <template class="preview-src">
+            <style>
+              body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; padding: 10px; margin: 0; font-size: 13px; }
+              p { color: #b91c1c; padding: 6px 10px; margin: 6px 0; border: 1px solid #cbd5e1; border-radius: 4px; background: #ffffff; }
+              .notice { color: #15803d; background-color: #ecfdf5; }
+              #urgent-notice { color: #1d4ed8; }
+              p.locked-color { color: #7e22ce !important; }
+            </style>
+            <p>1. Element only (0,0,1): red text</p>
+            <p class="notice">2. Class beats element (0,1,0): green text + mint fill</p>
+            <p id="urgent-notice" class="notice">3. ID beats class (1,0,0): blue text, still keeps mint fill</p>
+            <p class="notice locked-color" style="color: orange;">4. !important beats inline style: purple text + mint fill</p>
+          </template>
+        </div>
+
+        <figure class="block-b-figure" data-fig-tabs>
+          <div class="block-b-head">
+            <h3 class="block-b-title">Specificity Scoring and Conflict Resolution</h3>
+            <div class="fig-controls">
+              <button type="button" class="fig-pill is-active" data-target="spec-ladder" data-variant="coral" data-note="Compare tuples from left to right: Inline beats ID, ID beats Class/Attr/Pseudo-class, and Class beats Element/Pseudo-element.">Specificity Ladder &amp; Tuple Scoring</button>
+              <button type="button" class="fig-pill" data-target="conflict-trace" data-variant="sage" data-note="Resolve conflicts per property: !important wins color, while non-conflicting properties like background-color merge from other matching rules.">Conflict Resolution Walkthrough</button>
+            </div>
+          </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 300" role="img" aria-label="Interactive diagram of CSS specificity tuple scoring and conflict resolution">
+              <rect x="0" y="0" width="880" height="300" rx="10" fill="var(--svg-bg)" />
+
+              <g data-fig-panel="spec-ladder">
+                <text x="440" y="34" text-anchor="middle" fill="var(--svg-text)" font-size="15" font-weight="700">Tuple Format: ( ID , Class / Attr / Pseudo-class , Element / Pseudo-element )</text>
+
+                <!-- 5 ranked bars -->
+                <rect x="38" y="54" width="804" height="40" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+                <text x="60" y="79" fill="var(--coral)" font-size="14" font-weight="700">1. !important</text>
+                <text x="340" y="79" fill="var(--svg-text)" font-size="13" font-family="monospace">p { color: green !important; }</text>
+                <text x="822" y="79" text-anchor="end" fill="var(--coral)" font-size="13" font-weight="700">Overrides all normal rules</text>
+
+                <rect x="38" y="102" width="804" height="40" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="60" y="127" fill="var(--amber)" font-size="14" font-weight="700">2. Inline style</text>
+                <text x="340" y="127" fill="var(--svg-text)" font-size="13" font-family="monospace">&lt;p style="color: orange;"&gt;</text>
+                <text x="822" y="127" text-anchor="end" fill="var(--amber)" font-size="13" font-weight="700">Beats any normal selector</text>
+
+                <rect x="38" y="150" width="804" height="40" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="60" y="175" fill="var(--cobalt)" font-size="14" font-weight="700">3. ID Selector</text>
+                <text x="340" y="175" fill="var(--svg-text)" font-size="13" font-family="monospace">#nav .item a</text>
+                <text x="822" y="175" text-anchor="end" fill="var(--cobalt)" font-size="13" font-weight="700">( 1 , 1 , 1 )</text>
+
+                <rect x="38" y="198" width="804" height="40" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="60" y="223" fill="var(--sage)" font-size="14" font-weight="700">4. Class / Attr / :pseudo</text>
+                <text x="340" y="223" fill="var(--svg-text)" font-size="13" font-family="monospace">a.card:hover[href^="https"]</text>
+                <text x="822" y="223" text-anchor="end" fill="var(--sage)" font-size="13" font-weight="700">( 0 , 3 , 1 )</text>
+
+                <rect x="38" y="246" width="804" height="40" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="60" y="271" fill="var(--svg-muted)" font-size="14" font-weight="700">5. Element / ::pseudo / *</text>
+                <text x="340" y="271" fill="var(--svg-text)" font-size="13" font-family="monospace">p::after  vs  *</text>
+                <text x="822" y="271" text-anchor="end" fill="var(--svg-muted)" font-size="13" font-weight="700">( 0 , 0 , 2 ) vs ( 0 , 0 , 0 )</text>
+              </g>
+
+              <g data-fig-panel="conflict-trace" style="display:none">
+                <!-- Target Element -->
+                <rect x="190" y="18" width="500" height="42" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="440" y="44" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700" font-family="monospace">&lt;h1 id="headline" class="promo"&gt;Exam Alert&lt;/h1&gt;</text>
+
+                <!-- Rule A -->
+                <rect x="44" y="88" width="360" height="100" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+                <text x="224" y="114" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">Rule A: Score (0, 0, 1)</text>
+                <text x="224" y="142" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">h1 { color: green !important; }</text>
+                <text x="224" y="168" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">WINS color via !important</text>
+
+                <!-- Rule B -->
+                <rect x="476" y="88" width="360" height="100" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="656" y="114" text-anchor="middle" fill="var(--amber)" font-size="14" font-weight="700">Rule B: Score (1, 1, 0)</text>
+                <text x="656" y="138" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">#headline.promo { color: red;</text>
+                <text x="656" y="158" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">  background-color: silver; }</text>
+                <text x="656" y="178" text-anchor="middle" fill="var(--cobalt)" font-size="12" font-weight="700">Loses color, KEEPS background-color</text>
+
+                <!-- Arrows to Result -->
+                <line x1="224" y1="188" x2="360" y2="222" stroke="var(--sage)" stroke-width="2" />
+                <line x1="656" y1="188" x2="520" y2="222" stroke="var(--cobalt)" stroke-width="2" />
+
+                <!-- Final Computed Result -->
+                <rect x="190" y="222" width="500" height="56" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2.5" />
+                <text x="440" y="246" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">Final Computed Style</text>
+                <text x="440" y="266" text-anchor="middle" fill="var(--sage)" font-size="13" font-family="monospace">color: green;  background-color: silver;</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="block-b-note">Compare tuples from left to right: Inline beats ID, ID beats Class/Attr/Pseudo-class, and Class beats Element/Pseudo-element.</figcaption>
+        </figure>
+
+        <div class="block-c">
+          <div class="block-c-spectrum">
+            <div class="spectrum-item">
+              <div class="spectrum-top"><h4>1. Declaration With <code>!important</code></h4><span class="spectrum-rank">Highest</span></div>
+              <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:100%"></div></div>
+              <p>Overrides normal inline styles and ID selectors for that single property (for example, <code>.timer { color: crimson !important; }</code> on an Online Quiz Banner).</p>
+            </div>
+            <div class="spectrum-item">
+              <div class="spectrum-top"><h4>2. Inline <code>style="..."</code> Attribute</h4><span class="spectrum-rank">Very High</span></div>
+              <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:84%"></div></div>
+              <p>Written directly on the HTML tag; beats any normal stylesheet rule unless overridden by <code>!important</code>.</p>
+            </div>
+            <div class="spectrum-item">
+              <div class="spectrum-top"><h4>3. ID Selector (<code>#quiz-banner</code>)</h4><span class="spectrum-rank">High</span></div>
+              <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:68%"></div></div>
+              <p>Adds 1 to the first specificity column <code>(1, 0, 0)</code>; beats any combination of classes, attributes, or tags.</p>
+            </div>
+            <div class="spectrum-item">
+              <div class="spectrum-top"><h4>4. Class, Attribute, or Pseudo-Class (<code>.warn</code>, <code>[required]</code>, <code>:hover</code>)</h4><span class="spectrum-rank">Medium</span></div>
+              <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:50%"></div></div>
+              <p>Adds 1 to the second column <code>(0, 1, 0)</code>; ties break by whichever rule appears last in the document or <code>&lt;head&gt;</code>.</p>
+            </div>
+            <div class="spectrum-item">
+              <div class="spectrum-top"><h4>5. Element or Pseudo-Element (<code>p</code>, <code>::before</code>)</h4><span class="spectrum-rank">Low</span></div>
+              <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:32%"></div></div>
+              <p>Adds 1 to the third column <code>(0, 0, 1)</code>; universal selector <code>*</code> and combinators add <code>(0, 0, 0)</code>.</p>
+            </div>
+            <div class="spectrum-item">
+              <div class="spectrum-top"><h4>6. Browser Default (User-Agent) Stylesheet</h4><span class="spectrum-rank">Lowest</span></div>
+              <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:14%"></div></div>
+              <p>Built-in browser styling applied only when no matching author CSS rule sets that property.</p>
+            </div>
+          </div>
+
+          <div class="exam-trap">
+            <div class="exam-trap-head">Exam Trap</div>
+            <h4>Internal vs. External Priority Myth and Whole-Rule !important Assumption</h4>
+            <p><strong>Trap:</strong> Believing internal <code>&lt;style&gt;</code> always beats external <code>&lt;link&gt;</code> CSS, or assuming <code>!important</code> on one property blocks all other properties from another matching rule.</p>
+            <p><strong>Rule:</strong> Internal and external stylesheets share the same author origin; on equal specificity, whichever one is placed <strong>last</strong> in <code>&lt;head&gt;</code> wins. And <code>!important</code> locks only the single declaration where it is written, letting non-conflicting properties merge normally.</p>
+          </div>
+
+          <div class="topic-check" data-correct="1" data-explanation="Both selectors have identical specificity (0, 1, 0), and theme.css is linked after &lt;style&gt; in &lt;head&gt;, so theme.css wins the color conflict (navy). Because theme.css does not set border, the solid border from &lt;style&gt; merges and stays visible.">
+            <div class="quiz-eyebrow">Topic Knowledge Check</div>
+            <p class="quiz-question">In a Campus Radio Player page, <code>&lt;head&gt;</code> contains <code>&lt;style&gt;.track { color: coral; border: 1px solid black; }&lt;/style&gt;</code> followed directly by <code>&lt;link rel="stylesheet" href="theme.css"&gt;</code>, where <code>theme.css</code> defines <code>.track { color: navy; }</code>. How does <code>&lt;div class="track"&gt;</code> render?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Coral text with a black border, because internal CSS always beats external CSS.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Navy text with a black border, because the later stylesheet wins the tie and non-conflicting properties merge.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Navy text with no border, because <code>theme.css</code> completely replaces the earlier <code>.track</code> rule block.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Browser default black text with no border, because duplicate class selectors cancel each other out.</span></button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER CHECKPOINT ==================== -->
+      <section id="chapter-checkpoint" class="checkpoint">
+        <div class="checkpoint-head">
+          <div>
+            <h2>Chapter Checkpoint &amp; Mock Exam</h2>
+            <p>Use Practice Mode for instant explanations after each question, or switch to Mock Exam Mode to test yourself under exam conditions and get scored at the end.</p>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Checkpoint mode">
+            <button type="button" class="mode-btn is-active" data-mode="practice" aria-pressed="true">Practice Mode</button>
+            <button type="button" class="mode-btn" data-mode="mock" aria-pressed="false">Mock Exam</button>
+          </div>
+        </div>
+        <div class="checkpoint-body"></div>
+        <script type="application/json" class="checkpoint-data">
+          {
+            "questions": [
+              {
+                "question": "In the CSS Box Model, padding is the space between which two regions?",
+                "options": [
+                  "Content and border",
+                  "Border and outside elements",
+                  "Content and parent element",
+                  "Content and outside elements"
+                ],
+                "correctAnswerIndex": 0,
+                "explanation": "From inside to outside, the Box Model order is Content, Padding, Border, Margin. Padding always sits between the content and the border.",
+                "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q1.4)"
+              },
+              {
+                "question": "In the CSS Box Model, margin is the space between which two regions?",
+                "options": [
+                  "Content and border",
+                  "Border and outside elements",
+                  "Content and parent element",
+                  "Content and outside elements"
+                ],
+                "correctAnswerIndex": 1,
+                "explanation": "Margin is the outermost transparent layer of the Box Model, creating space outside the border between the element and outside elements.",
+                "sourceNote": "Source: Past Exam (Fall 2024 Midterm Q3)"
+              },
+              {
+                "scenario": "A box requires a top border of 20 pixels, a bottom border of 15 pixels, a left border of 10 pixels, and a right border of 3 pixels.",
+                "question": "Which single CSS declaration sets all four border widths accurately?",
+                "options": [
+                  "border-width: 20px 15px 10px 3px;",
+                  "border-width: 20px 3px 15px 10px;",
+                  "border-width: 20px 10px 15px 3px;",
+                  "border-width: 20px 15px 3px 10px;"
+                ],
+                "correctAnswerIndex": 1,
+                "explanation": "Four-value CSS shorthand runs clockwise in Top, Right, Bottom, Left (TRBL) order: 20px (top), 3px (right), 15px (bottom), and 10px (left).",
+                "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q1.7 & Fall 2024 Midterm Q5)"
+              },
+              {
+                "question": "When does the CSS rule a:hover { color: red; } make the anchor text turn red?",
+                "options": [
+                  "When you move the mouse pointer over the anchor",
+                  "When you click the anchor with the mouse button and release it",
+                  "Only while holding the mouse button down before releasing it",
+                  "Only after the user has visited the link previously"
+                ],
+                "correctAnswerIndex": 0,
+                "explanation": "The :hover pseudo-class matches an element whenever the mouse pointer moves over it.",
+                "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q1.8)"
+              },
+              {
+                "question": "When does the CSS rule a:visited { color: red; } make the anchor text appear red?",
+                "options": [
+                  "When the mouse pointer moves over the link",
+                  "While the user presses the mouse button down on the link",
+                  "When the link receives keyboard focus using the Tab key",
+                  "When the link has already been visited by the user"
+                ],
+                "correctAnswerIndex": 3,
+                "explanation": "The :visited pseudo-class specifically targets hyperlinks whose destination URL the user has previously visited.",
+                "sourceNote": "Source: Past Exam (Fall 2024 Midterm Q6)"
+              },
+              {
+                "scenario": "An NBA Teams table needs solid black borders on the table, rows, and cells, a grey background on every header cell, and a grey background highlight whenever the mouse moves over a table row.",
+                "question": "Which CSS rule set fulfills all three visual requirements?",
+                "options": [
+                  "table { border: 1px solid black; } th { color: grey; } tr:focus { background-color: grey; }",
+                  "th, td { margin: 1px solid black; } th { background-color: grey; } td:visited { background-color: grey; }",
+                  "table, th, tr, td { border: 1px solid black; } th { background-color: grey; } tr:hover { background-color: grey; }",
+                  "table > td { border: 1px solid black; } tr { background-color: grey; } th:hover { color: grey; }"
+                ],
+                "correctAnswerIndex": 2,
+                "explanation": "Grouping table, th, tr, td applies borders across the table and cells, th { background-color: grey; } shades the header cells, and tr:hover { background-color: grey; } highlights rows on mouseover.",
+                "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q2C)"
+              },
+              {
+                "scenario": "An unordered list <ul> contains 9 NBA player names as <li> items, and you must NOT modify the HTML to add classes or IDs.",
+                "question": "Which CSS rule adds a solid black border to ONLY the first, third, and last items in the list?",
+                "options": [
+                  "li:first, li:third, li:last { border: 1px solid black; }",
+                  "li:first-child, li:nth-child(3), li:last-child { border: 1px solid black; }",
+                  "ul > li:nth-child(0), ul > li:nth-child(2), ul > li:nth-child(8) { border: 1px solid black; }",
+                  "li::first-child, li::nth-child(3), li::last-child { border: 1px solid black; }"
+                ],
+                "correctAnswerIndex": 1,
+                "explanation": "Structural pseudo-classes use a single colon and 1-based numbering: li:first-child targets item 1, li:nth-child(3) targets item 3, and li:last-child targets the final item (item 9).",
+                "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q2D & Fall 2024 Midterm Q2D)"
+              },
+              {
+                "scenario": "Given <ul><li>Coffee</li><li>Cheese</li><li>bread</li></ul>, the three items must display side by side in a single horizontal row, each framed in a 1px solid black border with inner padding around the text.",
+                "question": "Which CSS rule produces this horizontal bordered box layout?",
+                "options": [
+                  "li { display: block; border: 1px solid black; margin: 20px; }",
+                  "ul { display: inline; border: 1px solid black; padding: 20px; }",
+                  "li { display: inline; border: 1px solid black; padding: 20px 20px 20px 10px; }",
+                  "li { visibility: inline; border-width: 1px; margin: 20px; }"
+                ],
+                "correctAnswerIndex": 2,
+                "explanation": "List items default to block elements stacked vertically. Setting display: inline on li arranges them horizontally, border draws the box around each item, and padding creates the inner spacing between the text and the border.",
+                "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q3A)"
+              },
+              {
+                "scenario": "A <nav> element holds a <ul> with four <li> menu links. The menu items must sit horizontally on one line and change their background color to grey when hovered.",
+                "question": "Which pair of CSS rules correctly implements this horizontal hoverable navigation bar?",
+                "options": [
+                  "nav ul { display: inline; } nav ul li:visited { background-color: grey; }",
+                  "nav > li { display: block; } nav li:focus { color: grey; }",
+                  "nav ul li { position: inline; } nav ul li::hover { background-color: grey; }",
+                  "nav ul li { display: inline; } nav ul li:hover { background-color: grey; }"
+                ],
+                "correctAnswerIndex": 3,
+                "explanation": "Applying display: inline to nav ul li aligns the menu items horizontally, and nav ul li:hover changes the background color when the pointer moves over an item.",
+                "sourceNote": "Source: Past Exam (Fall 2024 Midterm Q2C)"
+              },
+              {
+                "scenario": "A Basketball Stats table has two header rows in <thead> and four player rows in <tbody>. You need single merged cell borders and light grey shading applied only to even-numbered player rows.",
+                "question": "Which CSS combination collapses double cell borders and stripes every even data row?",
+                "options": [
+                  "table { border-collapse: collapse; } th, td { border: 1px solid black; } tbody tr:nth-child(even) { background-color: lightgrey; }",
+                  "table { border-radius: collapse; } th, td { border: 1px solid black; } tbody tr:nth-child(odd) { background-color: lightgrey; }",
+                  "table { border-collapse: separate; } tr { margin: 1px solid black; } tbody td:nth-child(even) { background-color: lightgrey; }",
+                  "table, th, td { border: 1px solid black; } tbody tr::nth-child(even) { color: lightgrey; }"
+                ],
+                "correctAnswerIndex": 0,
+                "explanation": "border-collapse: collapse merges adjacent cell borders into crisp single lines, th, td sets the cell borders, and tbody tr:nth-child(even) shades only even rows inside the table body.",
+                "sourceNote": "Source: Past Exam (Fall 2024 Midterm Q3A)"
+              },
+              {
+                "scenario": "Four links appear on a campus portal: (A) <a class=\"doc-box\" href=\"https://uni.edu/manual.pdf\">, (B) <a class=\"box info\" href=\"http://uni.edu/notes.html\">, (C) <a class=\"inbox\" href=\"https://uni.edu/syllabus.pdf\">, and (D) <a class=\"card-box\" href=\"files/guide.pdf\">.",
+                "question": "Which statement accurately describes the matches for a[href^=\"https\"][href$=\".pdf\"] and a[class~=\"box\"]?",
+                "options": [
+                  "a[href^=\"https\"][href$=\".pdf\"] matches A, C, and D; a[class~=\"box\"] matches all four links.",
+                  "a[href^=\"https\"][href$=\".pdf\"] matches B only; a[class~=\"box\"] matches A, B, and D.",
+                  "a[href^=\"https\"][href$=\".pdf\"] matches A and C only; a[class~=\"box\"] matches B only.",
+                  "a[href^=\"https\"][href$=\".pdf\"] matches A and D only; a[class~=\"box\"] matches B and C."
+                ],
+                "correctAnswerIndex": 2,
+                "explanation": "^= checks the start (\"https\") and $= checks the end (\".pdf\"), which both hold only for links A and C. Meanwhile, ~= matches only a whole space-separated word, so \"box\" matches class=\"box info\" (B) and ignores doc-box, inbox, and card-box.",
+                "sourceNote": "Source: Course CSS Slides (Attribute Selectors) & Quiz 2 Prep"
+              },
+              {
+                "scenario": "Consider this HTML structure: <div><h2>News</h2><p>P1</p><span>Break</span><p>P2</p><section><p>P3</p></section></div>.",
+                "question": "Which paragraphs match div > p, h2 + p, and h2 ~ p?",
+                "options": [
+                  "div > p matches P1, P2, P3; h2 + p matches P1 and P2; h2 ~ p matches P1, P2, P3.",
+                  "div > p matches P1 and P2; h2 + p matches P1 only; h2 ~ p matches P1 and P2.",
+                  "div > p matches P1 only; h2 + p matches P1 and P2; h2 ~ p matches P2 only.",
+                  "div > p matches P1 and P2; h2 + p matches P1 and P2; h2 ~ p matches P3 only."
+                ],
+                "correctAnswerIndex": 1,
+                "explanation": "div > p matches direct children only (P1 and P2, skipping P3 nested inside section). h2 + p matches only the immediate sibling right after h2 (P1). h2 ~ p matches all following <p> siblings under the same parent (P1 and P2).",
+                "sourceNote": "Source: Course CSS Slides (Combinator Selectors) & Quiz 2 Prep"
+              },
+              {
+                "scenario": "The root <html> font size is 16px. A container <div class=\"wrapper\"> sets font-size: 40px;. Inside .wrapper sit <p class=\"a\"> with font-size: 2rem; and <p class=\"b\"> with font-size: 2em;.",
+                "question": "What are the computed font sizes of .a and .b?",
+                "options": [
+                  "Both .a and .b compute to 32px.",
+                  "Both .a and .b compute to 80px.",
+                  ".a computes to 80px and .b computes to 32px.",
+                  ".a computes to 32px and .b computes to 80px."
+                ],
+                "correctAnswerIndex": 3,
+                "explanation": "rem is relative to the root <html> font size (2 x 16px = 32px), ignoring .wrapper. em is relative to the parent's font size (2 x 40px = 80px).",
+                "sourceNote": "Source: Course CSS Slides (CSS Units: rem vs em) & Quiz 2 Prep"
+              },
+              {
+                "scenario": "An element <h1 id=\"banner\" class=\"highlight\" style=\"color: orange;\">Notice</h1> is matched by three rules: h1 { color: green !important; }, #banner { color: blue; background-color: silver; }, and .highlight { color: red; background-color: yellow; }.",
+                "question": "What final text color and background color will the <h1> element display?",
+                "options": [
+                  "Orange text on a yellow background",
+                  "Blue text on a silver background",
+                  "Green text on a silver background",
+                  "Green text on a yellow background"
+                ],
+                "correctAnswerIndex": 2,
+                "explanation": "!important on h1 overrides the inline style, ID, and class rules for color alone (green text). For background-color, #banner (1,0,0) has higher specificity than .highlight (0,1,0), so the background is silver.",
+                "sourceNote": "Source: Course CSS Slides (Specificity & !important) & Quiz 2 Prep"
+              }
+            ]
+          }
+        </script>
+      </section>
+
+      <nav class="chapter-footer-nav" aria-label="Chapter navigation">
+        <div><a class="btn" href="chapter-02.html">Previous Chapter</a></div>
+        <div>
+          <button id="mark-complete-btn" class="btn" type="button">Mark Chapter Complete</button>
+        </div>
+        <div><a class="btn" href="chapter-04.html">Next Chapter</a></div>
+      </nav>
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/topic-tabs.js"></script>
+</body>
+</html>
