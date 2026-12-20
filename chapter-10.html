@@ -56,36 +56,17 @@
         <p class="topic-summary">PDO (PHP Data Objects) connects PHP to MySQL or MariaDB using a DSN string, enables structured exceptions via <code>PDO::ERRMODE_EXCEPTION</code>, and catches connection failures cleanly in <code>catch (PDOException $e)</code>.</p>
 
         <div class="block-a-prose">
-          <p>A database-backed PHP app performs four core <strong>CRUD</strong> operations: <strong>Create</strong> (<code>INSERT</code>), <strong>Read</strong> (<code>SELECT</code>), <strong>Update</strong> (<code>UPDATE</code>), and <strong>Delete</strong> (<code>DELETE</code>). Before PHP can query data, you create the database and table in MySQL or MariaDB (via phpMyAdmin or CLI <code>mysql -u user -p</code>) using <code>CREATE DATABASE</code>, <code>USE</code>, and <code>CREATE TABLE</code>.</p>
+          <p>A database-backed PHP app connects to a relational database such as MySQL or MariaDB (tables of rows and columns) to perform the four core <strong>CRUD</strong> operations: <strong>Create</strong> (<code>INSERT</code>), <strong>Read</strong> (<code>SELECT</code>), <strong>Update</strong> (<code>UPDATE</code>), and <strong>Delete</strong> (<code>DELETE</code>). Once a database and table exist on the server, PHP queries them through a database extension like PDO or MySQLi.</p>
 
-          <p>For example, creating a Campus Equipment database and starter table in SQL:</p>
-
-          <div class="code-block">
-            <div class="code-block-head"><span>SQL</span><span>MySQL / MariaDB Schema Background</span></div>
-            <pre><code>CREATE DATABASE equipment_db;
-USE equipment_db;
-
-CREATE TABLE lending_items (
-    id MEDIUMINT NOT NULL AUTO_INCREMENT,
-    item_name VARCHAR(255) NOT NULL,
-    date_added DATETIME NOT NULL,
-    returned BOOLEAN NOT NULL DEFAULT false,
-    PRIMARY KEY (id)
-);
-
-INSERT INTO lending_items (item_name, date_added) VALUES ('USB-C Hub', NOW());
-DESCRIBE lending_items;</code></pre>
-          </div>
-
-          <p><strong>PDO (PHP Data Objects)</strong> is PHP's recommended database abstraction layer. It gives developers four major benefits:</p>
+          <p><strong>PDO (PHP Data Objects)</strong> is PHP's recommended database abstraction layer with four key benefits:</p>
           <ol>
-            <li><strong>Flexibility:</strong> Supports multiple database engines (such as MySQL, MariaDB, and PostgreSQL) through PDO drivers.</li>
-            <li><strong>Consistency:</strong> Provides a uniform, object-oriented API regardless of which database server sits behind it.</li>
-            <li><strong>Security:</strong> Supports prepared statements that block SQL injection and improve query performance.</li>
-            <li><strong>Error handling:</strong> Supports structured exception handling through <code>PDOException</code>.</li>
+            <li><strong>Flexibility:</strong> Works across multiple database engines (MySQL, MariaDB, PostgreSQL) via PDO drivers.</li>
+            <li><strong>Consistency:</strong> Exposes one uniform, object-oriented API regardless of the database backend.</li>
+            <li><strong>Security:</strong> Supports prepared statements that block SQL injection and improve query efficiency.</li>
+            <li><strong>Error handling:</strong> Uses structured exceptions through <code>PDOException</code>.</li>
           </ol>
 
-          <p>To connect with PDO, pass a <strong>Data Source Name (DSN)</strong> string (<code>"mysql:host=localhost;dbname=schooldb"</code>, optionally including <code>;port=3306</code>), username, and password to <code>new PDO(...)</code> inside a <code>try</code> block. Then call <code>$conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);</code> so errors throw exceptions caught in <code>catch (PDOException $e)</code> via <code>$e-&gt;getMessage()</code>.</p>
+          <p>To connect with PDO, pass a <strong>Data Source Name (DSN)</strong> string (<code>"mysql:host=localhost;dbname=schooldb"</code>), username, and password to <code>new PDO(...)</code> inside a <code>try</code> block. Then call <code>$conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);</code> so errors throw exceptions caught in <code>catch (PDOException $e)</code> via <code>$e-&gt;getMessage()</code>.</p>
 
           <p>For example, connecting to <code>equipment_db</code> with PDO exception handling:</p>
 

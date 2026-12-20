@@ -8,6 +8,7 @@
       "id": "ch-01",
       "number": "1",
       "file": "chapter-01.html",
+      "examMarks": "~9.5 marks block (HTTP + Ch 6)",
       "title": "HTTP Methods, Status Codes, and Web Essentials",
       "summary": "Internet vs World Wide Web, HTTP methods (GET, POST, PUT, DELETE), GET vs POST form limits, and HTTP status codes (200, 201, 301, 302, 400, 401, 403, 404, 500). Part of the ~9.5-mark (32%) AJAX, fetch, JSON, and HTTP block.",
       "sources": [
@@ -75,6 +76,7 @@
       "id": "ch-02",
       "number": "2",
       "file": "chapter-02.html",
+      "examMarks": "~2 of 3 marks (10% with Ch 3)",
       "title": "HTML Forms, Tables, Links, and Structure",
       "summary": "HTML document skeleton and void elements, hyperlinks and lists, tables with colspan and rowspan, and Focus coverage of HTML forms and fixing 4-error broken forms. Part of the 3-mark (10%) HTML Forms and CSS block.",
       "sources": [
@@ -157,6 +159,7 @@
       "id": "ch-03",
       "number": "3",
       "file": "chapter-03.html",
+      "examMarks": "~1 of 3 marks (10% with Ch 2)",
       "title": "CSS Selectors, States, Box Model, and Specificity",
       "summary": "Applying CSS, selectors and combinators, Focus coverage of :hover and :focus states plus font-size, color, background-color, and borders, Box Model shorthand, CSS units (rem vs em), and specificity. Layouts (float, Flexbox, Grid) are excluded from the exam.",
       "sources": [
@@ -235,6 +238,7 @@
       "id": "ch-04",
       "number": "4",
       "file": "chapter-04.html",
+      "examMarks": "~8 marks block (JS + Ch 5 DOM)",
       "title": "JavaScript Fundamentals: Variables, Objects, Arrays, Loops, and Functions",
       "summary": "Core JavaScript review for code-output tracing: script placement, var vs let vs const, types and coercion, == vs ===, objects and nested properties, arrays (push, pop, join, length), loops, spread/rest, and functions.",
       "sources": [
@@ -313,8 +317,9 @@
       "id": "ch-05",
       "number": "5",
       "file": "chapter-05.html",
+      "examMarks": "~8 marks (27% with Ch 4 JS)",
       "title": "Browser JavaScript: DOM Manipulation, Events, and Cookies",
-      "summary": "High-weight Final Exam Focus (~8 marks, 27%): DOM tree, selecting single vs multiple elements, changing textContent/innerHTML/value/style/classList/src, creating and removing nodes, addEventListener events (click, dblclick, input, change, submit, blur, focus, keyup, mouseout, load), and JS cookies.",
+      "summary": "High-weight Final Exam Focus (~8 marks, 27%): DOM tree, selecting single vs multiple elements, changing textContent, innerHTML, value, style, classList, and src, creating and removing nodes, addEventListener events (click, dblclick, input, change, submit, blur, focus, keyup, mouseout, load), and JS cookies.",
       "sources": [
         {
           "extract": "_extracted/github4_cpit405__js-slides__slides_md.txt",
@@ -395,8 +400,9 @@
       "id": "ch-06",
       "number": "6",
       "file": "chapter-06.html",
+      "examMarks": "~9.5 marks (32% with Ch 1 HTTP)",
       "title": "JSON, Promises, AJAX, Fetch API, and Array Methods",
-      "summary": "Highest-weight Final Exam Focus (~9.5 marks, 32% + array tracing): JSON syntax and stringify/parse, callbacks vs Promises vs async/await, AJAX & XMLHttpRequest (onload/onreadystatechange), Fetch API with .then()/.catch(), async/await, and response.ok, plus map/filter/reduce/forEach.",
+      "summary": "Highest-weight Final Exam Focus (~9.5 marks, 32% + array tracing): JSON syntax and stringify/parse, callbacks vs Promises vs async/await, AJAX & XMLHttpRequest (onload/onreadystatechange), Fetch API with .then()/.catch(), async/await, and response.ok, plus map, filter, reduce, and forEach.",
       "sources": [
         {
           "extract": "_extracted/github4_cpit405__js-slides__slides_md.txt",
@@ -462,6 +468,7 @@
       "id": "ch-09",
       "number": "9",
       "file": "chapter-09.html",
+      "examMarks": "~7 marks (23% of exam)",
       "title": "PHP Basics, Arrays, Forms, Validation, Cookies, and Sessions",
       "summary": "Major Final Exam Focus (~7 marks, 23%): PHP syntax, scopes, operators (dot concatenation), string functions (strlen, strrev, strpos, substr, str_replace, trim, strtoupper), indexed & associative arrays with foreach, functions with default parameters, $_GET/$_POST, filter_var validation, isset/empty/htmlspecialchars, SQL injection, cookies, and sessions.",
       "sources": [
@@ -538,8 +545,9 @@
       "id": "ch-10",
       "number": "10",
       "file": "chapter-10.html",
+      "examMarks": "~2.5 marks (8% + MCQs/short Qs)",
       "title": "PDO and MySQL: Prepared Statements and CRUD Queries",
-      "summary": "Focused Final Exam coverage (~2.5 marks, 8% + prepared statements in MCQs/short answers): connecting with new PDO() and exception error mode, prepared statements with :named placeholders (bindParam, execute, PDO::PARAM_INT/STR), SELECT/INSERT/UPDATE/DELETE with fetch/fetchAll/rowCount, SQL injection defense, plus MySQLi prepared INSERT for past-exam coverage.",
+      "summary": "Focused Final Exam coverage (~2.5 marks, 8% + prepared statements in MCQs/short answers): connecting with new PDO() and exception error mode, prepared statements with :named placeholders (bindParam, execute, PDO::PARAM_INT/STR), SELECT/INSERT/UPDATE/DELETE with fetch, fetchAll, and rowCount, SQL injection defense, plus MySQLi prepared INSERT for past-exam coverage.",
       "sources": [
         {
           "extract": "_extracted/github6_cpit405__php-slides__slides_md.txt",

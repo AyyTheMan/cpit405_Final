@@ -26,8 +26,8 @@
     <aside class="toc-sidebar" aria-label="Chapter contents">
       <h2 class="toc-title">On This Page</h2>
       <ul class="toc-list">
-        <li><a href="#topic-1">1. The DOM Tree, Node Types, and the window Object</a></li>
-        <li><a href="#topic-2">2. Selecting and Traversing DOM Elements</a></li>
+        <li><a href="#topic-1">1. The DOM Tree and Element / #text Nodes</a></li>
+        <li><a href="#topic-2">2. Selecting DOM Elements (Single vs. List Selectors)</a></li>
         <li><a href="#topic-3">3. Modifying Styles, Classes, Attributes, Content, and Nodes</a></li>
         <li><a href="#topic-4">4. Events and addEventListener (Mouse, Keyboard, Form, and Load)</a></li>
         <li><a href="#topic-5">5. Browser Cookies (document.cookie)</a></li>
@@ -39,7 +39,7 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 5</span>
-          <span class="tag">25 min read</span>
+          <span class="tag">20 min read</span>
         </div>
         <h1>Browser JavaScript: DOM Manipulation, Events, and Cookies</h1>
         <p class="chapter-overview">Master high-weight Final Exam browser JavaScript: sketch DOM trees, contrast single-element and list selectors, modify <code>textContent</code>, <code>innerHTML</code>, <code>value</code>, <code>style</code>, <code>classList</code>, and <code>src</code>, create and remove nodes, handle mouse, keyboard, form, and load events with <code>addEventListener</code>, and manage cookies with <code>document.cookie</code>.</p>
@@ -52,26 +52,15 @@
       <!-- ==================== TOPIC 1 ==================== -->
       <section id="topic-1" class="topic-section">
         <div class="topic-head">
-          <h2>1. The DOM Tree, Node Types, and the <code>window</code> Object</h2>
+          <h2>1. The DOM Tree and Element / <code>#text</code> Nodes</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">The Document Object Model (DOM) turns an HTML file into a live tree of node objects beneath <code>window.document</code> so JavaScript can read, add, modify, or delete any element, attribute, text, or style on the page.</p>
+        <p class="topic-summary">The Document Object Model (DOM) turns an HTML file into a live structured tree of Element nodes and leaf <code>#text</code> nodes so JavaScript can read, add, modify, or delete page content, styles, and events.</p>
 
         <div class="block-a-prose">
-          <p>The Document Object Model (DOM) is a structured representation of an HTML document built by the web browser as an Application Programming Interface (API) for every loaded web page. Rather than leaving HTML as plain text, the browser parses the tags into a live hierarchy called the DOM tree. Every branch ends in a <strong>node</strong> object, letting JavaScript read or modify page structure, content, CSS styles, and event listeners while the page is open.</p>
+          <p>The <strong>Document Object Model (DOM)</strong> is a structured tree representation of an HTML document built by the web browser. Rather than leaving HTML as static text, the browser parses nested tags into a live hierarchy of node objects so JavaScript can read and modify content, attributes, styles, and event listeners while the page is open. Each browser tab exposes this tree through <code>window.document</code> (with shortcuts like <code>document.body</code> pointing straight to the visible page body).</p>
 
-          <p>At the very top of this browser hierarchy sits the <code>window</code> object, which is the root of the DOM in each open browser tab or window. Every tab gets its own separate <code>window</code> object, and that object owns a <code>document</code> property representing the actual loaded web page. Below <code>document</code> comes the root <code>&lt;html&gt;</code> element, which splits into <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code>, and built-in shortcuts such as <code>document.body</code> point straight to those major branches.</p>
-
-          <p>The course slides classify DOM objects into <strong>5 DOM node types</strong>:</p>
-          <ol>
-            <li><code>ELEMENT_NODE</code>: any HTML element in the page, such as <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;ul&gt;</code>, or <code>&lt;li&gt;</code>.</li>
-            <li><code>ATTRIBUTE_NODE</code>: an attribute attached to an element, such as <code>href</code> on an <code>&lt;a&gt;</code> tag or <code>src</code> on an <code>&lt;img&gt;</code> tag.</li>
-            <li><code>TEXT_NODE</code>: the actual text inside an element or attribute, such as the words inside <code>&lt;p&gt;Open&lt;/p&gt;</code> or the path string inside <code>src="./bike.png"</code>.</li>
-            <li><code>COMMENT_NODE</code>: an HTML comment node written as <code>&lt;!-- note --&gt;</code>.</li>
-            <li><code>DOCUMENT_NODE</code>: the <code>document</code> node itself, which represents the entire web page loaded in the browser.</li>
-          </ol>
-
-          <p>On written exams, you are often asked to draw the DOM tree for a short HTML snippet and label both element nodes and text nodes. Walk through the markup from outermost tag to innermost text: every nested opening tag becomes a child branch of its enclosing tag, and every piece of visible text inside an element becomes its own leaf node labeled <code>#text</code>. For example, consider a Campus Bike-Share status page:</p>
+          <p>When sketching a DOM tree from HTML markup, walk from the outermost tag inward: every nested tag becomes a child <strong>Element node</strong> under its enclosing tag, sibling tags sit side by side at the same level, and every piece of visible text inside an element becomes its own leaf <strong><code>#text</code> node</strong> underneath that element. For example, consider a Campus Bike-Share status page:</p>
 
           <div class="code-block">
             <div class="code-block-head"><span>HTML</span><span>Campus Bike-Share Status Page</span></div>
@@ -94,20 +83,20 @@
           <p>Reading the <code>&lt;body&gt;</code> branch from top to bottom gives one clean tree: <code>body</code> has one child element <code>section</code>, which contains one child element <code>ul</code>, which contains two sibling <code>li</code> elements. Each <code>li</code> then owns a leaf <code>#text</code> node: the first <code>li</code> points to <code>#text: "North Gate"</code>, and the second <code>li</code> points to <code>#text: "South Plaza"</code>. Meanwhile, under <code>head</code>, the <code>title</code> element owns its own leaf node <code>#text: "Bike Share"</code>.</p>
 
           <div class="note-box">
-            <strong>Note: Text Is a Child Node, Not Just a Label.</strong> In the DOM tree, text inside <code>&lt;li&gt;North Gate&lt;/li&gt;</code> is stored as a separate <code>TEXT_NODE</code> (written <code>#text: "North Gate"</code>) hanging underneath the <code>li</code> element node. Drawing the text inside the <code>li</code> box without a child <code>#text</code> branch loses marks on DOM-tree exam questions.
+            <strong>Note: Text Is a Child Node, Not Just a Label.</strong> In the DOM tree, text inside <code>&lt;li&gt;North Gate&lt;/li&gt;</code> is stored as a separate leaf node (written <code>#text: "North Gate"</code>) hanging underneath the <code>li</code> element node. Drawing text inside the <code>li</code> box without a child <code>#text</code> branch loses marks on DOM-tree drawing questions.
           </div>
         </div>
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">HTML-to-DOM Tree Mapping and the <code>window</code> Hierarchy</h3>
+            <h3 class="block-b-title">HTML-to-DOM Tree Mapping and Sketching Checklist</h3>
             <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="dom-tree" data-variant="amber" data-note="Every nested tag forms an element node, and every text value forms a leaf #text node underneath its parent element.">HTML-to-DOM Tree Mapping with #text Nodes</button>
-              <button type="button" class="fig-pill" data-target="window-types" data-variant="cobalt" data-note="Each browser tab has its own window root object; window.document is the DOCUMENT_NODE holding elements, attributes, text, and comments.">window -&gt; document Hierarchy &amp; 5 Node Types</button>
+              <button type="button" class="fig-pill is-active" data-target="dom-tree" data-variant="amber" data-note="Every nested tag forms an element node, and every visible text value forms a leaf #text node underneath its parent element.">HTML-to-DOM Tree Mapping with #text Nodes</button>
+              <button type="button" class="fig-pill" data-target="tree-rules" data-variant="cobalt" data-note="Follow three simple rules when sketching any HTML snippet as a DOM tree: nest child tags, place siblings side by side, and hang every text value as a #text leaf.">3 Rules for Drawing Any DOM Tree</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 390" role="img" aria-label="DOM tree mapping and window document node hierarchy diagram">
+            <svg viewBox="0 0 880 390" role="img" aria-label="DOM tree mapping and DOM tree sketching rules diagram">
               <rect x="0" y="0" width="880" height="390" rx="10" fill="var(--svg-bg)" />
 
               <g data-fig-panel="dom-tree">
@@ -159,46 +148,45 @@
                 <text x="745" y="366" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">#text: "South Plaza"</text>
               </g>
 
-              <g data-fig-panel="window-types" style="display:none">
-                <rect x="35" y="24" width="230" height="292" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="150" y="54" text-anchor="middle" fill="var(--cobalt)" font-size="15" font-weight="700">Browser Tab Root</text>
-                <rect x="60" y="76" width="180" height="46" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="150" y="104" text-anchor="middle" fill="var(--svg-text)" font-size="15" font-weight="700">window</text>
-                <line x1="150" y1="122" x2="150" y2="158" stroke="var(--cobalt)" stroke-width="2" />
-                <rect x="60" y="158" width="180" height="48" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="2" />
-                <text x="150" y="181" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">window.document</text>
-                <text x="150" y="198" text-anchor="middle" fill="var(--svg-muted)" font-size="11">DOCUMENT_NODE</text>
-                <line x1="150" y1="206" x2="150" y2="236" stroke="var(--amber)" stroke-width="2" />
-                <rect x="60" y="236" width="180" height="54" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="2" />
-                <text x="150" y="260" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">document.body</text>
-                <text x="150" y="279" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Visible page tree</text>
+              <g data-fig-panel="tree-rules" style="display:none">
+                <rect x="35" y="34" width="254" height="316" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="162" y="72" text-anchor="middle" fill="var(--cobalt)" font-size="15" font-weight="700">1. Root &amp; Nesting</text>
+                <rect x="58" y="96" width="208" height="44" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
+                <text x="162" y="123" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">window.document</text>
+                <line x1="162" y1="140" x2="162" y2="174" stroke="var(--svg-border)" stroke-width="2" />
+                <rect x="58" y="174" width="208" height="44" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="162" y="201" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Outer Element (e.g. body)</text>
+                <line x1="162" y1="218" x2="162" y2="252" stroke="var(--svg-border)" stroke-width="2" />
+                <rect x="58" y="252" width="208" height="44" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="162" y="279" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Inner Element (e.g. div)</text>
+                <text x="162" y="328" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Inside a tag = child branch</text>
 
-                <rect x="305" y="24" width="540" height="292" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="2" />
-                <text x="575" y="54" text-anchor="middle" fill="var(--svg-text)" font-size="15" font-weight="700">5 DOM Node Types</text>
+                <rect x="313" y="34" width="254" height="316" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="440" y="72" text-anchor="middle" fill="var(--amber)" font-size="15" font-weight="700">2. Siblings Side by Side</text>
+                <rect x="370" y="102" width="140" height="42" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="440" y="128" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">ul</text>
+                <line x1="410" y1="144" x2="375" y2="196" stroke="var(--svg-border)" stroke-width="2" />
+                <line x1="470" y1="144" x2="505" y2="196" stroke="var(--svg-border)" stroke-width="2" />
+                <rect x="334" y="196" width="84" height="42" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="376" y="222" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">li #1</text>
+                <rect x="462" y="196" width="84" height="42" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="504" y="222" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">li #2</text>
+                <text x="440" y="286" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Same parent = same level</text>
+                <text x="440" y="310" text-anchor="middle" fill="var(--coral)" font-size="12">Never chain li #1 -&gt; li #2</text>
 
-                <rect x="328" y="72" width="494" height="38" rx="7" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="344" y="96" fill="var(--amber)" font-size="13" font-weight="700">ELEMENT_NODE</text>
-                <text x="520" y="96" fill="var(--svg-muted)" font-size="13">HTML tags: &lt;div&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;li&gt;</text>
-
-                <rect x="328" y="120" width="494" height="38" rx="7" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="344" y="144" fill="var(--cobalt)" font-size="13" font-weight="700">ATTRIBUTE_NODE</text>
-                <text x="520" y="144" fill="var(--svg-muted)" font-size="13">Tag attributes: href, src, id, class</text>
-
-                <rect x="328" y="168" width="494" height="38" rx="7" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="344" y="192" fill="var(--sage)" font-size="13" font-weight="700">TEXT_NODE</text>
-                <text x="520" y="192" fill="var(--svg-muted)" font-size="13">Text inside an element or attribute</text>
-
-                <rect x="328" y="216" width="494" height="38" rx="7" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
-                <text x="344" y="240" fill="var(--coral)" font-size="13" font-weight="700">COMMENT_NODE</text>
-                <text x="520" y="240" fill="var(--svg-muted)" font-size="13">HTML comments: &lt;!-- note --&gt;</text>
-
-                <rect x="328" y="264" width="494" height="38" rx="7" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="344" y="288" fill="var(--svg-text)" font-size="13" font-weight="700">DOCUMENT_NODE</text>
-                <text x="520" y="288" fill="var(--svg-muted)" font-size="13">Entire web page loaded in the browser</text>
+                <rect x="591" y="34" width="254" height="316" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="718" y="72" text-anchor="middle" fill="var(--sage)" font-size="15" font-weight="700">3. #text Leaf Nodes</text>
+                <rect x="648" y="102" width="140" height="42" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="718" y="128" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">li</text>
+                <line x1="718" y1="144" x2="718" y2="196" stroke="var(--sage)" stroke-width="2" stroke-dasharray="4 3" />
+                <rect x="622" y="196" width="192" height="46" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="2" />
+                <text x="718" y="224" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">#text: "North Gate"</text>
+                <text x="718" y="286" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Text sits one level deeper</text>
+                <text x="718" y="310" text-anchor="middle" fill="var(--svg-muted)" font-size="12">as its own #text leaf node</text>
               </g>
             </svg>
           </div>
-          <figcaption class="block-b-note">Every nested tag forms an element node, and every text value forms a leaf #text node underneath its parent element.</figcaption>
+          <figcaption class="block-b-note">Every nested tag forms an element node, and every visible text value forms a leaf #text node underneath its parent element.</figcaption>
         </figure>
 
         <div class="block-c">
@@ -206,41 +194,26 @@
             <table class="block-c-table">
               <thead>
                 <tr>
-                  <th>DOM Object / Node Type</th>
+                  <th>DOM Tree Part</th>
                   <th>Role in the Browser</th>
                   <th>Fresh Example</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><code>window</code></td>
-                  <td>Root object of one browser tab; owns <code>document</code>.</td>
-                  <td>Two open Help Center tabs each get their own <code>window</code>.</td>
+                  <td><code>document</code></td>
+                  <td>Entry point to the loaded page tree (exposed via <code>window.document</code>).</td>
+                  <td><code>document.body</code> reaches the visible tree of <code>support.html</code>.</td>
                 </tr>
                 <tr>
-                  <td><code>DOCUMENT_NODE</code></td>
-                  <td>Represents the complete loaded web page (<code>window.document</code>).</td>
-                  <td>Entry point for querying any node on <code>support.html</code>.</td>
+                  <td>Element Node</td>
+                  <td>Any HTML tag in the hierarchy; nested tags form parent-child branches.</td>
+                  <td><code>&lt;header&gt;</code>, <code>&lt;ul&gt;</code>, and sibling <code>&lt;li&gt;</code> tags inside a menu.</td>
                 </tr>
                 <tr>
-                  <td><code>ELEMENT_NODE</code></td>
-                  <td>Any HTML tag in the page structure.</td>
-                  <td><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, or <code>&lt;span&gt;</code> inside a status bar.</td>
-                </tr>
-                <tr>
-                  <td><code>ATTRIBUTE_NODE</code></td>
-                  <td>An attribute belonging to an HTML element.</td>
-                  <td><code>alt</code> on <code>&lt;img src="icon.png" alt="Help"&gt;</code>.</td>
-                </tr>
-                <tr>
-                  <td><code>TEXT_NODE</code></td>
-                  <td>Actual text stored inside an element or attribute.</td>
-                  <td><code>#text: "Open Now"</code> inside <code>&lt;span&gt;Open Now&lt;/span&gt;</code>.</td>
-                </tr>
-                <tr>
-                  <td><code>COMMENT_NODE</code></td>
-                  <td>An HTML comment retained in the DOM tree.</td>
-                  <td><code>&lt;!-- footer timestamp --&gt;</code> at the end of a page.</td>
+                  <td><code>#text</code> Node</td>
+                  <td>Leaf node storing the visible text inside an element.</td>
+                  <td><code>#text: "Open Now"</code> underneath <code>&lt;span&gt;Open Now&lt;/span&gt;</code>.</td>
                 </tr>
               </tbody>
             </table>
@@ -248,19 +221,19 @@
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Omitting <code>#text</code> Nodes and Mixing Up <code>window</code> vs. <code>document</code></h4>
-            <p><strong>Trap:</strong> On DOM-tree questions, students often stop at the tags (for example, drawing <code>nav -&gt; a</code> for <code>&lt;nav&gt;&lt;a href="map.html"&gt;Campus Map&lt;/a&gt;&lt;/nav&gt;</code> without the child <code>#text: "Campus Map"</code> node), or they claim <code>document</code> is above <code>window</code>.</p>
-            <p><strong>Rule:</strong> <code>window</code> is always the root of the tab and holds <code>document</code> as a property; every piece of text inside an element sits one level deeper as its own <code>#text</code> leaf node.</p>
+            <h4>Omitting <code>#text</code> Leaf Nodes or Chaining Sibling Tags Vertically</h4>
+            <p><strong>Trap:</strong> On DOM-tree questions, students often stop at the tags (drawing only <code>ul -&gt; li</code> without the child <code>#text</code> node) or draw two sibling <code>&lt;li&gt;</code> tags as <code>li -&gt; li</code> instead of side-by-side children of <code>ul</code>.</p>
+            <p><strong>Rule:</strong> Every sibling tag branches from the same parent element at the same depth, and every visible string sits one level deeper as its own <code>#text</code> leaf node.</p>
           </div>
 
-          <div class="topic-check" data-correct="0" data-explanation="The header tag and h2 tag are two ELEMENT_NODE objects, 'Hall 4' is a TEXT_NODE child of h2, and the HTML comment is a COMMENT_NODE child of header, giving 2 element nodes, 1 text node, and 1 comment node.">
+          <div class="topic-check" data-correct="2" data-explanation="section is the parent element with two sibling element children (h2 and p). Each of those elements owns its own leaf #text node underneath it: h2 -> #text: 'Hall 4' and p -> #text: 'Matinee'.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A movie theater marquee uses the markup <code>&lt;header&gt;&lt;h2&gt;Hall 4&lt;/h2&gt;&lt;!-- matinee --&gt;&lt;/header&gt;</code>. Ignoring whitespace, which node breakdown matches this subtree?</p>
+            <p class="quiz-question">A movie theater marquee uses the markup <code>&lt;section&gt;&lt;h2&gt;Hall 4&lt;/h2&gt;&lt;p&gt;Matinee&lt;/p&gt;&lt;/section&gt;</code>. Which DOM tree hierarchy accurately shows both the element nodes and the <code>#text</code> nodes?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>2 <code>ELEMENT_NODE</code>s (<code>header</code>, <code>h2</code>), 1 <code>TEXT_NODE</code> (<code>"Hall 4"</code>), and 1 <code>COMMENT_NODE</code> (<code>matinee</code>)</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>2 <code>ELEMENT_NODE</code>s (<code>header</code>, <code>h2</code>), 1 <code>ATTRIBUTE_NODE</code> (<code>"Hall 4"</code>), and 1 <code>COMMENT_NODE</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>3 <code>ELEMENT_NODE</code>s (<code>header</code>, <code>h2</code>, <code>matinee</code>), 1 <code>TEXT_NODE</code> (<code>"Hall 4"</code>), and 0 <code>COMMENT_NODE</code>s</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>1 <code>DOCUMENT_NODE</code> (<code>header</code>), 1 <code>ELEMENT_NODE</code> (<code>h2</code>), and 1 <code>COMMENT_NODE</code> (<code>matinee</code>)</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>section -&gt; h2 -&gt; p -&gt; #text: "Hall 4"</code> and <code>#text: "Matinee"</code> as siblings under <code>p</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>section -&gt; h2 ("Hall 4")</code> and <code>section -&gt; p ("Matinee")</code> with text stored as tag attributes</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>section -&gt; h2 -&gt; #text: "Hall 4"</code> and <code>section -&gt; p -&gt; #text: "Matinee"</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>section -&gt; #text: "Hall 4" -&gt; h2</code> and <code>section -&gt; #text: "Matinee" -&gt; p</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -270,22 +243,22 @@
       <!-- ==================== TOPIC 2 ==================== -->
       <section id="topic-2" class="topic-section">
         <div class="topic-head">
-          <h2>2. Selecting and Traversing DOM Elements</h2>
+          <h2>2. Selecting DOM Elements (Single vs. List Selectors)</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">Use <code>document</code> selector methods to grab either a single element or a list of matching elements, then move up, down, or sideways across the DOM tree with ancestor, descendant, and sibling properties.</p>
+        <p class="topic-summary">Use <code>document</code> selector methods to grab either a single element or a list of matching elements, index or iterate over lists cleanly, and reach direct child elements with <code>.children[0]</code> or <code>.firstElementChild</code>.</p>
 
         <div class="block-a-prose">
-          <p>Before JavaScript can read or change anything on a page, it must locate the target node in the DOM tree. The <code>document</code> object splits selection methods into two distinct groups: <strong>single-element selectors</strong> (return one element or <code>null</code>) and <strong>collection/list selectors</strong> (return a list of matching elements):</p>
+          <p>Before JavaScript can read or change anything on a page, it must locate the target element in the DOM tree. The <code>document</code> object splits selection methods into two groups: <strong>single-element selectors</strong> (return one element or <code>null</code>) and <strong>collection/list selectors</strong> (return a list of all matching elements):</p>
           <ol>
-            <li><strong>Single-element selectors:</strong> <code>document.getElementById(id)</code> returns the single element matching a unique <code>id</code> string (without <code>#</code>), and <code>document.querySelector(cssSelector)</code> returns only the <strong>first</strong> element matching any valid CSS selector.</li>
-            <li><strong>Collection/list selectors:</strong> <code>document.getElementsByTagName(tag)</code>, <code>document.getElementsByClassName(cls)</code> (without a leading dot), <code>document.getElementsByName(name)</code>, and <code>document.querySelectorAll(cssSelector)</code> return a list (<code>HTMLCollection</code> or <code>NodeList</code>) of all matching elements.</li>
+            <li><strong>Single-element selectors:</strong> <code>document.getElementById(id)</code> returns the element matching a unique <code>id</code> string (without <code>#</code>), and <code>document.querySelector(cssSelector)</code> returns only the <strong>first</strong> element matching any CSS selector (using <code>#</code> for IDs and <code>.</code> for classes).</li>
+            <li><strong>Collection/list selectors:</strong> <code>document.getElementsByTagName(tag)</code>, <code>document.getElementsByClassName(cls)</code> (without a leading dot), and <code>document.querySelectorAll(cssSelector)</code> return a list (<code>HTMLCollection</code> or <code>NodeList</code>) of all matching elements.</li>
           </ol>
 
-          <p>Because collection selectors return a list rather than a single element, you can NEVER write <code>list.style.color = "red"</code> or <code>list.textContent = "Updated"</code> directly on the list. Instead, iterate over the list with a <code>for</code> loop (<code>for (let i = 0; i &lt; list.length; i++)</code>), call <code>.forEach()</code> on a <code>NodeList</code>, or convert an <code>HTMLCollection</code> with <code>Array.from(list).forEach(...)</code>. For example, consider a Bakery Menu Card:</p>
+          <p>Because list selectors return a collection rather than a single element, you can NEVER write <code>list.style.color = "red"</code> or <code>list.textContent = "Updated"</code> directly on the list. Instead, index one item like <code>list[1]</code>, iterate with a <code>for</code> loop (<code>for (let i = 0; i &lt; list.length; i++)</code>), call <code>.forEach()</code> on a <code>NodeList</code>, or convert an <code>HTMLCollection</code> with <code>Array.from(list).forEach(...)</code>. To reach a direct child HTML element inside a selected container, use <code>container.children[0]</code> or <code>container.firstElementChild</code>. For example, consider a Bakery Menu Card:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>HTML + JavaScript</span><span>Single vs. List Selectors and Iterating Over Collections</span></div>
+            <div class="code-block-head"><span>HTML + JavaScript</span><span>Single vs. List Selectors, Looping, and .children[0]</span></div>
             <pre><code>&lt;div id="menu-board"&gt;
   &lt;h2 class="category"&gt;Pastries&lt;/h2&gt;
   &lt;ul class="items"&gt;
@@ -299,6 +272,7 @@
 &lt;script&gt;
   // Single-element selectors (direct property access works)
   const board = document.getElementById("menu-board");
+  const firstChild = board.children[0];          // &lt;h2 class="category"&gt;
   const firstItem = document.querySelector(".items &gt; li");
 
   // List selectors (must index [i] or loop; NEVER list.style = ...)
@@ -316,31 +290,18 @@
   allItems.forEach(el =&gt; console.log(el.textContent));
 &lt;/script&gt;</code></pre>
           </div>
-
-          <div class="note-box">
-            <strong>Note: Privacy Limit on CSS Selectors in JavaScript.</strong> Many browsers intentionally refuse to match the pseudo-class <code>:visited</code> and the pseudo-element <code>::first-line</code> inside <code>document.querySelector()</code> and <code>document.querySelectorAll()</code>. This protects user privacy so scripts cannot probe a visitor's browsing history.
-          </div>
-
-          <p>Once you hold a reference to one element, you can walk relative to it using <strong>DOM tree traversal</strong> properties grouped into three directions:</p>
-          <ol>
-            <li><strong>Ancestors (moving up):</strong> <code>.parentNode</code> returns the parent node (element, document, or any node), <code>.parentElement</code> returns the parent specifically as an element node, and <code>.closest(selector)</code> walks upward from the element toward the document root and returns the nearest ancestor matching that CSS selector.</li>
-            <li><strong>Descendants (moving down):</strong> <code>.childNodes</code>, <code>.firstChild</code>, and <code>.lastChild</code> include <em>every</em> child node type, including invisible whitespace <code>#text</code> nodes and comments. Their element-only counterparts <code>.children</code>, <code>.firstElementChild</code>, and <code>.lastElementChild</code> return only HTML element nodes, making <code>.children[0]</code> safe for grabbing the first child tag.</li>
-            <li><strong>Siblings (moving sideways):</strong> <code>.previousSibling</code> and <code>.nextSibling</code> step to the adjacent node of any type (often a whitespace text node), while <code>.previousElementSibling</code> and <code>.nextElementSibling</code> jump cleanly to the neighboring HTML element.</li>
-          </ol>
-
-          <p>For example, starting from the <code>&lt;li&gt;Croissant&lt;/li&gt;</code> node in the Bakery Menu Card, <code>croissant.nextElementSibling.innerText</code> reads <code>"Brioche"</code>, <code>croissant.closest("#menu-board")</code> climbs straight up to the outer <code>&lt;div id="menu-board"&gt;</code>, and <code>board.children[0]</code> returns <code>&lt;h2 class="category"&gt;Pastries&lt;/h2&gt;</code> without tripping on the line break after <code>&lt;div&gt;</code>.</p>
         </div>
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">Selector Return Types and DOM Tree Traversal Directions</h3>
+            <h3 class="block-b-title">Selector Return Types and Working with Element Lists</h3>
             <div class="fig-controls">
               <button type="button" class="fig-pill is-active" data-target="selectors" data-variant="amber" data-note="Singular methods return 1 element (or null); plural methods return a list that requires an index like [0] or [1], or a loop.">Single vs. Collection Selectors</button>
-              <button type="button" class="fig-pill" data-target="traversal" data-variant="cobalt" data-note="Use Element-based properties (.children, .firstElementChild, .nextElementSibling) to skip whitespace #text nodes when walking tags.">Ancestors, Children, and Siblings Traversal</button>
+              <button type="button" class="fig-pill" data-target="list-loop" data-variant="cobalt" data-note="Never assign .style or .textContent on a collection directly; always index [i], loop with for / Array.from().forEach(), or grab a child with .children[0].">Looping Lists &amp; Direct Child Access</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 320" role="img" aria-label="DOM selectors and tree traversal diagram">
+            <svg viewBox="0 0 880 320" role="img" aria-label="DOM single versus collection selectors and iterating lists diagram">
               <rect x="0" y="0" width="880" height="320" rx="10" fill="var(--svg-bg)" />
 
               <g data-fig-panel="selectors">
@@ -350,60 +311,53 @@
                 <rect x="52" y="76" width="346" height="84" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
                 <text x="68" y="102" fill="var(--svg-text)" font-size="13" font-weight="700">document.getElementById("menu-board")</text>
                 <text x="68" y="124" fill="var(--svg-muted)" font-size="12">Pass bare ID string (no #). Direct property</text>
-                <text x="68" y="142" fill="var(--svg-muted)" font-size="12">access works: el.innerText</text>
+                <text x="68" y="142" fill="var(--svg-muted)" font-size="12">access works: el.textContent / el.innerText</text>
 
                 <rect x="52" y="178" width="346" height="96" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
                 <text x="68" y="204" fill="var(--svg-text)" font-size="13" font-weight="700">document.querySelector(".items &gt; li")</text>
-                <text x="68" y="226" fill="var(--svg-muted)" font-size="12">Accepts any CSS selector; stops at FIRST match.</text>
-                <text x="68" y="246" fill="var(--coral)" font-size="12">Skips :visited and ::first-line for privacy.</text>
+                <text x="68" y="226" fill="var(--svg-muted)" font-size="12">Accepts any CSS selector (#id, .class, tag).</text>
+                <text x="68" y="246" fill="var(--amber)" font-size="12">Stops and returns only the FIRST match.</text>
 
                 <rect x="460" y="24" width="390" height="272" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
                 <text x="655" y="54" text-anchor="middle" fill="var(--cobalt)" font-size="15" font-weight="700">Returns a Collection (Index or Loop)</text>
 
-                <rect x="482" y="76" width="346" height="46" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="498" y="104" fill="var(--svg-text)" font-size="13" font-weight="700">getElementsByTagName("li")[1]</text>
+                <rect x="482" y="76" width="346" height="54" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="498" y="100" fill="var(--svg-text)" font-size="13" font-weight="700">getElementsByTagName("li")[1]</text>
+                <text x="498" y="118" fill="var(--svg-muted)" font-size="11.5">HTMLCollection: index [i], for loop, or Array.from()</text>
 
-                <rect x="482" y="132" width="346" height="46" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="498" y="160" fill="var(--svg-text)" font-size="13" font-weight="700">getElementsByClassName("category")[0]</text>
+                <rect x="482" y="142" width="346" height="54" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="498" y="166" fill="var(--svg-text)" font-size="13" font-weight="700">getElementsByClassName("category")[0]</text>
+                <text x="498" y="184" fill="var(--svg-muted)" font-size="11.5">Bare class name (no leading dot .)</text>
 
-                <rect x="482" y="188" width="346" height="46" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="498" y="216" fill="var(--svg-text)" font-size="13" font-weight="700">getElementsByName("topping")</text>
-
-                <rect x="482" y="244" width="346" height="38" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="498" y="268" fill="var(--sage)" font-size="13" font-weight="700">querySelectorAll(".items &gt; li")</text>
+                <rect x="482" y="208" width="346" height="66" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
+                <text x="498" y="234" fill="var(--sage)" font-size="13" font-weight="700">querySelectorAll(".items &gt; li")</text>
+                <text x="498" y="256" fill="var(--svg-muted)" font-size="11.5">NodeList: supports .forEach() directly or [i]</text>
               </g>
 
-              <g data-fig-panel="traversal" style="display:none">
-                <rect x="295" y="18" width="290" height="44" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="440" y="38" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">&lt;div id="menu-board"&gt;</text>
-                <text x="440" y="54" text-anchor="middle" fill="var(--cobalt)" font-size="11">.closest("#menu-board") reaches here</text>
+              <g data-fig-panel="list-loop" style="display:none">
+                <rect x="30" y="24" width="400" height="122" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="50" y="54" fill="var(--sage)" font-size="14" font-weight="700">1. for Loop with .length</text>
+                <text x="50" y="82" fill="var(--svg-text)" font-size="12">const ps = document.getElementsByTagName("p");</text>
+                <text x="50" y="104" fill="var(--svg-text)" font-size="12">for (let i = 0; i &lt; ps.length; i++)</text>
+                <text x="50" y="126" fill="var(--amber)" font-size="12">  ps[i].style.fontWeight = "bold";</text>
 
-                <line x1="440" y1="62" x2="440" y2="104" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="454" y="88" fill="var(--cobalt)" font-size="12" font-weight="700">Up: .parentElement / .parentNode</text>
+                <rect x="450" y="24" width="400" height="122" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="470" y="54" fill="var(--cobalt)" font-size="14" font-weight="700">2. Array.from() or NodeList.forEach()</text>
+                <text x="470" y="82" fill="var(--svg-text)" font-size="12">Array.from(ps).forEach(p =&gt; {</text>
+                <text x="470" y="104" fill="var(--amber)" font-size="12">  p.textContent = "Updated";</text>
+                <text x="470" y="126" fill="var(--svg-text)" font-size="12">});</text>
 
-                <rect x="305" y="104" width="270" height="46" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="440" y="125" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">&lt;ul class="items"&gt;</text>
-                <text x="440" y="142" text-anchor="middle" fill="var(--amber)" font-size="11">Selected Starting Element</text>
+                <rect x="30" y="166" width="400" height="126" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="50" y="196" fill="var(--amber)" font-size="14" font-weight="700">3. Index [i] or Direct Child Access</text>
+                <text x="50" y="224" fill="var(--svg-text)" font-size="12">getElementsByTagName("span")[1].innerText</text>
+                <text x="50" y="248" fill="var(--svg-text)" font-size="12">document.getElementById("bar").children[0]</text>
+                <text x="50" y="272" fill="var(--svg-muted)" font-size="11.5">.children[0] / .firstElementChild skips whitespace</text>
 
-                <line x1="370" y1="150" x2="220" y2="206" stroke="var(--sage)" stroke-width="2" />
-                <line x1="510" y1="150" x2="660" y2="206" stroke="var(--sage)" stroke-width="2" />
-                <rect x="242" y="167" width="396" height="24" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.2" />
-                <text x="440" y="183" text-anchor="middle" fill="var(--sage)" font-size="11.5" font-weight="700">Down: .children / .firstElementChild / .lastElementChild</text>
-
-                <rect x="85" y="206" width="250" height="52" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="210" y="229" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">&lt;li&gt;Croissant&lt;/li&gt;</text>
-                <text x="210" y="248" text-anchor="middle" fill="var(--svg-muted)" font-size="11">.children[0] / .firstElementChild</text>
-
-                <line x1="335" y1="232" x2="545" y2="232" stroke="var(--coral)" stroke-width="2" stroke-dasharray="5 3" />
-                <text x="440" y="224" text-anchor="middle" fill="var(--coral)" font-size="11" font-weight="700">.nextElementSibling -&gt;</text>
-                <text x="440" y="248" text-anchor="middle" fill="var(--coral)" font-size="11" font-weight="700">&lt;- .previousElementSibling</text>
-
-                <rect x="545" y="206" width="250" height="52" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="670" y="229" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">&lt;li&gt;Brioche&lt;/li&gt;</text>
-                <text x="670" y="248" text-anchor="middle" fill="var(--svg-muted)" font-size="11">.children[1] / .lastElementChild</text>
-
-                <rect x="140" y="276" width="600" height="28" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="440" y="295" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Remember: .childNodes, .firstChild, and .nextSibling also include whitespace #text nodes.</text>
+                <rect x="450" y="166" width="400" height="126" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+                <text x="470" y="196" fill="var(--coral)" font-size="14" font-weight="700">Avoid: Direct Property on a List</text>
+                <text x="470" y="226" fill="var(--coral)" font-size="12">querySelectorAll("p").style.color = "red";</text>
+                <text x="470" y="250" fill="var(--svg-muted)" font-size="12">Fails because a list has no .style property.</text>
+                <text x="470" y="272" fill="var(--svg-muted)" font-size="12">Always index [i] or iterate each item.</text>
               </g>
             </svg>
           </div>
@@ -434,11 +388,20 @@
                     }
                   },
                   {
+                    "name": "querySelector()",
+                    "values": {
+                      "Argument Syntax": "Full CSS selector (e.g., \"#roster li.captain\")",
+                      "Return Value": "First matching Element only, or null",
+                      "Key Detail": "Needs # for ID and . for class; returns only the first match",
+                      "Fresh Example": "document.querySelector(\"#roster li:nth-child(2)\") in a Chess Club Roster"
+                    }
+                  },
+                  {
                     "name": "getElementsByTagName()",
                     "values": {
                       "Argument Syntax": "HTML tag name string (e.g., \"td\" or \"span\")",
-                      "Return Value": "Collection of all matching Elements",
-                      "Key Detail": "Plural 'Elements'; must index like [0] or [1], or loop",
+                      "Return Value": "HTMLCollection of all matching Elements",
+                      "Key Detail": "Plural 'Elements'; index like [1], use a for loop, or Array.from().forEach()",
                       "Fresh Example": "document.getElementsByTagName(\"td\")[2] in a Chess Club Roster"
                     }
                   },
@@ -446,27 +409,9 @@
                     "name": "getElementsByClassName()",
                     "values": {
                       "Argument Syntax": "Class name without a dot (e.g., \"slot-open\")",
-                      "Return Value": "Collection of all Elements with that class",
+                      "Return Value": "HTMLCollection of all Elements with that class",
                       "Key Detail": "Plural 'Elements'; omit the leading CSS period",
                       "Fresh Example": "document.getElementsByClassName(\"slot-open\") in a Hospital Appointment Portal"
-                    }
-                  },
-                  {
-                    "name": "getElementsByName()",
-                    "values": {
-                      "Argument Syntax": "HTML name attribute string (e.g., \"seatRow\")",
-                      "Return Value": "NodeList of matching form Elements",
-                      "Key Detail": "Ideal for radio button and checkbox groups sharing one name",
-                      "Fresh Example": "document.getElementsByName(\"seatRow\") on a Cinema Ticket Kiosk"
-                    }
-                  },
-                  {
-                    "name": "querySelector()",
-                    "values": {
-                      "Argument Syntax": "Full CSS selector (e.g., \"#roster li.captain\")",
-                      "Return Value": "First matching Element only, or null",
-                      "Key Detail": "Needs # for ID and . for class; ignores :visited and ::first-line",
-                      "Fresh Example": "document.querySelector(\"#roster li:nth-child(2)\") in a Chess Club Roster"
                     }
                   },
                   {
@@ -474,26 +419,17 @@
                     "values": {
                       "Argument Syntax": "Full CSS selector (e.g., \".clinic > button\")",
                       "Return Value": "NodeList of all matching Elements",
-                      "Key Detail": "Supports .forEach(), for...of, or index access [i]",
+                      "Key Detail": "Supports .forEach(), for loop, or index access [i]; never .style on the list",
                       "Fresh Example": "document.querySelectorAll(\".clinic > button\") in a Hospital Appointment Portal"
                     }
                   },
                   {
-                    "name": ".children vs .childNodes",
+                    "name": ".children[0] / .firstElementChild",
                     "values": {
-                      "Argument Syntax": "Property on any selected Element (no parentheses)",
-                      "Return Value": ".children: HTML elements only; .childNodes: all node types",
-                      "Key Detail": ".children skips line-break whitespace #text nodes; .childNodes keeps them",
+                      "Argument Syntax": "Property on any selected parent Element (no parentheses)",
+                      "Return Value": "First direct child HTML Element (skips whitespace #text nodes)",
+                      "Key Detail": "Safe way to target the first child tag inside a container or list",
                       "Fresh Example": "document.getElementById(\"queue\").children[0] grabs the first patient row"
-                    }
-                  },
-                  {
-                    "name": ".closest(selector)",
-                    "values": {
-                      "Argument Syntax": "CSS selector string (e.g., \"ul\" or \".card\")",
-                      "Return Value": "Nearest matching ancestor Element (or itself), or null",
-                      "Key Detail": "Climbs upward toward document root; stops at the first match",
-                      "Fresh Example": "deleteBtn.closest(\"tr\") finds the Chess Club Roster row containing that button"
                     }
                   }
                 ]
@@ -508,14 +444,14 @@
             <p><strong>Rule:</strong> Whenever a method returns a list (<code>querySelectorAll</code>, <code>getElementsByTagName</code>, <code>getElementsByClassName</code>), always index one item like <code>[0]</code> or loop with <code>for</code>, <code>forEach()</code>, or <code>Array.from(list).forEach(...)</code>.</p>
           </div>
 
-          <div class="topic-check" data-correct="3" data-explanation=".firstElementChild skips the newline whitespace #text node between the opening <section> tag and the first child tag, returning <p>Refill Ready</p>, whereas .firstChild and .childNodes[0] can return that whitespace text node and .nextElementSibling moves sideways outside the section.">
+          <div class="topic-check" data-correct="1" data-explanation="querySelectorAll('.price') returns a NodeList of every element with class 'price', so you must iterate with .forEach() (or a for loop) to style each element. Calling .style directly on a list fails, querySelector() matches only the first element, and getElementsByClassName() takes 'price' without a leading dot.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">In a Pharmacy Prescription Tracker, <code>box</code> references a <code>&lt;section&gt;</code> that has a line break and indentation before its first child <code>&lt;p&gt;Refill Ready&lt;/p&gt;</code>. Which property is guaranteed to return the <code>&lt;p&gt;</code> element directly without landing on a whitespace <code>#text</code> node?</p>
+            <p class="quiz-question">A Pharmacy Prescription Tracker lists four medications, each with a <code>&lt;span class="price"&gt;</code> tag. Which snippet correctly makes the text color of <strong>every</strong> price span green?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>box.firstChild</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>box.nextElementSibling</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>box.childNodes[0]</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>box.firstElementChild</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>const items = document.querySelectorAll(".price"); items.style.color = "green";</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>document.querySelectorAll(".price").forEach(el =&gt; { el.style.color = "green"; });</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>const items = document.querySelector(".price"); items.style.color = "green";</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>const items = document.getElementsByClassName(".price"); items[0].style.color = "green";</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -531,13 +467,11 @@
         <p class="topic-summary">Update inline CSS with camelCase <code>element.style</code> properties, toggle classes with <code>classList</code>, separate <code>input.value</code> from <code>textContent</code>/<code>innerHTML</code> and <code>img.src</code>, and create or remove DOM nodes dynamically.</p>
 
         <div class="block-a-prose">
-          <p>After selecting an element, JavaScript updates its appearance in two clean ways. First, you can set inline CSS through <code>element.style.&lt;cssProperty&gt;</code>, converting any hyphenated CSS property name into <strong>camelCase</strong>: <code>font-weight</code> becomes <code>fontWeight</code> (for example, <code>el.style.fontWeight = "bold"</code>), <code>background-color</code> becomes <code>backgroundColor</code>, <code>margin-top</code> becomes <code>marginTop</code>, and <code>border-color</code> becomes <code>borderColor</code> (single-word properties like <code>color</code> stay unchanged). Second, you can manage CSS classes cleanly with <code>element.classList</code>: <code>.add("packed")</code>, <code>.remove("packed")</code>, and <code>.toggle("packed")</code>.</p>
+          <p>After selecting an element, JavaScript updates its appearance in two clean ways. First, set inline CSS through <code>element.style.&lt;cssProperty&gt;</code>, converting hyphenated CSS names to <strong>camelCase</strong>: <code>font-weight</code> becomes <code>fontWeight</code> (for example, <code>el.style.fontWeight = "bold"</code>), <code>background-color</code> becomes <code>backgroundColor</code>, and <code>border-color</code> becomes <code>borderColor</code> (single-word properties like <code>color</code> and <code>border</code> stay as-is). Second, manage CSS classes cleanly with <code>element.classList.add()</code>, <code>.remove()</code>, and <code>.toggle()</code>.</p>
 
-          <p>To modify HTML attributes or content, assign directly to the element's properties. Standard attributes map onto properties such as <code>img.src</code> (for example, <code>document.getElementById("logo").src = "new.png"</code>) and <code>link.href</code>. Remember the golden rule for text: <strong><code>.value</code> is for form inputs</strong> (<code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>), whereas <strong><code>.textContent</code></strong> (or <code>.innerText</code>) is for regular elements like <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;span&gt;</code>, and <code>&lt;button&gt;</code>. Use <code>.innerHTML</code> only when you intentionally want the browser to parse HTML tags. None of these properties take parentheses <code>()</code>.</p>
+          <p>To update attributes or text, assign directly to the element's properties (or call <code>setAttribute(name, value)</code>). Standard attributes map to properties like <code>img.src</code> (for example, <code>document.getElementById("logo").src = "new.png"</code>) and <code>link.href</code>. Remember the golden rule for text: <strong><code>.value</code> is for form inputs</strong> (<code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>), while <strong><code>.textContent</code></strong> or <strong><code>.innerText</code></strong> is for regular elements like <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, and <code>&lt;button&gt;</code>, and <strong><code>.innerHTML</code></strong> parses HTML tags. All of these are properties, never methods with <code>()</code>.</p>
 
-          <p>JavaScript can also alter the DOM tree structure by creating and removing nodes. To build a new element from scratch, call <code>document.createElement("img")</code> or <code>document.createElement("li")</code>, configure its properties (such as <code>img.src = "image.jpg"</code> or <code>li.textContent = "Headlamp"</code>), and attach it to a parent with <code>parent.appendChild(node)</code> (for example, <code>document.body.appendChild(img)</code>).</p>
-
-          <p>To delete a node from the DOM tree, you have two standard methods: call <code>parent.removeChild(child)</code> on the parent container (for example, <code>list.removeChild(list.firstElementChild)</code> removes the first child element of <code>list</code>), or call <code>element.remove()</code> directly on the node itself. For example, try the Camping Packing Checklist below to watch <code>classList.toggle()</code>, <code>createElement()</code>, <code>appendChild()</code>, and <code>removeChild()</code> mutate a live DOM tree:</p>
+          <p>To add new nodes to the DOM tree, call <code>document.createElement("img")</code> or <code>document.createElement("li")</code>, set its properties or append text (via <code>.textContent</code> or <code>document.createTextNode()</code>), and attach it with <code>parent.appendChild(node)</code> (for example, <code>document.body.appendChild(img)</code>). To delete a node, call <code>parent.removeChild(child)</code> on the parent container (such as <code>list.removeChild(list.firstElementChild)</code>) or call <code>element.remove()</code> directly on the node. Try the Camping Packing Checklist below:</p>
         </div>
 
         <div class="live-preview-box" data-live-preview>
@@ -565,7 +499,7 @@
               <input id="gear-input" type="text" value="Headlamp" />
               <button id="add-btn" type="button">Add Item</button>
               <button id="toggle-btn" class="alt" type="button">Toggle First</button>
-              <button id="remove-btn" class="danger" type="button">Remove Last</button>
+              <button id="remove-btn" class="danger" type="button">Remove First</button>
             </div>
             <ul id="gear-list">
               <li>Tent</li>
@@ -751,21 +685,19 @@ document.getElementById("old-notice").remove();</pre>
         <p class="topic-summary">JavaScript events let a web page respond to mouse, keyboard, form, focus, and page-load actions and validate user input, registered either inline with parentheses or in the DOM with <code>addEventListener</code> without parentheses.</p>
 
         <div class="block-a-prose">
-          <p>The primary purpose of JavaScript events is handling and responding to user interactions (clicking buttons, typing, submitting forms) and performing client-side input validation. Know these four high-yield event categories and their exact bare event names (no <code>"on"</code> prefix inside <code>addEventListener</code>):</p>
+          <p>The primary purpose of JavaScript events is handling and responding to user interactions (clicking buttons, typing, submitting forms) and performing client-side input validation. Know these four event categories and their exact bare event names (no <code>"on"</code> prefix inside <code>addEventListener</code>):</p>
           <ol>
-            <li><strong>Mouse events:</strong> <code>click</code> (single click), <code>dblclick</code> (element is double-clicked), <code>mousedown</code> (mouse button pressed down), <code>mouseup</code> (button released), <code>mouseover</code> (pointer moves onto an element), and <code>mouseout</code> (pointer leaves an element or its children).</li>
+            <li><strong>Mouse events:</strong> <code>click</code> (single click), <code>dblclick</code> (element is double-clicked), <code>mousedown</code> (mouse button pressed down), <code>mouseover</code> (pointer moves onto an element), and <code>mouseout</code> (pointer leaves an element or its children).</li>
             <li><strong>Keyboard events:</strong> <code>keydown</code> (a key is pressed down) and <code>keyup</code> (a key is released).</li>
-            <li><strong>Form &amp; focus events:</strong> <code>input</code> (fires immediately on every typed character), <code>change</code> (fires when a field or dropdown value commits a change), <code>submit</code> (fires when a form is submitted), <code>focus</code> (a field receives focus), and <code>blur</code> (a field loses focus).</li>
+            <li><strong>Form &amp; focus events:</strong> <code>input</code> (fires on every typed character), <code>change</code> (fires when a field or dropdown value changes), <code>submit</code> (fires when a form is submitted), <code>focus</code> (a field receives focus), and <code>blur</code> (a field loses focus).</li>
             <li><strong>Window / page event:</strong> <code>load</code> (fires when the page and its resources have finished loading).</li>
           </ol>
 
-          <p>There are <strong>2 ways</strong> to register an event handler in the slides, and their parentheses rule is an exam favorite. First, you can register an event <strong>inline in HTML</strong> using an <code>onevent</code> attribute (such as <code>onclick</code>, <code>onmousedown</code>, <code>onmouseover</code>, <code>onmouseout</code>, <code>onkeydown</code>, <code>onkeyup</code>, or <code>onchange</code>) assigned to a function call <strong>with parentheses</strong>: <code>&lt;button onclick="convertDistance()"&gt;Convert&lt;/button&gt;</code>.</p>
+          <p>There are <strong>2 ways</strong> to register an event handler, and their parentheses rule is heavily tested. First, you can register an event <strong>inline in HTML</strong> using an <code>on</code>-prefixed attribute (such as <code>onclick</code>, <code>onmousedown</code>, <code>onmouseover</code>, <code>onmouseout</code>, <code>onkeydown</code>, <code>onkeyup</code>, or <code>onchange</code>) with a function call <strong>including parentheses</strong>: <code>&lt;button onclick="convertDistance()"&gt;Convert&lt;/button&gt;</code>.</p>
 
-          <p>Second, you can register an event <strong>dynamically in JavaScript</strong> by calling <code>element.addEventListener("click", convertDistance)</code> with the bare event name (no <code>"on"</code> prefix) and the function name <strong>without parentheses</strong>. Passing <code>convertDistance</code> hands the browser a reference so it runs later when the event fires; adding <code>()</code> invokes the function immediately while the page loads instead of waiting for the user.</p>
+          <p>Second, register an event <strong>in JavaScript</strong> using <code>element.addEventListener("click", convertDistance)</code> with the bare event name (no <code>"on"</code> prefix) and the function name <strong>without parentheses</strong>. Passing <code>convertDistance</code> hands the browser a reference to invoke later; adding <code>()</code> runs the function immediately on page load instead of waiting for the click.</p>
 
-          <p>Inside an event handler registered with a regular <code>function () { ... }</code>, the keyword <code>this</code> refers to the element that triggered the event, so a <code>keyup</code> handler on an input can highlight itself with <code>this.style.borderColor = "blue"</code> or <code>this.style.border = "1px solid blue"</code>. To read what a user typed inside an <code>&lt;input&gt;</code> when a button is clicked, read its <code>.value</code> property, compute the result, and write the answer into an output element's <code>.innerText</code>.</p>
-
-          <p>You can also detach an event listener later using <code>element.removeEventListener(eventName, handlerFn)</code>. For removal to work, you must pass the <strong>exact same named function reference</strong> that you originally passed to <code>addEventListener</code>; passing a freshly written anonymous function will not match or remove the original listener. Test all of these patterns live in the Kilometers-to-Miles Converter below:</p>
+          <p>Inside an event handler written as a regular <code>function () { ... }</code>, the keyword <code>this</code> refers to the element that triggered the event, so a handler can update the element itself (such as <code>this.textContent = "Clicked"</code>, <code>this.style.color = "red"</code>, or <code>this.style.border = "1px solid blue"</code>). You can also detach a named listener later with <code>removeEventListener(eventName, fn)</code>. Test <code>click</code> and <code>keyup</code> live below:</p>
         </div>
 
         <div class="live-preview-box" data-live-preview>
@@ -783,14 +715,12 @@ document.getElementById("old-notice").remove();</pre>
               .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
               input { padding: 6px 8px; border-radius: 6px; border: 2px solid #475569; background: #0d1117; color: #fff; width: 110px; outline: none; }
               button { padding: 6px 10px; border: 0; border-radius: 6px; cursor: pointer; font-weight: 600; background: #3b82f6; color: #fff; }
-              button.alt { background: #64748b; }
               #miles-output { padding: 8px 10px; border-radius: 6px; background: #1e293b; font-weight: 600; }
             </style>
             <div class="row">
               <label for="km-input">Kilometers:</label>
               <input id="km-input" type="number" value="10" />
               <button id="convert-btn" type="button">Convert</button>
-              <button id="detach-btn" class="alt" type="button">Remove Listener</button>
             </div>
             <div id="miles-output">Click Convert to see miles.</div>
             <script>
@@ -808,12 +738,7 @@ document.getElementById("old-notice").remove();</pre>
               convertBtn.addEventListener("click", convertDistance);
 
               kmInput.addEventListener("keyup", function () {
-                this.style.borderColor = kmInput.value ? "#38bdf8" : "#f43f5e";
-              });
-
-              document.getElementById("detach-btn").addEventListener("click", function () {
-                convertBtn.removeEventListener("click", convertDistance);
-                output.innerText = "Click listener removed! Convert button is now inactive.";
+                this.style.borderColor = this.value ? "#38bdf8" : "#f43f5e";
               });
             </script>
           </template>
@@ -824,7 +749,7 @@ document.getElementById("old-notice").remove();</pre>
             <h3 class="block-b-title">Event Registration Syntax and Trigger Map</h3>
             <div class="fig-controls">
               <button type="button" class="fig-pill is-active" data-target="inline-vs-dom" data-variant="amber" data-note="Inline HTML uses on-prefixed attributes WITH parentheses; DOM addEventListener uses bare event names WITHOUT parentheses.">Inline onclick="fn()" vs. addEventListener("click", fn)</button>
-              <button type="button" class="fig-pill" data-target="event-catalog" data-variant="cobalt" data-note="Match each user action to its exact event name: mouse pointer actions, key press/release, and form value changes.">Mouse, Keyboard &amp; Form Event Triggers</button>
+              <button type="button" class="fig-pill" data-target="event-catalog" data-variant="cobalt" data-note="Match each user action to its exact event name: mouse pointer actions, key press/release, form/focus changes, and page load.">Mouse, Keyboard &amp; Form Event Triggers</button>
             </div>
           </div>
           <div class="block-b-canvas">
@@ -847,10 +772,10 @@ document.getElementById("old-notice").remove();</pre>
                 <rect x="472" y="76" width="366" height="54" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
                 <text x="655" y="108" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-weight="700">btn.addEventListener("click", convertDistance)</text>
 
-                <text x="494" y="162" fill="var(--sage)" font-size="13" font-weight="700">No "on" prefix: "click", "keyup"</text>
+                <text x="494" y="162" fill="var(--sage)" font-size="13" font-weight="700">No "on" prefix: "click", "dblclick"</text>
                 <text x="494" y="190" fill="var(--coral)" font-size="13" font-weight="700">NO () parentheses after function name</text>
-                <text x="494" y="218" fill="var(--svg-muted)" font-size="12">Detach later with removeEventListener()</text>
-                <text x="494" y="246" fill="var(--svg-muted)" font-size="12">Must reuse the same named function</text>
+                <text x="494" y="218" fill="var(--svg-muted)" font-size="12">Inside function(), this = target element</text>
+                <text x="494" y="246" fill="var(--svg-muted)" font-size="12">e.g. this.textContent = "Clicked"</text>
               </g>
 
               <g data-fig-panel="event-catalog" style="display:none">
@@ -858,8 +783,8 @@ document.getElementById("old-notice").remove();</pre>
                 <text x="162" y="52" text-anchor="middle" fill="var(--amber)" font-size="15" font-weight="700">Mouse Events</text>
                 <text x="48" y="88" fill="var(--svg-text)" font-size="13" font-weight="700">click / dblclick</text>
                 <text x="48" y="106" fill="var(--svg-muted)" font-size="12">Single or double click</text>
-                <text x="48" y="138" fill="var(--svg-text)" font-size="13" font-weight="700">mousedown / mouseup</text>
-                <text x="48" y="156" fill="var(--svg-muted)" font-size="12">Button pressed / released</text>
+                <text x="48" y="138" fill="var(--svg-text)" font-size="13" font-weight="700">mousedown</text>
+                <text x="48" y="156" fill="var(--svg-muted)" font-size="12">Mouse button pressed down</text>
                 <text x="48" y="188" fill="var(--svg-text)" font-size="13" font-weight="700">mouseover</text>
                 <text x="48" y="206" fill="var(--svg-muted)" font-size="12">Pointer moves onto element</text>
                 <text x="48" y="238" fill="var(--svg-text)" font-size="13" font-weight="700">mouseout</text>
@@ -900,7 +825,7 @@ document.getElementById("old-notice").remove();</pre>
               <span class="versus-badge">VS</span>
               <div class="versus-card">
                 <h4>DOM <code>addEventListener("click", startQuiz)</code></h4>
-                <p>Registered in JavaScript with no <code>on</code> prefix and <strong>without parentheses</strong> so the browser stores the function reference until clicked, and allows <code>removeEventListener</code>.</p>
+                <p>Registered in JavaScript with no <code>on</code> prefix and <strong>without parentheses</strong> so the browser stores the function reference until clicked.</p>
               </div>
             </div>
 
@@ -931,9 +856,9 @@ document.getElementById("old-notice").remove();</pre>
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Adding <code>()</code> Inside <code>addEventListener</code> or Detaching an Anonymous Function</h4>
-            <p><strong>Trap:</strong> On a Stopwatch Panel, writing <code>btn.addEventListener("click", startClock())</code> invokes <code>startClock</code> immediately when the script runs instead of on click, and passes its return value (usually <code>undefined</code>) as the listener. Passing a brand-new anonymous function to <code>removeEventListener</code> also fails silently because the two function objects are distinct.</p>
-            <p><strong>Rule:</strong> Always pass the bare function name (<code>startClock</code>, no parentheses) to both <code>addEventListener</code> and <code>removeEventListener</code>.</p>
+            <h4>Adding <code>()</code> or an <code>"on"</code> Prefix Inside <code>addEventListener</code></h4>
+            <p><strong>Trap:</strong> On a Stopwatch Panel, writing <code>btn.addEventListener("click", startClock())</code> invokes <code>startClock</code> immediately when the script runs instead of waiting for a click. Writing <code>"onclick"</code> or <code>"doubleclick"</code> instead of <code>"click"</code> or <code>"dblclick"</code> also silently fails to register.</p>
+            <p><strong>Rule:</strong> Always pass the bare event name (no <code>"on"</code> prefix; use <code>"dblclick"</code> for double-click) and the function reference without parentheses (<code>startClock</code>).</p>
           </div>
 
           <div class="topic-check" data-correct="2" data-explanation="The change event (without the 'on' prefix) fires when a dropdown (<select>) value is modified. Passing the function without trailing () avoids immediate invocation, and inside a regular function listener this refers to the <select> element so this.value updates the span via innerText.">
@@ -956,115 +881,61 @@ document.getElementById("old-notice").remove();</pre>
           <h2>5. Browser Cookies (<code>document.cookie</code>)</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">Cookies store small key=value pieces of data locally in the browser per origin for preferences and tracking, managed through <code>document.cookie</code> with expiration attributes, semicolon string parsing, and past-date deletion.</p>
+        <p class="topic-summary">Cookies store small key=value pieces of data locally in the browser for user preferences and tracking, written via <code>document.cookie</code> with <code>expires</code> (<code>toUTCString()</code>) and <code>path=/</code> and read back with <code>.split(";")</code>.</p>
 
         <div class="block-a-prose">
-          <p>Web applications can save small pieces of data locally on a user's device through the web browser using <strong>cookies</strong>. Cookies are an older client-side storage mechanism used primarily to store user preferences (such as dark mode or language), store identifiers that track user behavior, and collect analytics data. Because JavaScript cookies do not apply built-in cryptography, they are not secure on their own, though transmitting them over HTTPS helps protect them in transit. For larger or richer client-side storage, the slides also note modern browser alternatives such as <code>localStorage</code> and <code>IndexedDB</code>.</p>
+          <p><strong>Cookies</strong> save small key=value pieces of data locally in a user's browser, primarily to store user preferences (such as theme or language), track user activities, and gather analytics. Browsers isolate cookies per website origin (protocol, domain, and port), and because JavaScript cookies have no built-in encryption, send sensitive sites over HTTPS.</p>
 
-          <p>Browsers isolate cookies strictly by website <strong>origin</strong>, so one website cannot read the cookies created by another website. An <strong>origin</strong> is the exact three-part combination of <strong>protocol</strong> (such as <code>http</code> or <code>https</code>), <strong>domain</strong> (such as <code>dailybrief.example</code>), and <strong>port</strong> (such as <code>80</code>, <code>443</code>, or <code>8443</code>). For example, cookies stored on <code>https://dailybrief.example:8443/world</code> belong to the origin <code>https://dailybrief.example:8443</code> and cannot be accessed from <code>http://dailybrief.example:80</code>.</p>
+          <p>To create or update a cookie in JavaScript, assign a key=value string to <code>document.cookie</code>; assigning a new key appends it alongside existing cookies without erasing them. For a persistent cookie, include <code>expires=</code> formatted with <code>date.toUTCString()</code> and <code>path=/</code> so the cookie applies across the site root (omitting <code>expires</code> or <code>max-age</code> creates a session cookie that clears when the browser closes, and setting <code>expires</code> to a past date deletes it).</p>
 
-          <p>In JavaScript, you create and update cookies by assigning a key=value string to the <code>document.cookie</code> property. Crucially, assigning a new cookie to <code>document.cookie</code> does <strong>not</strong> erase existing cookies: it appends a new key=value pair (or updates that specific key if it already exists) inside the browser's single semicolon-separated cookie string. You control how long a cookie lives with two optional attributes, plus <code>path=/</code> so the cookie is accessible across the site root:</p>
-          <ol>
-            <li><strong>Session cookie (default):</strong> if you omit both <code>expires</code> and <code>max-age</code>, the cookie is deleted automatically when the session ends (closing the browser tab or browser).</li>
-            <li><code>expires=date-in-UTCString-format</code>: sets an exact expiration timestamp produced by <code>Date.prototype.toUTCString()</code>.</li>
-            <li><code>max-age=seconds</code>: sets the cookie's lifetime in seconds (for example, 2 days is <code>2 * 24 * 60 * 60</code> seconds).</li>
-          </ol>
-
-          <p>Reading <code>document.cookie</code> returns all accessible cookies for the current origin as a single string separated by semicolons, such as <code>"fontSize=large; region=jeddah; readerId=r804"</code>. To extract a value, split the string by <code>";"</code> into key=value pairs, then split the chosen pair by <code>"="</code> and take index <code>[1]</code>. To <strong>delete</strong> a cookie, assign the same cookie name with an <code>expires</code> date in the past, such as <code>new Date(2000, 0, 1).toUTCString()</code> (recall from Chapter 4 that month <code>0</code> is January). For example, here is the full create, read, and delete cycle for a News Reader Preferences page:</p>
+          <p>Reading <code>document.cookie</code> returns all cookies for the current site as one semicolon-separated string, such as <code>"fontSize=large; region=jeddah; readerId=r804"</code>. To extract a cookie's value, split the string by <code>";"</code> into key=value pairs, then split the target pair by <code>"="</code> and take index <code>[1]</code>. For example, here is how a News Reader page writes and reads cookies:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>Setting, Reading, and Deleting Cookies on a News Reader Page</span></div>
-            <pre><code>// 1. Session cookie (deleted when tab/browser closes)
-document.cookie = "fontSize=large";
+            <div class="code-block-head"><span>JavaScript</span><span>Writing and Parsing Cookies with document.cookie</span></div>
+            <pre><code>// 1. Write a persistent cookie lasting 7 days across the site root
+const date = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+document.cookie = "reader=Tariq; expires=" + date.toUTCString() + "; path=/";
 
-// 2. Persistent cookie using max-age (2 days in seconds)
-document.cookie = "region=jeddah; max-age=" + (2 * 24 * 60 * 60) + "; path=/";
-
-// 3. Persistent cookie using expires + toUTCString() (2 days in milliseconds)
-const exp = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000);
-document.cookie = "readerId=r804; expires=" + exp.toUTCString() + "; path=/";
-
-// 4. Reading cookies back from the semicolon-separated string
-// Example document.cookie -&gt; "fontSize=large; region=jeddah; readerId=r804"
-let allCookies = document.cookie.split(";");
-let fontSize = allCookies[0].split("=")[1];   // "large"
-let region   = allCookies[1].split("=")[1];   // "jeddah"
-let readerId = allCookies[2].split("=")[1];   // "r804"
-
-// 5. Deleting a cookie by setting expires to a past date (Jan 1, 2000)
-document.cookie = "fontSize=large; expires=" + new Date(2000, 0, 1).toUTCString() + "; path=/";</code></pre>
+// 2. Read cookies back from the semicolon-separated string
+// Example document.cookie -&gt; "fontSize=large; region=jeddah; reader=Tariq"
+let pairs = document.cookie.split(";");
+let fontSize = pairs[0].split("=")[1];   // "large"
+let region   = pairs[1].split("=")[1];   // "jeddah"
+let reader   = pairs[2].split("=")[1];   // "Tariq"</code></pre>
           </div>
         </div>
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">Cookie Origin Isolation, Attributes, and String Parsing</h3>
+            <h3 class="block-b-title">Parsing and Writing <code>document.cookie</code></h3>
             <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="cookie-anatomy" data-variant="amber" data-note="Cookies are isolated by origin (protocol + domain + port); omit expires/max-age for a session cookie, or set a past expires date to delete.">Cookie Anatomy, Origin Scope &amp; Expiration</button>
-              <button type="button" class="fig-pill" data-target="cookie-parse" data-variant="cobalt" data-note="document.cookie returns one semicolon-separated string: split(';') yields pairs, and split('=')[1] extracts each value.">Parsing document.cookie with split(";") and split("=")</button>
+              <button type="button" class="fig-pill is-active" data-target="cookie-parse" data-variant="cobalt" data-note="document.cookie returns one semicolon-separated string: split(';') yields key=value pairs, and split('=')[1] extracts each value.">Parsing document.cookie with split(";") and split("=")</button>
+              <button type="button" class="fig-pill" data-target="cookie-write" data-variant="amber" data-note="Format persistent cookies as key=value; expires=date.toUTCString(); path=/; assigning a new key appends instead of wiping previous cookies.">Writing a Persistent Cookie (expires + toUTCString + path)</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 310" role="img" aria-label="Cookie origin scope and string parsing diagram">
-              <rect x="0" y="0" width="880" height="310" rx="10" fill="var(--svg-bg)" />
+            <svg viewBox="0 0 880 280" role="img" aria-label="Parsing document.cookie string and writing persistent cookie syntax diagram">
+              <rect x="0" y="0" width="880" height="280" rx="10" fill="var(--svg-bg)" />
 
-              <g data-fig-panel="cookie-anatomy">
-                <rect x="35" y="20" width="810" height="82" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="440" y="45" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">Same-Origin Isolation: Origin = Protocol + Domain + Port</text>
-
-                <rect x="85" y="58" width="170" height="32" rx="6" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="170" y="79" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">https://</text>
-
-                <rect x="275" y="58" width="230" height="32" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="390" y="79" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">dailybrief.example</text>
-
-                <rect x="525" y="58" width="120" height="32" rx="6" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
-                <text x="585" y="79" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">:8443</text>
-
-                <rect x="665" y="58" width="130" height="32" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" stroke-dasharray="4 3" />
-                <text x="730" y="79" text-anchor="middle" fill="var(--svg-muted)" font-size="12">/world (path)</text>
-
-                <rect x="35" y="122" width="256" height="166" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="163" y="150" text-anchor="middle" fill="var(--amber)" font-size="14" font-weight="700">Session Cookie</text>
-                <text x="163" y="182" text-anchor="middle" fill="var(--svg-text)" font-size="12">"fontSize=large"</text>
-                <text x="163" y="214" text-anchor="middle" fill="var(--svg-muted)" font-size="12">No expires or max-age</text>
-                <text x="163" y="240" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Deleted when tab/browser</text>
-                <text x="163" y="260" text-anchor="middle" fill="var(--svg-muted)" font-size="12">closes</text>
-
-                <rect x="312" y="122" width="256" height="166" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="440" y="150" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">Persistent Cookie</text>
-                <text x="440" y="182" text-anchor="middle" fill="var(--svg-text)" font-size="12">expires=date.toUTCString()</text>
-                <text x="440" y="206" text-anchor="middle" fill="var(--svg-text)" font-size="12">OR max-age=172800</text>
-                <text x="440" y="240" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Include path=/ for site root</text>
-                <text x="440" y="260" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Survives browser restart</text>
-
-                <rect x="589" y="122" width="256" height="166" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
-                <text x="717" y="150" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">Delete Cookie</text>
-                <text x="717" y="182" text-anchor="middle" fill="var(--svg-text)" font-size="12">Set expires to past date:</text>
-                <text x="717" y="208" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">new Date(2000, 0, 1)</text>
-                <text x="717" y="228" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">.toUTCString()</text>
-                <text x="717" y="260" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Browser removes it at once</text>
-              </g>
-
-              <g data-fig-panel="cookie-parse" style="display:none">
+              <g data-fig-panel="cookie-parse">
                 <rect x="65" y="20" width="750" height="54" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
                 <text x="440" y="42" text-anchor="middle" fill="var(--cobalt)" font-size="12" font-weight="700">Step 1: Raw document.cookie String</text>
-                <text x="440" y="62" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">"fontSize=large; region=jeddah; readerId=r804"</text>
+                <text x="440" y="62" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">"fontSize=large; region=jeddah; reader=Tariq"</text>
 
                 <line x1="440" y1="74" x2="440" y2="108" stroke="var(--amber)" stroke-width="2" />
                 <text x="454" y="96" fill="var(--amber)" font-size="12" font-weight="700">.split(";")</text>
 
                 <rect x="45" y="108" width="240" height="46" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="165" y="128" text-anchor="middle" fill="var(--svg-muted)" font-size="11">myCookies[0]</text>
+                <text x="165" y="128" text-anchor="middle" fill="var(--svg-muted)" font-size="11">pairs[0]</text>
                 <text x="165" y="145" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">"fontSize=large"</text>
 
                 <rect x="320" y="108" width="240" height="46" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="440" y="128" text-anchor="middle" fill="var(--svg-muted)" font-size="11">myCookies[1]</text>
+                <text x="440" y="128" text-anchor="middle" fill="var(--svg-muted)" font-size="11">pairs[1]</text>
                 <text x="440" y="145" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">" region=jeddah"</text>
 
                 <rect x="595" y="108" width="240" height="46" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="715" y="128" text-anchor="middle" fill="var(--svg-muted)" font-size="11">myCookies[2]</text>
-                <text x="715" y="145" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">" readerId=r804"</text>
+                <text x="715" y="128" text-anchor="middle" fill="var(--svg-muted)" font-size="11">pairs[2]</text>
+                <text x="715" y="145" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">" reader=Tariq"</text>
 
                 <line x1="165" y1="154" x2="165" y2="206" stroke="var(--sage)" stroke-width="2" />
                 <line x1="440" y1="154" x2="440" y2="206" stroke="var(--sage)" stroke-width="2" />
@@ -1079,62 +950,76 @@ document.cookie = "fontSize=large; expires=" + new Date(2000, 0, 1).toUTCString(
                 <text x="440" y="235" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">"jeddah"</text>
 
                 <rect x="625" y="206" width="180" height="48" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="715" y="235" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">"r804"</text>
+                <text x="715" y="235" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">"Tariq"</text>
+              </g>
+
+              <g data-fig-panel="cookie-write" style="display:none">
+                <rect x="35" y="26" width="810" height="64" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="440" y="50" text-anchor="middle" fill="var(--cobalt)" font-size="12" font-weight="700">Persistent Cookie Assignment Syntax</text>
+                <text x="440" y="74" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="700">document.cookie = "reader=Tariq; expires=" + date.toUTCString() + "; path=/";</text>
+
+                <rect x="35" y="114" width="256" height="138" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="163" y="144" text-anchor="middle" fill="var(--amber)" font-size="14" font-weight="700">1. key=value</text>
+                <text x="163" y="176" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">"reader=Tariq"</text>
+                <text x="163" y="206" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Uses = (not colon :)</text>
+                <text x="163" y="228" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Appends without erasing</text>
+
+                <rect x="312" y="114" width="256" height="138" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="440" y="144" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">2. expires=UTC</text>
+                <text x="440" y="176" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">date.toUTCString()</text>
+                <text x="440" y="206" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Omit for session cookie</text>
+                <text x="440" y="228" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Past date deletes cookie</text>
+
+                <rect x="589" y="114" width="256" height="138" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="717" y="144" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">3. path=/</text>
+                <text x="717" y="176" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">; path=/</text>
+                <text x="717" y="206" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Available across entire</text>
+                <text x="717" y="228" text-anchor="middle" fill="var(--svg-muted)" font-size="12">site root on same origin</text>
               </g>
             </svg>
           </div>
-          <figcaption class="block-b-note">Cookies are isolated by origin (protocol + domain + port); omit expires/max-age for a session cookie, or set a past expires date to delete.</figcaption>
+          <figcaption class="block-b-note">document.cookie returns one semicolon-separated string: split(";") yields key=value pairs, and split("=")[1] extracts each value.</figcaption>
         </figure>
 
         <div class="block-c">
           <div class="block-c-bento">
             <div class="bento-card">
-              <h4>Origin Boundary</h4>
-              <p>Cookies are separated by protocol + domain + port, preventing cross-site access. Not encrypted by JS; send over HTTPS.</p>
-              <div class="bento-foot">Online Chess Board at <code>https://play.chess.test:443</code> cannot read cookies from port <code>8080</code>.</div>
+              <h4>Purpose &amp; Scope</h4>
+              <p>Stores small user preferences and tracking data locally in the browser, isolated by origin and unencrypted by JS.</p>
+              <div class="bento-foot">Example: saving a visitor's preferred theme or language across visits.</div>
             </div>
             <div class="bento-card">
-              <h4>Session vs. Persistent</h4>
-              <p>Omitting both <code>expires</code> and <code>max-age</code> creates a session cookie that disappears when the tab or browser closes.</p>
-              <div class="bento-foot"><code>document.cookie = "deck=biology";</code> in a Study Flashcard App lasts for the current session only.</div>
-            </div>
-            <div class="bento-card">
-              <h4><code>expires</code> vs. <code>max-age</code></h4>
-              <p><code>expires</code> expects a UTC date string via <code>toUTCString()</code>; <code>max-age</code> expects a duration in whole seconds.</p>
-              <div class="bento-foot">1 hour: <code>max-age=3600</code> or <code>expires=</code> + <code>new Date(Date.now() + 3600000).toUTCString()</code>.</div>
+              <h4>Write Persistent Cookie</h4>
+              <p>Assign <code>key=value</code> plus <code>expires=</code> with <code>date.toUTCString()</code> and <code>path=/</code>.</p>
+              <div class="bento-foot"><code>document.cookie = "deck=bio; expires=" + exp.toUTCString() + "; path=/";</code></div>
             </div>
             <div class="bento-card">
               <h4>Append, Not Overwrite</h4>
-              <p>Assigning a new key to <code>document.cookie</code> adds it alongside existing keys, or updates only the matching key name.</p>
-              <div class="bento-foot">Setting <code>boardTheme=wood</code> keeps an earlier <code>sound=on</code> cookie intact.</div>
+              <p>Assigning a new key to <code>document.cookie</code> adds it alongside existing keys instead of wiping earlier cookies.</p>
+              <div class="bento-foot">Setting <code>theme=dark</code> keeps an earlier <code>lang=en</code> cookie intact.</div>
             </div>
             <div class="bento-card">
-              <h4>Parsing the Cookie String</h4>
-              <p><code>document.cookie</code> returns all pairs in one string separated by <code>;</code>. Split by <code>";"</code> first, then split by <code>"="</code> and read <code>[1]</code>.</p>
-              <div class="bento-foot"><code>document.cookie.split(";")[0].split("=")[1]</code> extracts the first cookie's value.</div>
-            </div>
-            <div class="bento-card">
-              <h4>Deleting a Cookie</h4>
-              <p>There is no <code>deleteCookie()</code> method on <code>document</code>; overwrite the cookie with an <code>expires</code> date in the past.</p>
-              <div class="bento-foot"><code>document.cookie = "deck=biology; expires=" + new Date(2000, 0, 1).toUTCString() + "; path=/";</code></div>
+              <h4>Parse with <code>.split()</code></h4>
+              <p><code>document.cookie</code> returns all pairs in one string separated by <code>;</code>. Split by <code>";"</code> first, then <code>"="</code> and read <code>[1]</code>.</p>
+              <div class="bento-foot"><code>document.cookie.split(";")[0].split("=")[1]</code> extracts the first value.</div>
             </div>
           </div>
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Assuming a Second <code>document.cookie = ...</code> Wipes Previous Cookies</h4>
-            <p><strong>Trap:</strong> On a Music Equalizer Preset page, students often assume running <code>document.cookie = "bass=high"</code> after <code>document.cookie = "preset=jazz"</code> replaces the entire string like a normal JS variable, or they forget <code>.toUTCString()</code> when formatting <code>expires</code>.</p>
-            <p><strong>Rule:</strong> <code>document.cookie</code> is a special browser property: assigning a new key appends to the semicolon-separated list, updating an existing key changes only that key, and deleting a key requires assigning a past <code>expires</code> timestamp formatted with <code>.toUTCString()</code>.</p>
+            <h4>Forgetting <code>.toUTCString()</code> or Indexing <code>[0]</code> Instead of <code>[1]</code></h4>
+            <p><strong>Trap:</strong> On a Music Equalizer Preset page, students often assume a second <code>document.cookie = ...</code> wipes previous cookies, forget <code>.toUTCString()</code> on <code>expires</code>, or read <code>.split("=")[0]</code> (which returns the key name instead of the value).</p>
+            <p><strong>Rule:</strong> Use <code>key=value; expires=</code> + <code>date.toUTCString()</code> + <code>; path=/</code> when writing, and chain <code>.split(";")</code> then <code>.split("=")[1]</code> when reading a value back.</p>
           </div>
 
-          <div class="topic-check" data-correct="0" data-explanation="An origin is the combination of protocol, domain, and port. Changing from https (port 443) to http (port 80) creates a different origin, so the browser isolates the cookies and blocks access.">
+          <div class="topic-check" data-correct="2" data-explanation="Splitting document.cookie by ';' gives ['theme=dark', ' currency=SAR']. Taking index [1] selects ' currency=SAR', and splitting by '=' with index [1] extracts the value 'SAR' (index [0] would return the key ' currency').">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A Hotel Booking Site saves <code>currency=SAR</code> on <code>https://stays.example.org:443/rooms</code>. Later, a script on <code>http://stays.example.org:80/rooms</code> reads <code>document.cookie</code>. Why is <code>currency=SAR</code> unavailable there?</p>
+            <p class="quiz-question">A Hotel Booking Site currently holds <code>document.cookie === "theme=dark; currency=SAR"</code>. Which expression extracts the value <code>"SAR"</code>?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Cookies are isolated by origin (protocol, domain, and port), and the second URL changes the protocol and port.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Cookies without a <code>max-age</code> attribute expire immediately whenever the browser navigates to a different page path.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Cookies created on port 443 are automatically encrypted by <code>document.cookie</code>, so JavaScript cannot read them back.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Cookies written without <code>path=/rooms</code> are isolated to the exact script file that assigned them rather than the origin.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>document.cookie.split(";")[1].split("=")[0]</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>document.cookie.split("=")[1].split(";")[1]</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>document.cookie.split(";")[1].split("=")[1]</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>document.cookie.split(";")[0].split("=")[1]</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>

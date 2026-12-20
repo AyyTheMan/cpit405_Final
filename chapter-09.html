@@ -39,7 +39,7 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 9</span>
-          <span class="tag">24 min read</span>
+          <span class="tag">23 min read</span>
         </div>
         <h1>PHP Basics, Arrays, Forms, Validation, Cookies, and Sessions</h1>
         <p class="chapter-overview">Build dynamic server-side web pages with PHP syntax, <code>echo</code> and <code>var_dump()</code>, variable scopes (<code>global</code> and <code>$GLOBALS</code>), and superglobals; process text and logic with dot (<code>.</code>) concatenation, all 7 string functions, loops, and functions with default parameters; work with indexed and associative arrays via <code>count()</code> and <code>foreach</code>; validate HTML forms safely with <code>$_GET</code>, <code>$_POST</code>, <code>isset()</code>/<code>!empty()</code>, <code>filter_var()</code>, and <code>htmlspecialchars()</code>; and manage state with client-side cookies versus server-side sessions.</p>
@@ -64,7 +64,7 @@
 
           <p>Every PHP variable name must begin with a dollar sign (<code>$</code>), such as <code>$price</code> or <code>$username</code>. A frequent exam mistake is forgetting the <code>$</code> prefix when referencing a variable inside an expression or loop. Crucially, <strong>variable names are case-sensitive</strong> (<code>$price</code> and <code>$Price</code> are two distinct variables), whereas PHP keywords and function names are case-insensitive.</p>
 
-          <p>PHP supports single-line comments with <code>//</code> or <code>#</code> and multi-line comments with <code>/* ... */</code>. For output, <code>echo</code> is a language construct that prints strings directly to the response (without adding a line break automatically), while <code>var_dump()</code> is a debugging function that prints both the data type and value of any variable.</p>
+          <p>For output, <code>echo</code> prints strings directly to the response without adding a line break automatically, while <code>var_dump()</code> prints both the data type and value of any variable for debugging.</p>
 
           <p>For example, consider a Cinema Ticket Kiosk script saved as <code>ticket.php</code> that embeds PHP inside HTML and compares <code>echo</code> with <code>var_dump()</code>:</p>
 
@@ -74,10 +74,6 @@
 &lt;html lang="en"&gt;
 &lt;body&gt;
 &lt;?php
-  // Single-line comment
-  #  Unix shell-style single-line comment
-  /* Multi-line comment
-     describing ticket pricing */
   $price = 45;
   $Price = 60; // Different variable (case-sensitive)
 
@@ -89,26 +85,7 @@
 &lt;/html&gt;</code></pre>
           </div>
 
-          <p>When the server runs <code>ticket.php</code>, the browser never sees <code>&lt;?php ... ?&gt;</code>. Instead, it receives <code>&lt;p&gt;Standard ticket: 45 SAR&lt;/p&gt;</code> and the <code>var_dump()</code> type-and-value report: <code>array(2) { [0]=&gt; string(2) "B4" [1]=&gt; string(2) "B5" }</code>.</p>
-
-          <p>Every value in PHP belongs to one of <strong>8 data types</strong>:</p>
-          <div class="mini-table-wrap">
-            <table class="mini-table">
-              <thead>
-                <tr><th>#</th><th>Data Type</th><th>Description</th><th>Cinema Kiosk Example</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>1</td><td><strong>Integer</strong></td><td>Whole numbers without a decimal point</td><td><code>$hall = 4;</code></td></tr>
-                <tr><td>2</td><td><strong>Float</strong></td><td>Numbers with a decimal point or exponential form</td><td><code>$taxRate = 0.15;</code></td></tr>
-                <tr><td>3</td><td><strong>String</strong></td><td>Sequence of characters in single or double quotes</td><td><code>$movie = 'Desert Horizon';</code></td></tr>
-                <tr><td>4</td><td><strong>Boolean</strong></td><td>Logical value: <code>true</code> or <code>false</code></td><td><code>$isImax = true;</code></td></tr>
-                <tr><td>5</td><td><strong>Array</strong></td><td>Stores multiple values in one variable</td><td><code>$snacks = ["Popcorn", "Water"];</code></td></tr>
-                <tr><td>6</td><td><strong>Object</strong></td><td>Instance of a class created with <code>new</code></td><td><code>$pass = new TicketPass();</code></td></tr>
-                <tr><td>7</td><td><strong>Resource</strong></td><td>Reference to an external resource (file or DB link)</td><td><code>$log = fopen("sales.txt", "r");</code></td></tr>
-                <tr><td>8</td><td><strong>NULL</strong></td><td>Represents an empty or unassigned value</td><td><code>$coupon = NULL;</code></td></tr>
-              </tbody>
-            </table>
-          </div>
+          <p>When the server runs <code>ticket.php</code>, the browser never sees <code>&lt;?php ... ?&gt;</code>. Instead, it receives <code>&lt;p&gt;Standard ticket: 45 SAR&lt;/p&gt;</code> and the <code>var_dump()</code> type-and-value report: <code>array(2) { [0]=&gt; string(2) "B4" [1]=&gt; string(2) "B5" }</code>. Because PHP is dynamically typed, variables automatically hold common values such as integers, floats, strings, booleans, and arrays without type declarations.</p>
 
           <p><strong>Variable scope</strong> controls where a variable is visible. Variables declared outside functions have <strong>global scope</strong>, while variables declared inside a function have <strong>local scope</strong>. Unlike JavaScript, PHP functions <strong>cannot</strong> access global variables directly; reading a global name inside a function without importing it causes an undefined variable error.</p>
 
@@ -135,7 +112,7 @@
 ?&gt;</code></pre>
           </div>
 
-          <p><strong>Superglobals</strong> are built-in PHP arrays automatically accessible in every scope without the <code>global</code> keyword. The key exam superglobals are <code>$GLOBALS</code>, <code>$_GET</code> (URL query parameters), <code>$_POST</code> (HTTP POST form data <strong>only</strong>), <code>$_REQUEST</code> (combines GET, POST, and COOKIE data), <code>$_COOKIE</code> (client cookies), <code>$_SESSION</code> (server session data), and <code>$_SERVER</code> (server and request metadata).</p>
+          <p><strong>Superglobals</strong> are built-in PHP arrays automatically accessible in every scope without the <code>global</code> keyword. Focus on <code>$GLOBALS</code>, <code>$_GET</code> (URL query parameters), <code>$_POST</code> (HTTP POST form data <strong>only</strong>), <code>$_REQUEST</code> (combines GET, POST, and COOKIE data), <code>$_COOKIE</code> (client cookies), and <code>$_SESSION</code> (server session data); <code>$_SERVER</code> also holds server and request metadata.</p>
 
           <div class="note-box">
             <strong>Note: <code>$_POST</code> vs. <code>$_REQUEST</code>.</strong> Use <code>$_POST</code> when you want form data sent exclusively via the HTTP POST method. <code>$_REQUEST</code> merges data from GET, POST, and COOKIE requests, so it does not restrict input to POST only.
@@ -198,7 +175,7 @@
                 <rect x="46" y="164" width="214" height="90" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
                 <text x="153" y="188" text-anchor="middle" fill="var(--cobalt)" font-size="12" font-weight="700">Superglobals (Always Visible)</text>
                 <text x="153" y="210" text-anchor="middle" fill="var(--svg-text)" font-size="11">$_GET, $_POST, $_REQUEST</text>
-                <text x="153" y="230" text-anchor="middle" fill="var(--svg-text)" font-size="11">$_COOKIE, $_SESSION, $_SERVER</text>
+                <text x="153" y="230" text-anchor="middle" fill="var(--svg-text)" font-size="11">$_COOKIE, $_SESSION, $GLOBALS</text>
 
                 <line x1="340" y1="26" x2="340" y2="274" stroke="var(--coral)" stroke-width="3" stroke-dasharray="7,5" />
                 <rect x="292" y="132" width="96" height="32" rx="6" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.5" />
@@ -227,9 +204,9 @@
         <div class="block-c">
           <div class="block-c-bento">
             <div class="bento-card">
-              <h4><code>$GLOBALS</code> &amp; <code>$_SERVER</code></h4>
-              <p><code>$GLOBALS</code> stores every top-level global variable by string key (no <code>$</code>). <code>$_SERVER</code> exposes server and request metadata such as server name, script path, and HTTP request method.</p>
-              <div class="bento-foot">Fresh example: Print Portal checks <code>$_SERVER['REQUEST_METHOD']</code> and <code>$GLOBALS['maxPages']</code>.</div>
+              <h4><code>global</code> &amp; <code>$GLOBALS</code></h4>
+              <p>Functions cannot read top-level variables directly. Use <code>global $var;</code> or read <code>$GLOBALS['var']</code> (string key without <code>$</code>) to access global variables inside a function.</p>
+              <div class="bento-foot">Fresh example: Print Portal reads <code>$GLOBALS['maxPages']</code> or declares <code>global $maxPages;</code>.</div>
             </div>
             <div class="bento-card">
               <h4><code>$_GET</code>, <code>$_POST</code> &amp; <code>$_REQUEST</code></h4>
@@ -278,7 +255,7 @@
         <p class="topic-summary">PHP joins strings with <code>.</code> and <code>.=</code> (never <code>+</code>), contrasts <code>==</code> with strict <code>===</code>, supplies 7 exam-tested string functions, and supports loops and functions with default parameters.</p>
 
         <div class="block-a-prose">
-          <p>PHP provides standard <strong>arithmetic operators</strong> (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, modulus <code>%</code>, exponentiation <code>**</code>), increment/decrement operators (<code>++$x</code>, <code>$x++</code>), and compound <strong>assignment operators</strong> (<code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>). For example, <code>$year += 2;</code> adds 2 directly to <code>$year</code>.</p>
+          <p>PHP provides standard arithmetic operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>) and compound assignment such as <code>+=</code> (for example, <code>$year += 2;</code> adds 2 directly to <code>$year</code>).</p>
 
           <p>Unlike JavaScript, PHP <strong>never uses <code>+</code> to concatenate strings</strong>. Instead, PHP uses the dot operator (<code>.</code>) for string concatenation (such as <code>$result = $s1 . $s2;</code>) and <code>.=</code> to append text onto an existing string variable. For example, formatting a Courier Tracking ID:</p>
 
@@ -294,7 +271,7 @@
 ?&gt;</code></pre>
           </div>
 
-          <p>For comparisons, PHP distinguishes <strong>equality</strong> from <strong>identity</strong>. Loose equality (<code>==</code>) compares values after type conversion, whereas strict identity (<code>===</code>) checks both value and data type with no conversion. PHP also supports <code>!=</code> and <code>&lt;&gt;</code> (not equal), <code>!==</code> (not identical), relational operators, and logical operators (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>).</p>
+          <p>For comparisons, PHP distinguishes <strong>equality</strong> from <strong>identity</strong>. Loose equality (<code>==</code>) compares values after type conversion, whereas strict identity (<code>===</code>) checks both value and data type with no conversion. Standard relational (<code>&gt;</code>, <code>&lt;</code>) and logical (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>) operators work just like in JavaScript.</p>
 
           <p>For example, comparing integer <code>$i = 1</code> against <code>1</code>, <code>'1'</code>, and <code>true</code> shows how <code>==</code> converts types while <code>===</code> rejects type mismatches:</p>
 
@@ -323,7 +300,7 @@
             <li><code>strtoupper($str)</code>: converts all alphabetic characters in a string to uppercase. Example: <code>strtoupper("Kia")</code> returns <code>"KIA"</code>.</li>
           </ol>
 
-          <p>PHP supports conditional branching (<code>if</code>, <code>else</code>, <code>elseif</code>, <code>switch</code>), loops (<code>for</code>, <code>while</code>, <code>do...while</code>, <code>foreach</code>), and loop control with <code>continue</code> (skips the current iteration) and <code>break</code> (exits the loop immediately).</p>
+          <p>PHP supports conditional branching (<code>if</code>, <code>else</code>, <code>elseif</code>), loops (<code>for</code>, <code>while</code>, <code>foreach</code>), and loop control with <code>continue</code> (skips the current iteration) and <code>break</code> (exits the loop immediately).</p>
 
           <p>A PHP <strong>function</strong> runs a reusable block of code when called and can declare <strong>default parameters</strong>: if a caller omits an argument, PHP substitutes the default value automatically. For example, a Courier helper combining a default parameter with <code>continue</code> and <code>break</code>:</p>
 
@@ -396,7 +373,7 @@
 
                 <rect x="478" y="204" width="358" height="64" rx="8" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
                 <text x="494" y="228" fill="var(--coral)" font-size="12" font-weight="700">WRONG (+ is Arithmetic Only)</text>
-                <text x="494" y="248" fill="var(--svg-text)" font-size="12">$hub + $num  -&gt;  TypeError in PHP 8!</text>
+                <text x="494" y="248" fill="var(--svg-text)" font-size="12">$hub + $num  -&gt;  Type error on non-numeric text!</text>
                 <text x="494" y="262" fill="var(--svg-muted)" font-size="11">Use + for numbers (5 + 2 = 7), never text</text>
               </g>
 
@@ -796,7 +773,7 @@ echo $best;</pre>
 ?&gt;</code></pre>
           </div>
 
-          <p><strong>SQL Injection</strong> occurs when an attacker enters malicious SQL fragments into form fields so an unparameterized query runs unintended commands to read, alter, or delete database records. Stopping SQL injection requires sanitizing and validating input on the server, using <strong>prepared statements (parameterized queries)</strong> in Chapter 10, and testing endpoints for injection flaws.</p>
+          <p><strong>SQL Injection</strong> occurs when an attacker enters malicious SQL fragments into form fields so an unparameterized query runs unintended commands to read, alter, or delete database records. Stopping SQL injection requires sanitizing and validating input on the server and using <strong>prepared statements (parameterized queries)</strong> in Chapter 10.</p>
         </div>
 
         <figure class="block-b-figure" data-fig-tabs>
@@ -871,13 +848,13 @@ echo $best;</pre>
                 <text x="786" y="132" text-anchor="middle" fill="var(--svg-muted)" font-size="10.5">Stops protected page</text>
 
                 <rect x="24" y="180" width="832" height="104" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
-                <text x="440" y="208" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">SQL Injection Defense Layer (3 Protections)</text>
+                <text x="440" y="208" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">SQL Injection &amp; Output Defense Layer</text>
                 <rect x="44" y="222" width="250" height="46" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
                 <text x="169" y="250" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">1. Sanitize &amp; Validate Input</text>
                 <rect x="315" y="222" width="250" height="46" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
                 <text x="440" y="250" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">2. Prepared Statements (Ch. 10)</text>
                 <rect x="586" y="222" width="250" height="46" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
-                <text x="711" y="250" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">3. Automated Security Tests</text>
+                <text x="711" y="250" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">3. Escape Output (htmlspecialchars)</text>
               </g>
             </svg>
           </div>
@@ -940,7 +917,7 @@ echo $best;</pre>
         <div class="block-a-prose">
           <p>The single most tested distinction between PHP cookies and sessions is <strong>storage location</strong>: <strong>cookies store data directly on the client (the user's browser/computer)</strong>, while <strong>sessions store user data on the web server</strong> and keep only a unique session ID in the browser. Because sensitive data never lives on the user's machine, sessions are more secure than cookies.</p>
 
-          <p><strong>Cookies</strong> support 4 common web usages: Session Management, Personalization (language or theme), Tracking, and Authentication. Create a cookie with <code>setcookie(name, value, expire, path, domain, secure, httponly)</code> <strong>before any HTML tag or output</strong> because cookies travel inside HTTP response headers. Read cookies with <code>isset($_COOKIE["key"])</code> and delete them by setting an expiration timestamp in the past (such as <code>time() - 3600</code>).</p>
+          <p><strong>Cookies</strong> commonly store small client-side preferences or login tokens. Create a cookie with <code>setcookie(name, value, expire)</code> (with optional path or security flags) <strong>before any HTML tag or output</strong> because cookies travel inside HTTP response headers, read it via <code>isset($_COOKIE["key"])</code>, and delete it by setting a past expiration timestamp such as <code>time() - 3600</code>.</p>
 
           <p>For example, an E-Learning Portal saving, reading, and deleting a client-side theme cookie:</p>
 
@@ -948,8 +925,8 @@ echo $best;</pre>
             <div class="code-block-head"><span>PHP</span><span>E-Learning Portal Theme Cookie (Client-Side Storage)</span></div>
             <pre><code>&lt;?php
   // theme.php - MUST appear BEFORE &lt;html&gt; or any echo output!
-  // setcookie(name, value, expire, path, domain, secure, httponly)
-  setcookie("theme", "dark", time() + (86400 * 30), "/", "", true, true);
+  // setcookie(name, value, expire)
+  setcookie("theme", "dark", time() + (86400 * 30));
 
   if (isset($_COOKIE["theme"])) {
     echo "Active theme: " . htmlspecialchars($_COOKIE["theme"]);
@@ -958,7 +935,7 @@ echo $best;</pre>
 
 &lt;?php
   // reset_theme.php - delete by passing a past expiration timestamp
-  setcookie("theme", "", time() - 3600, "/");
+  setcookie("theme", "", time() - 3600);
 ?&gt;</code></pre>
           </div>
 
@@ -1034,7 +1011,7 @@ echo $best;</pre>
                 <rect x="644" y="88" width="192" height="96" rx="8" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
                 <text x="740" y="116" text-anchor="middle" fill="var(--coral)" font-size="12" font-weight="700">Past Expiration Time</text>
                 <text x="740" y="142" text-anchor="middle" fill="var(--svg-text)" font-size="11">setcookie("theme", "",</text>
-                <text x="740" y="162" text-anchor="middle" fill="var(--svg-text)" font-size="11">time() - 3600, "/");</text>
+                <text x="740" y="162" text-anchor="middle" fill="var(--svg-text)" font-size="11">time() - 3600);</text>
                 <text x="740" y="220" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Browser removes expired</text>
                 <text x="740" y="240" text-anchor="middle" fill="var(--svg-muted)" font-size="11">cookie automatically</text>
               </g>
@@ -1085,7 +1062,7 @@ echo $best;</pre>
             <div class="versus-pair">
               <div class="versus-card">
                 <h4>PHP Cookies (Client / Browser Storage)</h4>
-                <p>Data is stored directly in the user's browser (client computer) for preferences, tracking, or login tokens. Fresh example: Conference site saving <code>"fontSize" = "large"</code> for 30 days.</p>
+                <p>Data is stored directly in the user's browser (client computer) for small preferences or tokens. Fresh example: Conference site saving <code>"fontSize" = "large"</code> for 30 days.</p>
               </div>
               <span class="versus-badge">VS</span>
               <div class="versus-card">
@@ -1096,7 +1073,7 @@ echo $best;</pre>
             <div class="versus-pair">
               <div class="versus-card">
                 <h4>Setting &amp; Reading Cookies</h4>
-                <p>Call <code>setcookie(name, value, expire, path, domain, secure, httponly)</code> before any output; check <code>isset($_COOKIE["k"])</code> and read <code>$_COOKIE["k"]</code>.</p>
+                <p>Call <code>setcookie(name, value, expire)</code> before any output; check <code>isset($_COOKIE["k"])</code> and read <code>$_COOKIE["k"]</code>.</p>
               </div>
               <span class="versus-badge">VS</span>
               <div class="versus-card">
@@ -1107,7 +1084,7 @@ echo $best;</pre>
             <div class="versus-pair">
               <div class="versus-card">
                 <h4>Deleting Cookies</h4>
-                <p>Call <code>setcookie("key", "", time() - 3600, "/")</code> with a past expiration timestamp in seconds so the browser deletes the cookie.</p>
+                <p>Call <code>setcookie("key", "", time() - 3600)</code> with a past expiration timestamp in seconds so the browser deletes the cookie.</p>
               </div>
               <span class="versus-badge">VS</span>
               <div class="versus-card">

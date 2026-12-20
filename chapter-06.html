@@ -26,7 +26,7 @@
     <aside class="toc-sidebar" aria-label="Chapter contents">
       <h2 class="toc-title">On This Page</h2>
       <ul class="toc-list">
-        <li><a href="#topic-1">1. JSON Syntax, Data Types, XML Comparison, and stringify / parse</a></li>
+        <li><a href="#topic-1">1. JSON Syntax, Data Types, and stringify / parse</a></li>
         <li><a href="#topic-2">2. Sync vs. Async, Callbacks, Promises, await, and AJAX</a></li>
         <li><a href="#topic-3">3. AJAX Requests: XMLHttpRequest, fetch() Promises, response.ok, and async/await</a></li>
         <li><a href="#topic-4">4. Array Methods (map, filter, reduce, forEach)</a></li>
@@ -38,7 +38,7 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 6</span>
-          <span class="tag">22 min read</span>
+          <span class="tag">19 min read</span>
         </div>
         <h1>JSON, Promises, AJAX, Fetch API, and Array Methods</h1>
         <p class="chapter-overview">Master the highest-weight Final Exam block: strict JSON syntax (<code>JSON.stringify()</code> and <code>JSON.parse()</code>), callbacks vs. Promises vs. <code>async</code>/<code>await</code>, non-blocking AJAX partial updates (JSON or HTML), <code>XMLHttpRequest</code> (<code>onload</code> and <code>onreadystatechange</code>), Fetch API with <code>response.ok</code> and <code>response.json()</code>, and tracing <code>map</code>, <code>filter</code>, <code>reduce</code>, and <code>forEach</code>.</p>
@@ -51,34 +51,24 @@
       <!-- ==================== TOPIC 1 ==================== -->
       <section id="topic-1" class="topic-section">
         <div class="topic-head">
-          <h2>1. JSON Syntax, Data Types, XML Comparison, and <code>stringify</code> / <code>parse</code></h2>
+          <h2>1. JSON Syntax, Data Types, and <code>stringify</code> / <code>parse</code></h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">JSON (JavaScript Object Notation) is a lightweight, text-based, language-independent format (<code>application/json</code>) used to exchange structured data over HTTP with <code>JSON.stringify()</code> and <code>JSON.parse()</code>.</p>
+        <p class="topic-summary">JSON (JavaScript Object Notation) is a lightweight, text-based, language-independent format used to exchange structured data over HTTP with <code>JSON.stringify()</code> and <code>JSON.parse()</code>.</p>
 
         <div class="block-a-prose">
-          <p><strong>JSON</strong> stands for <strong>JavaScript Object Notation</strong>. It is a lightweight, text-based, programming-language-independent format designed to exchange structured data between a web browser and a web server. Even though its syntax comes from a small subset of JavaScript, almost every backend programming language has built-in tools to encode and decode JSON, and it is widely used with AJAX as a replacement for XML (Extensible Markup Language).</p>
+          <p><strong>JSON (JavaScript Object Notation)</strong> is a lightweight, text-based, programming-language-independent format for exchanging structured data between a browser and a server. Modern web APIs prefer JSON over older formats like XML, CSV, or SQL because JSON is more compact than XML's repeated tags and decodes natively in JavaScript with <code>JSON.parse()</code>.</p>
 
-          <p>JSON files use the <code>.json</code> filename extension and travel over HTTP with the MIME type (Internet media type) <code>application/json</code> in the <code>Content-Type</code> header. Every JSON document follows <strong>5 strict syntax rules</strong>:</p>
+          <p>Every valid JSON document obeys <strong>5 strict syntax rules</strong>:</p>
           <ol>
-            <li>Data is written as key/value pairs inside curly braces <code>{}</code>, such as <code>{"city": "Dammam"}</code>.</li>
+            <li>Objects hold key/value pairs inside curly braces <code>{}</code>, such as <code>{"city": "Dammam"}</code>.</li>
             <li>Every key must be a string wrapped in <strong>double quotes</strong> (<code>"..."</code>); unquoted keys and single quotes are invalid.</li>
-            <li>String values must also use <strong>double quotes</strong>, while numbers, booleans (<code>true</code> or <code>false</code>), and <code>null</code> are written unquoted.</li>
-            <li>Key/value pairs and array items are separated by commas, with <strong>no trailing comma</strong> after the last item.</li>
-            <li>Square brackets <code>[]</code> hold ordered arrays, and <strong>comments and functions are strictly forbidden</strong> anywhere in JSON (JSON carries pure data only).</li>
+            <li>String values must also use <strong>double quotes</strong>, while numbers, booleans (<code>true</code> / <code>false</code>), and <code>null</code> are unquoted.</li>
+            <li>Pairs and array items are comma-separated with <strong>no trailing comma</strong> after the last item.</li>
+            <li>Arrays use square brackets <code>[]</code>, and <strong>comments and functions are strictly forbidden</strong> (JSON carries pure data only).</li>
           </ol>
 
-          <p>Every JSON value must belong to one of <strong>6 valid JSON data types</strong>:</p>
-          <ol>
-            <li><strong>Number:</strong> a sequence of digits with no distinction between integer and floating-point values (such as <code>150</code> or <code>22.5</code>).</li>
-            <li><strong>String:</strong> zero or more Unicode characters enclosed in double quotes (such as <code>"EV-04"</code>).</li>
-            <li><strong>Boolean:</strong> either <code>true</code> or <code>false</code>.</li>
-            <li><strong>Array:</strong> an ordered list of zero or more values inside square brackets <code>[]</code>.</li>
-            <li><strong>Object:</strong> an unordered collection of key/value pairs inside curly braces <code>{}</code>.</li>
-            <li><strong>Null:</strong> an empty value written literally as <code>null</code>.</li>
-          </ol>
-
-          <p>For example, consider an Electric Vehicle (EV) Charging Station Status record formatted in JSON using all 6 data types:</p>
+          <p>JSON values belong to exactly <strong>6 valid data types</strong>: <strong>Number</strong> (<code>150.5</code>), <strong>String</strong> (<code>"EV-04"</code>), <strong>Boolean</strong> (<code>true</code>/<code>false</code>), <strong>Array</strong> (<code>[...]</code>), <strong>Object</strong> (<code>{...}</code>), and <strong>Null</strong> (<code>null</code>). For example, this EV Charging Station record uses all 6 types:</p>
 
           <div class="code-block">
             <div class="code-block-head"><span>JSON</span><span>EV Charging Station Status (All 6 Data Types)</span></div>
@@ -95,27 +85,13 @@
 }</code></pre>
           </div>
 
-          <p>Both JSON and XML can transfer structured data between a client and a server, yet most modern RESTful APIs (such as the GitHub API, Twitter API, and Instagram API) return JSON only. Compared with XML, JSON is shorter, faster to transmit, and easier to read and write because it avoids repeating opening and closing tags around every field. Unlike XML, JSON does not support comments, and JavaScript can decode JSON directly with the built-in <code>JSON.parse()</code> function rather than requiring a dedicated XML parser.</p>
-
-          <p>For example, compare the same EV Charging Station record written in JSON versus XML:</p>
-
-          <div class="code-block">
-            <div class="code-block-head"><span>XML</span><span>Same EV Station Record in XML (Allows Comments, Needs Closing Tags)</span></div>
-            <pre><code>&lt;!-- Active charging station --&gt;
-&lt;station&gt;
-  &lt;stationId&gt;EV-04&lt;/stationId&gt;
-  &lt;maxKw&gt;150.5&lt;/maxKw&gt;
-  &lt;fastCharge&gt;true&lt;/fastCharge&gt;
-&lt;/station&gt;</code></pre>
-          </div>
-
-          <p>Because HTTP always sends and receives data as plain text strings, JavaScript provides two built-in methods to bridge in-memory objects and network strings during client-server communication:</p>
+          <p>Because HTTP transmits data as plain text strings, JavaScript provides two built-in methods for client-server JSON exchange:</p>
           <ol>
-            <li><strong><code>JSON.stringify(value)</code>:</strong> converts a JavaScript object or array into a JSON-formatted string before sending it in an HTTP request body to the server.</li>
-            <li><strong><code>JSON.parse(text)</code>:</strong> converts a valid JSON string received from a server back into a JavaScript object or array so your code can read properties such as <code>data.maxKw</code>.</li>
+            <li><strong><code>JSON.stringify(value)</code>:</strong> converts a JavaScript object or array into a JSON-formatted text string before sending it to the server.</li>
+            <li><strong><code>JSON.parse(text)</code>:</strong> converts a valid JSON text string received from a server back into a JavaScript object or array so your code can read properties such as <code>data.maxKw</code>.</li>
           </ol>
 
-          <p>When a user triggers an action on a web page, the client converts its JavaScript object into a JSON string with <code>JSON.stringify()</code> and sends it to the server. The server processes the request, sends back a JSON string response, and the client decodes that response into a usable JavaScript object with <code>JSON.parse()</code>. Production JSON is often stripped of whitespace to save bandwidth, which makes syntax errors hard to spot; any text that breaks JSON syntax rules causes <code>JSON.parse()</code> to fail with a <code>SyntaxError</code>, so developers use <strong>beautifiers</strong> (to format indented text) and <strong>linters</strong> (to check syntax errors) built into editors such as VS Code.</p>
+          <p>In a typical client-server flow, the browser encodes an outgoing JavaScript object with <code>JSON.stringify()</code>, sends it to the server, receives a JSON string reply, and decodes it back into a usable object with <code>JSON.parse()</code>. Any text that breaks JSON syntax rules causes <code>JSON.parse()</code> to throw a <code>SyntaxError</code>.</p>
         </div>
 
         <div class="live-preview-box" data-live-preview>
@@ -174,14 +150,14 @@ JSON.parse("{'zone': 'Lobby'}");</code></pre>
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">JSON Client-Server Data Flow, XML Comparison, and 6 Data Types</h3>
+            <h3 class="block-b-title">JSON Client-Server Data Flow, Syntax Rules, and 6 Data Types</h3>
             <div class="fig-controls">
               <button type="button" class="fig-pill is-active" data-target="json-flow" data-variant="cobalt" data-note="HTTP transmits text strings: the client uses JSON.stringify() before sending and JSON.parse() after receiving the server response.">Client-Server JSON Flow (stringify &amp; parse)</button>
-              <button type="button" class="fig-pill" data-target="json-types" data-variant="amber" data-note="JSON is shorter than XML, forbids comments, uses built-in JSON.parse(), and supports exactly 6 value types.">JSON vs. XML &amp; 6 Valid Data Types</button>
+              <button type="button" class="fig-pill" data-target="json-types" data-variant="amber" data-note="Valid JSON requires double quotes on keys and strings, forbids trailing commas, comments, and functions, and supports exactly 6 value types.">Strict JSON Rules &amp; 6 Valid Data Types</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 300" role="img" aria-label="Client-server JSON data flow and JSON versus XML with six data types">
+            <svg viewBox="0 0 880 300" role="img" aria-label="Client-server JSON data flow and strict JSON rules with six data types">
               <rect x="0" y="0" width="880" height="300" rx="10" fill="var(--svg-bg)" />
 
               <g data-fig-panel="json-flow">
@@ -207,8 +183,8 @@ JSON.parse("{'zone': 'Lobby'}");</code></pre>
 
                 <rect x="632" y="172" width="204" height="76" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
                 <text x="734" y="196" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">3. Encode Response</text>
-                <text x="734" y="216" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Content-Type:</text>
-                <text x="734" y="234" text-anchor="middle" fill="var(--cobalt)" font-size="12" font-weight="700">application/json</text>
+                <text x="734" y="218" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Returns plain-text</text>
+                <text x="734" y="236" text-anchor="middle" fill="var(--cobalt)" font-size="12" font-weight="700">JSON String</text>
 
                 <line x1="264" y1="108" x2="604" y2="108" stroke="var(--cobalt)" stroke-width="2.5" />
                 <polygon points="604,102 615,108 604,114" fill="var(--cobalt)" />
@@ -225,18 +201,18 @@ JSON.parse("{'zone': 'Lobby'}");</code></pre>
 
               <g data-fig-panel="json-types" style="display:none">
                 <rect x="28" y="22" width="402" height="148" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="229" y="48" text-anchor="middle" fill="var(--sage)" font-size="15" font-weight="700">JSON (.json | application/json)</text>
-                <text x="48" y="76" fill="var(--svg-text)" font-size="12">Shorter, faster, easier to read and write</text>
-                <text x="48" y="100" fill="var(--svg-text)" font-size="12">No comments supported</text>
-                <text x="48" y="124" fill="var(--svg-text)" font-size="12">Parsed with built-in JSON.parse()</text>
-                <text x="48" y="148" fill="var(--svg-muted)" font-size="12">Standard format for RESTful APIs</text>
+                <text x="229" y="48" text-anchor="middle" fill="var(--sage)" font-size="15" font-weight="700">Valid Strict JSON</text>
+                <text x="48" y="76" fill="var(--svg-text)" font-size="12">Double quotes on every key and string</text>
+                <text x="48" y="100" fill="var(--svg-text)" font-size="12">Unquoted numbers, true/false, and null</text>
+                <text x="48" y="124" fill="var(--svg-text)" font-size="12">No trailing commas after last entry</text>
+                <text x="48" y="148" fill="var(--svg-muted)" font-size="12">Parsed directly by JSON.parse()</text>
 
                 <rect x="450" y="22" width="402" height="148" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
-                <text x="651" y="48" text-anchor="middle" fill="var(--coral)" font-size="15" font-weight="700">XML (.xml | Tag-Based)</text>
-                <text x="470" y="76" fill="var(--svg-text)" font-size="12">Verbose opening and closing tags</text>
-                <text x="470" y="100" fill="var(--svg-text)" font-size="12">Supports &lt;!-- comments --&gt;</text>
-                <text x="470" y="124" fill="var(--svg-text)" font-size="12">Requires a dedicated XML parser</text>
-                <text x="470" y="148" fill="var(--svg-muted)" font-size="12">Replaced by JSON in modern AJAX</text>
+                <text x="651" y="48" text-anchor="middle" fill="var(--coral)" font-size="15" font-weight="700">Invalid in JSON (SyntaxError)</text>
+                <text x="470" y="76" fill="var(--svg-text)" font-size="12">Single quotes ('EV-04') or unquoted keys</text>
+                <text x="470" y="100" fill="var(--svg-text)" font-size="12">Trailing comma: {"bay": 7,}</text>
+                <text x="470" y="124" fill="var(--svg-text)" font-size="12">Functions or methods inside data</text>
+                <text x="470" y="148" fill="var(--svg-muted)" font-size="12">Comments (// or /* ... */)</text>
 
                 <text x="440" y="196" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">6 Valid JSON Data Types</text>
 
@@ -273,17 +249,6 @@ JSON.parse("{'zone': 'Lobby'}");</code></pre>
           <div class="block-c-versus">
             <div class="versus-pair">
               <div class="versus-card">
-                <h4>JSON (<code>application/json</code>)</h4>
-                <p>Compact key/value pairs in <code>{}</code> and arrays in <code>[]</code>. No comments, parsed directly by <code>JSON.parse()</code>. Fresh example: Soil Moisture Sensor payload <code>{"plot": 3, "wet": false}</code>.</p>
-              </div>
-              <span class="versus-badge">VS</span>
-              <div class="versus-card">
-                <h4>XML (Tag-Based Format)</h4>
-                <p>Nested opening and closing tags with comment support (<code>&lt;!-- note --&gt;</code>). Larger payload and needs an XML parser. Fresh example: <code>&lt;sensor&gt;&lt;plot&gt;3&lt;/plot&gt;&lt;/sensor&gt;</code>.</p>
-              </div>
-            </div>
-            <div class="versus-pair">
-              <div class="versus-card">
                 <h4><code>JSON.stringify(value)</code></h4>
                 <p>Encodes a JavaScript object or array into a JSON text string ready for HTTP transmission. Fresh example: serializing an Elevator Inspection Record object before a POST request.</p>
               </div>
@@ -296,7 +261,7 @@ JSON.parse("{'zone': 'Lobby'}");</code></pre>
             <div class="versus-pair">
               <div class="versus-card">
                 <h4>Valid Strict JSON</h4>
-                <p>Double quotes around every key and string, no comments, no trailing commas. Fresh example: Warehouse Pallet Manifest <code>{"sku": "P-90", "qty": 14, "damaged": null}</code>.</p>
+                <p>Double quotes around every key and string, no comments, no trailing commas, and no functions. Fresh example: Warehouse Pallet Manifest <code>{"sku": "P-90", "qty": 14, "damaged": null}</code>.</p>
               </div>
               <span class="versus-badge">VS</span>
               <div class="versus-card">
@@ -336,9 +301,7 @@ JSON.parse("{'zone': 'Lobby'}");</code></pre>
         <p class="topic-summary">Contrast synchronous blocking execution with asynchronous callbacks, Promises (<code>resolve</code>/<code>reject</code>), <code>async</code>/<code>await</code>, and non-blocking AJAX partial updates using JSON or HTML.</p>
 
         <div class="block-a-prose">
-          <p>JavaScript programs follow two execution models when calling functions and waiting on slow tasks. In <strong>synchronous programming</strong>, instructions run strictly one at a time in top-to-bottom order: when a function is called, the script stops and waits until that function returns before moving to the next line. In <strong>asynchronous programming</strong>, slow operations (such as waiting for a timer, a user event, or an HTTP response from a server) run independently of the main flow so JavaScript immediately continues to the next line without waiting.</p>
-
-          <p>For example, compare two Airport Baggage Belt Tracker functions. In the synchronous snippet, <code>calcTotalBags(40, 25)</code> must finish and return <code>65</code> before the second <code>console.log()</code> runs. In the asynchronous snippet, <code>setTimeout()</code> schedules the arrival alert for 2000 milliseconds later, so the main script immediately logs <code>"Belt 3 is active"</code> first and logs the delayed alert afterward:</p>
+          <p>In <strong>synchronous</strong> code, each line blocks and waits for the previous call to finish before continuing. In <strong>asynchronous</strong> code, slow tasks (timers, events, or HTTP requests) run in the background while JavaScript continues to the next line, keeping the page responsive. For example, compare these two Airport Baggage Belt Tracker snippets:</p>
 
           <div class="code-block">
             <div class="code-block-head"><span>JavaScript</span><span>Synchronous vs. Asynchronous Output Order (Baggage Belt Tracker)</span></div>
@@ -517,9 +480,9 @@ async function runCheck() {
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4><code>setTimeout(fn, 0)</code> Order and the "X" in AJAX</h4>
-            <p><strong>Trap:</strong> In a Traffic Light Sensor trace with <code>setTimeout(() =&gt; console.log("Amber"), 0)</code> followed by <code>console.log("Green")</code>, students assume <code>0</code> ms runs immediately before <code>"Green"</code>. Students also assume AJAX requires XML because of the letter X.</p>
-            <p><strong>Rule:</strong> <code>setTimeout</code> is always asynchronous, so the synchronous line after it prints first even with a <code>0</code> ms delay. AJAX is a non-blocking update technique that prefers JSON over XML today.</p>
+            <h4>Passing <code>resolve()</code> with Parentheses and the "X" in AJAX</h4>
+            <p><strong>Trap:</strong> When wrapping a timer in a Promise, students often write <code>setTimeout(resolve(), ms)</code> (calling <code>resolve</code> immediately instead of after <code>ms</code>) or assume AJAX only accepts XML because of the letter X.</p>
+            <p><strong>Rule:</strong> Pass the bare callback reference <code>setTimeout(resolve, ms)</code> without parentheses. AJAX works asynchronously without page reloads and handles JSON (preferred), HTML, plain text, or XML.</p>
           </div>
 
           <div class="topic-check" data-correct="0" data-explanation="Because Promises resolve or reject asynchronously, the synchronous line console.log('Checking...') runs first. When the Promise calls reject('Out of stock'), the second callback of .then(onFulfilled, onRejected) runs and logs 'Error: Out of stock'.">
@@ -573,22 +536,7 @@ xhr2.open("GET", "https://api.example.com/ferries/status");
 xhr2.send();</code></pre>
           </div>
 
-          <p>An XHR object moves through <strong>5 numeric <code>xhr.readyState</code> stages</strong> from creation to completion, firing <code>onreadystatechange</code> each time the state advances:</p>
-
-          <div class="mini-table-wrap">
-            <table class="mini-table">
-              <thead>
-                <tr><th>Value</th><th>State Name</th><th>What It Means</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><code>0</code></td><td><code>UNSENT</code></td><td>Client has been created, but <code>open()</code> has not been called yet.</td></tr>
-                <tr><td><code>1</code></td><td><code>OPENED</code></td><td><code>open()</code> has been called.</td></tr>
-                <tr><td><code>2</code></td><td><code>HEADERS_RECEIVED</code></td><td><code>send()</code> has been called, and response headers and HTTP status are available.</td></tr>
-                <tr><td><code>3</code></td><td><code>LOADING</code></td><td>Downloading response body; <code>responseText</code> holds partial data.</td></tr>
-                <tr><td><code>4</code></td><td><code>DONE</code></td><td>The operation is completely finished; check <code>xhr.status === 200</code> before parsing.</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <p>For <code>xhr.readyState</code>, stages <code>0</code> through <code>3</code> are in-progress states while <code>4</code> means <code>DONE</code> (transfer complete), so <code>onreadystatechange</code> always checks <code>xhr.readyState === 4 &amp;&amp; xhr.status === 200</code> before calling <code>JSON.parse()</code>.</p>
 
           <p><strong>Approach 2: The Fetch API with Promises.</strong> Calling <code>fetch(resource [, init])</code> immediately returns a <strong>Promise</strong> that resolves to a <code>Response</code> object (its optional second object <code>init</code> sets HTTP <code>method</code>, <code>headers</code>, and <code>body</code>). Always check <code>response.ok</code> (which is <code>true</code> for 200-299 HTTP status codes) and throw an error when it is false, then return <code>response.json()</code> to parse the body in the second <code>.then()</code>:</p>
 
@@ -632,14 +580,14 @@ loadFerryStatus();</code></pre>
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">Comparing the 3 AJAX APIs and the 5 XHR readyState Stages</h3>
+            <h3 class="block-b-title">Comparing the 3 AJAX APIs and Fetch <code>response.ok</code> Handling</h3>
             <div class="fig-controls">
               <button type="button" class="fig-pill is-active" data-target="three-apis" data-variant="cobalt" data-note="All three APIs send non-blocking HTTP requests and decode JSON, moving from callback events (XHR) to Promise chains to clean async/await.">3 AJAX APIs Side-by-Side (XHR vs. fetch .then vs. async/await)</button>
-              <button type="button" class="fig-pill" data-target="xhr-states" data-variant="amber" data-note="XMLHttpRequest progresses from 0 UNSENT to 4 DONE; always verify readyState === 4 and status === 200 before parsing responseText.">XMLHttpRequest 5 readyState Stages (0 to 4)</button>
+              <button type="button" class="fig-pill" data-target="fetch-errors" data-variant="amber" data-note="fetch() rejects only on network errors; HTTP 404 or 500 still resolves with response.ok === false, so you must check response.ok and throw manually.">Fetch HTTP 404 Trap &amp; response.ok Check</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 300" role="img" aria-label="Three AJAX APIs side by side and XMLHttpRequest readyState stages 0 through 4">
+            <svg viewBox="0 0 880 300" role="img" aria-label="Three AJAX APIs side by side and Fetch response.ok error handling flow">
               <rect x="0" y="0" width="880" height="300" rx="10" fill="var(--svg-bg)" />
 
               <g data-fig-panel="three-apis">
@@ -661,8 +609,8 @@ loadFerryStatus();</code></pre>
                 <text x="440" y="84" text-anchor="middle" fill="var(--svg-text)" font-size="11">fetch(url)</text>
                 <text x="440" y="100" text-anchor="middle" fill="var(--cobalt)" font-size="11">Returns Promise immediately</text>
                 <rect x="323" y="120" width="234" height="44" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
-                <text x="440" y="140" text-anchor="middle" fill="var(--svg-text)" font-size="11">.then(r =&gt; r.json())</text>
-                <text x="440" y="156" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Step 1: parse Response body</text>
+                <text x="440" y="140" text-anchor="middle" fill="var(--svg-text)" font-size="11">if (!r.ok) throw ...; return r.json()</text>
+                <text x="440" y="156" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Step 1: check ok &amp; parse JSON</text>
                 <rect x="323" y="176" width="234" height="44" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
                 <text x="440" y="196" text-anchor="middle" fill="var(--svg-text)" font-size="11">.then(data =&gt; ...)</text>
                 <text x="440" y="212" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Step 2: use parsed JS object</text>
@@ -672,64 +620,56 @@ loadFerryStatus();</code></pre>
                 <rect x="592" y="22" width="262" height="256" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
                 <text x="723" y="48" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">3. fetch() + async/await</text>
                 <rect x="606" y="64" width="234" height="40" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
-                <text x="723" y="89" text-anchor="middle" fill="var(--sage)" font-size="11" font-weight="700">async function load()</text>
+                <text x="723" y="89" text-anchor="middle" fill="var(--sage)" font-size="11" font-weight="700">async function load() { try {</text>
                 <rect x="606" y="116" width="234" height="46" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
                 <text x="723" y="137" text-anchor="middle" fill="var(--svg-text)" font-size="11">const r = await fetch(url);</text>
-                <text x="723" y="154" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Waits for HTTP Response</text>
+                <text x="723" y="154" text-anchor="middle" fill="var(--amber)" font-size="11">if (!r.ok) throw new Error(...);</text>
                 <rect x="606" y="174" width="234" height="46" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
                 <text x="723" y="195" text-anchor="middle" fill="var(--svg-text)" font-size="11">const d = await r.json();</text>
-                <text x="723" y="212" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Waits for JSON object</text>
+                <text x="723" y="212" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Waits for parsed JSON object</text>
                 <rect x="606" y="232" width="234" height="30" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
-                <text x="723" y="252" text-anchor="middle" fill="var(--svg-muted)" font-size="11">No .then() chain nesting</text>
+                <text x="723" y="252" text-anchor="middle" fill="var(--coral)" font-size="11">} catch (err) { ... } }</text>
               </g>
 
-              <g data-fig-panel="xhr-states" style="display:none">
-                <text x="440" y="38" text-anchor="middle" fill="var(--amber)" font-size="15" font-weight="700">XMLHttpRequest readyState Lifecycle (0 to 4)</text>
+              <g data-fig-panel="fetch-errors" style="display:none">
+                <rect x="28" y="96" width="160" height="106" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="108" y="136" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">fetch(url)</text>
+                <text x="108" y="162" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Sends HTTP</text>
+                <text x="108" y="180" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">request</text>
 
-                <rect x="24" y="64" width="150" height="148" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="2" />
-                <text x="99" y="96" text-anchor="middle" fill="var(--amber)" font-size="22" font-weight="700">0</text>
-                <text x="99" y="122" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">UNSENT</text>
-                <text x="99" y="152" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Client created;</text>
-                <text x="99" y="170" text-anchor="middle" fill="var(--svg-muted)" font-size="11">open() not called</text>
+                <line x1="188" y1="120" x2="246" y2="68" stroke="var(--sage)" stroke-width="2" />
+                <line x1="188" y1="149" x2="246" y2="149" stroke="var(--amber)" stroke-width="2" />
+                <line x1="188" y1="178" x2="246" y2="232" stroke="var(--coral)" stroke-width="2" />
 
-                <line x1="174" y1="138" x2="188" y2="138" stroke="var(--svg-border)" stroke-width="2" />
-                <polygon points="188,133 195,138 188,143" fill="var(--svg-border)" />
+                <rect x="248" y="26" width="284" height="72" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="390" y="54" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">HTTP 200-299 (Resolves)</text>
+                <text x="390" y="78" text-anchor="middle" fill="var(--svg-text)" font-size="12">response.ok === true</text>
 
-                <rect x="196" y="64" width="150" height="148" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="2" />
-                <text x="271" y="96" text-anchor="middle" fill="var(--amber)" font-size="22" font-weight="700">1</text>
-                <text x="271" y="122" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">OPENED</text>
-                <text x="271" y="152" text-anchor="middle" fill="var(--svg-muted)" font-size="11">xhr.open() has</text>
-                <text x="271" y="170" text-anchor="middle" fill="var(--svg-muted)" font-size="11">been called</text>
+                <line x1="532" y1="62" x2="574" y2="62" stroke="var(--sage)" stroke-width="2" />
+                <polygon points="574,57 582,62 574,67" fill="var(--sage)" />
+                <rect x="584" y="26" width="268" height="72" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="718" y="54" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">await response.json()</text>
+                <text x="718" y="78" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Decodes JS object cleanly</text>
 
-                <line x1="346" y1="138" x2="360" y2="138" stroke="var(--svg-border)" stroke-width="2" />
-                <polygon points="360,133 367,138 360,143" fill="var(--svg-border)" />
+                <rect x="248" y="113" width="284" height="72" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="390" y="141" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">HTTP 404 / 500 (Still Resolves!)</text>
+                <text x="390" y="165" text-anchor="middle" fill="var(--svg-text)" font-size="12">response.ok === false</text>
 
-                <rect x="368" y="64" width="150" height="148" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="443" y="96" text-anchor="middle" fill="var(--cobalt)" font-size="22" font-weight="700">2</text>
-                <text x="443" y="120" text-anchor="middle" fill="var(--svg-text)" font-size="11" font-weight="700">HEADERS_RECEIVED</text>
-                <text x="443" y="152" text-anchor="middle" fill="var(--svg-muted)" font-size="11">send() called;</text>
-                <text x="443" y="170" text-anchor="middle" fill="var(--svg-muted)" font-size="11">headers &amp; status ok</text>
+                <line x1="532" y1="149" x2="574" y2="149" stroke="var(--amber)" stroke-width="2" />
+                <polygon points="574,144 582,149 574,154" fill="var(--amber)" />
+                <rect x="584" y="113" width="268" height="72" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="718" y="141" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700">if (!response.ok) throw Error</text>
+                <text x="718" y="165" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Manually routes into .catch()</text>
 
-                <line x1="518" y1="138" x2="532" y2="138" stroke="var(--svg-border)" stroke-width="2" />
-                <polygon points="532,133 539,138 532,143" fill="var(--svg-border)" />
+                <rect x="248" y="200" width="284" height="72" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+                <text x="390" y="228" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">Network Failure (Rejects)</text>
+                <text x="390" y="252" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Offline, DNS error, blocked</text>
 
-                <rect x="540" y="64" width="150" height="148" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="615" y="96" text-anchor="middle" fill="var(--cobalt)" font-size="22" font-weight="700">3</text>
-                <text x="615" y="122" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">LOADING</text>
-                <text x="615" y="152" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Downloading;</text>
-                <text x="615" y="170" text-anchor="middle" fill="var(--svg-muted)" font-size="11">partial responseText</text>
-
-                <line x1="690" y1="138" x2="704" y2="138" stroke="var(--sage)" stroke-width="2" />
-                <polygon points="704,133 711,138 704,143" fill="var(--sage)" />
-
-                <rect x="712" y="64" width="144" height="148" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2.5" />
-                <text x="784" y="96" text-anchor="middle" fill="var(--sage)" font-size="22" font-weight="700">4</text>
-                <text x="784" y="122" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">DONE</text>
-                <text x="784" y="152" text-anchor="middle" fill="var(--svg-text)" font-size="11">Complete; check</text>
-                <text x="784" y="170" text-anchor="middle" fill="var(--svg-text)" font-size="11">status === 200</text>
-
-                <rect x="24" y="232" width="832" height="44" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="440" y="259" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">xhr.onreadystatechange triggers on every transition; guard with if (xhr.readyState === 4 &amp;&amp; xhr.status === 200)</text>
+                <line x1="532" y1="236" x2="574" y2="236" stroke="var(--coral)" stroke-width="2" />
+                <polygon points="574,231 582,236 574,241" fill="var(--coral)" />
+                <rect x="584" y="200" width="268" height="72" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+                <text x="718" y="228" text-anchor="middle" fill="var(--coral)" font-size="12.5" font-weight="700">.catch() / catch (err)</text>
+                <text x="718" y="252" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Handles rejected Promise</text>
               </g>
             </svg>
           </div>
@@ -803,14 +743,14 @@ xhr.send();</pre>
             <p><strong>Rule:</strong> <code>fetch(url)</code> resolves to a <code>Response</code> object even on HTTP 404/500 (it rejects ONLY on network errors). Always check <code>if (!response.ok) throw new Error(...)</code>, then call (and <code>await</code>) <code>response.json()</code>.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="xhr.readyState === 2 means HEADERS_RECEIVED (send() has been called and response headers and status code are available), whereas 1 is OPENED, 3 is LOADING, and 4 is DONE when the full body is ready.">
+          <div class="topic-check" data-correct="2" data-explanation="Checking if (!res.ok) throws on HTTP 404/500 (since fetch() only rejects on network failures), and awaiting res.json() parses the body. Option A forgets await before res.json(), Option B wrongly passes the Response object to JSON.parse(), and Option D inverts the condition with if (res.ok).">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">While debugging a Water Utility Outage Map API call built with <code>XMLHttpRequest</code>, your breakpoint inside <code>onreadystatechange</code> reports <code>xhr.readyState === 2</code>. What stage has the request reached?</p>
+            <p class="quiz-question">A Water Utility Outage Map requests <code>/api/outages</code> with <code>fetch()</code> inside an <code>async</code> function. Which snippet properly catches an HTTP <code>404</code> response AND parses valid JSON?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>OPENED</code>: <code>xhr.open()</code> configured the HTTP method and URL, and <code>send()</code> has not run yet.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>HEADERS_RECEIVED</code>: <code>send()</code> has been called, and the response headers and status are available.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>LOADING</code>: <code>xhr.responseText</code> is actively receiving partial body chunks from the server.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>DONE</code>: the entire JSON response has finished downloading and is ready for <code>JSON.parse()</code>.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>const res = await fetch("/api/outages"); if (!res.ok) throw new Error(res.status); const data = res.json();</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>const res = await fetch("/api/outages"); if (!res.ok) throw new Error(res.status); const data = JSON.parse(res);</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>const res = await fetch("/api/outages"); if (!res.ok) throw new Error(res.status); const data = await res.json();</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>const res = await fetch("/api/outages"); if (res.ok) throw new Error(res.status); const data = await res.json();</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
