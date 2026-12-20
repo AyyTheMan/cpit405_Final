@@ -35,7 +35,7 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 1</span>
-          <span class="tag">~8 min read</span>
+          <span class="tag">~10 min read</span>
         </div>
         <h1>HTTP Methods and Status Codes</h1>
         <p class="chapter-overview">Mastering the four core HTTP methods (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>), understanding <code>GET</code> vs. <code>POST</code> for submitting forms, and recognizing all eight Final Exam HTTP status codes (<code>200</code>, <code>201</code>, <code>301</code>, <code>400</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>500</code>).</p>
@@ -51,17 +51,20 @@
           <h2>1. HTTP Methods (GET, POST, PUT, DELETE) and Status Codes</h2>
           <span class="tag tag-tested">Final Exam Focus</span>
         </div>
-        <p class="topic-summary">Every browser load, HTML form submission, and JavaScript Fetch/AJAX call sends an HTTP method telling the server what action to run, and receives a three-digit HTTP status code reporting whether the request succeeded, redirected, or failed.</p>
+        <p class="topic-summary">Every webpage load, HTML form submission, and background JavaScript data request sends an HTTP method telling the server what action to run, and receives a three-digit HTTP status code reporting whether the request succeeded, moved, or failed.</p>
 
         <div class="block-a-prose">
+          <h3>How HTTP Requests and Responses Work</h3>
+          <p><strong>HTTP (Hypertext Transfer Protocol)</strong> is the shared request-and-reply language that a <strong>client</strong> (your web browser) uses to talk to a <strong>web server</strong> (the remote computer hosting a website or its data). Think of ordering at a cafe counter: your <strong>HTTP request</strong> says what action you want and names the item with a <strong>URL</strong> (web address), and the kitchen's <strong>HTTP response</strong> sends back the result along with a three-digit <strong>status code</strong> explaining whether it worked or why it failed.</p>
+          <p>When a request needs to carry extra data to the server (such as search words or form inputs), it can travel in two places. A <strong>URL query string</strong> attaches <code>key=value</code> pairs onto the end of the web address right after a question mark <code>?</code>, where anyone looking at the address bar can see them (for example: <code>/search?course=405</code>). By contrast, an <strong>HTTP request body</strong> packs that data inside a hidden envelope sent behind the scenes, completely out of the address bar.</p>
+
           <h3>The Four Core HTTP Methods (GET, POST, PUT, DELETE)</h3>
-          <p>When a browser or a JavaScript <code>fetch()</code> call talks to a web server, the very first word in the request is an <strong>HTTP method</strong> (also called an HTTP verb). That method tells the server whether the client wants to read data, create a new record, update an existing record, or remove a record.</p>
-          <p>These four methods map directly to the four everyday operations in web applications and AJAX APIs:</p>
+          <p>The very first word in every HTTP request is an <strong>HTTP method</strong> (also called an HTTP verb). It tells the server what action to perform on a <strong>resource</strong> (any webpage, database record, or data item stored on the server). Both regular browser navigation and background JavaScript requests (such as <code>fetch()</code> and AJAX, which exchange data without reloading the page and are covered in Chapter 6) rely on these four core methods:</p>
           <ul>
-            <li><strong><code>GET</code> (Read / Fetch):</strong> Retrieves an existing webpage or data resource from the server without creating or modifying anything. Whenever you type a URL in your browser or load JSON with a basic <code>fetch()</code> call, the default method is <code>GET</code> (for example: <code>GET /courses/405</code>).</li>
-            <li><strong><code>POST</code> (Create / Submit):</strong> Sends new data inside the HTTP request body so the server can create a brand-new resource or process a submitted form (for example: <code>POST /orders</code>). When a <code>POST</code> request creates a new record, the server usually replies with status code <code>201 Created</code>.</li>
-            <li><strong><code>PUT</code> (Update / Replace):</strong> Updates or replaces an existing resource on the server by sending the revised data inside the request body. When an AJAX or Fetch request needs to update existing server data, <code>PUT</code> is the standard HTTP method used (for example: <code>PUT /students/12</code>).</li>
-            <li><strong><code>DELETE</code> (Remove):</strong> Permanently removes the targeted resource from the server (for example: <code>DELETE /students/12</code>).</li>
+            <li><strong><code>GET</code> (Read / Fetch):</strong> Retrieves an existing webpage or data resource from the server without creating or changing anything. Whenever you type a web address in your browser or load data with a default JavaScript <code>fetch()</code> call, the method is <code>GET</code> (for example: <code>GET /courses/405</code>).</li>
+            <li><strong><code>POST</code> (Create / Submit):</strong> Sends new data inside the hidden HTTP request body so the server can create a brand-new resource or process a submitted form (for example: <code>POST /orders</code>). When <code>POST</code> creates a new record, the server usually replies with status code <code>201 Created</code>.</li>
+            <li><strong><code>PUT</code> (Update / Replace):</strong> Updates or replaces an existing resource on the server by sending the revised data inside the HTTP request body. When a background AJAX or <code>fetch()</code> request needs to update existing server data, <code>PUT</code> is the standard HTTP method used (for example: <code>PUT /students/12</code>).</li>
+            <li><strong><code>DELETE</code> (Remove):</strong> Permanently removes the targeted resource from the server using its URL identifier (for example: <code>DELETE /students/12</code>).</li>
           </ul>
 
           <div class="mini-table-wrap">
@@ -104,30 +107,31 @@
           </div>
 
           <h3>GET vs. POST for Submitting HTML Forms</h3>
-          <p>In HTML forms (which you will debug in Chapter 2), choosing between <code>GET</code> and <code>POST</code> matters for both privacy and reliability. Submitting sensitive inputs (like passwords) or large text fields with <code>GET</code> is bad practice for two reasons.</p>
-          <p>First, <strong>URL visibility</strong>: <code>GET</code> appends every form field directly onto the URL query string in plain text (such as <code>/login?user=sara&amp;pass=1234</code>), exposing private values in the browser address bar, bookmarks, and server logs. Second, <strong>URL size limits</strong>: browsers and servers cap URL lengths, so <code>GET</code> cannot carry long text or large payloads.</p>
-          <p>Switching a form to <code>POST</code> places all field values inside the HTTP request body instead of the URL, keeping them out of the address bar and avoiding strict URL length caps. Remember one important security boundary: <code>POST</code> hides values from the URL, but it does <strong>not</strong> encrypt network traffic on its own; <strong>HTTPS</strong> is what encrypts data in transit.</p>
+          <p>When a user fills out an HTML form (which you will build and debug in Chapter 2), choosing between <code>GET</code> and <code>POST</code> affects both privacy and reliability. Submitting sensitive inputs (like passwords) or long messages with <code>GET</code> creates two serious problems.</p>
+          <p>First, <strong>URL visibility</strong>: <code>GET</code> places every form field into the URL query string in plain text (for example: <code>/login?user=sara&amp;pass=1234</code>), exposing private values in the browser address bar, bookmarks, and server logs. Second, <strong>URL size limits</strong>: browsers and servers restrict total URL length, so <code>GET</code> cannot reliably carry long paragraphs or large inputs.</p>
+          <p>Switching a form to <code>POST</code> moves all field values into the HTTP request body instead of the URL, keeping them out of the address bar and avoiding URL length limits. Remember one crucial security boundary: <code>POST</code> is like sealing a note inside a plain paper envelope rather than writing it on a postcard, so it does <strong>not</strong> encrypt network traffic on its own; <strong>HTTPS</strong> (the encrypted version of HTTP) is what encrypts data in transit.</p>
 
           <h3>The Eight Key HTTP Status Codes (200, 201, 301, 400, 401, 403, 404, 500)</h3>
-          <p>Every time a web server finishes handling a request, it sends back a three-digit <strong>HTTP status code</strong> so the browser or JavaScript code knows what happened. Reading the first digit immediately tells you the broad category: <code>2xx</code> means success, <code>3xx</code> means redirection, <code>4xx</code> means a client-side problem, and <code>5xx</code> means a server-side failure.</p>
-          <p>You should be able to recognize and explain every one of these eight codes on sight:</p>
+          <p>Every time a web server finishes handling a request, its HTTP response opens with a three-digit <strong>HTTP status code</strong> so the browser knows what happened. The first digit immediately tells you which family the response belongs to and who is responsible: <code>2xx</code> means the request <strong>succeeded</strong>, <code>3xx</code> means the resource <strong>moved elsewhere</strong> (redirection), <code>4xx</code> means a <strong>client error</strong> (your browser sent something invalid, asked for a missing address, or lacked access), and <code>5xx</code> means a <strong>server error</strong> (the server itself crashed).</p>
+          <p>Before reviewing all eight codes, separate two security terms that sound similar in everyday speech. <strong>Authentication</strong> means proving <em>who you are</em> by logging in (like showing your ID badge at a building entrance, which relates to <code>401</code>). <strong>Authorization</strong> (permission) means having the right <em>role</em> once you are logged in (like a student badge failing at a staff-only door, which relates to <code>403</code>).</p>
+          <p>You should be able to recognize and explain each of these eight exam status codes on sight:</p>
           <ul>
-            <li><strong><code>200 OK</code> (2xx Success):</strong> The standard success response. The server handled the request normally and returned the requested webpage or Fetch/AJAX data.</li>
+            <li><strong><code>200 OK</code> (2xx Success):</strong> The standard success response. The server handled the request normally and returned the requested webpage or background data.</li>
             <li><strong><code>201 Created</code> (2xx Success):</strong> The server successfully created a brand-new resource in the application or database. This code usually follows a <code>POST</code> request (for example: creating a new user account or order).</li>
-            <li><strong><code>301 Moved Permanently</code> (3xx Redirection):</strong> The requested resource has permanently moved to a new URL, so browsers, search engines, and bookmarks should switch to the new address for future requests.</li>
-            <li><strong><code>400 Bad Request</code> (4xx Client Error):</strong> The client sent a malformed request that the server cannot understand or process, such as broken JSON syntax, invalid formatting, or a missing required parameter.</li>
+            <li><strong><code>301 Moved Permanently</code> (3xx Redirection):</strong> The requested resource has permanently relocated to a new URL, so browsers, search engines, and bookmarks should use the new address for future requests.</li>
+            <li><strong><code>400 Bad Request</code> (4xx Client Error):</strong> The client sent a malformed request that the server cannot understand or process, such as broken data syntax, invalid formatting, or a missing required parameter.</li>
             <li><strong><code>401 Unauthorized</code> (4xx Client Error):</strong> Authentication is missing or failed. The resource requires login, and the server does not yet recognize valid credentials from the client.</li>
             <li><strong><code>403 Forbidden</code> (4xx Client Error):</strong> The server understood the request and knows who the logged-in user is, yet refuses access because that account lacks the required role or permission (for example: a regular student trying to open an admin-only panel).</li>
-            <li><strong><code>404 Not Found</code> (4xx Client Error):</strong> The server could not find any resource matching the requested URL path (for example: a misspelled endpoint or a deleted item ID).</li>
-            <li><strong><code>500 Internal Server Error</code> (5xx Server Error):</strong> The request itself looked fine, but the server application crashed or encountered an unexpected runtime error while trying to produce the response.</li>
+            <li><strong><code>404 Not Found</code> (4xx Client Error):</strong> The server could not find any resource matching the requested URL path (for example: a misspelled web address or a deleted item ID).</li>
+            <li><strong><code>500 Internal Server Error</code> (5xx Server Error):</strong> The request itself looked fine, but the server application crashed or hit an unexpected runtime error while trying to produce the response.</li>
           </ul>
 
           <h3>Three High-Yield Status Code Contrasts</h3>
           <p>Many exam questions test whether you can separate pairs of closely related status codes without guessing:</p>
           <ul>
-            <li><strong><code>200 OK</code> vs. <code>201 Created</code>:</strong> Both mean success, so check whether a <em>new</em> resource was created. Fetching data with <code>GET</code> or updating data with <code>PUT</code> typically returns <code>200 OK</code>, whereas creating a new item with <code>POST</code> typically returns <code>201 Created</code>.</li>
-            <li><strong><code>401 Unauthorized</code> vs. <code>403 Forbidden</code>:</strong> Think of <code>401</code> as <em>"Who are you? Please log in first"</em> (authentication problem), and <code>403</code> as <em>"I know who you are, and your role is not allowed here"</em> (permission/authorization problem).</li>
-            <li><strong><code>400 Bad Request</code> vs. <code>404 Not Found</code>:</strong> Use <code>400</code> when the endpoint exists but the client's request syntax or input payload is broken, and <code>404</code> when the requested URL or resource itself does not exist on the server.</li>
+            <li><strong><code>200 OK</code> vs. <code>201 Created</code>:</strong> Both mean success, so check whether a <em>new</em> resource was created. Reading data with <code>GET</code> or updating existing data with <code>PUT</code> typically returns <code>200 OK</code>, whereas creating a new item with <code>POST</code> typically returns <code>201 Created</code>.</li>
+            <li><strong><code>401 Unauthorized</code> vs. <code>403 Forbidden</code>:</strong> Think of <code>401</code> as <em>"Who are you? Please log in first"</em> (authentication problem), and <code>403</code> as <em>"I know who you are, and your role is not allowed here"</em> (authorization/permission problem).</li>
+            <li><strong><code>400 Bad Request</code> vs. <code>404 Not Found</code>:</strong> Use <code>400</code> when the URL address exists on the server but the client's request syntax or data is broken, and <code>404</code> when the requested URL or resource itself does not exist on the server.</li>
           </ul>
         </div>
 

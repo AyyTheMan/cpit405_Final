@@ -38,7 +38,7 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 6</span>
-          <span class="tag">19 min read</span>
+          <span class="tag">~20 min read</span>
         </div>
         <h1>JSON, Promises, AJAX, Fetch API, and Array Methods</h1>
         <p class="chapter-overview">Master the highest-weight Final Exam block: strict JSON syntax (<code>JSON.stringify()</code> and <code>JSON.parse()</code>), callbacks vs. Promises vs. <code>async</code>/<code>await</code>, non-blocking AJAX partial updates (JSON or HTML), <code>XMLHttpRequest</code> (<code>onload</code> and <code>onreadystatechange</code>), Fetch API with <code>response.ok</code> and <code>response.json()</code>, and tracing <code>map</code>, <code>filter</code>, <code>reduce</code>, and <code>forEach</code>.</p>
@@ -57,7 +57,7 @@
         <p class="topic-summary">JSON (JavaScript Object Notation) is a lightweight, text-based, language-independent format used to exchange structured data over HTTP with <code>JSON.stringify()</code> and <code>JSON.parse()</code>.</p>
 
         <div class="block-a-prose">
-          <p><strong>JSON (JavaScript Object Notation)</strong> is a lightweight, text-based, programming-language-independent format for exchanging structured data between a browser and a server. Modern web APIs prefer JSON over older formats like XML, CSV, or SQL because JSON is more compact than XML's repeated tags and decodes natively in JavaScript with <code>JSON.parse()</code>.</p>
+          <p>A JavaScript object only lives inside your browser's memory, and an HTTP connection can only carry plain text across the network. <strong>JSON (JavaScript Object Notation)</strong> bridges that gap as a universal, lightweight, language-independent plain-text format for packing live objects into text (<code>JSON.stringify</code>) to send them and unpacking received text back into live objects (<code>JSON.parse</code>). Because it is compact and maps directly to JavaScript objects, modern web APIs prefer JSON over older formats like XML.</p>
 
           <p>Every valid JSON document obeys <strong>5 strict syntax rules</strong>:</p>
           <ol>
@@ -301,7 +301,7 @@ JSON.parse("{'zone': 'Lobby'}");</code></pre>
         <p class="topic-summary">Contrast synchronous blocking execution with asynchronous callbacks, Promises (<code>resolve</code>/<code>reject</code>), <code>async</code>/<code>await</code>, and non-blocking AJAX partial updates using JSON or HTML.</p>
 
         <div class="block-a-prose">
-          <p>In <strong>synchronous</strong> code, each line blocks and waits for the previous call to finish before continuing. In <strong>asynchronous</strong> code, slow tasks (timers, events, or HTTP requests) run in the background while JavaScript continues to the next line, keeping the page responsive. For example, compare these two Airport Baggage Belt Tracker snippets:</p>
+          <p>In <strong>synchronous</strong> code, each line blocks and waits for the previous call to finish before moving on, like waiting at a counter while the whole line freezes behind you. In <strong>asynchronous</strong> code, slow tasks (timers, user events, or HTTP requests) run in the background while JavaScript moves to the next line, like taking a restaurant buzzer so you stay free until your order is ready. For example, compare these two Airport Baggage Belt Tracker snippets:</p>
 
           <div class="code-block">
             <div class="code-block-head"><span>JavaScript</span><span>Synchronous vs. Asynchronous Output Order (Baggage Belt Tracker)</span></div>
@@ -322,9 +322,9 @@ announceArrival();
 console.log("Belt 3 is active");      // 1st output (immediately)</code></pre>
           </div>
 
-          <p>Web applications rely on three building blocks to handle asynchronous work cleanly. A <strong>callback</strong> is a function passed into another function to run later once a task finishes (such as the function inside <code>setTimeout</code>). A <strong>Promise</strong> is an object representing the eventual completion (<code>resolve</code>) or failure (<code>reject</code>) of an asynchronous operation. An <strong><code>async</code> function</strong> always returns a Promise and enables the <strong><code>await</code></strong> keyword inside its body.</p>
+          <p>JavaScript uses three building blocks to coordinate asynchronous work cleanly. A <strong>callback</strong> is a function you hand to another function so it can call you back later when work finishes (such as the arrow function inside <code>setTimeout</code>). A <strong>Promise</strong> is a placeholder receipt for a future result: it starts in a <em>pending</em> state while work runs, and ends either <em>fulfilled</em> via <code>resolve(value)</code> or <em>rejected</em> via <code>reject(reason)</code>.</p>
 
-          <p>When you place <code>await</code> before a Promise-returning function inside an <code>async</code> function, JavaScript pauses only that <code>async</code> function until the Promise settles and returns its resolved value, without blocking the browser tab. To build a Promise manually, pass <code>(resolve, reject) =&gt; { ... }</code> to <code>new Promise(...)</code>, calling <code>reject(reason)</code> on error and <code>resolve(value)</code> on success:</p>
+          <p>The <strong><code>async</code></strong> and <strong><code>await</code></strong> keywords offer cleaner syntax for working with Promises. Marking a function <code>async</code> makes it return a Promise and unlocks <code>await</code> inside its body: placing <code>await</code> before a Promise pauses only that <code>async</code> function until the Promise settles, keeping the rest of the browser responsive. To create a Promise manually, pass <code>(resolve, reject) =&gt; { ... }</code> to <code>new Promise(...)</code>, calling <code>reject(reason)</code> on failure and <code>resolve(value)</code> on success:</p>
 
           <div class="code-block">
             <div class="code-block-head"><span>JavaScript</span><span>Creating a Promise with resolve / reject and Awaiting It</span></div>
@@ -510,7 +510,7 @@ async function runCheck() {
         <div class="block-a-prose">
           <p>The course covers <strong>3 primary ways</strong> to send and receive HTTP data asynchronously in JavaScript: (1) <code>XMLHttpRequest</code> (XHR), (2) the Fetch API with <code>.then()</code>/<code>.catch()</code>, and (3) the Fetch API with <code>async</code>/<code>await</code>. All three fetch data without reloading the page.</p>
 
-          <p><strong>Approach 1: The <code>XMLHttpRequest</code> (XHR) API.</strong> Create a client with <code>new XMLHttpRequest()</code>, call <code>xhr.open("GET", url)</code>, attach a listener, and dispatch with <code>xhr.send()</code>. Two listener styles appear on exams: <code>xhr.onload</code> fires once the download finishes (so you check <code>if (xhr.status === 200)</code>), whereas <code>xhr.onreadystatechange</code> fires on every state transition (so you must guard with <code>if (xhr.readyState === 4 &amp;&amp; xhr.status === 200)</code>). In both styles, decode text with <code>JSON.parse(xhr.responseText)</code>:</p>
+          <p><strong>Approach 1: The <code>XMLHttpRequest</code> (XHR) API.</strong> Create a client with <code>new XMLHttpRequest()</code>, configure the URL with <code>xhr.open("GET", url)</code>, attach a listener, and dispatch with <code>xhr.send()</code>. Two listener styles appear on exams: <code>xhr.onload</code> fires once the download finishes (check <code>if (xhr.status === 200)</code>), whereas <code>xhr.onreadystatechange</code> fires on every state step (guard with <code>if (xhr.readyState === 4 &amp;&amp; xhr.status === 200)</code>). In both styles, decode the text with <code>JSON.parse(xhr.responseText)</code>:</p>
 
           <div class="code-block">
             <div class="code-block-head"><span>JavaScript</span><span>Approach 1: XMLHttpRequest (onload and onreadystatechange Styles)</span></div>
@@ -538,7 +538,9 @@ xhr2.send();</code></pre>
 
           <p>For <code>xhr.readyState</code>, stages <code>0</code> through <code>3</code> are in-progress states while <code>4</code> means <code>DONE</code> (transfer complete), so <code>onreadystatechange</code> always checks <code>xhr.readyState === 4 &amp;&amp; xhr.status === 200</code> before calling <code>JSON.parse()</code>.</p>
 
-          <p><strong>Approach 2: The Fetch API with Promises.</strong> Calling <code>fetch(resource [, init])</code> immediately returns a <strong>Promise</strong> that resolves to a <code>Response</code> object (its optional second object <code>init</code> sets HTTP <code>method</code>, <code>headers</code>, and <code>body</code>). Always check <code>response.ok</code> (which is <code>true</code> for 200-299 HTTP status codes) and throw an error when it is false, then return <code>response.json()</code> to parse the body in the second <code>.then()</code>:</p>
+          <p><strong>Approach 2: The Fetch API with Promises.</strong> Calling <code>fetch(resource [, init])</code> returns a Promise immediately (its optional second object <code>init</code> sets HTTP <code>method</code>, <code>headers</code>, and <code>body</code>). Fetch works in <strong>two steps</strong>: Step 1 resolves as soon as the server's HTTP response headers arrive, giving you a <code>Response</code> object; Step 2 calls <code>response.json()</code> to read and parse the response body text into a JavaScript object, which also returns a Promise.</p>
+
+          <p>Also notice why HTTP <code>404</code> or <code>500</code> does NOT jump into <code>.catch()</code> automatically: <code>fetch()</code> only rejects when the network itself fails to reach the server. Because a <code>404</code> reply still means the server answered, you must check <code>response.ok</code> (which is <code>true</code> only for <code>200</code>-<code>299</code> status codes) and throw an error yourself before parsing JSON:</p>
 
           <div class="code-block">
             <div class="code-block-head"><span>JavaScript</span><span>Approach 2: fetch() with response.ok, .then(), and .catch()</span></div>
@@ -766,7 +768,9 @@ xhr.send();</pre>
         <p class="topic-summary">Trace the four high-frequency non-mutating JavaScript array methods (<code>map</code>, <code>filter</code>, <code>reduce</code>, and <code>forEach</code>) step by step on exam output questions.</p>
 
         <div class="block-a-prose">
-          <p>JavaScript arrays include <strong>4 core callback array methods</strong> heavily tested in output-tracing questions. A key rule across all four methods is <strong>immutability</strong>: <strong>none of these 4 methods mutates the original array</strong>. Each method also produces a distinct return type, which decides what gets stored in a variable or chained next.</p>
+          <p>Writing manual <code>for</code> loops to transform, pick, or total array items takes repetitive code and risks modifying your original list by mistake. JavaScript gives arrays <strong>4 core callback methods</strong> as clean, readable replacements for manual loops, and all four preserve <strong>immutability</strong>: <strong>none of these 4 methods mutates the original array</strong>.</p>
+
+          <p>At a glance, each method has one plain job: <strong><code>map</code></strong> transforms every item into a new value, <strong><code>filter</code></strong> keeps only items passing a true/false test, <strong><code>reduce</code></strong> combines all items step by step into one single accumulated result, and <strong><code>forEach</code></strong> runs a side action on each item without returning a new array.</p>
 
           <p>Let us trace all 4 methods on one shared dataset: Solar Panel Daily kWh Readings stored in <code>const kwh = [12, 18, 9, 24, 15];</code>.</p>
           <ol>

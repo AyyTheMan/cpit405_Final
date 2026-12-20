@@ -37,7 +37,7 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 10</span>
-          <span class="tag">~13 min read</span>
+          <span class="tag">~15 min read</span>
         </div>
         <h1>PDO and MySQL: Prepared Statements and CRUD Queries</h1>
         <p class="chapter-overview">Connect PHP scripts to MySQL and MariaDB databases with <code>new PDO(...)</code> and exception error handling (<code>PDO::ATTR_ERRMODE</code>, <code>PDO::ERRMODE_EXCEPTION</code>, <code>PDOException</code>); stop SQL injection using PDO prepared statements with <code>:named</code> placeholders, <code>bindParam()</code>, and <code>execute()</code>; and run all four CRUD queries (<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>) using <code>fetch(PDO::FETCH_ASSOC)</code>, <code>fetchAll(PDO::FETCH_ASSOC)</code>, and <code>rowCount()</code>.</p>
@@ -56,19 +56,23 @@
         <p class="topic-summary">PDO (PHP Data Objects) connects PHP to MySQL or MariaDB through a DSN string, enables structured exceptions with <code>PDO::ERRMODE_EXCEPTION</code>, and catches failures cleanly in <code>catch (PDOException $e)</code>.</p>
 
         <div class="block-a-prose">
-          <p>A database-backed PHP application stores records in a relational database such as MySQL or MariaDB, where data lives in tables of rows and columns. Server-side PHP scripts connect to that database to perform the four core <strong>CRUD</strong> operations: <strong>Create</strong> (<code>INSERT</code>), <strong>Read</strong> (<code>SELECT</code>), <strong>Update</strong> (<code>UPDATE</code>), and <strong>Delete</strong> (<code>DELETE</code>).</p>
+          <p>A <strong>relational database</strong> (such as MySQL or MariaDB) stores an application's data permanently on a database server, much like an organized workbook of spreadsheets. Each <strong>table</strong> holds one kind of record, each <strong>column</strong> defines one named field (such as <code>id</code> or <code>name</code>), and each <strong>row</strong> represents one complete item.</p>
 
-          <p><strong>PDO (PHP Data Objects)</strong> is PHP's database abstraction layer representing a connection between PHP and a database server. It provides four key benefits tested in the syllabus:</p>
+          <p>To work with those tables, web applications send commands in <strong>SQL (Structured Query Language)</strong>, the standard language for asking a database to store, find, change, or remove rows. Those tasks form the four core <strong>CRUD</strong> operations: <strong>Create</strong> (<code>INSERT</code>), <strong>Read</strong> (<code>SELECT</code>), <strong>Update</strong> (<code>UPDATE</code>), and <strong>Delete</strong> (<code>DELETE</code>).</p>
+
+          <p><strong>PDO (PHP Data Objects)</strong> is PHP's built-in bridge and translator (a database abstraction layer) for talking to a database server. It provides four key benefits tested in the syllabus:</p>
           <ol>
             <li><strong>Flexibility:</strong> Works with multiple database engines (MySQL, MariaDB, PostgreSQL, and others) by installing the corresponding PDO driver.</li>
-            <li><strong>Consistency:</strong> Exposes one uniform, object-oriented API for data access regardless of the underlying database server.</li>
+            <li><strong>Consistency:</strong> Exposes one uniform, object-oriented API (Application Programming Interface) for data access regardless of the underlying database server.</li>
             <li><strong>Security:</strong> Supports prepared statements that block SQL injection attacks and improve SQL execution performance.</li>
             <li><strong>Error handling:</strong> Offers structured error reporting and exception handling through <code>PDOException</code>.</li>
           </ol>
 
-          <p>To open a connection, pass a <strong>Data Source Name (DSN)</strong> string such as <code>"mysql:host=localhost;dbname=equipment_db"</code> along with the username and password into <code>new PDO(...)</code> inside a <code>try</code> block. Immediately call <code>$conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);</code> so database errors throw exceptions instead of failing silently.</p>
+          <p>To open a connection, pass a <strong>DSN (Data Source Name)</strong> string plus the database username and password into <code>new PDO(...)</code>. Think of the DSN as a mailing address label: <code>"mysql:host=localhost;dbname=equipment_db"</code> tells PDO which database engine to use (<code>mysql:</code>), which server hosts it (<code>host=localhost</code>), and which database to open (<code>dbname=equipment_db</code>).</p>
 
-          <p>Pair the <code>try</code> block with <code>catch (PDOException $e)</code> and print <code>$e-&gt;getMessage()</code> (with <code>echo</code> or <code>die()</code>) so connection problems display a clear message instead of crashing with an unhandled fatal error. For example, here is a clean PDO connection to <code>equipment_db</code>:</p>
+          <p>Because database connections can fail if a server is offline or credentials are wrong, PHP uses <strong><code>try</code> / <code>catch</code> exception handling</strong>. Wrapping risky connection lines inside a <code>try</code> block builds a safety zone, and calling <code>$conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);</code> tells PDO to throw a structured error instead of failing silently.</p>
+
+          <p>If anything breaks inside <code>try</code>, PHP jumps cleanly into <code>catch (PDOException $e)</code> and calls <code>$e-&gt;getMessage()</code> (with <code>echo</code> or <code>die()</code>) to print a clear explanation rather than crashing the page. For example, here is a clean PDO connection to <code>equipment_db</code>:</p>
 
           <div class="code-block">
             <div class="code-block-head"><span>PHP (PDO)</span><span>PDO Connection with Exception Error Mode</span></div>
@@ -243,15 +247,17 @@ function db_connection($host, $port, $dbname, $username, $password) {
         <p class="topic-summary">PDO prepared statements send SQL structure separately from bound user data using <code>:named</code> placeholders, <code>bindParam()</code>, and <code>execute()</code>, neutralizing SQL injection attacks like <code>' OR '1'='1</code>.</p>
 
         <div class="block-a-prose">
-          <p><strong>SQL injection</strong> happens when user input is interpolated or concatenated directly into an SQL string, such as <code>"SELECT * FROM users WHERE email = '$email'"</code>. If an attacker submits <code>' OR '1'='1</code> as the email, the resulting query becomes <code>WHERE email = '' OR '1'='1'</code>, which always evaluates to true and can expose, modify, or delete private records.</p>
+          <p><strong>SQL injection</strong> happens when untrusted user input is glued straight into an SQL command, such as <code>"SELECT * FROM users WHERE email = '$email'"</code>. If an attacker submits <code>' OR '1'='1</code> as the email, the combined query becomes <code>WHERE email = '' OR '1'='1'</code>, which is always true and can expose, change, or delete private records.</p>
 
-          <p>A <strong>PDO prepared (parameterized) statement</strong> prevents SQL injection because <strong>the SQL command template and the user data are sent to the database separately</strong>. The database compiles the fixed SQL structure first and treats every bound variable strictly as a plain data value, never as executable SQL code. Even <code>' OR '1'='1</code> is matched only as a literal string.</p>
+          <p>A <strong>PDO prepared (parameterized) statement</strong> blocks SQL injection by sending a pre-printed form template to MySQL <strong>first</strong>, using labeled blank slots called <strong><code>:named</code> placeholders</strong> (such as <code>:email</code> or <code>:id</code>). MySQL compiles and locks that SQL command structure before seeing any user input.</p>
+
+          <p>Next, PHP plugs the user's values into those labeled slots and runs the query. Because the SQL structure is already locked, even malicious text like <code>' OR '1'='1</code> is treated strictly as literal data inside the slot and can never alter the SQL command.</p>
 
           <p>To write a PDO prepared statement, follow three exact steps:</p>
           <ol>
-            <li><strong>Prepare:</strong> Write named placeholders starting with a colon (such as <code>:email</code> or <code>:id</code>) inside <code>$conn-&gt;prepare($sql)</code>.</li>
-            <li><strong>Bind:</strong> Attach each PHP variable with <code>$stmt-&gt;bindParam(":email", $email, PDO::PARAM_STR)</code> for strings (the default type) or <code>PDO::PARAM_INT</code> for integers.</li>
-            <li><strong>Execute:</strong> Run the prepared query by calling <code>$stmt-&gt;execute()</code>.</li>
+            <li><strong>Prepare:</strong> Send the SQL template with <code>:named</code> placeholders inside <code>$conn-&gt;prepare($sql)</code>.</li>
+            <li><strong>Bind:</strong> Attach each PHP variable to its matching slot with <code>$stmt-&gt;bindParam(":email", $email, PDO::PARAM_STR)</code>. Here, <code>PDO::PARAM_STR</code> (the default) tells PDO to treat the bound slot strictly as a text string, whereas <code>PDO::PARAM_INT</code> tells PDO to treat it strictly as a whole integer.</li>
+            <li><strong>Execute:</strong> Send the bound values and run the prepared query by calling <code>$stmt-&gt;execute()</code>.</li>
           </ol>
 
           <p>Avoid two top exam mistakes in PDO: first, never put a PHP variable directly inside the SQL string instead of a <code>:name</code> placeholder; second, never forget <code>$stmt-&gt;execute()</code> after calling <code>bindParam()</code>, because binding alone does not send or run the query.</p>
@@ -435,13 +441,17 @@ $stmt-&gt;execute();
         <p class="topic-summary">PDO runs all four CRUD queries through prepared statements, returning one associative row with <code>fetch(PDO::FETCH_ASSOC)</code>, all rows with <code>fetchAll(PDO::FETCH_ASSOC)</code>, and affected write counts with <code>rowCount()</code>.</p>
 
         <div class="block-a-prose">
-          <p>Once your PDO connection <code>$conn</code> is open, every CRUD operation uses the same prepared-statement lifecycle. For <strong><code>SELECT</code></strong> queries, choose the fetch method that matches how your code reads the returned array:</p>
+          <p>Once your PDO connection <code>$conn</code> is open, all four CRUD queries follow the same prepared-statement lifecycle: <code>prepare()</code>, <code>bindParam()</code>, and <code>execute()</code>. What changes is how you collect the result afterward.</p>
+
+          <p>When a <strong><code>SELECT</code></strong> query reads rows from MySQL, pass <strong><code>PDO::FETCH_ASSOC</code></strong> to tell PDO to return each database row as a PHP <strong>associative array</strong> keyed by column name. That lets you read fields directly by name, such as <code>$row["name"]</code> or <code>$row["issue"]</code>, instead of guessing cryptic numbered positions like <code>$row[0]</code>.</p>
+
+          <p>Pick between the two fetch methods based on how many rows you expect:</p>
           <ul>
-            <li><strong><code>$stmt-&gt;fetch(PDO::FETCH_ASSOC)</code>:</strong> returns <strong>one single row</strong> as an associative array keyed by column name (or <code>false</code> if no row matches), so you read columns directly as <code>$row["name"]</code> or <code>$row["issue"]</code>.</li>
-            <li><strong><code>$stmt-&gt;fetchAll(PDO::FETCH_ASSOC)</code>:</strong> returns <strong>all matching rows</strong> at once as an indexed array of associative arrays, so you loop through every record with <code>foreach ($rows as $row)</code>.</li>
+            <li><strong><code>$stmt-&gt;fetch(PDO::FETCH_ASSOC)</code>:</strong> grabs <strong>one single row</strong> (or returns <code>false</code> if no row matched), making it ideal for single-record lookups such as <code>WHERE id = :id</code>.</li>
+            <li><strong><code>$stmt-&gt;fetchAll(PDO::FETCH_ASSOC)</code>:</strong> grabs <strong>every matching row</strong> at once as an indexed list of associative arrays, ready to walk through one by one with <code>foreach ($rows as $row)</code>.</li>
           </ul>
 
-          <p>For write operations (<strong><code>INSERT</code></strong>, <strong><code>UPDATE</code></strong>, and <strong><code>DELETE</code></strong>), call <strong><code>$stmt-&gt;rowCount()</code></strong> after <code>$stmt-&gt;execute()</code> to verify how many rows were created, changed, or removed. Every targeted <code>UPDATE</code> and <code>DELETE</code> must include a parameterized <code>WHERE</code> clause so you never overwrite or erase the entire table.</p>
+          <p>Write queries (<strong><code>INSERT</code></strong>, <strong><code>UPDATE</code></strong>, and <strong><code>DELETE</code></strong>) modify table data rather than returning rows to display. Call <strong><code>$stmt-&gt;rowCount()</code></strong> right after <code>$stmt-&gt;execute()</code> to see how many rows the database actually created, changed, or removed (like a receipt confirming the change). Always include a parameterized <code>WHERE</code> clause in targeted <code>UPDATE</code> and <code>DELETE</code> queries so you never overwrite or erase the entire table.</p>
 
           <p>For example, consider a <strong>Tech Support Helpdesk</strong> script running single-row and multi-row PDO <code>SELECT</code> queries on the <code>support_tickets</code> table:</p>
 

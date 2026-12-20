@@ -39,7 +39,7 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 9</span>
-          <span class="tag">23 min read</span>
+          <span class="tag">~26 min read</span>
         </div>
         <h1>PHP Basics, Arrays, Forms, Validation, Cookies, and Sessions</h1>
         <p class="chapter-overview">Build dynamic server-side web pages with PHP syntax, <code>echo</code> and <code>var_dump()</code>, variable scopes (<code>global</code> and <code>$GLOBALS</code>), and superglobals; process text and logic with dot (<code>.</code>) concatenation, all 7 string functions, loops, and functions with default parameters; work with indexed and associative arrays via <code>count()</code> and <code>foreach</code>; validate HTML forms safely with <code>$_GET</code>, <code>$_POST</code>, <code>isset()</code>/<code>!empty()</code>, <code>filter_var()</code>, and <code>htmlspecialchars()</code>; and manage state with client-side cookies versus server-side sessions.</p>
@@ -58,13 +58,13 @@
         <p class="topic-summary">PHP is a server-side scripting language inside <code>&lt;?php ... ?&gt;</code> tags that runs privately on the web server, requires a <code>$</code> prefix on every variable, isolates function scope from globals, and provides built-in superglobals across all scopes.</p>
 
         <div class="block-a-prose">
-          <p><strong>Server-side scripting</strong> runs code on the web server rather than inside the user's browser. Because execution happens on the server, PHP can read server files and query databases privately while hiding its source code from clients and sending back rendered HTML or JSON.</p>
+          <p><strong>Server-side scripting</strong> means code runs privately on the web server before any page reaches the visitor. Unlike client-side JavaScript, which runs inside the user's browser where anyone can inspect it, server-side code executes behind the scenes like a kitchen preparing a meal before serving only the finished plate. Because it runs on the server, it can read server files and query databases privately, then send back only rendered HTML or JSON.</p>
 
-          <p><strong>PHP</strong> (Hypertext Preprocessor) embeds directly inside HTML files saved with the <code>.php</code> extension. Every PHP block starts with <code>&lt;?php</code>, ends with <code>?&gt;</code>, and terminates each statement with a semicolon (<code>;</code>). PHP uses dynamic typing, so you do not declare types before assigning values.</p>
+          <p><strong>PHP</strong> (Hypertext Preprocessor) is a server-side scripting language embedded directly inside HTML files saved with the <code>.php</code> extension. Every PHP block opens with <code>&lt;?php</code>, closes with <code>?&gt;</code>, and ends each statement with a semicolon (<code>;</code>). PHP is <strong>dynamically typed</strong>, meaning you never declare a variable's data type up front; PHP infers whether a variable holds a number, text string, boolean, or array automatically.</p>
 
-          <p>Every PHP variable name must begin with a dollar sign (<code>$</code>), such as <code>$price</code> or <code>$username</code>. A frequent exam mistake is forgetting the <code>$</code> prefix when referencing a variable inside an expression or loop. Crucially, <strong>variable names are case-sensitive</strong> (<code>$price</code> and <code>$Price</code> are two distinct variables), whereas PHP keywords and function names are case-insensitive.</p>
+          <p>Every PHP variable name must begin with a dollar sign (<code>$</code>), such as <code>$price</code> or <code>$username</code>. Forgetting the <code>$</code> prefix inside an expression or loop is a common exam mistake. Crucially, <strong>variable names are case-sensitive</strong> (so <code>$price</code> and <code>$Price</code> are two separate variables), whereas PHP keywords and function names are case-insensitive.</p>
 
-          <p>For output, <code>echo</code> prints strings directly to the response without adding a line break automatically, while <code>var_dump()</code> prints both the data type and value of any variable for debugging.</p>
+          <p>To send results back to the browser, <code>echo</code> prints text straight into the response without adding a space or line break automatically. During testing, <code>var_dump()</code> prints both the exact data type and value of any variable so you can inspect what PHP is holding.</p>
 
           <p>For example, consider a Cinema Ticket Kiosk script saved as <code>ticket.php</code> that embeds PHP inside HTML and compares <code>echo</code> with <code>var_dump()</code>:</p>
 
@@ -85,11 +85,11 @@
 &lt;/html&gt;</code></pre>
           </div>
 
-          <p>When the server runs <code>ticket.php</code>, the browser never sees <code>&lt;?php ... ?&gt;</code>. Instead, it receives <code>&lt;p&gt;Standard ticket: 45 SAR&lt;/p&gt;</code> and the <code>var_dump()</code> type-and-value report: <code>array(2) { [0]=&gt; string(2) "B4" [1]=&gt; string(2) "B5" }</code>. Because PHP is dynamically typed, variables automatically hold common values such as integers, floats, strings, booleans, and arrays without type declarations.</p>
+          <p>When the server executes <code>ticket.php</code>, the browser never sees <code>&lt;?php ... ?&gt;</code>. Instead, the browser receives <code>&lt;p&gt;Standard ticket: 45 SAR&lt;/p&gt;</code> alongside the <code>var_dump()</code> type-and-value report: <code>array(2) { [0]=&gt; string(2) "B4" [1]=&gt; string(2) "B5" }</code>.</p>
 
-          <p><strong>Variable scope</strong> controls where a variable is visible. Variables declared outside functions have <strong>global scope</strong>, while variables declared inside a function have <strong>local scope</strong>. Unlike JavaScript, PHP functions <strong>cannot</strong> access global variables directly; reading a global name inside a function without importing it causes an undefined variable error.</p>
+          <p><strong>Variable scope</strong> defines the part of a script where a variable is visible and usable. Variables declared outside functions have <strong>global scope</strong>, while variables declared inside a function have <strong>local scope</strong>. Unlike JavaScript, PHP builds a strict wall around every function (like a soundproof room): outside variables stay invisible inside a function unless you explicitly pull them in, and reading one directly triggers an undefined variable error.</p>
 
-          <p>PHP provides exactly <strong>2 ways</strong> to access a global variable inside a function: (1) declare it with the <code>global</code> keyword inside the function, or (2) read it from the built-in <code>$GLOBALS</code> superglobal array using the variable name (without <code>$</code>) as a string key. For example, reading a global ticket fee inside a receipt helper:</p>
+          <p>PHP provides exactly <strong>2 ways</strong> to pull a global variable across that function wall: (1) declare it with the <code>global</code> keyword inside the function, or (2) read it from the built-in <code>$GLOBALS</code> array using the variable name (without <code>$</code>) as a string key. For example, reading a global ticket fee inside a receipt helper:</p>
 
           <div class="code-block">
             <div class="code-block-head"><span>PHP</span><span>Accessing Global Variables Inside a Function</span></div>
@@ -112,7 +112,9 @@
 ?&gt;</code></pre>
           </div>
 
-          <p><strong>Superglobals</strong> are built-in PHP arrays automatically accessible in every scope without the <code>global</code> keyword. Focus on <code>$GLOBALS</code>, <code>$_GET</code> (URL query parameters), <code>$_POST</code> (HTTP POST form data <strong>only</strong>), <code>$_REQUEST</code> (combines GET, POST, and COOKIE data), <code>$_COOKIE</code> (client cookies), and <code>$_SESSION</code> (server session data); <code>$_SERVER</code> also holds server and request metadata.</p>
+          <p>A <strong>superglobal</strong> is a built-in PHP array that bypasses the function scope wall automatically, like a master keycard that works in every room. You can read superglobals inside or outside any function without writing the <code>global</code> keyword first.</p>
+
+          <p>Focus on these core superglobals: <code>$GLOBALS</code> (all global variables), <code>$_GET</code> (URL query parameters), <code>$_POST</code> (HTTP POST form data <strong>only</strong>), <code>$_REQUEST</code> (combines GET, POST, and COOKIE data), <code>$_COOKIE</code> (browser cookies), and <code>$_SESSION</code> (server session data). PHP also provides <code>$_SERVER</code> for server and request metadata.</p>
 
           <div class="note-box">
             <strong>Note: <code>$_POST</code> vs. <code>$_REQUEST</code>.</strong> Use <code>$_POST</code> when you want form data sent exclusively via the HTTP POST method. <code>$_REQUEST</code> merges data from GET, POST, and COOKIE requests, so it does not restrict input to POST only.
@@ -255,9 +257,9 @@
         <p class="topic-summary">PHP joins strings with <code>.</code> and <code>.=</code> (never <code>+</code>), contrasts <code>==</code> with strict <code>===</code>, supplies 7 exam-tested string functions, and supports loops and functions with default parameters.</p>
 
         <div class="block-a-prose">
-          <p>PHP provides standard arithmetic operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>) and compound assignment such as <code>+=</code> (for example, <code>$year += 2;</code> adds 2 directly to <code>$year</code>).</p>
+          <p>PHP provides standard arithmetic operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>) for math and compound assignment such as <code>+=</code> to update a number in place (for example, <code>$year += 2;</code> adds 2 directly to <code>$year</code>).</p>
 
-          <p>Unlike JavaScript, PHP <strong>never uses <code>+</code> to concatenate strings</strong>. Instead, PHP uses the dot operator (<code>.</code>) for string concatenation (such as <code>$result = $s1 . $s2;</code>) and <code>.=</code> to append text onto an existing string variable. For example, formatting a Courier Tracking ID:</p>
+          <p>When switching from JavaScript, watch how PHP joins text. In PHP, the <code>+</code> operator <strong>always attempts numeric addition</strong>, so it never joins strings. Instead, PHP uses the dot operator (<code>.</code>) for <strong>string concatenation</strong> (explicitly gluing two strings together, like tape joining two labels) and <code>.=</code> to append extra text onto the end of an existing string variable. For example, formatting a Courier Tracking ID:</p>
 
           <div class="code-block">
             <div class="code-block-head"><span>PHP</span><span>Courier Tracking Formatter: . and .= Operators</span></div>
@@ -271,7 +273,7 @@
 ?&gt;</code></pre>
           </div>
 
-          <p>For comparisons, PHP distinguishes <strong>equality</strong> from <strong>identity</strong>. Loose equality (<code>==</code>) compares values after type conversion, whereas strict identity (<code>===</code>) checks both value and data type with no conversion. Standard relational (<code>&gt;</code>, <code>&lt;</code>) and logical (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>) operators work just like in JavaScript.</p>
+          <p>For comparisons, PHP separates <strong>loose equality</strong> (<code>==</code>) from <strong>strict identity</strong> (<code>===</code>). Loose equality converts values to matching types before checking them, whereas strict identity requires both the value and the exact data type to match with no conversion. Relational (<code>&gt;</code>, <code>&lt;</code>) and logical (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>) operators work just like in JavaScript.</p>
 
           <p>For example, comparing integer <code>$i = 1</code> against <code>1</code>, <code>'1'</code>, and <code>true</code> shows how <code>==</code> converts types while <code>===</code> rejects type mismatches:</p>
 
@@ -289,20 +291,20 @@
 ?&gt;</code></pre>
           </div>
 
-          <p>Master all <strong>7 built-in PHP string functions</strong> emphasized for the exam. Remember that character positions are zero-based and <code>str_replace()</code> places the subject string last:</p>
+          <p>PHP provides <strong>7 core built-in string functions</strong> for measuring, searching, slicing, cleaning, and transforming text. Remember that character positions start at <code>0</code> (zero-based indexing) and <code>str_replace()</code> places the target subject string last:</p>
           <ol>
-            <li><code>strlen($str)</code>: returns character count including spaces. Example: <code>strlen("CPIT 405")</code> returns <code>8</code>.</li>
-            <li><code>strrev($str)</code>: reverses a string. Example: <code>strrev("JED")</code> returns <code>"DEJ"</code>.</li>
-            <li><code>strpos($str, $sub)</code>: returns the zero-based index of the first matching substring. Example: <code>strpos("CPIT 405", "405")</code> returns <code>5</code>.</li>
-            <li><code>substr($str, $offset)</code>: extracts a substring from a positive index (left) or negative index (right). Example: <code>substr("CPIT", -2)</code> returns <code>"IT"</code>.</li>
-            <li><code>str_replace($search, $replace, $subject)</code>: replaces every occurrence of <code>$search</code> with <code>$replace</code> inside <code>$subject</code>. Example: <code>str_replace("305", "405", "CPIT 305")</code> returns <code>"CPIT 405"</code>.</li>
-            <li><code>trim($str)</code>: strips whitespace (spaces, tabs, newlines) from both ends of a string. Example: <code>trim("  CPIT 405  ")</code> returns <code>"CPIT 405"</code>.</li>
-            <li><code>strtoupper($str)</code>: converts all alphabetic characters in a string to uppercase. Example: <code>strtoupper("Kia")</code> returns <code>"KIA"</code>.</li>
+            <li><code>strlen($str)</code>: returns character count including spaces. For example: <code>strlen("CPIT 405")</code> returns <code>8</code>.</li>
+            <li><code>strrev($str)</code>: reverses a string. For example: <code>strrev("JED")</code> returns <code>"DEJ"</code>.</li>
+            <li><code>strpos($str, $sub)</code>: returns the zero-based index of the first matching substring. For example: <code>strpos("CPIT 405", "405")</code> returns <code>5</code>.</li>
+            <li><code>substr($str, $offset)</code>: extracts a substring from a positive index (left) or negative index (right). For example: <code>substr("CPIT", -2)</code> returns <code>"IT"</code>.</li>
+            <li><code>str_replace($search, $replace, $subject)</code>: replaces every occurrence of <code>$search</code> with <code>$replace</code> inside <code>$subject</code>. For example: <code>str_replace("305", "405", "CPIT 305")</code> returns <code>"CPIT 405"</code>.</li>
+            <li><code>trim($str)</code>: strips whitespace (spaces, tabs, newlines) from both ends of a string. For example: <code>trim("  CPIT 405  ")</code> returns <code>"CPIT 405"</code>.</li>
+            <li><code>strtoupper($str)</code>: converts all alphabetic characters in a string to uppercase. For example: <code>strtoupper("Kia")</code> returns <code>"KIA"</code>.</li>
           </ol>
 
-          <p>PHP supports conditional branching (<code>if</code>, <code>else</code>, <code>elseif</code>), loops (<code>for</code>, <code>while</code>, <code>foreach</code>), and loop control with <code>continue</code> (skips the current iteration) and <code>break</code> (exits the loop immediately).</p>
+          <p>To control execution flow, PHP supports conditional branching (<code>if</code>, <code>else</code>, <code>elseif</code>) and loops (<code>for</code>, <code>while</code>, <code>foreach</code>). Inside any loop, <code>continue</code> skips the rest of the current round and moves straight to the next item, whereas <code>break</code> stops and exits the entire loop immediately.</p>
 
-          <p>A PHP <strong>function</strong> runs a reusable block of code when called and can declare <strong>default parameters</strong>: if a caller omits an argument, PHP substitutes the default value automatically. For example, a Courier helper combining a default parameter with <code>continue</code> and <code>break</code>:</p>
+          <p>A PHP <strong>function</strong> bundles reusable steps under one name so you can call them whenever needed. A <strong>default parameter</strong> is a fallback value built into the function definition (like a pre-filled form option) that kicks in automatically whenever the caller skips that argument. For example, a Courier helper combining a default parameter with <code>continue</code> and <code>break</code>:</p>
 
           <div class="code-block">
             <div class="code-block-head"><span>PHP</span><span>Control Flow (continue / break) and Default Parameter</span></div>
@@ -549,11 +551,15 @@
         <p class="topic-summary">PHP stores ordered lists in indexed arrays and named key-value pairs in associative arrays using <code>=&gt;</code>, updates or adds keys dynamically, reports length with <code>count()</code>, and traverses items cleanly with <code>foreach</code> loops.</p>
 
         <div class="block-a-prose">
-          <p>An <strong>array</strong> holds multiple values inside a single PHP variable. For the exam, focus on the two core array types: <strong>indexed arrays</strong> (zero-based numeric keys, such as <code>$temps = [31, 38, 35, 29];</code> where <code>$temps[0]</code> is <code>31</code>) and <strong>associative arrays</strong> (named string keys mapped to values with the <code>=&gt;</code> arrow operator, not JavaScript's colon <code>:</code>).</p>
+          <p>An <strong>array</strong> is a single PHP variable that holds a collection of values together, instead of creating separate variables for every item. PHP offers two core array types, each suited to a different way of looking up data.</p>
 
-          <p>You can update an existing associative key using bracket notation (such as <code>$device["year"] += 2;</code>) or insert a brand-new key-value pair directly (such as <code>$device["color"] = "silver";</code>). Calling <strong><code>count($arr)</code></strong> returns the current total number of elements after any additions.</p>
+          <p>An <strong>indexed array</strong> stores items in numbered slots starting at <code>0, 1, 2...</code>, like a numbered checklist where position <code>0</code> holds the first entry. For example, in <code>$temps = [31, 38, 35, 29];</code>, writing <code>$temps[0]</code> reads the first temperature, <code>31</code>.</p>
 
-          <p>To loop through an array, PHP provides two forms of <strong><code>foreach</code></strong>: use <code>foreach ($arr as $value)</code> when you only need each element's value, and use <code>foreach ($arr as $key =&gt; $value)</code> when you need both the key and the value. Notice that the array variable always comes <strong>first</strong> inside <code>foreach</code>, followed by <code>as</code>.</p>
+          <p>An <strong>associative array</strong> stores named <code>key =&gt; value</code> pairs, like a dictionary or contact card where a descriptive label maps directly to its value. For example, <code>"brand" =&gt; "Kia"</code> connects the key <code>"brand"</code> to the value <code>"Kia"</code> using PHP's <code>=&gt;</code> arrow operator (not JavaScript's colon <code>:</code>).</p>
+
+          <p>PHP arrays grow and change easily using bracket notation. You can update an existing key (such as <code>$device["year"] += 2;</code>) or insert a brand-new key-value pair directly (such as <code>$device["color"] = "gray";</code>). Calling <strong><code>count($arr)</code></strong> returns the current total number of entries after any additions.</p>
+
+          <p>A <strong><code>foreach</code> loop</strong> walks through every entry in an array one by one automatically, saving you from writing manual counter math. Use <code>foreach ($arr as $value)</code> when you only need each value, or <code>foreach ($arr as $key =&gt; $value)</code> when you need both the key label and its value together. Notice that the array variable always comes <strong>first</strong>, followed by <code>as</code>.</p>
 
           <p>For example, consider a Lab Device Tracker script demonstrating associative updates, <code>count()</code>, <code>foreach</code> with keys and values, and a manual loop that finds the highest reading in an indexed array without calling <code>max()</code>:</p>
 
@@ -584,7 +590,7 @@
 ?&gt;</code></pre>
           </div>
 
-          <p>Notice two critical output-tracing habits in that script. First, <code>echo</code> does <strong>not</strong> print spaces or line breaks unless you include them (such as <code>"&lt;br&gt;"</code> or <code>"\n"</code>), so consecutive <code>echo</code> statements run together on one line. Second, when finding the highest value manually, initialize <code>$highest = $readings[0]</code> (not <code>0</code>, which breaks on negative numbers) and run <code>echo $highest;</code> <strong>after</strong> the loop finishes.</p>
+          <p>Notice two output-tracing habits in that script. First, <code>echo</code> does <strong>not</strong> print spaces or line breaks unless you include them (such as <code>"&lt;br&gt;"</code> or <code>"\n"</code>), so consecutive <code>echo</code> calls run together on one line. Second, when finding the highest value manually, initialize <code>$highest = $readings[0]</code> (not <code>0</code>, which breaks on negative numbers) and run <code>echo $highest;</code> <strong>after</strong> the loop ends.</p>
         </div>
 
         <figure class="block-b-figure" data-fig-tabs>
@@ -741,15 +747,19 @@ echo $best;</pre>
         <p class="topic-summary">PHP reads form fields via <code>$_GET</code> or <code>$_POST</code>, checks presence with <code>isset()</code> and <code>!empty()</code>, sanitizes and validates inputs with <code>filter_var()</code>, escapes output with <code>htmlspecialchars()</code>, redirects via <code>header()</code>, and defends against SQL injection.</p>
 
         <div class="block-a-prose">
-          <p>When an HTML <code>&lt;form&gt;</code> is submitted, the browser sends every field's <code>name</code> attribute and value to the script in <code>action</code>. PHP exposes those values inside <strong><code>$_GET</code></strong> for HTTP GET forms and <strong><code>$_POST</code></strong> for HTTP POST forms.</p>
+          <p>When a visitor submits an HTML <code>&lt;form&gt;</code>, the browser packages each input's <code>name</code> attribute and typed value and sends them to the PHP file listed in <code>action</code>. PHP automatically loads those submitted fields into <strong><code>$_GET</code></strong> for HTTP GET forms and <strong><code>$_POST</code></strong> for HTTP POST forms.</p>
 
-          <p>Choosing between <strong>GET</strong> and <strong>POST</strong> is heavily tested. <strong>GET</strong> appends form fields in plain text onto the URL query string (such as <code>signup.php?member=Nadia</code>), exposing data in browser history and hitting URL length limits. Therefore, <strong>never use GET to submit forms</strong> containing sensitive or large data.</p>
+          <p>Choosing between <strong>GET</strong> and <strong>POST</strong> is a core web design decision. <strong>GET</strong> appends form fields in plain text onto the visible URL query string (such as <code>signup.php?member=Nadia</code>), leaving them exposed in browser history and restricted by URL length limits. Therefore, <strong>never use GET to submit forms</strong> with sensitive or large data.</p>
 
-          <p><strong>POST</strong> places form fields inside the <strong>HTTP request body</strong>, keeping them out of the URL and browser history without URL length caps. One detail to remember: reloading a page generated by a POST submission prompts the browser to re-submit the form data.</p>
+          <p><strong>POST</strong> places form fields inside the <strong>HTTP request body</strong>, keeping them out of the URL and browser history with no URL length cap. One behavior to remember: reloading a result page created by a POST request prompts the browser to re-submit the form data.</p>
 
-          <p>Before processing any submitted field, verify that it exists and is non-empty using <strong><code>isset($x) &amp;&amp; !empty($x)</code></strong>. Always validate forms on <strong>both</strong> client and server: client-side HTML/JS checks improve UX, whereas <strong>server-side validation is mandatory</strong> for security, data integrity, and stopping attacks because client checks can be disabled or bypassed.</p>
+          <p>Always validate form data on <strong>both</strong> client and server. Client-side HTML and JavaScript checks improve user experience (UX) with instant feedback, whereas <strong>server-side validation in PHP is mandatory</strong> for security and data integrity because anyone can disable or bypass browser checks.</p>
 
-          <p>Server-side PHP validation pairs two steps using <strong><code>filter_var($value, $filter)</code></strong>: first <strong>sanitize</strong> bad characters (such as <code>FILTER_SANITIZE_EMAIL</code> or <code>trim()</code>), then <strong>validate</strong> format (such as <code>FILTER_VALIDATE_EMAIL</code> for emails and <code>FILTER_VALIDATE_INT</code> to verify whole numbers). When echoing user or session strings back into HTML, wrap them in <strong><code>htmlspecialchars()</code></strong> to escape special HTML characters safely, and redirect unauthenticated users with <strong><code>header("Location: login.php"); exit;</code></strong>.</p>
+          <p>Before using any submitted field, check its presence with <strong><code>isset($x) &amp;&amp; !empty($x)</code></strong>. Here, <code>isset($x)</code> verifies that the variable actually exists and is not <code>null</code>, while <code>!empty($x)</code> confirms the user did not submit a blank value.</p>
+
+          <p>Next, separate <strong>sanitization</strong> from <strong>validation</strong> using <strong><code>filter_var($value, $filter)</code></strong>. <strong>Sanitization</strong> cleans unwanted or illegal characters out of raw input (like brushing dirt off shoes before walking inside), using <code>trim()</code> or <code>FILTER_SANITIZE_EMAIL</code>. <strong>Validation</strong> tests whether the cleaned value obeys a strict rule (like checking an ID at the door), using <code>FILTER_VALIDATE_EMAIL</code> for valid email addresses or <code>FILTER_VALIDATE_INT</code> for whole integers.</p>
+
+          <p>Before printing user or session text back into HTML, <strong>escape the output</strong> with <strong><code>htmlspecialchars()</code></strong>. It turns special characters like <code>&lt;</code> and <code>&gt;</code> into harmless visible text so injected <code>&lt;script&gt;</code> tags cannot run in someone's browser. When a guest fails a check, redirect them cleanly with <strong><code>header("Location: login.php"); exit;</code></strong>.</p>
 
           <p>For example, consider a Book Club Signup handler checking required input, validating an integer age and email address, and escaping output safely:</p>
 
@@ -773,7 +783,7 @@ echo $best;</pre>
 ?&gt;</code></pre>
           </div>
 
-          <p><strong>SQL Injection</strong> occurs when an attacker enters malicious SQL fragments into form fields so an unparameterized query runs unintended commands to read, alter, or delete database records. Stopping SQL injection requires sanitizing and validating input on the server and using <strong>prepared statements (parameterized queries)</strong> in Chapter 10.</p>
+          <p><strong>SQL Injection</strong> is an attack that happens when untrusted user text such as <code>' OR '1'='1</code> is glued straight into a database command. Instead of merely comparing a value, the database is tricked into executing the attacker's SQL (Structured Query Language) instructions to expose, alter, or delete records. Stopping SQL injection requires server-side sanitization and validation paired with <strong>prepared statements (parameterized queries)</strong> in Chapter 10.</p>
         </div>
 
         <figure class="block-b-figure" data-fig-tabs>
@@ -915,9 +925,13 @@ echo $best;</pre>
         <p class="topic-summary">Cookies store data directly in the user's browser via <code>setcookie()</code> and <code>$_COOKIE</code>, whereas sessions store user data on the web server (leaving only a session ID in the browser) via <code>session_start()</code>, <code>$_SESSION</code>, and <code>session_destroy()</code>.</p>
 
         <div class="block-a-prose">
-          <p>The single most tested distinction between PHP cookies and sessions is <strong>storage location</strong>: <strong>cookies store data directly on the client (the user's browser/computer)</strong>, while <strong>sessions store user data on the web server</strong> and keep only a unique session ID in the browser. Because sensitive data never lives on the user's machine, sessions are more secure than cookies.</p>
+          <p>Cookies and sessions exist because HTTP (Hypertext Transfer Protocol) is <strong>stateless</strong>: the web server treats every page click as a brand-new stranger and forgets who you are the instant you open a second page. To remember your login status, shopping cart, or site preferences across pages, PHP relies on cookies or sessions.</p>
 
-          <p><strong>Cookies</strong> commonly store small client-side preferences or login tokens. Create a cookie with <code>setcookie(name, value, expire)</code> (with optional path or security flags) <strong>before any HTML tag or output</strong> because cookies travel inside HTTP response headers, read it via <code>isset($_COOKIE["key"])</code>, and delete it by setting a past expiration timestamp such as <code>time() - 3600</code>.</p>
+          <p>The single most tested distinction between them is <strong>storage location</strong>. A <strong>cookie</strong> is a small note card saved directly inside the user's browser (client-side storage) and mailed back to the server on every request. A <strong>session</strong> is a private locker kept on the web server (server-side storage), while the browser holds only a random session ID key to unlock it. Because user data never lives on the visitor's machine, sessions are more secure than cookies.</p>
+
+          <p>Both <strong><code>setcookie()</code></strong> and <strong><code>session_start()</code></strong> must run <strong>before any HTML tag or <code>echo</code> output</strong>. They travel inside <strong>HTTP response headers</strong>, which leave the server before the page body starts (like addressing an envelope before mailing it). Sending even a single HTML character first locks the headers and triggers a PHP error.</p>
+
+          <p><strong>Cookies</strong> commonly store small client-side preferences or login tokens. Create a cookie with <code>setcookie(name, value, expire)</code> (with optional path or security flags), read it on later requests via <code>isset($_COOKIE["key"])</code>, and delete it by passing a past expiration timestamp such as <code>time() - 3600</code>.</p>
 
           <p>For example, an E-Learning Portal saving, reading, and deleting a client-side theme cookie:</p>
 
@@ -939,9 +953,9 @@ echo $best;</pre>
 ?&gt;</code></pre>
           </div>
 
-          <p><strong>Sessions</strong> preserve per-user variables across multiple pages on the <strong>web server</strong>. You must call <strong><code>session_start()</code> before any HTML tags or echo output</strong> on every page that reads, writes, or destroys <code>$_SESSION</code>. Calling <code>session_start()</code> after output has already started is a classic PHP error.</p>
+          <p><strong>Sessions</strong> preserve per-user variables across multiple pages on the <strong>web server</strong>. Call <strong><code>session_start()</code> before any HTML tags or echo output</strong> on every page that reads, writes, or destroys <code>$_SESSION</code> so PHP can open that visitor's server-side locker.</p>
 
-          <p>Protected pages typically check <code>if (empty($_SESSION["user"]))</code> and redirect guests with <code>header("Location: login.php"); exit;</code>. When printing the logged-in username, wrap it in <code>htmlspecialchars($_SESSION["user"])</code>. On logout, resume the session with <code>session_start()</code> and call <code>session_destroy()</code> to erase the server-side session data.</p>
+          <p>Protected pages check <code>if (empty($_SESSION["user"]))</code> and redirect guests with <code>header("Location: login.php"); exit;</code>. When printing the logged-in username, wrap it in <code>htmlspecialchars($_SESSION["user"])</code> to escape HTML safely. On logout, resume the session with <code>session_start()</code> and call <code>session_destroy()</code> to erase the server-side session data.</p>
 
           <p>For example, a protected Campus Dashboard page that guards login state, escapes the greeting, and handles logout:</p>
 
