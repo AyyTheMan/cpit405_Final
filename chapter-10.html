@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chapter 10: PHP Databases (MySQL/MariaDB), CRUD Apps, and REST APIs | CPIT-405: Internet Applications</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/topic-tabs.css" />
+</head>
+<body data-course-slug="cpit-405-internet-applications" data-chapter-id="ch-10">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-pill">CPIT-405</span>
+        <span>CPIT-405: Internet Applications</span>
+      </a>
+      <div class="topbar-actions">
+        <a class="btn" href="index.html">All Chapters</a>
+        <button id="quick-review-toggle" class="btn" type="button" aria-pressed="false">Quick Review</button>
+        <button id="theme-toggle" class="btn" type="button" aria-pressed="false">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="toc-sidebar" aria-label="Chapter contents">
+      <h2 class="toc-title">On This Page</h2>
+      <ul class="toc-list">
+        <li><a href="#topic-1">1. CRUD Foundations, MySQL/MariaDB Schema SQL, and Connecting PHP with PDO vs. MySQLi</a></li>
+        <li><a href="#topic-2">2. Prepared Statements and SQL Injection Defense (PDO Named Parameters vs. MySQLi ? + bind_param)</a></li>
+        <li><a href="#topic-3">3. Complete CRUD Operations in PHP (SELECT, INSERT, UPDATE, DELETE)</a></li>
+        <li><a href="#topic-4">4. Separation of Concerns (PHP vs. HTML) and CRUD RESTful APIs in PHP</a></li>
+        <li><a href="#chapter-checkpoint">Chapter Checkpoint &amp; Mock Exam</a></li>
+      </ul>
+    </aside>
+
+    <main class="chapter-main">
+      <header class="chapter-header">
+        <div class="chapter-eyebrow">
+          <span class="tag tag-cobalt">Chapter 10</span>
+          <span class="tag">24 min read</span>
+        </div>
+        <h1>PHP Databases (MySQL/MariaDB), CRUD Apps, and REST APIs</h1>
+        <p class="chapter-overview">Connect PHP server scripts to MySQL and MariaDB databases using both PDO and MySQLi; create tables with SQL schema commands; protect queries against SQL injection with prepared statements; run complete Create, Read, Update, and Delete (CRUD) operations; and decouple server logic from HTML presentation by building JSON CRUD RESTful APIs.</p>
+      </header>
+
+      <div class="quick-review-banner" role="status">
+        Quick Review mode is on: long reading paragraphs are hidden so you can scan summaries, diagrams, quick-reference cards, and Exam Traps fast. Click "Full Study Mode" anytime to read everything.
+      </div>
+
+      <!-- ==================== TOPIC 1 ==================== -->
+      <section id="topic-1" class="topic-section">
+        <div class="topic-head">
+          <h2>1. CRUD Foundations, MySQL/MariaDB Schema SQL, and Connecting PHP with PDO vs. MySQLi</h2>
+          <span class="tag tag-tested">Frequently Tested</span>
+        </div>
+        <p class="topic-summary">A CRUD web app lets PHP server scripts connect to MySQL or MariaDB to Create, Read, Update, and Delete persistent records using either the database-agnostic PDO layer or the MySQL-specific MySQLi extension.</p>
+
+        <div class="block-a-prose">
+          <p><strong>CRUD</strong> stands for <strong>Create, Read, Update, and Delete</strong>, the four core operations that a database-backed web application performs on stored records. In a three-tier architecture, the client application sends HTTP requests to create, retrieve, modify, or remove items. The PHP server-side script opens a connection to the MySQL or MariaDB database server, executes the requested SQL operation, and returns HTML or JSON to the client.</p>
+
+          <p>Before PHP can query records, you must create the database and table on the database server. You can connect to MySQL or MariaDB using a graphical tool such as <strong>phpMyAdmin</strong> or through the Command Line Interface (CLI) by running <code>mysql -u username -p</code> and entering your password when prompted.</p>
+
+          <p>Once logged in, you run SQL statements to create a database (<code>CREATE DATABASE</code>), select it (<code>USE</code>), define its table columns (<code>CREATE TABLE</code>), insert starter rows (<code>INSERT INTO ... VALUES</code> with <code>NOW()</code> for the current timestamp), and verify the structure with <code>DESCRIBE</code>. Boolean status columns can be declared as <code>BOOLEAN NOT NULL DEFAULT false</code> or <code>TINYINT(1) NOT NULL DEFAULT 0</code> (since MySQL/MariaDB stores booleans as <code>0</code> or <code>1</code>).</p>
+
+          <p>For example, consider a Campus Equipment Lending Inventory database named <code>equipment_db</code> with a <code>lending_items</code> table that tracks borrowed lab gear:</p>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>SQL</span><span>Campus Equipment Lending Inventory: Schema and Seed Rows</span></div>
+            <pre><code>CREATE DATABASE equipment_db;
+USE equipment_db;
+
+CREATE TABLE lending_items (
+    id MEDIUMINT NOT NULL AUTO_INCREMENT,
+    item_name VARCHAR(255) NOT NULL,
+    date_added DATETIME NOT NULL,
+    returned BOOLEAN NOT NULL DEFAULT false,
+    PRIMARY KEY (id)
+);
+
+INSERT INTO lending_items (item_name, date_added) VALUES ('USB-C Hub', NOW());
+INSERT INTO lending_items (item_name, date_added) VALUES ('HDMI Adapter', NOW());
+DESCRIBE lending_items;</code></pre>
+          </div>
+
+          <div class="mini-table-wrap">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Type</th>
+                  <th>Null</th>
+                  <th>Key</th>
+                  <th>Default</th>
+                  <th>Extra</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>id</code></td><td><code>mediumint(9)</code></td><td>NO</td><td>PRI</td><td>NULL</td><td><code>auto_increment</code></td></tr>
+                <tr><td><code>item_name</code></td><td><code>varchar(255)</code></td><td>NO</td><td></td><td>NULL</td><td></td></tr>
+                <tr><td><code>date_added</code></td><td><code>datetime</code></td><td>NO</td><td></td><td>NULL</td><td></td></tr>
+                <tr><td><code>returned</code></td><td><code>tinyint(1)</code></td><td>NO</td><td></td><td>0</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>PHP provides two standard ways to connect to MySQL and MariaDB: <strong>PDO (PHP Data Objects)</strong> and <strong>MySQLi (MySQL Improved)</strong>. <strong>PDO</strong> is a database abstraction layer whose <code>PDO</code> class represents a connection between PHP and a database server. PDO offers four main benefits:</p>
+
+          <ol>
+            <li><strong>Flexibility:</strong> PDO works with almost any database (such as MySQL or PostgreSQL) once the matching PDO driver is installed, and each driver can expose database-specific features.</li>
+            <li><strong>Consistency:</strong> PDO exposes a consistent, object-oriented interface for data access across different database servers.</li>
+            <li><strong>Security:</strong> PDO supports prepared statements, which protect against SQL injection attacks and improve SQL execution performance.</li>
+            <li><strong>Error handling:</strong> PDO provides improved error reporting and structured exception handling via <code>PDOException</code>.</li>
+          </ol>
+
+          <p>To connect with PDO, build a <strong>Data Source Name (DSN)</strong> string specifying the driver, host, port, and database name: <code>"mysql:host=$host;port=$port;dbname=$dbname"</code>. Pass the DSN, username, and password to <code>new PDO(...)</code> inside a <code>try</code> block, call <code>$conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION)</code> so database errors throw exceptions, and catch failures in <code>catch (PDOException $e)</code>.</p>
+
+          <p>For example, here is a reusable PDO connection function for <code>equipment_db</code>:</p>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>PHP (PDO)</span><span>PDO Connection Function with DSN and Exception Handling</span></div>
+            <pre><code>&lt;?php
+function db_connection($host, $port, $dbname, $username, $password)
+{
+    $dsn = "mysql:host=$host;port=$port;dbname=$dbname";
+    try {
+        // Create a PDO connection object and connect to the database
+        $conn = new PDO($dsn, $username, $password);
+        // Throw exceptions whenever a database error occurs
+        $conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        echo "Connected successfully";
+        return $conn;
+    } catch (PDOException $e) {
+        echo "Connection failed: " . $e-&gt;getMessage();
+    }
+}
+?&gt;</code></pre>
+          </div>
+
+          <p>The second approach, <strong>MySQLi</strong>, connects directly to MySQL or MariaDB without a DSN string. You pass four separate arguments (host, username, password, database) to <code>new mysqli($servername, $username, $password, $database)</code> (or the procedural equivalent <code>mysqli_connect($servername, $username, $password, $database)</code>). Right after connecting, test <code>$conn-&gt;connect_error</code> and call <code>die("Connection failed: " . $conn-&gt;connect_error)</code> to stop execution if the connection fails.</p>
+
+          <p>To avoid duplicating credentials across every script, place the connection setup in a dedicated file such as <code>db_connection.php</code>. Any other PHP page imports it once with <code>require_once('./db_connection.php');</code> and accesses the shared connection object inside functions via <code>$GLOBALS['conn']</code>.</p>
+
+          <p>For example, here is <code>db_connection.php</code> using MySQLi for <code>equipment_db</code> and a separate page importing it:</p>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>PHP (MySQLi)</span><span>db_connection.php and Sharing $conn via require_once</span></div>
+            <pre><code>&lt;?php
+// File: db_connection.php
+$servername = "localhost";
+$username   = "equip_user";
+$password   = "equip_pw";
+$database   = "equipment_db";
+
+// Create connection object (or use mysqli_connect($servername, $username, $password, $database))
+$conn = new mysqli($servername, $username, $password, $database);
+
+// Check connection failure
+if ($conn-&gt;connect_error) {
+    die("Connection failed: " . $conn-&gt;connect_error);
+}
+?&gt;
+
+&lt;?php
+// File: inventory.php
+require_once('./db_connection.php');
+// Inside any function in inventory.php, reference the shared connection as:
+// $GLOBALS['conn']
+?&gt;</code></pre>
+          </div>
+
+          <div class="note-box">
+            <strong>Note: Why <code>$GLOBALS['conn']</code> Is Required Inside Functions.</strong> Remember from Chapter 9 that top-level PHP variables are not visible inside functions by default. Using <code>$GLOBALS['conn']</code> inside CRUD helper functions lets every function share the single connection created in <code>db_connection.php</code>.
+          </div>
+        </div>
+
+        <figure class="block-b-figure" data-fig-tabs>
+          <div class="block-b-head">
+            <h3 class="block-b-title">Connecting PHP to MySQL/MariaDB: PDO vs. MySQLi Flow</h3>
+            <div class="fig-controls">
+              <button type="button" class="fig-pill is-active" data-target="pdo-conn" data-variant="amber" data-note="PDO builds a DSN string, instantiates new PDO(), enables PDO::ERRMODE_EXCEPTION, and catches PDOException failures.">PDO Connection Flow</button>
+              <button type="button" class="fig-pill" data-target="mysqli-conn" data-variant="cobalt" data-note="MySQLi creates new mysqli(...) inside db_connection.php, halts with die() on connect_error, and shares $GLOBALS['conn'] via require_once.">MySQLi Connection &amp; Sharing</button>
+            </div>
+          </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 250" role="img" aria-label="Comparison of PDO connection flow and MySQLi shared connection flow">
+              <defs>
+                <marker id="arr-t1-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)" />
+                </marker>
+                <marker id="arr-t1-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--cobalt)" />
+                </marker>
+                <marker id="arr-t1-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--coral)" />
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="880" height="250" rx="10" fill="var(--svg-bg)" />
+
+              <g data-fig-panel="pdo-conn">
+                <text x="28" y="32" fill="var(--amber)" font-size="13" font-weight="700">PDO (Database Abstraction Layer): equipment_db</text>
+
+                <rect x="24" y="54" width="190" height="86" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="119" y="80" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">1. Build DSN &amp; Connect</text>
+                <text x="119" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">mysql:host=...;port=...;</text>
+                <text x="119" y="120" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">dbname=equipment_db</text>
+
+                <line x1="214" y1="97" x2="246" y2="97" stroke="var(--amber)" stroke-width="2" marker-end="url(#arr-t1-a)" />
+
+                <rect x="252" y="54" width="198" height="86" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="351" y="80" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">2. Configure Error Mode</text>
+                <text x="351" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">$conn-&gt;setAttribute(</text>
+                <text x="351" y="120" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">ATTR_ERRMODE, EXCEPTION)</text>
+
+                <line x1="450" y1="97" x2="482" y2="97" stroke="var(--amber)" stroke-width="2" marker-end="url(#arr-t1-a)" />
+
+                <rect x="488" y="54" width="160" height="86" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="568" y="84" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">3. try Succeeds</text>
+                <text x="568" y="108" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">return $conn;</text>
+
+                <line x1="648" y1="97" x2="680" y2="97" stroke="var(--amber)" stroke-width="2" marker-end="url(#arr-t1-a)" />
+
+                <rect x="686" y="54" width="170" height="86" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="2" />
+                <text x="771" y="84" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">4. Ready for CRUD</text>
+                <text x="771" y="106" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">prepare() / bindParam()</text>
+                <text x="771" y="124" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">execute() / fetchAll()</text>
+
+                <line x1="351" y1="140" x2="351" y2="174" stroke="var(--coral)" stroke-width="2" marker-end="url(#arr-t1-r)" />
+                <rect x="210" y="180" width="460" height="50" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.8" />
+                <text x="440" y="201" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">On Failure: catch (PDOException $e)</text>
+                <text x="440" y="219" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">echo "Connection failed: " . $e-&gt;getMessage();</text>
+              </g>
+
+              <g data-fig-panel="mysqli-conn" style="display:none">
+                <text x="28" y="32" fill="var(--cobalt)" font-size="13" font-weight="700">MySQLi (Direct MySQL/MariaDB Extension): db_connection.php</text>
+
+                <rect x="24" y="54" width="194" height="86" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="121" y="80" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">1. db_connection.php</text>
+                <text x="121" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">$conn = new mysqli(</text>
+                <text x="121" y="120" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">$host, $user, $pw, $db)</text>
+
+                <line x1="218" y1="97" x2="250" y2="97" stroke="var(--cobalt)" stroke-width="2" marker-end="url(#arr-t1-c)" />
+
+                <rect x="256" y="54" width="184" height="86" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="348" y="80" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">2. Check Connection</text>
+                <text x="348" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">if ($conn-&gt;connect_error)</text>
+                <text x="348" y="120" text-anchor="middle" fill="var(--sage)" font-size="11.5">No error: continue</text>
+
+                <line x1="440" y1="97" x2="472" y2="97" stroke="var(--cobalt)" stroke-width="2" marker-end="url(#arr-t1-c)" />
+
+                <rect x="478" y="54" width="176" height="86" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="566" y="80" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">3. Import in Script</text>
+                <text x="566" y="104" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">require_once(</text>
+                <text x="566" y="122" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">'./db_connection.php')</text>
+
+                <line x1="654" y1="97" x2="686" y2="97" stroke="var(--cobalt)" stroke-width="2" marker-end="url(#arr-t1-c)" />
+
+                <rect x="692" y="54" width="164" height="86" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="2" />
+                <text x="774" y="80" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">4. Use in Functions</text>
+                <text x="774" y="104" text-anchor="middle" fill="var(--cobalt)" font-size="12" font-weight="700">$GLOBALS['conn']</text>
+                <text x="774" y="122" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">query() / prepare()</text>
+
+                <line x1="348" y1="140" x2="348" y2="174" stroke="var(--coral)" stroke-width="2" marker-end="url(#arr-t1-r)" />
+                <rect x="210" y="180" width="460" height="50" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.8" />
+                <text x="440" y="201" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">On Failure: Halt Script Immediately</text>
+                <text x="440" y="219" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">die("Connection failed: " . $conn-&gt;connect_error);</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="block-b-note">PDO builds a DSN string, instantiates new PDO(), enables PDO::ERRMODE_EXCEPTION, and catches PDOException failures.</figcaption>
+        </figure>
+
+        <div class="block-c">
+          <div class="block-c-versus">
+            <div class="versus-pair">
+              <div class="versus-card">
+                <h4>PDO Connection</h4>
+                <p><strong>Scope:</strong> Database abstraction layer supporting MySQL, MariaDB, PostgreSQL, and other servers via PDO drivers.</p>
+                <p><strong>Constructor:</strong> Takes a DSN string plus credentials: <code>new PDO("mysql:host=$h;port=$p;dbname=$db", $u, $pw)</code>.</p>
+                <p><strong>Error Handling:</strong> Enables exceptions via <code>setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION)</code> inside <code>try / catch (PDOException $e)</code>.</p>
+                <p><strong>Fresh Example:</strong> Connecting a Sports Facility Locker app to <code>locker_db</code> on port <code>3306</code> with a DSN string so the team can later switch drivers without rewriting CRUD queries.</p>
+              </div>
+              <span class="versus-badge">VS</span>
+              <div class="versus-card">
+                <h4>MySQLi Connection</h4>
+                <p><strong>Scope:</strong> Built specifically for MySQL and MariaDB databases (both object-oriented <code>new mysqli</code> and procedural <code>mysqli_connect</code>).</p>
+                <p><strong>Constructor:</strong> Takes four separate string arguments: <code>new mysqli($host, $user, $pw, $db)</code>.</p>
+                <p><strong>Error Handling:</strong> Inspects <code>$conn-&gt;connect_error</code> and terminates with <code>die("Connection failed: " . $conn-&gt;connect_error)</code>.</p>
+                <p><strong>Fresh Example:</strong> Storing <code>new mysqli("localhost", "locker_admin", "pw", "locker_db")</code> inside <code>db_connection.php</code>, importing it with <code>require_once</code>, and reading <code>$GLOBALS['conn']</code>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exam-trap">
+            <div class="exam-trap-head">Exam Trap</div>
+            <h4>Mixing PDO DSN Syntax with MySQLi Connection Checks</h4>
+            <p><strong>Trap:</strong> Passing four separate arguments into <code>new PDO($host, $user, $pw, $db)</code>, checking <code>$conn-&gt;connect_error</code> on a PDO object, or forgetting <code>$GLOBALS['conn']</code> inside a function after importing <code>db_connection.php</code>.</p>
+            <p><strong>Rule:</strong> <code>new PDO()</code> always requires a DSN string first (<code>"mysql:host=...;port=...;dbname=..."</code>) and catches <code>PDOException</code> after setting <code>PDO::ATTR_ERRMODE</code> to <code>PDO::ERRMODE_EXCEPTION</code>. <code>new mysqli()</code> takes four separate arguments, checks <code>$conn-&gt;connect_error</code> with <code>die()</code>, and is accessed inside functions via <code>$GLOBALS['conn']</code>.</p>
+          </div>
+
+          <div class="topic-check" data-correct="2" data-explanation="PDO requires a DSN string ('mysql:host=...;port=...;dbname=...') as its first constructor argument, enables exceptions with setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION), and handles failures inside catch (PDOException $e).">
+            <div class="quiz-eyebrow">Topic Knowledge Check</div>
+            <p class="quiz-question">A Student Club Events backend needs a database-agnostic PHP connection to <code>club_events_db</code> on <code>localhost</code> port <code>3306</code> that throws exceptions on database errors. Which snippet is valid?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>$conn = new PDO("localhost", "club_user", "secret", "club_events_db"); if ($conn-&gt;connect_error) { die(); }</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>$conn = new mysqli("mysql:host=localhost;dbname=club_events_db", "club_user", "secret");</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>$dsn = "mysql:host=localhost;port=3306;dbname=club_events_db"; $conn = new PDO($dsn, "club_user", "secret"); $conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);</code> inside a <code>try / catch (PDOException $e)</code> block.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>require_once('./club_events_db'); $conn = $GLOBALS['PDO'];</code></span></button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TOPIC 2 ==================== -->
+      <section id="topic-2" class="topic-section">
+        <div class="topic-head">
+          <h2>2. Prepared Statements and SQL Injection Defense (PDO Named Parameters vs. MySQLi ? + bind_param)</h2>
+          <span class="tag tag-tested">Frequently Tested</span>
+        </div>
+        <p class="topic-summary">Prepared (parameterized) statements send the SQL command structure separately from user-supplied values, stopping SQL injection attacks like <code>"; OR '1'='1"</code> and improving query execution efficiency.</p>
+
+        <div class="block-a-prose">
+          <p><strong>SQL injection</strong> is an attack in which an adversary types SQL syntax into an HTML form field or query parameter so the database executes unintended commands. For example, if a script concatenates raw form input directly into an SQL string and an attacker submits <code>"; OR '1'='1"</code>, the injected condition can alter the query logic, expose private records, or corrupt tables.</p>
+
+          <p>Defending a database requires two layers working together. First, always <strong>validate and sanitize</strong> user input on the server before touching the database. Second, execute queries using <strong>prepared (parameterized) statements</strong> instead of gluing PHP variables directly into SQL strings.</p>
+
+          <p>A <strong>prepared statement</strong> separates the SQL template from the actual data values. You pass a fixed SQL template containing placeholders to <code>prepare()</code>, bind each PHP variable to a placeholder with an explicit data type, and then call <code>execute()</code>. Because the database compiles the SQL structure first and treats bound parameters strictly as plain data, any SQL symbols inside user input are neutralized, and repeated executions run with higher efficiency.</p>
+
+          <p>In <strong>MySQLi</strong>, placeholders are positional question marks (<code>?</code>). After calling <code>$conn-&gt;prepare(...)</code>, you call <code>$stmt-&gt;bind_param($types, $var1, $var2, ...)</code> where the first argument is a type string containing one character per <code>?</code> placeholder: <code>"s"</code> for string and <code>"i"</code> for integer. The letter count and order must match the placeholders exactly. Finally, call <code>$stmt-&gt;execute()</code> and release the statement with <code>$stmt-&gt;close()</code>.</p>
+
+          <p>For example, consider a Public Library Book Catalog inserting a new book (<code>title</code> as string, <code>author</code> as string, and <code>pub_year</code> as integer) into the <code>books</code> table with MySQLi:</p>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>PHP (MySQLi)</span><span>Public Library Book Catalog: Positional ? and bind_param("ssi", ...)</span></div>
+            <pre><code>&lt;?php
+$stmt = $conn-&gt;prepare("INSERT INTO books (title, author, pub_year) VALUES (?, ?, ?)");
+
+$title_var  = "Web Architecture";
+$author_var = "A. Kareem";
+$year_var   = 2024;
+
+if ($stmt) {
+    // "ssi": $title_var is string, $author_var is string, $year_var is integer
+    $stmt-&gt;bind_param("ssi", $title_var, $author_var, $year_var);
+    $stmt-&gt;execute();
+    $stmt-&gt;close();
+}
+?&gt;</code></pre>
+          </div>
+
+          <p>In <strong>PDO</strong>, placeholders are named tokens prefixed with a colon, such as <code>:title</code>, <code>:author</code>, and <code>:pub_year</code>. After calling <code>$conn-&gt;prepare(...)</code>, you bind each parameter individually with <code>$stmt-&gt;bindParam("title", $title_var, PDO::PARAM_STR)</code> or <code>PDO::PARAM_INT</code>, run <code>$stmt-&gt;execute()</code>, and inspect <code>$stmt-&gt;rowCount()</code> to confirm how many rows were affected.</p>
+
+          <p>For example, here is the exact same Public Library Book Catalog insert rewritten using PDO named parameters:</p>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>PHP (PDO)</span><span>Public Library Book Catalog: Named Placeholders and bindParam()</span></div>
+            <pre><code>&lt;?php
+$sql = "INSERT INTO books (title, author, pub_year) VALUES (:title, :author, :pub_year)";
+$stmt = $GLOBALS["conn"]-&gt;prepare($sql);
+
+if ($stmt) {
+    $stmt-&gt;bindParam("title", $title_var, PDO::PARAM_STR);
+    $stmt-&gt;bindParam("author", $author_var, PDO::PARAM_STR);
+    $stmt-&gt;bindParam("pub_year", $year_var, PDO::PARAM_INT);
+
+    $stmt-&gt;execute();
+    if ($stmt-&gt;rowCount() == 1) {
+        echo "Book record created successfully";
+    }
+}
+?&gt;</code></pre>
+          </div>
+        </div>
+
+        <figure class="block-b-figure" data-fig-tabs>
+          <div class="block-b-head">
+            <h3 class="block-b-title">SQL Injection vs. Prepared Statements (MySQLi &amp; PDO Anatomy)</h3>
+            <div class="fig-controls">
+              <button type="button" class="fig-pill is-active" data-target="sqli-shield" data-variant="coral" data-note="String concatenation lets '; OR '1'='1' hijack the SQL command; prepared statements lock user input inside data slots.">Injection vs. Shield</button>
+              <button type="button" class="fig-pill" data-target="bind-anatomy" data-variant="sage" data-note="MySQLi matches positional ? slots with a single type string ('ssi'), while PDO binds each :named slot with PDO::PARAM_STR or PDO::PARAM_INT.">MySQLi ? vs. PDO :named</button>
+            </div>
+          </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 260" role="img" aria-label="SQL injection defense and prepared statement placeholder comparison">
+              <defs>
+                <marker id="arr-t2-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--coral)" />
+                </marker>
+                <marker id="arr-t2-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--sage)" />
+                </marker>
+                <marker id="arr-t2-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)" />
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="880" height="260" rx="10" fill="var(--svg-bg)" />
+
+              <g data-fig-panel="sqli-shield">
+                <!-- Row 1: Unsafe -->
+                <rect x="24" y="22" width="832" height="100" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+                <text x="42" y="46" fill="var(--coral)" font-size="13" font-weight="700">UNSAFE: Concatenating Raw Form Input into SQL</text>
+
+                <rect x="42" y="58" width="210" height="48" rx="6" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
+                <text x="147" y="78" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">Attacker Input</text>
+                <text x="147" y="96" text-anchor="middle" fill="var(--coral)" font-size="11.5">"; OR '1'='1"</text>
+
+                <line x1="252" y1="82" x2="294" y2="82" stroke="var(--coral)" stroke-width="2" marker-end="url(#arr-t2-r)" />
+
+                <rect x="300" y="58" width="320" height="48" rx="6" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
+                <text x="460" y="78" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">SQL String Glued Together</text>
+                <text x="460" y="96" text-anchor="middle" fill="var(--svg-muted)" font-size="11">... WHERE title = '"; OR '1'='1"'</text>
+
+                <line x1="620" y1="82" x2="660" y2="82" stroke="var(--coral)" stroke-width="2" marker-end="url(#arr-t2-r)" />
+
+                <rect x="666" y="58" width="172" height="48" rx="6" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
+                <text x="752" y="78" text-anchor="middle" fill="var(--coral)" font-size="12" font-weight="700">SQL Hijacked!</text>
+                <text x="752" y="96" text-anchor="middle" fill="var(--svg-muted)" font-size="11">DB runs injected code</text>
+
+                <!-- Row 2: Safe -->
+                <rect x="24" y="138" width="832" height="102" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="42" y="162" fill="var(--sage)" font-size="13" font-weight="700">SAFE: Prepared Statement Separates SQL Template from Bound Data</text>
+
+                <rect x="42" y="174" width="236" height="50" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
+                <text x="160" y="194" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">1. SQL Template Compiled</text>
+                <text x="160" y="212" text-anchor="middle" fill="var(--svg-muted)" font-size="11">VALUES (?, ?, ?) or (:a, :b, :c)</text>
+
+                <line x1="278" y1="199" x2="316" y2="199" stroke="var(--sage)" stroke-width="2" marker-end="url(#arr-t2-s)" />
+
+                <rect x="322" y="174" width="286" height="50" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
+                <text x="465" y="194" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">2. Input Locked in Data Slot</text>
+                <text x="465" y="212" text-anchor="middle" fill="var(--sage)" font-size="11">Literal text only: "; OR '1'='1"</text>
+
+                <line x1="608" y1="199" x2="646" y2="199" stroke="var(--sage)" stroke-width="2" marker-end="url(#arr-t2-s)" />
+
+                <rect x="652" y="174" width="186" height="50" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
+                <text x="745" y="194" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">Protected &amp; Fast</text>
+                <text x="745" y="212" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Never parsed as SQL</text>
+              </g>
+
+              <g data-fig-panel="bind-anatomy" style="display:none">
+                <!-- Left Card: MySQLi -->
+                <rect x="24" y="24" width="406" height="212" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="44" y="50" fill="var(--cobalt)" font-size="14" font-weight="700">MySQLi: Positional ? + bind_param("ssi", ...)</text>
+
+                <rect x="44" y="66" width="366" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="227" y="89" text-anchor="middle" fill="var(--svg-text)" font-size="12">INSERT INTO books VALUES ( ? , ? , ? )</text>
+
+                <rect x="44" y="116" width="110" height="56" rx="6" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
+                <text x="99" y="138" text-anchor="middle" fill="var(--cobalt)" font-size="13" font-weight="700">1st: "s"</text>
+                <text x="99" y="158" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">$title_var</text>
+
+                <rect x="172" y="116" width="110" height="56" rx="6" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
+                <text x="227" y="138" text-anchor="middle" fill="var(--cobalt)" font-size="13" font-weight="700">2nd: "s"</text>
+                <text x="227" y="158" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">$author_var</text>
+
+                <rect x="300" y="116" width="110" height="56" rx="6" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="355" y="138" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">3rd: "i"</text>
+                <text x="355" y="158" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">$year_var</text>
+
+                <text x="227" y="200" text-anchor="middle" fill="var(--svg-text)" font-size="12">$stmt-&gt;bind_param("ssi", $title_var, $author_var, $year_var);</text>
+                <text x="227" y="220" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Then call $stmt-&gt;execute(); and $stmt-&gt;close();</text>
+
+                <!-- Right Card: PDO -->
+                <rect x="450" y="24" width="406" height="212" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="470" y="50" fill="var(--amber)" font-size="14" font-weight="700">PDO: Named :tokens + bindParam()</text>
+
+                <rect x="470" y="66" width="366" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="653" y="89" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">INSERT INTO books VALUES (:title, :author, :pub_year)</text>
+
+                <rect x="470" y="116" width="366" height="26" rx="5" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.4" />
+                <text x="653" y="133" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">bindParam("title", $title_var, PDO::PARAM_STR)</text>
+
+                <rect x="470" y="148" width="366" height="26" rx="5" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.4" />
+                <text x="653" y="165" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">bindParam("author", $author_var, PDO::PARAM_STR)</text>
+
+                <rect x="470" y="180" width="366" height="26" rx="5" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.4" />
+                <text x="653" y="197" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">bindParam("pub_year", $year_var, PDO::PARAM_INT)</text>
+
+                <text x="653" y="224" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Then call $stmt-&gt;execute(); and check $stmt-&gt;rowCount()</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="block-b-note">String concatenation lets '; OR '1'='1' hijack the SQL command; prepared statements lock user input inside data slots.</figcaption>
+        </figure>
+
+        <div class="block-c">
+          <div class="block-c-track">
+            <div class="track-card">
+              <span class="track-step">Step 1</span>
+              <h4>Prepare the SQL Template</h4>
+              <p>Pass an SQL query with placeholders to <code>$conn-&gt;prepare($sql)</code>: use <code>?</code> in MySQLi or <code>:name</code> tokens in PDO. Fresh example: <code>INSERT INTO lab_samples (code, temp_c) VALUES (?, ?)</code>.</p>
+            </div>
+            <div class="track-card">
+              <span class="track-step">Step 2</span>
+              <h4>Bind Values and Types</h4>
+              <p>Attach variables without altering the SQL grammar. MySQLi calls <code>bind_param("si", $code, $temp)</code>; PDO calls <code>bindParam("code", $code, PDO::PARAM_STR)</code> and <code>PDO::PARAM_INT</code>.</p>
+            </div>
+            <div class="track-card">
+              <span class="track-step">Step 3</span>
+              <h4>Execute the Statement</h4>
+              <p>Call <code>$stmt-&gt;execute()</code> to send the bound data safely to MySQL or MariaDB. Without <code>execute()</code>, no row is written or updated in the database.</p>
+            </div>
+            <div class="track-card">
+              <span class="track-step">Step 4</span>
+              <h4>Verify or Close</h4>
+              <p>In PDO, verify <code>$stmt-&gt;rowCount() == 1</code> to confirm the change succeeded. In MySQLi, check execution errors via <code>$stmt-&gt;error</code> and release resources with <code>$stmt-&gt;close()</code>.</p>
+            </div>
+          </div>
+
+          <div class="exam-trap">
+            <div class="exam-trap-head">Exam Trap</div>
+            <h4>Fake Preparation, Type-Count Mismatches, and Missing execute()</h4>
+            <p><strong>Trap:</strong> Concatenating <code>$_POST["name"]</code> directly inside <code>prepare("... VALUES ('" . $_POST["name"] . "')")</code>, passing <code>"ss"</code> when there are three <code>?</code> placeholders, or binding parameters and forgetting to call <code>$stmt-&gt;execute()</code>.</p>
+            <p><strong>Rule:</strong> Never put raw variables inside the <code>prepare()</code> string. Always count your <code>?</code> marks so the <code>bind_param()</code> type string has the exact same length and matching <code>s</code>/<code>i</code> order, and always follow binding with <code>$stmt-&gt;execute()</code>.</p>
+          </div>
+
+          <div class="topic-check" data-correct="1" data-explanation="There are three ? placeholders (rider_name as string, route_code as string, trip_count as integer), so bind_param() must use the 3-character type string 'ssi' followed by the three variables, then execute() and close().">
+            <div class="quiz-eyebrow">Topic Knowledge Check</div>
+            <p class="quiz-question">A Campus Shuttle Pass Registry inserts <code>$rider_name</code> (string), <code>$route_code</code> (string), and <code>$trip_count</code> (integer) into <code>shuttle_passes</code> using MySQLi. Which code safely completes the insert?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes (rider_name, route_code, trip_count) VALUES ('$rider_name', '$route_code', $trip_count)"); $stmt-&gt;execute();</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes (rider_name, route_code, trip_count) VALUES (?, ?, ?)"); $stmt-&gt;bind_param("ssi", $rider_name, $route_code, $trip_count); $stmt-&gt;execute(); $stmt-&gt;close();</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes (rider_name, route_code, trip_count) VALUES (?, ?, ?)"); $stmt-&gt;bind_param("ss", $rider_name, $route_code, $trip_count); $stmt-&gt;close();</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes VALUES (:rider, :route, :trips)"); $stmt-&gt;bind_param("ssi", $rider_name, $route_code, $trip_count); $stmt-&gt;execute();</code></span></button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TOPIC 3 ==================== -->
+      <section id="topic-3" class="topic-section">
+        <div class="topic-head">
+          <h2>3. Complete CRUD Operations in PHP (SELECT, INSERT, UPDATE, DELETE)</h2>
+          <span class="tag tag-tested">Frequently Tested</span>
+        </div>
+        <p class="topic-summary">Each CRUD action maps to a specific SQL statement (INSERT, SELECT, UPDATE, DELETE), with PDO returning associative arrays via <code>fetchAll(PDO::FETCH_ASSOC)</code> and MySQLi looping through <code>fetch_array()</code> or executing prepared statements.</p>
+
+        <div class="block-a-prose">
+          <p>To build a full database application, PHP functions implement all four CRUD operations over the same table. Let us trace every operation using one consistent example: a <strong>Tech Support Helpdesk Tickets</strong> table named <code>support_tickets</code> with columns <code>id</code>, <code>issue</code>, <code>created_at</code>, and <code>resolved</code>.</p>
+
+          <p><strong>1. Create (<code>INSERT</code>):</strong> In PDO, format any user-supplied date string into MySQL's <code>DATETIME</code> pattern with <code>date("Y-m-d H:i:s", strtotime($ticket_date))</code>, prepare an <code>INSERT INTO ... VALUES (:issue_value, :date_value, DEFAULT)</code> query, bind each parameter with <code>PDO::PARAM_STR</code>, execute, and verify <code>$stmt-&gt;rowCount() == 1</code>. In MySQLi, prepare <code>INSERT INTO ... VALUES (?, NOW(), 0)</code>, call <code>bind_param("s", $issue)</code>, run <code>execute()</code>, and call <code>close()</code>.</p>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>PHP (PDO &amp; MySQLi)</span><span>Create (INSERT) in support_tickets</span></div>
+            <pre><code>&lt;?php
+// PDO Create
+function insert_ticket_pdo($issue, $ticket_date)
+{
+    $sql = "INSERT INTO support_tickets (issue, created_at, resolved) VALUES (:issue_value, :date_value, DEFAULT)";
+    $formatted_date = date("Y-m-d H:i:s", strtotime($ticket_date));
+    $stmt = $GLOBALS["conn"]-&gt;prepare($sql);
+    if ($stmt) {
+        $stmt-&gt;bindParam("issue_value", $issue, PDO::PARAM_STR);
+        $stmt-&gt;bindParam("date_value", $formatted_date, PDO::PARAM_STR);
+        $stmt-&gt;execute();
+        if ($stmt-&gt;rowCount() == 1) {
+            echo "Ticket created successfully";
+        } else {
+            echo "Error: failed to insert the new ticket";
+        }
+    }
+}
+
+// MySQLi Create
+function insert_ticket_mysqli($issue)
+{
+    $insert_stmt = $GLOBALS['conn']-&gt;prepare(
+        "INSERT INTO support_tickets (issue, created_at, resolved) VALUES (?, NOW(), 0)"
+    );
+    if ($insert_stmt) {
+        $insert_stmt-&gt;bind_param("s", $issue);
+        $insert_stmt-&gt;execute();
+        $insert_stmt-&gt;close();
+    }
+}
+?&gt;</code></pre>
+          </div>
+
+          <p><strong>2. Read (<code>SELECT</code>):</strong> In PDO, prepare <code>SELECT * FROM support_tickets</code>, call <code>$stmt-&gt;execute()</code>, and retrieve all rows at once as an associative array using <code>$stmt-&gt;fetchAll(PDO::FETCH_ASSOC)</code>. In MySQLi, run a fixed query with <code>$response = $GLOBALS['conn']-&gt;query($sql)</code>, check <code>if ($response &amp;&amp; $response-&gt;num_rows &gt; 0)</code>, and iterate row by row with <code>while ($row = $response-&gt;fetch_array())</code>.</p>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>PHP (PDO &amp; MySQLi)</span><span>Read (SELECT) from support_tickets</span></div>
+            <pre><code>&lt;?php
+// PDO Read
+function select_all_tickets_pdo()
+{
+    $sql = "SELECT * FROM support_tickets";
+    $stmt = $GLOBALS["conn"]-&gt;prepare($sql);
+    if ($stmt) {
+        $stmt-&gt;execute();
+        $result = $stmt-&gt;fetchAll(PDO::FETCH_ASSOC);
+        return $result;
+    }
+}
+
+// MySQLi Read
+function get_open_tickets_mysqli()
+{
+    $query_stmt = "SELECT id, issue, created_at, resolved FROM support_tickets WHERE resolved = 0;";
+    $response = $GLOBALS['conn']-&gt;query($query_stmt);
+    if ($response &amp;&amp; $response-&gt;num_rows &gt; 0) {
+        echo '&lt;ul id="ticket-list"&gt;';
+        while ($row = $response-&gt;fetch_array()) {
+            echo '&lt;li&gt;' . $row["id"] . ': ' . $row["issue"] . '&lt;/li&gt;';
+        }
+        echo '&lt;/ul&gt;';
+    } else {
+        echo '&lt;h2&gt;No open support tickets!&lt;/h2&gt;';
+    }
+}
+?&gt;</code></pre>
+          </div>
+
+          <p><strong>3. Update (<code>UPDATE</code>):</strong> Updating modifies existing columns on specific rows selected by a <code>WHERE</code> clause. In PDO, bind the target <code>id</code> and boolean flag with <code>PDO::PARAM_INT</code>, bind text and date fields with <code>PDO::PARAM_STR</code>, and check <code>$stmt-&gt;rowCount() == 1</code>. In MySQLi, when processing a list of checked IDs from a form, loop with <code>foreach</code>, prepare <code>UPDATE support_tickets SET resolved = 1 WHERE id = ?</code>, bind the ID, check <code>if (!$update_stmt-&gt;execute())</code> using <code>$update_stmt-&gt;error</code>, and call <code>close()</code>.</p>
+
+          <p><strong>4. Delete (<code>DELETE</code>):</strong> Deleting removes rows matching a <code>WHERE</code> condition. For example, both PDO and MySQLi target a row with <code>DELETE FROM support_tickets WHERE id = :id_value</code> (PDO) or <code>DELETE FROM support_tickets WHERE id = ?</code> (MySQLi inside a <code>foreach</code> loop over selected IDs). Always include the <code>WHERE</code> clause so you do not overwrite or erase every row in the table.</p>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>PHP (PDO &amp; MySQLi)</span><span>Update (UPDATE) and Delete (DELETE) with WHERE Clause</span></div>
+            <pre><code>&lt;?php
+// PDO Update and Delete
+function update_ticket_pdo($ticket_id, $issue, $ticket_date, $resolved)
+{
+    $sql = "UPDATE support_tickets SET issue = :issue_value, created_at = :date_value, resolved = :resolved_value WHERE id = :id_value";
+    $formatted_date = date("Y-m-d H:i:s", strtotime($ticket_date));
+    $stmt = $GLOBALS["conn"]-&gt;prepare($sql);
+    if ($stmt) {
+        $stmt-&gt;bindParam("id_value", $ticket_id, PDO::PARAM_INT);
+        $stmt-&gt;bindParam("issue_value", $issue, PDO::PARAM_STR);
+        $stmt-&gt;bindParam("date_value", $formatted_date, PDO::PARAM_STR);
+        $stmt-&gt;bindParam("resolved_value", $resolved, PDO::PARAM_INT);
+        $stmt-&gt;execute();
+        if ($stmt-&gt;rowCount() == 1) {
+            echo "Ticket updated successfully";
+        }
+    }
+}
+
+function delete_ticket_pdo($ticket_id)
+{
+    $sql = "DELETE FROM support_tickets WHERE id = :id_value";
+    $stmt = $GLOBALS["conn"]-&gt;prepare($sql);
+    if ($stmt) {
+        $stmt-&gt;bindParam("id_value", $ticket_id, PDO::PARAM_INT);
+        $stmt-&gt;execute();
+        if ($stmt-&gt;rowCount() == 1) {
+            echo "Ticket deleted successfully";
+        }
+    }
+}
+
+// MySQLi Batch Update and Delete over checkbox IDs
+function mark_tickets_resolved_mysqli($checkedIds)
+{
+    foreach ($checkedIds as $id) {
+        $update_stmt = $GLOBALS['conn']-&gt;prepare("UPDATE support_tickets SET resolved = 1 WHERE id = ?");
+        if ($update_stmt) {
+            $update_stmt-&gt;bind_param("i", $id);
+            if (!$update_stmt-&gt;execute()) {
+                print_r('Error: ' . $update_stmt-&gt;error);
+                return;
+            }
+            $update_stmt-&gt;close();
+        }
+    }
+}
+
+function delete_tickets_mysqli($checkedIds)
+{
+    foreach ($checkedIds as $id) {
+        $delete_stmt = $GLOBALS['conn']-&gt;prepare("DELETE FROM support_tickets WHERE id = ?");
+        if ($delete_stmt) {
+            $delete_stmt-&gt;bind_param("i", $id);
+            if (!$delete_stmt-&gt;execute()) {
+                print_r('Error: ' . $delete_stmt-&gt;error);
+                return;
+            }
+            $delete_stmt-&gt;close();
+        }
+    }
+}
+?&gt;</code></pre>
+          </div>
+        </div>
+
+        <figure class="block-b-figure" data-fig-tabs>
+          <div class="block-b-head">
+            <h3 class="block-b-title">CRUD-to-SQL Matrix and SELECT Result Retrieval Trace</h3>
+            <div class="fig-controls">
+              <button type="button" class="fig-pill is-active" data-target="crud-matrix" data-variant="amber" data-note="Every CRUD action maps to one SQL verb plus the matching PDO and MySQLi execution methods.">CRUD-to-SQL Matrix</button>
+              <button type="button" class="fig-pill" data-target="select-trace" data-variant="cobalt" data-note="PDO returns all rows at once via fetchAll(PDO::FETCH_ASSOC), while MySQLi checks num_rows &gt; 0 and loops with fetch_array().">SELECT Retrieval Trace</button>
+            </div>
+          </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 270" role="img" aria-label="CRUD operations mapping and SELECT row retrieval trace in PDO and MySQLi">
+              <defs>
+                <marker id="arr-t3-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)" />
+                </marker>
+                <marker id="arr-t3-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--cobalt)" />
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="880" height="270" rx="10" fill="var(--svg-bg)" />
+
+              <g data-fig-panel="crud-matrix">
+                <!-- Header Row -->
+                <rect x="20" y="18" width="130" height="34" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="85" y="40" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">CRUD / SQL</text>
+
+                <rect x="160" y="18" width="340" height="34" rx="6" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="330" y="40" text-anchor="middle" fill="var(--amber)" font-size="12.5" font-weight="700">PDO Pattern</text>
+
+                <rect x="510" y="18" width="350" height="34" rx="6" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.5" />
+                <text x="685" y="40" text-anchor="middle" fill="var(--cobalt)" font-size="12.5" font-weight="700">MySQLi Pattern</text>
+
+                <!-- Create -->
+                <rect x="20" y="62" width="130" height="44" rx="6" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.5" />
+                <text x="85" y="81" text-anchor="middle" fill="var(--sage)" font-size="12.5" font-weight="700">CREATE</text>
+                <text x="85" y="98" text-anchor="middle" fill="var(--svg-muted)" font-size="11">INSERT INTO</text>
+
+                <rect x="160" y="62" width="340" height="44" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.2" />
+                <text x="330" y="81" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">prepare(":val") -&gt; bindParam(PARAM_STR)</text>
+                <text x="330" y="98" text-anchor="middle" fill="var(--svg-muted)" font-size="11">execute() -&gt; check $stmt-&gt;rowCount() == 1</text>
+
+                <rect x="510" y="62" width="350" height="44" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.2" />
+                <text x="685" y="81" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">prepare("?") -&gt; bind_param("s", $val)</text>
+                <text x="685" y="98" text-anchor="middle" fill="var(--svg-muted)" font-size="11">execute() -&gt; $stmt-&gt;close()</text>
+
+                <!-- Read -->
+                <rect x="20" y="114" width="130" height="44" rx="6" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.5" />
+                <text x="85" y="133" text-anchor="middle" fill="var(--cobalt)" font-size="12.5" font-weight="700">READ</text>
+                <text x="85" y="150" text-anchor="middle" fill="var(--svg-muted)" font-size="11">SELECT ... FROM</text>
+
+                <rect x="160" y="114" width="340" height="44" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.2" />
+                <text x="330" y="133" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">prepare("SELECT *") -&gt; execute()</text>
+                <text x="330" y="150" text-anchor="middle" fill="var(--svg-muted)" font-size="11">$stmt-&gt;fetchAll(PDO::FETCH_ASSOC)</text>
+
+                <rect x="510" y="114" width="350" height="44" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.2" />
+                <text x="685" y="133" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">$GLOBALS['conn']-&gt;query($sql)</text>
+                <text x="685" y="150" text-anchor="middle" fill="var(--svg-muted)" font-size="11">num_rows &gt; 0 + while ($row = fetch_array())</text>
+
+                <!-- Update -->
+                <rect x="20" y="166" width="130" height="44" rx="6" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="85" y="185" text-anchor="middle" fill="var(--amber)" font-size="12.5" font-weight="700">UPDATE</text>
+                <text x="85" y="202" text-anchor="middle" fill="var(--svg-muted)" font-size="11">UPDATE ... WHERE</text>
+
+                <rect x="160" y="166" width="340" height="44" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.2" />
+                <text x="330" y="185" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">SET col=:v WHERE id=:id_value</text>
+                <text x="330" y="202" text-anchor="middle" fill="var(--svg-muted)" font-size="11">bindParam(PARAM_INT/STR) -&gt; rowCount()==1</text>
+
+                <rect x="510" y="166" width="350" height="44" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.2" />
+                <text x="685" y="185" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">foreach ($ids) -&gt; prepare("... WHERE id=?")</text>
+                <text x="685" y="202" text-anchor="middle" fill="var(--svg-muted)" font-size="11">bind_param -&gt; execute() / error -&gt; close()</text>
+
+                <!-- Delete -->
+                <rect x="20" y="218" width="130" height="42" rx="6" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.5" />
+                <text x="85" y="236" text-anchor="middle" fill="var(--coral)" font-size="12.5" font-weight="700">DELETE</text>
+                <text x="85" y="252" text-anchor="middle" fill="var(--svg-muted)" font-size="11">DELETE ... WHERE</text>
+
+                <rect x="160" y="218" width="340" height="42" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.2" />
+                <text x="330" y="236" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">DELETE FROM tbl WHERE id=:id_value</text>
+                <text x="330" y="252" text-anchor="middle" fill="var(--svg-muted)" font-size="11">bindParam(PARAM_INT) -&gt; rowCount()==1</text>
+
+                <rect x="510" y="218" width="350" height="42" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.2" />
+                <text x="685" y="236" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">foreach ($ids) -&gt; prepare("... WHERE id=?")</text>
+                <text x="685" y="252" text-anchor="middle" fill="var(--svg-muted)" font-size="11">bind_param -&gt; execute() / error -&gt; close()</text>
+              </g>
+
+              <g data-fig-panel="select-trace" style="display:none">
+                <!-- PDO Track -->
+                <rect x="24" y="22" width="832" height="106" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="42" y="46" fill="var(--amber)" font-size="13" font-weight="700">PDO SELECT Trace (support_tickets)</text>
+
+                <rect x="42" y="60" width="212" height="52" rx="6" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="148" y="82" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">1. prepare() &amp; execute()</text>
+                <text x="148" y="100" text-anchor="middle" fill="var(--svg-muted)" font-size="11">SELECT * FROM support_tickets</text>
+
+                <line x1="254" y1="86" x2="294" y2="86" stroke="var(--amber)" stroke-width="2" marker-end="url(#arr-t3-a)" />
+
+                <rect x="300" y="60" width="248" height="52" rx="6" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="424" y="82" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">2. fetchAll(PDO::FETCH_ASSOC)</text>
+                <text x="424" y="100" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Pulls every row into an array</text>
+
+                <line x1="548" y1="86" x2="588" y2="86" stroke="var(--amber)" stroke-width="2" marker-end="url(#arr-t3-a)" />
+
+                <rect x="594" y="60" width="244" height="52" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
+                <text x="716" y="82" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">3. Associative Rows Array</text>
+                <text x="716" y="100" text-anchor="middle" fill="var(--svg-muted)" font-size="11">[["id"=&gt;1, "issue"=&gt;"Wi-Fi down"], ...]</text>
+
+                <!-- MySQLi Track -->
+                <rect x="24" y="144" width="832" height="106" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="42" y="168" fill="var(--cobalt)" font-size="13" font-weight="700">MySQLi SELECT Trace (support_tickets)</text>
+
+                <rect x="42" y="182" width="212" height="52" rx="6" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
+                <text x="148" y="204" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">1. $conn-&gt;query($sql)</text>
+                <text x="148" y="222" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Returns $response result set</text>
+
+                <line x1="254" y1="208" x2="294" y2="208" stroke="var(--cobalt)" stroke-width="2" marker-end="url(#arr-t3-c)" />
+
+                <rect x="300" y="182" width="248" height="52" rx="6" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
+                <text x="424" y="204" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">2. Check $response-&gt;num_rows &gt; 0</text>
+                <text x="424" y="222" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Confirms at least one row matched</text>
+
+                <line x1="548" y1="208" x2="588" y2="208" stroke="var(--cobalt)" stroke-width="2" marker-end="url(#arr-t3-c)" />
+
+                <rect x="594" y="182" width="244" height="52" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
+                <text x="716" y="204" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">3. while ($row = fetch_array())</text>
+                <text x="716" y="222" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Reads $row["id"], $row["issue"]</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="block-b-note">Every CRUD action maps to one SQL verb plus the matching PDO and MySQLi execution methods.</figcaption>
+        </figure>
+
+        <div class="block-c">
+          <div class="block-c-pin" data-pin-comparator>
+            <div class="pin-bar">
+              <div class="pin-select-group"><label>Compare A</label><select class="pin-select-a"></select></div>
+              <div class="pin-select-group"><label>Compare B</label><select class="pin-select-b"></select></div>
+            </div>
+            <div class="pin-grid">
+              <div class="pin-col pin-col-a"></div>
+              <div class="pin-col pin-col-b"></div>
+            </div>
+            <script type="application/json" class="pin-data">
+{
+  "fields": ["SQL Statement", "Placeholder & Binding", "Execution & Verification", "Fresh Example (applications table)"],
+  "items": [
+    {
+      "name": "INSERT (PDO)",
+      "values": {
+        "SQL Statement": "INSERT INTO table (col1, col2) VALUES (:v1, :v2)",
+        "Placeholder & Binding": "Named tokens (:v1) bound with $stmt->bindParam(\"v1\", $val, PDO::PARAM_STR)",
+        "Execution & Verification": "$stmt->execute(); then verify $stmt->rowCount() == 1",
+        "Fresh Example (applications table)": "Adding a scholarship applicant with formatted date(\"Y-m-d H:i:s\", strtotime($date)) and checking rowCount() == 1"
+      }
+    },
+    {
+      "name": "SELECT (PDO)",
+      "values": {
+        "SQL Statement": "SELECT * FROM table",
+        "Placeholder & Binding": "Prepared with $GLOBALS[\"conn\"]->prepare($sql); optional bindParam() if WHERE is used",
+        "Execution & Verification": "$stmt->execute(); then $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);",
+        "Fresh Example (applications table)": "Fetching all scholarship applications as an associative array so each item has $row[\"applicant_name\"]"
+      }
+    },
+    {
+      "name": "UPDATE/DELETE (PDO)",
+      "values": {
+        "SQL Statement": "UPDATE table SET col = :v WHERE id = :id_value  OR  DELETE FROM table WHERE id = :id_value",
+        "Placeholder & Binding": "Bind id with PDO::PARAM_INT and string columns with PDO::PARAM_STR",
+        "Execution & Verification": "$stmt->execute(); then check $stmt->rowCount() == 1",
+        "Fresh Example (applications table)": "Approving or withdrawing application #42 using WHERE id = :id_value with PDO::PARAM_INT"
+      }
+    },
+    {
+      "name": "INSERT (MySQLi)",
+      "values": {
+        "SQL Statement": "INSERT INTO table (col1, col2) VALUES (?, NOW())",
+        "Placeholder & Binding": "Positional ? marks bound with $stmt->bind_param(\"s\", $val)",
+        "Execution & Verification": "$stmt->execute(); then $stmt->close();",
+        "Fresh Example (applications table)": "Recording a new scholarship application title safely with bind_param(\"s\", $title), execute(), and close()"
+      }
+    },
+    {
+      "name": "SELECT (MySQLi)",
+      "values": {
+        "SQL Statement": "SELECT id, col1 FROM table WHERE status = 0;",
+        "Placeholder & Binding": "Run directly on fixed SQL via $response = $GLOBALS['conn']->query($sql)",
+        "Execution & Verification": "Check $response && $response->num_rows > 0, then loop while ($row = $response->fetch_array())",
+        "Fresh Example (applications table)": "Listing all pending scholarship applications by reading $row[\"id\"] and $row[\"applicant_name\"] inside the while loop"
+      }
+    },
+    {
+      "name": "UPDATE/DELETE (MySQLi)",
+      "values": {
+        "SQL Statement": "UPDATE table SET approved = 1 WHERE id = ?  OR  DELETE FROM table WHERE id = ?",
+        "Placeholder & Binding": "Loop IDs with foreach, call prepare(...), then bind_param(\"i\", $id)",
+        "Execution & Verification": "Check if (!$stmt->execute()) { print_r('Error: ' . $stmt->error); } then $stmt->close();",
+        "Fresh Example (applications table)": "Batch-deleting checked application IDs inside foreach using DELETE FROM applications WHERE id = ?"
+      }
+    }
+  ]
+}
+            </script>
+          </div>
+
+          <div class="exam-trap">
+            <div class="exam-trap-head">Exam Trap</div>
+            <h4>Omitting WHERE on UPDATE/DELETE and Mixing Fetch Methods</h4>
+            <p><strong>Trap:</strong> Writing <code>DELETE FROM work_orders</code> or <code>UPDATE work_orders SET status = 1</code> without a <code>WHERE id = ...</code> clause, or calling <code>fetchAll(PDO::FETCH_ASSOC)</code> on a MySQLi result object (or <code>fetch_array()</code> on a PDO statement).</p>
+            <p><strong>Rule:</strong> Every targeted <code>UPDATE</code> and <code>DELETE</code> must include a <code>WHERE</code> clause (otherwise every row in the table is modified or deleted). Match the fetch API to the driver: <strong>PDO</strong> uses <code>fetchAll(PDO::FETCH_ASSOC)</code> and <code>rowCount()</code>; <strong>MySQLi</strong> uses <code>num_rows</code>, <code>fetch_array()</code>, and <code>close()</code>.</p>
+          </div>
+
+          <div class="topic-check" data-correct="1" data-explanation="With MySQLi, $GLOBALS['conn']->query($sql) runs a static SELECT query, $response && $response->num_rows > 0 verifies at least one row came back, and while ($row = $response->fetch_array()) iterates through each row so you can read $row['lab_name'].">
+            <div class="quiz-eyebrow">Topic Knowledge Check</div>
+            <p class="quiz-question">A Lab Reservations page uses MySQLi via <code>$GLOBALS['conn']</code> to list every pending booking from the <code>lab_reservations</code> table (no user input in the query). Which code block safely checks for rows and loops through each result?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>$res = $GLOBALS['conn']-&gt;prepare("SELECT id, lab_name FROM lab_reservations WHERE approved = 0"); echo $res["lab_name"];</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>$res = $GLOBALS['conn']-&gt;query("SELECT id, lab_name FROM lab_reservations WHERE approved = 0;"); if ($res &amp;&amp; $res-&gt;num_rows &gt; 0) { while ($row = $res-&gt;fetch_array()) { echo $row["lab_name"]; } }</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>$res = $GLOBALS['conn']-&gt;query("SELECT id, lab_name FROM lab_reservations WHERE approved = 0;"); if ($res-&gt;rowCount() == 1) { foreach ($res as $row) { echo $row; } }</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>$res = $GLOBALS['conn']-&gt;execute("SELECT id, lab_name FROM lab_reservations WHERE approved = 0;"); while ($row = $res-&gt;close()) { echo $row["lab_name"]; }</code></span></button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TOPIC 4 ==================== -->
+      <section id="topic-4" class="topic-section">
+        <div class="topic-head">
+          <h2>4. Separation of Concerns (PHP vs. HTML) and CRUD RESTful APIs in PHP</h2>
+          <span class="tag tag-tested">Frequently Tested</span>
+        </div>
+        <p class="topic-summary">Embedding PHP database queries directly inside HTML violates Separation of Concerns; production apps decouple backend PHP scripts that return JSON through CRUD RESTful API endpoints from client-side HTML and JavaScript.</p>
+
+        <div class="block-a-prose">
+          <p><strong>Separation of Concerns</strong> is a fundamental software design principle stating that distinct responsibilities should stay in separate layers rather than being tangled together. Although embedding PHP database queries inside HTML markup (such as echoing <code>&lt;li&gt;</code> tags right inside a <code>while</code> loop) works for small learning demonstrations, doing so in real applications is bad practice because it mixes server-side data logic with client-side presentation code (HTML).</p>
+
+          <p>The recommended architecture separates the two tiers cleanly. The <strong>PHP backend</strong> communicates with the MySQL or MariaDB database and returns structured <strong>JSON</strong> responses over HTTP. The <strong>client frontend</strong> (HTML, CSS, and JavaScript using <code>fetch()</code> and <code>JSON.parse()</code> / <code>JSON.stringify()</code>) handles layout, rendering, and user interaction without containing any SQL or PHP markup.</p>
+
+          <p>To expose CRUD operations over HTTP cleanly, developers build a <strong>CRUD RESTful API</strong> in PHP where each endpoint combines an HTTP method (<code>POST</code>, <code>GET</code>, <code>PUT</code>, or <code>DELETE</code>) with a clear URL path. Following the exact endpoint structure taught in this course, a PHP and MariaDB CRUD API exposes five endpoints:</p>
+
+          <ul>
+            <li><code>POST /api/create</code>: Creates a new item in the database from the request body.</li>
+            <li><code>GET /api/readAll.php</code>: Retrieves all items from the database and returns them as JSON.</li>
+            <li><code>GET /api/readOne.php</code>: Retrieves a single item (typically identified by its ID) as JSON.</li>
+            <li><code>PUT /api/update</code>: Updates an existing item identified by its <code>id</code>.</li>
+            <li><code>DELETE /api/delete</code>: Deletes an existing item identified by its <code>id</code>.</li>
+          </ul>
+
+          <p>For example, consider a <strong>University Room Booking REST API</strong> managing a <code>rooms</code> table. Instead of printing HTML table rows from PHP, <code>GET /api/readAll.php</code> queries MariaDB with PDO and returns a JSON payload that a browser frontend or an HTTP testing client such as <strong>Postman</strong> can inspect directly:</p>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>PHP &amp; JSON</span><span>University Room Booking API: Decoupled JSON Endpoint (GET /api/readAll.php)</span></div>
+            <pre><code>&lt;?php
+// File: api/readAll.php (returns JSON, zero HTML markup)
+header("Content-Type: application/json");
+require_once('../db_connection.php');
+
+$stmt = $GLOBALS["conn"]-&gt;prepare("SELECT id, room_code, capacity, booked FROM rooms");
+$stmt-&gt;execute();
+$rooms = $stmt-&gt;fetchAll(PDO::FETCH_ASSOC);
+
+echo json_encode($rooms);
+?&gt;
+
+// Sample JSON response received by Postman or browser fetch():
+// [
+//   { "id": 1, "room_code": "Bldg3-204", "capacity": 35, "booked": 0 },
+//   { "id": 2, "room_code": "Bldg3-210", "capacity": 50, "booked": 1 }
+// ]</code></pre>
+          </div>
+
+          <p>Because the PHP API speaks plain JSON over standard HTTP methods, developers can verify every endpoint (<code>POST /api/create</code>, <code>GET /api/readAll.php</code>, <code>GET /api/readOne.php</code>, <code>PUT /api/update</code>, and <code>DELETE /api/delete</code>) independently using an HTTP client like <strong>Postman</strong> before connecting a browser interface via <code>fetch()</code>.</p>
+        </div>
+
+        <figure class="block-b-figure" data-fig-tabs>
+          <div class="block-b-head">
+            <h3 class="block-b-title">Separation of Concerns and PHP CRUD REST API Endpoints</h3>
+            <div class="fig-controls">
+              <button type="button" class="fig-pill is-active" data-target="soc-arch" data-variant="amber" data-note="Coupling PHP SQL logic inside HTML breaks Separation of Concerns; a decoupled PHP JSON API keeps presentation and database logic cleanly separated.">Coupled vs. Decoupled</button>
+              <button type="button" class="fig-pill" data-target="rest-endpoints" data-variant="sage" data-note="The 5 course REST endpoints map HTTP methods (POST, GET, PUT, DELETE) directly to SQL CRUD commands and JSON responses.">5 CRUD REST Endpoints</button>
+            </div>
+          </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 275" role="img" aria-label="Separation of Concerns architecture comparison and CRUD REST API endpoints">
+              <defs>
+                <marker id="arr-t4-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--coral)" />
+                </marker>
+                <marker id="arr-t4-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--sage)" />
+                </marker>
+                <marker id="arr-t4-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--cobalt)" />
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="880" height="275" rx="10" fill="var(--svg-bg)" />
+
+              <g data-fig-panel="soc-arch">
+                <!-- Bad: Coupled -->
+                <rect x="24" y="20" width="832" height="106" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+                <text x="42" y="44" fill="var(--coral)" font-size="13" font-weight="700">BAD (Demo Only): PHP Database Logic Embedded Inside HTML</text>
+
+                <rect x="42" y="58" width="180" height="52" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="132" y="80" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Browser Client</text>
+                <text x="132" y="98" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Receives full HTML page</text>
+
+                <line x1="222" y1="84" x2="278" y2="84" stroke="var(--coral)" stroke-width="2" marker-end="url(#arr-t4-r)" />
+
+                <rect x="284" y="58" width="320" height="52" rx="8" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.8" />
+                <text x="444" y="80" text-anchor="middle" fill="var(--coral)" font-size="12.5" font-weight="700">Mixed PHP + SQL + &lt;html&gt; File</text>
+                <text x="444" y="98" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Violates Separation of Concerns</text>
+
+                <line x1="604" y1="84" x2="658" y2="84" stroke="var(--coral)" stroke-width="2" marker-end="url(#arr-t4-r)" />
+
+                <rect x="664" y="58" width="174" height="52" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="751" y="80" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">MySQL / MariaDB</text>
+                <text x="751" y="98" text-anchor="middle" fill="var(--svg-muted)" font-size="11">rooms table</text>
+
+                <!-- Good: Decoupled -->
+                <rect x="24" y="146" width="832" height="108" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="42" y="170" fill="var(--sage)" font-size="13" font-weight="700">GOOD (Recommended): Decoupled Client UI + PHP JSON REST API</text>
+
+                <rect x="42" y="184" width="210" height="54" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.8" />
+                <text x="147" y="206" text-anchor="middle" fill="var(--cobalt)" font-size="12.5" font-weight="700">Client UI / Postman</text>
+                <text x="147" y="224" text-anchor="middle" fill="var(--svg-muted)" font-size="11">HTML + JS fetch() (Presentation)</text>
+
+                <line x1="252" y1="211" x2="346" y2="211" stroke="var(--sage)" stroke-width="2" marker-start="url(#arr-t4-s)" marker-end="url(#arr-t4-s)" />
+                <text x="299" y="202" text-anchor="middle" fill="var(--sage)" font-size="11" font-weight="700">JSON / HTTP</text>
+
+                <rect x="352" y="184" width="248" height="54" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.8" />
+                <text x="476" y="206" text-anchor="middle" fill="var(--sage)" font-size="12.5" font-weight="700">PHP REST API (/api/*)</text>
+                <text x="476" y="224" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Server logic only, returns JSON</text>
+
+                <line x1="600" y1="211" x2="658" y2="211" stroke="var(--sage)" stroke-width="2" marker-start="url(#arr-t4-s)" marker-end="url(#arr-t4-s)" />
+
+                <rect x="664" y="184" width="174" height="54" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.8" />
+                <text x="751" y="206" text-anchor="middle" fill="var(--amber)" font-size="12.5" font-weight="700">MySQL / MariaDB</text>
+                <text x="751" y="224" text-anchor="middle" fill="var(--svg-muted)" font-size="11">rooms table</text>
+              </g>
+
+              <g data-fig-panel="rest-endpoints" style="display:none">
+                <text x="26" y="30" fill="var(--sage)" font-size="13" font-weight="700">University Room Booking REST API: 5 Course Endpoints</text>
+
+                <!-- Endpoint 1 -->
+                <rect x="24" y="44" width="90" height="36" rx="6" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
+                <text x="69" y="67" text-anchor="middle" fill="var(--sage)" font-size="12.5" font-weight="700">POST</text>
+                <rect x="124" y="44" width="214" height="36" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.4" />
+                <text x="231" y="67" text-anchor="middle" fill="var(--svg-text)" font-size="12">/api/create</text>
+                <line x1="338" y1="62" x2="378" y2="62" stroke="var(--cobalt)" stroke-width="1.8" marker-end="url(#arr-t4-c)" />
+                <rect x="384" y="44" width="472" height="36" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.4" />
+                <text x="620" y="67" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Create new room (SQL INSERT) -&gt; JSON confirmation</text>
+
+                <!-- Endpoint 2 -->
+                <rect x="24" y="88" width="90" height="36" rx="6" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.8" />
+                <text x="69" y="111" text-anchor="middle" fill="var(--cobalt)" font-size="12.5" font-weight="700">GET</text>
+                <rect x="124" y="88" width="214" height="36" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.4" />
+                <text x="231" y="111" text-anchor="middle" fill="var(--svg-text)" font-size="12">/api/readAll.php</text>
+                <line x1="338" y1="106" x2="378" y2="106" stroke="var(--cobalt)" stroke-width="1.8" marker-end="url(#arr-t4-c)" />
+                <rect x="384" y="88" width="472" height="36" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.4" />
+                <text x="620" y="111" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Read all rooms (SQL SELECT *) -&gt; JSON array of items</text>
+
+                <!-- Endpoint 3 -->
+                <rect x="24" y="132" width="90" height="36" rx="6" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.8" />
+                <text x="69" y="155" text-anchor="middle" fill="var(--cobalt)" font-size="12.5" font-weight="700">GET</text>
+                <rect x="124" y="132" width="214" height="36" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.4" />
+                <text x="231" y="155" text-anchor="middle" fill="var(--svg-text)" font-size="12">/api/readOne.php</text>
+                <line x1="338" y1="150" x2="378" y2="150" stroke="var(--cobalt)" stroke-width="1.8" marker-end="url(#arr-t4-c)" />
+                <rect x="384" y="132" width="472" height="36" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.4" />
+                <text x="620" y="155" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Read single room (SQL SELECT ... WHERE id = ?) -&gt; JSON object</text>
+
+                <!-- Endpoint 4 -->
+                <rect x="24" y="176" width="90" height="36" rx="6" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.8" />
+                <text x="69" y="199" text-anchor="middle" fill="var(--amber)" font-size="12.5" font-weight="700">PUT</text>
+                <rect x="124" y="176" width="214" height="36" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.4" />
+                <text x="231" y="199" text-anchor="middle" fill="var(--svg-text)" font-size="12">/api/update</text>
+                <line x1="338" y1="194" x2="378" y2="194" stroke="var(--cobalt)" stroke-width="1.8" marker-end="url(#arr-t4-c)" />
+                <rect x="384" y="176" width="472" height="36" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.4" />
+                <text x="620" y="199" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Update room by id (SQL UPDATE ... WHERE id = ?) -&gt; JSON status</text>
+
+                <!-- Endpoint 5 -->
+                <rect x="24" y="220" width="90" height="36" rx="6" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.8" />
+                <text x="69" y="243" text-anchor="middle" fill="var(--coral)" font-size="12.5" font-weight="700">DELETE</text>
+                <rect x="124" y="220" width="214" height="36" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.4" />
+                <text x="231" y="243" text-anchor="middle" fill="var(--svg-text)" font-size="12">/api/delete</text>
+                <line x1="338" y1="238" x2="378" y2="238" stroke="var(--cobalt)" stroke-width="1.8" marker-end="url(#arr-t4-c)" />
+                <rect x="384" y="220" width="472" height="36" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.4" />
+                <text x="620" y="243" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Delete room by id (SQL DELETE ... WHERE id = ?) -&gt; JSON status</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="block-b-note">Coupling PHP SQL logic inside HTML breaks Separation of Concerns; a decoupled PHP JSON API keeps presentation and database logic cleanly separated.</figcaption>
+        </figure>
+
+        <div class="block-c">
+          <div class="block-c-bento">
+            <div class="bento-card">
+              <h4>Separation of Concerns</h4>
+              <p>Never mix PHP database queries directly into production HTML templates. Keep server logic in PHP files that output JSON, and keep UI presentation in HTML and JavaScript.</p>
+              <div class="bento-foot">Fresh example: A Campus Parking Permits backend serves pure JSON while a separate dashboard page renders cards with JavaScript.</div>
+            </div>
+            <div class="bento-card">
+              <h4>Create &amp; Read Endpoints</h4>
+              <p><code>POST /api/create</code> inserts a new record, <code>GET /api/readAll.php</code> fetches every record, and <code>GET /api/readOne.php</code> fetches one record by ID.</p>
+              <div class="bento-foot">Fresh example: Calling <code>GET /api/readOne.php?id=19</code> to retrieve a single parking permit as JSON.</div>
+            </div>
+            <div class="bento-card">
+              <h4>Update &amp; Delete Endpoints</h4>
+              <p><code>PUT /api/update</code> updates an existing item using its <code>id</code>, and <code>DELETE /api/delete</code> removes an item using its <code>id</code>.</p>
+              <div class="bento-foot">Fresh example: Sending <code>PUT /api/update</code> with <code>id</code> 19 to renew an expired parking permit.</div>
+            </div>
+            <div class="bento-card">
+              <h4>Testing &amp; Consuming JSON APIs</h4>
+              <p>Test every REST endpoint independently using an HTTP client such as Postman, then connect frontend pages using browser <code>fetch()</code> and JSON parsing.</p>
+              <div class="bento-foot">Fresh example: Using Postman to send a <code>DELETE /api/delete</code> request and verifying the JSON success reply before wiring the UI button.</div>
+            </div>
+          </div>
+
+          <div class="exam-trap">
+            <div class="exam-trap-head">Exam Trap</div>
+            <h4>Confusing readAll vs. readOne and Treating Embedded PHP-in-HTML as Best Practice</h4>
+            <p><strong>Trap:</strong> Assuming that because course demos echo HTML lists inside PHP database loops, embedding PHP inside HTML is the recommended production architecture, or mixing up <code>GET /api/readAll.php</code> with <code>GET /api/readOne.php</code>.</p>
+            <p><strong>Rule:</strong> Embedding PHP database code inside HTML is strictly for classroom demos and violates <strong>Separation of Concerns</strong>; production PHP backends should return <strong>JSON</strong>. Pair <code>readAll.php</code> with retrieving the full collection and <code>readOne.php</code> with retrieving a single item.</p>
+          </div>
+
+          <div class="topic-check" data-correct="0" data-explanation="Separation of Concerns requires decoupling server PHP/database logic from HTML presentation by returning JSON, and the standard CRUD REST endpoints map Create to POST /api/create, Read All to GET /api/readAll.php, Read One to GET /api/readOne.php, Update to PUT /api/update, and Delete to DELETE /api/delete.">
+            <div class="quiz-eyebrow">Topic Knowledge Check</div>
+            <p class="quiz-question">A Student Gradebook team wants to refactor an embedded PHP-and-HTML page into a decoupled RESTful API backed by MariaDB. Which design follows Separation of Concerns and the course CRUD endpoint mapping?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Have PHP scripts query MariaDB and return JSON through <code>POST /api/create</code>, <code>GET /api/readAll.php</code>, <code>GET /api/readOne.php</code>, <code>PUT /api/update</code>, and <code>DELETE /api/delete</code>, while client HTML/JS renders the UI.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Keep all SQL <code>SELECT</code> loops echoing <code>&lt;tr&gt;</code> tags inside HTML files so the browser never has to parse JSON.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Use <code>GET /api/create</code> to insert rows, <code>POST /api/delete</code> to read all rows, and <code>DELETE /api/readOne.php</code> to update a grade.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Connect browser JavaScript directly to MariaDB without any PHP server layer or HTTP endpoints.</span></button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER CHECKPOINT ==================== -->
+      <section id="chapter-checkpoint" class="checkpoint">
+        <div class="checkpoint-head">
+          <div>
+            <h2>Chapter Checkpoint &amp; Mock Exam</h2>
+            <p>Use Practice Mode for instant explanations after each question, or switch to Mock Exam Mode to test yourself under exam conditions and get scored at the end.</p>
+          </div>
+          <div class="mode-switch" role="group" aria-label="Checkpoint mode">
+            <button type="button" class="mode-btn is-active" data-mode="practice" aria-pressed="true">Practice Mode</button>
+            <button type="button" class="mode-btn" data-mode="mock" aria-pressed="false">Mock Exam</button>
+          </div>
+        </div>
+        <div class="checkpoint-body"></div>
+        <script type="application/json" class="checkpoint-data">
+{
+  "questions": [
+    {
+      "scenario": "A PHP recipes web application needs to connect to a MySQL database using MySQLi with the following credentials: Host: localhost, Username: db_user, Password: rAnDoM, Database: recipes_db.",
+      "question": "Which PHP code snippet correctly establishes the MySQLi connection and terminates the script with an error message if the connection fails?",
+      "options": [
+        "$conn = new mysqli(\"recipes_db\", \"localhost\", \"db_user\", \"rAnDoM\");\nif ($conn->rowCount() == 0) { echo \"Connected\"; }",
+        "$conn = new mysqli(\"localhost\", \"db_user\", \"rAnDoM\", \"recipes_db\");\nif ($conn->connect_error) {\n  die(\"Connection failed: \" . $conn->connect_error);\n}",
+        "$conn = mysqli_connect(\"mysql:host=localhost;dbname=recipes_db\", \"db_user\", \"rAnDoM\");\ncatch (PDOException $e) { die($e); }",
+        "$conn = new mysqli(\"localhost\", \"db_user\", \"rAnDoM\");\n$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "MySQLi connects with new mysqli(host, user, password, database) (or procedural mysqli_connect(host, user, password, database)) in that exact order, then checks $conn->connect_error and halts with die() if an error occurred.",
+      "sourceNote": "Source: Fall 2023 Final Exam, Q5.4 (MySQLi Database Connection & Error Handling)"
+    },
+    {
+      "scenario": "In the same PHP recipes application, a user submits a form with three string variables: $recipe_name, $ingredients, and $instructions. They must be inserted into the recipes table using the open MySQLi connection $conn.",
+      "question": "Which PHP code safely inserts the new recipe into the recipes table using a MySQLi prepared statement?",
+      "options": [
+        "$stmt = $conn->prepare(\"INSERT INTO recipes (recipe_name, ingredients, instructions) VALUES (:name, :ing, :inst)\");\n$stmt->bind_param(\"ssi\", $recipe_name, $ingredients, $instructions);\n$stmt->execute();",
+        "$stmt = $conn->prepare(\"INSERT INTO recipes (recipe_name, ingredients, instructions) VALUES (?, ?, ?)\");\n$stmt->bind_param(\"s\", $recipe_name, $ingredients, $instructions);\n$stmt->close();",
+        "$stmt = $conn->prepare(\"INSERT INTO recipes (recipe_name, ingredients, instructions) VALUES (?, ?, ?)\");\n$stmt->bind_param(\"sss\", $recipe_name, $ingredients, $instructions);\n$stmt->execute();\n$stmt->close();",
+        "$conn->query(\"INSERT INTO recipes VALUES ($recipe_name, $ingredients, $instructions)\");\n$conn->fetch_array();"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "MySQLi prepared statements use ? placeholders matched by a type string in bind_param(). Because all three columns (recipe_name, ingredients, instructions) are strings, bind_param(\"sss\", ...) is required, followed by execute() and close().",
+      "sourceNote": "Source: Fall 2023 Final Exam, Q5.4 (MySQLi Prepared Statement INSERT)"
+    },
+    {
+      "question": "What is PDO (PHP Data Objects), and what are its four key benefits?",
+      "options": [
+        "A database abstraction layer for PHP whose four benefits are Flexibility (works across many databases via PDO drivers), Consistency (uniform object-oriented interface), Security (prepared statements against SQL injection and better performance), and Error handling (exceptions).",
+        "A MySQL-only CLI client whose four benefits are HTML templating, CSS styling, cookie encryption, and automatic page routing.",
+        "A browser-side JavaScript library whose four benefits are DOM rendering, local storage, JSON stringifying, and client-side form alerts.",
+        "A MariaDB table type whose four benefits are AUTO_INCREMENT keys, VARCHAR columns, DATETIME defaults, and TINYINT booleans."
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "PDO is a database abstraction layer representing a connection between PHP and a database server. Its four syllabus benefits are Flexibility, Consistency, Security, and Error handling.",
+      "sourceNote": "Topic 1: PHP Data Objects (PDO) Benefits"
+    },
+    {
+      "scenario": "A developer is writing a PDO connection helper function db_connection($host, $port, $dbname, $username, $password) that should throw exceptions whenever a database error happens.",
+      "question": "Which combination of DSN string, attribute configuration, and exception handler matches PDO syntax?",
+      "options": [
+        "$dsn = \"host=$host;db=$dbname\"; $conn->connect_error; catch (MySQLiException $e)",
+        "$dsn = \"pdo://$host:$port/$dbname\"; $conn->setAttribute(PDO::FETCH_ASSOC, true); catch (Error $e)",
+        "$dsn = \"mysql:$host,$port,$dbname\"; $conn->bindParam(PDO::ATTR_ERRMODE); catch (SQLException $e)",
+        "$dsn = \"mysql:host=$host;port=$port;dbname=$dbname\"; $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); try { ... } catch (PDOException $e)"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "A MySQL/MariaDB PDO DSN uses \"mysql:host=$host;port=$port;dbname=$dbname\". Calling $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION) makes PDO throw PDOException objects caught in the catch block.",
+      "sourceNote": "Topic 1: PDO DSN and Exception Handling"
+    },
+    {
+      "scenario": "A PHP project stores its MySQLi $conn initialization inside db_connection.php so multiple pages can share one connection setup.",
+      "question": "How should another PHP script load db_connection.php and access $conn inside its helper functions?",
+      "options": [
+        "Load it with include_css('./db_connection.php'); and access $_POST['conn'] inside every function.",
+        "Load it with require_once('./db_connection.php'); and reference $GLOBALS['conn'] inside functions.",
+        "Load it with session_start('./db_connection.php'); and reference $_COOKIE['conn'] inside functions.",
+        "Copy the password into every function because PHP cannot share connection objects across files."
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "require_once('./db_connection.php') imports the connection file exactly once (halting on error if missing), and $GLOBALS['conn'] allows functions to access the global $conn object.",
+      "sourceNote": "Topic 1: Sharing a MySQLi Connection Across Files"
+    },
+    {
+      "scenario": "A MySQLi prepared statement is defined as: $stmt = $conn->prepare(\"INSERT INTO lab_equipment (label, serial_code, qty) VALUES (?, ?, ?)\"); where $label and $serial_code are strings and $qty is an integer.",
+      "question": "Which bind_param() call matches the placeholder count and data types accurately?",
+      "options": [
+        "$stmt->bind_param(\"ssi\", $label, $serial_code, $qty);",
+        "$stmt->bind_param(\"sss\", $label, $serial_code, $qty);",
+        "$stmt->bind_param(\"si\", $label, $serial_code, $qty);",
+        "$stmt->bind_param(\"iss\", $label, $serial_code, $qty);"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Each character in the first argument of bind_param() corresponds positionally to one ? placeholder: 's' for $label (string), 's' for $serial_code (string), and 'i' for $qty (integer), giving \"ssi\".",
+      "sourceNote": "Topic 2: MySQLi Prepared Statements and bind_param()"
+    },
+    {
+      "scenario": "A PDO function runs: $sql = \"UPDATE courses SET title = :title_val, credits = :credits_val WHERE id = :id_val\";",
+      "question": "Which sequence of PDO method calls correctly binds the parameters, runs the update, and verifies that one record changed?",
+      "options": [
+        "$stmt->bind_param(\"sii\", $title, $credits, $id); $stmt->execute(); $stmt->num_rows == 1",
+        "$stmt->bindParam(\"title_val\", $title, \"s\"); $stmt->bindParam(\"credits_val\", $credits, \"i\"); $stmt->fetch_array();",
+        "$stmt->query($sql); $stmt->fetchAll(PDO::FETCH_ASSOC); $stmt->close();",
+        "$stmt->bindParam(\"title_val\", $title, PDO::PARAM_STR); $stmt->bindParam(\"credits_val\", $credits, PDO::PARAM_INT); $stmt->bindParam(\"id_val\", $id, PDO::PARAM_INT); $stmt->execute(); if ($stmt->rowCount() == 1) { ... }"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "PDO binds named parameters with bindParam() using PDO::PARAM_STR for strings and PDO::PARAM_INT for integers, executes with $stmt->execute(), and confirms a single affected row with $stmt->rowCount() == 1.",
+      "sourceNote": "Topic 2: PDO Named Parameters and Type Constants"
+    },
+    {
+      "question": "How do PDO and MySQLi differ when reading rows returned by a SELECT query?",
+      "options": [
+        "Both PDO and MySQLi require calling $conn->connect_error inside a while loop to fetch each row.",
+        "PDO uses $response->fetch_array() after checking num_rows > 0, whereas MySQLi uses $stmt->fetchAll(PDO::FETCH_ASSOC).",
+        "PDO prepares and executes the query and retrieves associative rows with $stmt->fetchAll(PDO::FETCH_ASSOC), whereas MySQLi runs $GLOBALS['conn']->query($sql), checks $response && $response->num_rows > 0, and loops with while ($row = $response->fetch_array()).",
+        "Neither PDO nor MySQLi can read columns by name; both return only numeric indexes."
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "In the course patterns, PDO retrieves all rows as associative arrays using $stmt->fetchAll(PDO::FETCH_ASSOC), while MySQLi runs query($sql), checks $response && $response->num_rows > 0, and iterates row by row with $response->fetch_array().",
+      "sourceNote": "Topic 3: Reading Rows with PDO and MySQLi"
+    },
+    {
+      "scenario": "A student submits checkboxes with IDs [4, 9] to delete two selected records from a MySQL table using MySQLi.",
+      "question": "Which practice is essential when writing the UPDATE or DELETE PHP function?",
+      "options": [
+        "Include a WHERE id = ? (or WHERE id = :id_value) clause inside a prepared statement, iterate the IDs with foreach, bind each ID, check for execute() errors via $stmt->error, and close the statement.",
+        "Omit the WHERE clause so MySQL automatically guesses which checkboxes the user clicked.",
+        "Concatenate the SQL pieces using the + operator and print $stmt->err if execution fails.",
+        "Use INSERT INTO inside the foreach loop because DELETE cannot accept a ? placeholder."
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Omitting WHERE would update or erase every row in the table. Using a prepared statement with WHERE id = ?, looping through IDs with foreach, checking $stmt->error (not $stmt->err), and calling $stmt->close() keeps batch updates and deletes safe and valid.",
+      "sourceNote": "Topic 3: Safe UPDATE and DELETE Operations"
+    },
+    {
+      "question": "Why is embedding PHP database code directly inside HTML discouraged for real applications, and what CRUD REST API endpoints should replace it?",
+      "options": [
+        "Because HTML files cannot contain <?php tags; it should be replaced with SQL commands embedded inside CSS files.",
+        "Because MySQL does not support SELECT queries from HTML; it should be replaced with a single GET /api/all endpoint that handles Create, Update, and Delete.",
+        "Because mixing server/database logic with HTML presentation breaks Separation of Concerns; instead, PHP should talk to the database and return JSON via POST /api/create, GET /api/readAll.php, GET /api/readOne.php, PUT /api/update, and DELETE /api/delete.",
+        "Because PDO only works inside Postman; it should be replaced with cookies storing the entire database on the user's computer."
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Embedding PHP database code in HTML violates Separation of Concerns by mixing server logic with presentation markup. Decoupling the backend into a PHP JSON REST API with POST /api/create, GET /api/readAll.php, GET /api/readOne.php, PUT /api/update, and DELETE /api/delete keeps each layer clean and testable with tools like Postman or browser fetch().",
+      "sourceNote": "Topic 4: Separation of Concerns and CRUD REST APIs"
+    }
+  ]
+}
+        </script>
+      </section>
+
+      <nav class="chapter-footer-nav" aria-label="Chapter navigation">
+        <div><a class="btn" href="chapter-09.html">Previous Chapter</a></div>
+        <div>
+          <button id="mark-complete-btn" class="btn" type="button">Mark Chapter Complete</button>
+        </div>
+        <div><a class="btn" href="index.html">All Chapters</a></div>
+      </nav>
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script src="assets/topic-tabs.js"></script>
+</body>
+</html>

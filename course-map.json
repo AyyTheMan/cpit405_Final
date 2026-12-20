@@ -639,7 +639,6 @@
         "local scope",
         "global keyword",
         "$GLOBALS",
-        "static scope",
         "superglobals",
         "$_GET",
         "$_POST",
@@ -671,8 +670,8 @@
         "Why Server-Side Validation & SQL Injection Prevention Matter",
         "PHP Cookies vs Sessions & Superglobals"
       ],
-      "built": false,
-      "alreadyTaughtSummary": ""
+      "built": true,
+      "alreadyTaughtSummary": "Covered server-side scripting & PHP overview (Hypertext Preprocessor, .php, PHP 8.x, Hack/HHVM, frameworks), basic syntax (<?php ?>, $, case-sensitive vars vs insensitive keywords, comments, dynamic typing), echo vs var_dump(), 8 PHP data types, define() scalar/array constants, variable scopes (global keyword & $GLOBALS), and all 9 superglobals; arithmetic/assignment/comparison/logical operators, dot (.) & .= string concatenation, == vs === / <> / !==, 5 string functions (strlen, strrev, strpos, substr with negative index, str_replace), control statements (if/else/elseif, switch, for/while/do-while/foreach, break/continue), and functions with default parameters; indexed/associative(=>)/multidimensional arrays and include/require/include_once/require_once; HTML form handling ($_GET vs $_POST, GET vs POST), client-side vs server-side validation, sanitization (FILTER_SANITIZE_EMAIL, trim, stripslashes, htmlspecialchars) vs validation (FILTER_VALIDATE_EMAIL, preg_match, Respect/Validation), and SQL injection + 3 conceptual defenses; and PHP cookies (7-param setcookie before <html>, $_COOKIE, time()-3600 delete, 4 usages) vs sessions (session_start on line 1, unique session ID, server-side $_SESSION, session_destroy, temporary lifetime). Scenarios used: Cinema Ticket Kiosk, University Printing Quota, Courier Tracking Formatter, Grade Tier Evaluator, Greenhouse Sensor Inventory, Flight Gate Display, Book Club Newsletter Signup, Hospital Appointment Intake, E-Learning Portal Theme Cookie, Online Auction Bidder Session."
     },
     {
       "id": "ch-10",
@@ -720,8 +719,8 @@
         "Prepared Statements for INSERT/CRUD & SQL Injection Prevention",
         "Separating PHP Logic from HTML & REST API Architecture"
       ],
-      "built": false,
-      "alreadyTaughtSummary": ""
+      "built": true,
+      "alreadyTaughtSummary": "Covered CRUD (Create/Read/Update/Delete) and MySQL/MariaDB SQL DDL/DML (CREATE DATABASE, USE, CREATE TABLE, AUTO_INCREMENT, VARCHAR, DATETIME, BOOLEAN/TINYINT(1), PRIMARY KEY, INSERT ... NOW(), DESCRIBE); PHP PDO (abstraction layer, 4 benefits: Flexibility, Consistency, Security, Error handling; DSN mysql:host=...;port=...;dbname=..., PDO::ATTR_ERRMODE/ERRMODE_EXCEPTION, try/catch PDOException) vs MySQLi (new mysqli / mysqli_connect, $conn->connect_error, die(), require_once('./db_connection.php') + $GLOBALS['conn']); SQL injection ('; OR '1'='1') and prepared/parameterized statements in MySQLi (? placeholders, bind_param('ssi'/'sss', ...), execute(), close()) and PDO (:named placeholders, bindParam(..., PDO::PARAM_STR/INT), execute(), rowCount()); complete SELECT/INSERT/UPDATE/DELETE CRUD in PDO (fetchAll(PDO::FETCH_ASSOC)) and MySQLi (query(), num_rows > 0, fetch_array(), foreach batch updates/deletes, mandatory WHERE clause); and Separation of Concerns (why embedding PHP DB logic in HTML is bad, returning JSON instead) plus CRUD RESTful API endpoints (POST /api/create, GET /api/readAll.php, GET /api/readOne.php, PUT /api/update, DELETE /api/delete) and Postman testing. Scenarios used: Campus Equipment Lending Inventory, Sports Facility Locker DB, Student Club Events, Public Library Book Catalog, Research Lab Samples, Campus Shuttle Pass Registry, Tech Support Helpdesk Tickets, Scholarship Applications, Maintenance Work Orders, Lab Reservations, University Room Booking API, Campus Parking Permits API, Student Gradebook API."
     }
   ]
 }
