@@ -253,14 +253,14 @@
             <p><strong>Rule:</strong> <code>window</code> is always the root of the tab and holds <code>document</code> as a property; every piece of text inside an element sits one level deeper as its own <code>#text</code> leaf node.</p>
           </div>
 
-          <div class="topic-check" data-correct="2" data-explanation="The header tag and h2 tag are two ELEMENT_NODE objects, 'Hall 4' is a TEXT_NODE child of h2, and the HTML comment is a COMMENT_NODE child of header, giving 2 element nodes, 1 text node, and 1 comment node.">
+          <div class="topic-check" data-correct="0" data-explanation="The header tag and h2 tag are two ELEMENT_NODE objects, 'Hall 4' is a TEXT_NODE child of h2, and the HTML comment is a COMMENT_NODE child of header, giving 2 element nodes, 1 text node, and 1 comment node.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A movie theater marquee uses the markup <code>&lt;header&gt;&lt;h2&gt;Hall 4&lt;/h2&gt;&lt;!-- matinee --&gt;&lt;/header&gt;</code>. Ignoring whitespace, which node breakdown matches this subtree?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>2 <code>ELEMENT_NODE</code>s and 0 <code>TEXT_NODE</code>s because <code>"Hall 4"</code> is an attribute of <code>h2</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>1 <code>DOCUMENT_NODE</code>, 1 <code>ELEMENT_NODE</code>, and 2 <code>COMMENT_NODE</code>s</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>2 <code>ELEMENT_NODE</code>s (<code>header</code>, <code>h2</code>), 1 <code>TEXT_NODE</code> (<code>"Hall 4"</code>), and 1 <code>COMMENT_NODE</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>3 <code>ELEMENT_NODE</code>s because HTML comments are parsed as element nodes</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>2 <code>ELEMENT_NODE</code>s (<code>header</code>, <code>h2</code>), 1 <code>TEXT_NODE</code> (<code>"Hall 4"</code>), and 1 <code>COMMENT_NODE</code> (<code>matinee</code>)</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>2 <code>ELEMENT_NODE</code>s (<code>header</code>, <code>h2</code>), 1 <code>ATTRIBUTE_NODE</code> (<code>"Hall 4"</code>), and 1 <code>COMMENT_NODE</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>3 <code>ELEMENT_NODE</code>s (<code>header</code>, <code>h2</code>, <code>matinee</code>), 1 <code>TEXT_NODE</code> (<code>"Hall 4"</code>), and 0 <code>COMMENT_NODE</code>s</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>1 <code>DOCUMENT_NODE</code> (<code>header</code>), 1 <code>ELEMENT_NODE</code> (<code>h2</code>), and 1 <code>COMMENT_NODE</code> (<code>matinee</code>)</span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -505,14 +505,14 @@
             <p><strong>Rule:</strong> Whenever a method contains plural <code>Elements</code> or <code>All</code>, index a specific item like <code>[0]</code> or <code>[1]</code> (or loop); use <code>querySelectorAll()</code> whenever you need more than the first match.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation=".firstElementChild skips the newline whitespace #text node between the opening <section> tag and the first child tag, returning <p>Refill Ready</p>, whereas .firstChild can return that whitespace text node.">
+          <div class="topic-check" data-correct="3" data-explanation=".firstElementChild skips the newline whitespace #text node between the opening <section> tag and the first child tag, returning <p>Refill Ready</p>, whereas .firstChild and .childNodes[0] can return that whitespace text node and .nextElementSibling moves sideways outside the section.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">In a Pharmacy Prescription Tracker, <code>box</code> references a <code>&lt;section&gt;</code> that has a line break and indentation before its first child <code>&lt;p&gt;Refill Ready&lt;/p&gt;</code>. Which property is guaranteed to return the <code>&lt;p&gt;</code> element directly without landing on a whitespace <code>#text</code> node?</p>
             <div class="quiz-options">
               <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>box.firstChild</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>box.firstElementChild</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>box.nextElementSibling</code></span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>box.childNodes[0]</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>box.parentElement</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>box.firstElementChild</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -722,14 +722,14 @@ banner.insertAdjacentHTML("afterend", "&lt;hr&gt;");</pre>
             <p><strong>Rule:</strong> Treat <code>innerText</code>, <code>innerHTML</code>, and <code>value</code> as properties (read with <code>el.innerText</code>, write with <code>=</code>), and convert every hyphenated CSS style name to camelCase (<code>backgroundColor</code>, <code>textDecoration</code>).</p>
           </div>
 
-          <div class="topic-check" data-correct="3" data-explanation="'afterbegin' inserts plain text inside the target element immediately before its existing first child, yielding <p>Note: Chapter 5</p>.">
+          <div class="topic-check" data-correct="1" data-explanation="'afterbegin' inserts plain text inside the target element immediately before its existing first child, yielding <p>Note: Chapter 5</p>.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A Book Club reading card has <code>&lt;p id="summary"&gt;Chapter 5&lt;/p&gt;</code>. What is the resulting HTML inside the DOM after running <code>document.getElementById("summary").insertAdjacentText("afterbegin", "Note: ");</code>?</p>
             <div class="quiz-options">
               <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>Note: &lt;p id="summary"&gt;Chapter 5&lt;/p&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>&lt;p id="summary"&gt;Chapter 5Note: &lt;/p&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>&lt;p id="summary"&gt;Chapter 5&lt;/p&gt;Note: </code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>&lt;p id="summary"&gt;Note: Chapter 5&lt;/p&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>&lt;p id="summary"&gt;Note: Chapter 5&lt;/p&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>&lt;p id="summary"&gt;Chapter 5Note: &lt;/p&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>&lt;p id="summary"&gt;Chapter 5&lt;/p&gt;Note: </code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -926,14 +926,14 @@ banner.insertAdjacentHTML("afterend", "&lt;hr&gt;");</pre>
             <p><strong>Rule:</strong> Always pass the bare function name (<code>startClock</code>, no parentheses) to both <code>addEventListener</code> and <code>removeEventListener</code>.</p>
           </div>
 
-          <div class="topic-check" data-correct="2" data-explanation="The change event fires when a dropdown (<select>) value is modified, and inside a regular function listener attached to the element, this refers to the <select> element so this.value reads the chosen currency and updates the span via innerText.">
+          <div class="topic-check" data-correct="2" data-explanation="The change event (without the 'on' prefix) fires when a dropdown (<select>) value is modified. Passing the function without trailing () avoids immediate invocation, and inside a regular function listener this refers to the <select> element so this.value updates the span via innerText.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">On a Travel Expense Calculator, a <code>&lt;select id="currency"&gt;</code> dropdown should immediately update <code>&lt;span id="symbol"&gt;</code> whenever the visitor picks a new currency. Which JavaScript listener handles this cleanly?</p>
             <div class="quiz-options">
               <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>document.getElementById("currency").addEventListener("onchange", function() { document.getElementById("symbol").innerText(this.value); });</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>document.getElementById("currency").addEventListener("mouseover", function() { document.getElementById("symbol").value = this.innerText; });</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>document.getElementById("currency").addEventListener("change", function() { document.getElementById("symbol").innerText = this.value; }());</code></span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>document.getElementById("currency").addEventListener("change", function() { document.getElementById("symbol").innerText = this.value; });</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>document.getElementById("currency").addEventListener("keydown", function() { document.getElementById("symbol").style.text = this.value; });</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>document.getElementById("currency").addEventListener("change", function() { document.getElementById("symbol").value = this.innerText; });</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -1117,14 +1117,14 @@ document.cookie = "fontSize=large; expires=" + new Date(2000, 0, 1).toUTCString(
             <p><strong>Rule:</strong> <code>document.cookie</code> is a special browser property: assigning a new key appends to the semicolon-separated list, updating an existing key changes only that key, and deleting a key requires assigning a past <code>expires</code> timestamp formatted with <code>.toUTCString()</code>.</p>
           </div>
 
-          <div class="topic-check" data-correct="2" data-explanation="An origin is the combination of protocol, domain, and port. Changing from https (port 443) to http (port 80) creates a different origin, so the browser isolates the cookies and blocks access.">
+          <div class="topic-check" data-correct="0" data-explanation="An origin is the combination of protocol, domain, and port. Changing from https (port 443) to http (port 80) creates a different origin, so the browser isolates the cookies and blocks access.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A Hotel Booking Site saves <code>currency=SAR</code> on <code>https://stays.example.org:443/rooms</code>. Later, a script on <code>http://stays.example.org:80/rooms</code> reads <code>document.cookie</code>. Why is <code>currency=SAR</code> unavailable there?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Cookies can only store numeric values, never three-letter text strings like <code>SAR</code>.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>document.cookie</code> automatically deletes every cookie after the first page navigation.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Cookies are isolated by origin (protocol + domain + port), and the second URL uses a different protocol and port.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>JavaScript can write cookies with <code>document.cookie</code>, but only the server can read them back.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Cookies are isolated by origin (protocol, domain, and port), and the second URL changes the protocol and port.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Cookies without a <code>max-age</code> attribute expire immediately whenever the browser navigates to a different page path.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Cookies created on port 443 are automatically encrypted by <code>document.cookie</code>, so JavaScript cannot read them back.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Cookies written without <code>path=/rooms</code> are isolated to the exact script file that assigned them rather than the origin.</span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -1151,36 +1151,36 @@ document.cookie = "fontSize=large; expires=" + new Date(2000, 0, 1).toUTCString(
       "scenario": "<body>\n  <div id=\"demo\">Demo</div>\n  <script>\n    var a = document.getElementById(\"demo\");\n    alert(a.innerText());\n  <\/script>\n</body>",
       "question": "What happens when the browser executes this script?",
       "options": [
-        "An alert dialog displays the word Demo.",
+        "An alert dialog displays the text \"Demo\" extracted from the div element.",
+        "An alert dialog displays undefined because #demo has not finished loading yet.",
         "It throws a TypeError because innerText is a property, not a method.",
-        "An alert dialog opens with an empty message.",
-        "Nothing executes because the script tag is placed inside the body."
+        "An alert dialog displays an empty string because innerText takes no arguments."
       ],
-      "correctAnswerIndex": 1,
+      "correctAnswerIndex": 2,
       "explanation": "innerText is a DOM element property, not a function. Calling a.innerText() with parentheses throws TypeError: a.innerText is not a function; reading the text requires a.innerText without parentheses.",
       "sourceNote": "Source: Past Exam (Fall 2023 Midterm, Q1.10)"
     },
     {
       "question": "Which set of triggers correctly matches onmousedown, onmouseover, and onmouseout in that exact order?",
       "options": [
-        "Pointer moves onto an element; pointer is pressed inside an element; pointer leaves an element or its children.",
-        "Pointer is pressed inside an element; pointer moves onto an element; pointer is no longer inside an element or its children.",
-        "Pointer is double-clicked on an element; pointer leaves an element; pointer is released inside an element.",
-        "Pointer is released inside an element; pointer moves onto an element; pointer is pressed inside an element."
+        "Mouse button is pressed inside an element; pointer moves onto an element; pointer leaves an element or its children.",
+        "Pointer moves onto an element; mouse button is pressed inside an element; pointer leaves an element or its children.",
+        "Mouse button is released inside an element; pointer moves onto an element; mouse button is pressed in an element.",
+        "Mouse button is clicked and released on an element; pointer leaves an element; pointer moves onto an element."
       ],
-      "correctAnswerIndex": 1,
+      "correctAnswerIndex": 0,
       "explanation": "onmousedown fires when the mouse button is pressed inside an element, onmouseover fires when the pointer moves onto an element, and onmouseout fires when the pointer is no longer inside an element or its children.",
       "sourceNote": "Source: Past Exam (Fall 2023 Midterm, Q3B)"
     },
     {
       "question": "Which pairing accurately describes when onkeydown, onkeyup, and onchange fire?",
       "options": [
-        "onkeydown: a key is released; onkeyup: a key is pressed; onchange: the mouse enters an input.",
-        "onkeydown: an input value changes; onkeyup: a key is pressed; onchange: a key is released.",
-        "onkeydown: a key is pressed; onkeyup: a key is released; onchange: the value of an element (usually a form input) is changed.",
-        "onkeydown: a form is submitted; onkeyup: a key is held down; onchange: a button is clicked."
+        "onkeydown: a key is released; onkeyup: a key is pressed down; onchange: the mouse pointer enters a form input.",
+        "onkeydown: an input value is modified; onkeyup: a key is pressed down; onchange: a pressed key is released.",
+        "onkeydown: a form is submitted by Enter; onkeyup: a key is held down continuously; onchange: a button is clicked.",
+        "onkeydown: a key is pressed down; onkeyup: a key is released; onchange: the value of an element is changed."
       ],
-      "correctAnswerIndex": 2,
+      "correctAnswerIndex": 3,
       "explanation": "onkeydown fires when a key is pressed down, onkeyup fires when the key is released, and onchange fires when the value of an element (typically a form input or select dropdown) changes.",
       "sourceNote": "Source: Past Exam (Fall 2023 Midterm, Q3B)"
     },
@@ -1189,35 +1189,35 @@ document.cookie = "fontSize=large; expires=" + new Date(2000, 0, 1).toUTCString(
       "question": "Which JavaScript snippet computes the triangle area (base * height) / 2, displays it in #result-div, and runs only when #calculate-button is clicked?",
       "options": [
         "function calculateTriangleArea() { const base = document.getElementById(\"base-input\").innerText; const height = document.getElementById(\"height-input\").innerText; document.getElementById(\"result-div\").value = (base * height) / 2; } document.getElementById(\"calculate-button\").addEventListener(\"click\", calculateTriangleArea);",
+        "function calculateTriangleArea() { const base = document.getElementById(\"base-input\").value; const height = document.getElementById(\"height-input\").value; document.getElementById(\"result-div\").innerText = (base * height) / 2; } document.getElementById(\"calculate-button\").addEventListener(\"click\", calculateTriangleArea);",
         "function calculateTriangleArea() { const base = document.getElementById(\"base-input\").value; const height = document.getElementById(\"height-input\").value; document.getElementById(\"result-div\").innerText = (base * height) / 2; } document.getElementById(\"calculate-button\").addEventListener(\"click\", calculateTriangleArea());",
-        "function calculateTriangleArea() { const base = document.getElementById(\"base-input\").value; const height = document.getElementById(\"height-input\").value; document.getElementById(\"result-div\").innerText((base * height) / 2); } document.getElementById(\"calculate-button\").addEventListener(\"onclick\", calculateTriangleArea);",
-        "function calculateTriangleArea() { const base = document.getElementById(\"base-input\").value; const height = document.getElementById(\"height-input\").value; document.getElementById(\"result-div\").innerText = (base * height) / 2; } document.getElementById(\"calculate-button\").addEventListener(\"click\", calculateTriangleArea);"
+        "function calculateTriangleArea() { const base = document.getElementById(\"base-input\").value; const height = document.getElementById(\"height-input\").value; document.getElementById(\"result-div\").innerText((base * height) / 2); } document.getElementById(\"calculate-button\").addEventListener(\"onclick\", calculateTriangleArea);"
       ],
-      "correctAnswerIndex": 3,
+      "correctAnswerIndex": 1,
       "explanation": "Form inputs expose their typed contents through .value, the output div displays text through the .innerText property, and addEventListener(\"click\", calculateTriangleArea) passes the function name without parentheses so it executes only on click.",
       "sourceNote": "Source: Past Exam (Fall 2023 Midterm, Q4A)"
     },
     {
       "question": "What is the primary purpose of using JavaScript events in a web application?",
       "options": [
-        "Translating hostnames into IP addresses before the browser requests a page.",
-        "Declaring fixed CSS margin and padding dimensions on table cells.",
         "Handling and responding to user interactions and performing input validation.",
-        "Encrypting browser cookies automatically before writing them to disk."
+        "Persisting key-value user preferences locally across browser sessions by origin.",
+        "Defining the static tree hierarchy of HTML elements before any scripts execute.",
+        "Declaring reusable CSS cascade rules and layout dimensions for page containers."
       ],
-      "correctAnswerIndex": 2,
+      "correctAnswerIndex": 0,
       "explanation": "JavaScript events exist to detect and respond to user interactions (clicks, keystrokes, pointer movement, form changes) and perform client-side input validation.",
       "sourceNote": "Source: Past Exam (Fall 2023 Final, Q1.1B)"
     },
     {
       "question": "What is the primary purpose of cookies in client-side web development?",
       "options": [
-        "Replacing HTML element attributes inside the live DOM tree.",
-        "Preventing CSS pseudo-classes from styling anchor elements.",
-        "Compiling external JavaScript files before the browser parses HTML.",
-        "Storing user preferences and tracking user activities in the browser."
+        "Attaching mouse and keyboard event handlers dynamically to HTML form controls.",
+        "Traversing parent, child, and sibling nodes inside the browser's live DOM tree.",
+        "Storing small user preferences and tracking user activities in the browser.",
+        "Encrypting all form inputs with built-in cryptography before sending requests."
       ],
-      "correctAnswerIndex": 3,
+      "correctAnswerIndex": 2,
       "explanation": "Cookies are a client-side browser storage mechanism used to save small pieces of data such as user preferences, tracking identifiers, and analytics data.",
       "sourceNote": "Source: Past Exam (Fall 2023 Final, Q1.1G)"
     },
@@ -1225,22 +1225,22 @@ document.cookie = "fontSize=large; expires=" + new Date(2000, 0, 1).toUTCString(
       "scenario": "<body>\n  <div>\n    <ul>\n      <li>Item 1</li>\n      <li>Item 2</li>\n    </ul>\n  </div>\n</body>",
       "question": "Which DOM tree hierarchy correctly represents both the element nodes and the #text nodes for this HTML?",
       "options": [
-        "body -> div -> ul -> li -> #text: \"Item 1\" and ul -> li -> #text: \"Item 2\"",
-        "body -> ul -> div -> #text: \"Item 1\" and #text: \"Item 2\" (omitting li nodes)",
-        "body -> div -> ul -> li -> li -> #text: \"Item 1Item 2\"",
-        "div -> body -> ul -> li (\"Item 1\") and li (\"Item 2\") with text stored as an attribute"
+        "body -> ul -> div -> li -> #text: \"Item 1\" and div -> li -> #text: \"Item 2\"",
+        "body -> div -> ul -> li -> li -> #text: \"Item 1\" and #text: \"Item 2\" as siblings",
+        "body -> div -> ul -> li (\"Item 1\") and li (\"Item 2\") with text stored as an attribute",
+        "body -> div -> ul -> li -> #text: \"Item 1\" and ul -> li -> #text: \"Item 2\""
       ],
-      "correctAnswerIndex": 0,
+      "correctAnswerIndex": 3,
       "explanation": "Each nested tag creates a child element node (body -> div -> ul -> two sibling li nodes), and the text inside each <li> forms its own leaf #text node underneath that li.",
       "sourceNote": "Source: Past Exam (Fall 2023 Final, Q2.1)"
     },
     {
       "question": "Which set of DOM calls correctly selects an element by ID \"foo\", elements by class \"bar\", elements by tag name \"foo\", and the first element child of #bar?",
       "options": [
-        "document.getElementById(\"foo\"), document.getElementByClassName(\"bar\"), document.getElementByTagName(\"foo\"), document.getElementById(\"bar\").child[0]",
+        "document.getElementById(\"foo\"), document.getElementByClassName(\"bar\"), document.getElementByTagName(\"foo\"), document.getElementById(\"bar\").children[0]",
         "document.getElementById(\"foo\"), document.getElementsByClassName(\"bar\"), document.getElementsByTagName(\"foo\"), document.getElementById(\"bar\").children[0]",
-        "document.getElementsById(\"foo\"), document.getElementsByClass(\"bar\"), document.getElementsByTag(\"foo\"), document.getElementById(\"bar\").firstChild[0]",
-        "document.querySelector(\"foo\"), document.querySelector(\"bar\"), document.getElementsByName(\"foo\"), document.getElementById(\"bar\").parentNode[0]"
+        "document.getElementsById(\"foo\"), document.getElementsByClass(\"bar\"), document.getElementsByTag(\"foo\"), document.getElementById(\"bar\").childNodes[0]",
+        "document.querySelector(\"foo\"), document.querySelectorAll(\"bar\"), document.getElementsByName(\"foo\"), document.getElementById(\"bar\").parentElement[0]"
       ],
       "correctAnswerIndex": 1,
       "explanation": "ID selection is singular (getElementById), class and tag selection are plural (getElementsByClassName and getElementsByTagName), and .children[0] returns the first child HTML element of #bar.",
@@ -1250,12 +1250,12 @@ document.cookie = "fontSize=large; expires=" + new Date(2000, 0, 1).toUTCString(
       "scenario": "<div>\n  <p><span>Polo Shirt</span><span>$20.00</span></p>\n</div>",
       "question": "Without changing the HTML, which JavaScript expression extracts \"$20.00\" from the second <span>?",
       "options": [
+        "document.getElementsByTagName(\"span\")[1].innerText",
         "document.getElementsByTagName(\"span\")[0].innerText",
         "document.querySelector(\"p > span\").innerText",
-        "document.getElementsByTagName(\"span\")[1].innerText",
         "document.getElementsByTagName(\"span\").innerText[1]"
       ],
-      "correctAnswerIndex": 2,
+      "correctAnswerIndex": 0,
       "explanation": "getElementsByTagName(\"span\") returns a 0-indexed collection of both <span> elements, so [1].innerText reads \"$20.00\". Equivalent valid solutions are document.querySelector(\"p > span:nth-child(2)\").innerText and document.querySelectorAll(\"p > span\")[1].innerText.",
       "sourceNote": "Source: Past Exam (Fall 2023 Final, Q2.3)"
     },
@@ -1265,10 +1265,10 @@ document.cookie = "fontSize=large; expires=" + new Date(2000, 0, 1).toUTCString(
       "options": [
         "document.getElementById(\"email\").addEventListener(\"click\", function() { var email = document.getElementById(\"btn\").innerText; console.log(email); });",
         "document.getElementById(\"btn\").addEventListener(\"onclick\", function() { var email = document.getElementById(\"email\").innerHTML; console.log(email); });",
-        "document.getElementById(\"btn\").addEventListener(\"change\", function() { var email = document.getElementById(\"email\").textContent; console.log(email); });",
-        "document.getElementById(\"btn\").addEventListener(\"click\", function() { var email = document.getElementById(\"email\").value; console.log(email); });"
+        "document.getElementById(\"btn\").addEventListener(\"click\", function() { var email = document.getElementById(\"email\").value; console.log(email); });",
+        "document.getElementById(\"btn\").addEventListener(\"change\", function() { var email = document.getElementById(\"email\").textContent; console.log(email); });"
       ],
-      "correctAnswerIndex": 3,
+      "correctAnswerIndex": 2,
       "explanation": "Attach the \"click\" listener to #btn (without the \"on\" prefix), read the typed address from #email using .value (not innerHTML or innerText), and print it with console.log(email).",
       "sourceNote": "Source: Past Exam (Fall 2023 Final, Q3.1)"
     },
@@ -1277,11 +1277,11 @@ document.cookie = "fontSize=large; expires=" + new Date(2000, 0, 1).toUTCString(
       "question": "Which JavaScript snippet turns the border of #phone blue each time a user releases a key inside that field?",
       "options": [
         "document.getElementById(\"phone\").addEventListener(\"keydown\", function() { this.style.border-color = \"blue\"; });",
-        "document.getElementById(\"phone\").addEventListener(\"keyup\", function() { this.style.border = \"1px solid blue\"; });",
-        "document.getElementById(\"phone\").addEventListener(\"onkeyup\", function() { this.borderColor = \"blue\"; });",
-        "document.getElementById(\"phone\").addEventListener(\"mouseover\", function() { this.style.backgroundColor = \"blue\"; });"
+        "document.getElementById(\"phone\").addEventListener(\"onkeyup\", function() { this.style.borderColor = \"blue\"; });",
+        "document.getElementById(\"phone\").addEventListener(\"keyup\", function() { this.style.backgroundColor = \"blue\"; });",
+        "document.getElementById(\"phone\").addEventListener(\"keyup\", function() { this.style.border = \"1px solid blue\"; });"
       ],
-      "correctAnswerIndex": 1,
+      "correctAnswerIndex": 3,
       "explanation": "Releasing a key fires the \"keyup\" event (no \"on\" prefix in addEventListener). Inside the handler, this refers to #phone, so this.style.border = \"1px solid blue\" (or this.style.borderColor = \"blue\") turns the border blue.",
       "sourceNote": "Source: Past Exam (Fall 2023 Final, Q3.2.2)"
     },
@@ -1289,12 +1289,12 @@ document.cookie = "fontSize=large; expires=" + new Date(2000, 0, 1).toUTCString(
       "scenario": "const date = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);",
       "question": "Assuming no other cookies exist on this origin, which pair of statements stores name=Ali with that expiration across the site root and reads \"Ali\" back into a variable?",
       "options": [
+        "document.cookie = \"name=Ali; expires=\" + date.toUTCString() + \"; path=/\"; followed by let name = document.cookie.split(\";\")[0].split(\"=\")[0];",
         "document.cookie = \"name=Ali; expires=\" + date.toUTCString() + \"; path=/\"; followed by let name = document.cookie.split(\";\")[0].split(\"=\")[1];",
-        "document.cookie = \"name:Ali; expires=\" + date.toString() + \"; path=/\"; followed by let name = document.cookie.split(\":\")[1];",
-        "window.cookie(\"name\", \"Ali\", date); followed by let name = window.cookie(\"name\");",
-        "document.cookie = \"name=Ali; expires=\" + date.toUTCString() + \"; path=/\"; followed by let name = document.cookie.split(\";\")[0].split(\"=\")[0];"
+        "document.cookie = \"name:Ali; expires=\" + date.toLocaleString() + \"; path=/\"; followed by let name = document.cookie.split(\";\")[0].split(\":\")[1];",
+        "document.cookie = \"name=Ali; max-age=\" + date.toUTCString() + \"; path=/\"; followed by let name = document.cookie.split(\"=\")[0].split(\";\")[1];"
       ],
-      "correctAnswerIndex": 0,
+      "correctAnswerIndex": 1,
       "explanation": "Cookies use key=value syntax with expires= formatted via date.toUTCString() and path=/. Splitting document.cookie by \";\" grabs the first pair (\"name=Ali\"), and .split(\"=\")[1] extracts the value \"Ali\" (index [0] would return the key \"name\").",
       "sourceNote": "Source: Past Exam (Fall 2023 Final, Q3.3)"
     },
@@ -1302,12 +1302,12 @@ document.cookie = "fontSize=large; expires=" + new Date(2000, 0, 1).toUTCString(
       "scenario": "<div id=\"alert-card\" class=\"panel highlighted\">Gate 4B Delayed</div>\n<script>\n  const card = document.getElementById(\"alert-card\");\n  card.classList.toggle(\"highlighted\");\n  card.classList.add(\"urgent\");\n  card.style.backgroundColor = \"lightyellow\";\n<\/script>",
       "question": "After this script executes, what classes and inline background style are applied to #alert-card?",
       "options": [
-        "Classes \"panel urgent\" and inline background-color: lightyellow",
         "Classes \"panel highlighted urgent\" and inline background-color: lightyellow",
-        "Class \"urgent\" only (removing \"panel\") and no background change",
-        "A runtime error because style properties must keep hyphens like background-color"
+        "Class \"urgent\" only (replacing prior classes) and no background change",
+        "Classes \"panel urgent\" and inline background-color: lightyellow",
+        "Classes \"panel urgent\" and a runtime error because style names need hyphens"
       ],
-      "correctAnswerIndex": 0,
+      "correctAnswerIndex": 2,
       "explanation": "classList.toggle(\"highlighted\") removes \"highlighted\" because it was already present, classList.add(\"urgent\") appends \"urgent\" while keeping \"panel\", and camelCase style.backgroundColor sets inline background-color: lightyellow.",
       "sourceNote": "Source: Quiz 2 Prep (DOM Style & classList)"
     },
@@ -1315,12 +1315,12 @@ document.cookie = "fontSize=large; expires=" + new Date(2000, 0, 1).toUTCString(
       "scenario": "<ul id=\"tasks\">\n  <li id=\"first\">Check oil</li>\n</ul>\n<script>\n  const list = document.getElementById(\"tasks\");\n  const next = document.createElement(\"li\");\n  next.innerText = \"Inflate tires\";\n  list.appendChild(next);\n  list.insertAdjacentHTML(\"afterbegin\", \"<li>Wash windshield</li>\");\n  document.getElementById(\"first\").remove();\n<\/script>",
       "question": "Which <li> items remain inside <ul id=\"tasks\"> in exact top-to-bottom order after the script finishes?",
       "options": [
+        "Wash windshield, then Inflate tires",
         "Inflate tires, then Wash windshield",
         "Check oil, then Inflate tires",
-        "Wash windshield, then Inflate tires",
         "Wash windshield, Check oil, then Inflate tires"
       ],
-      "correctAnswerIndex": 2,
+      "correctAnswerIndex": 0,
       "explanation": "appendChild places \"Inflate tires\" after \"Check oil\", insertAdjacentHTML(\"afterbegin\", ...) inserts \"Wash windshield\" at the start of the list (before \"Check oil\"), and .remove() deletes \"Check oil\", leaving \"Wash windshield\" followed by \"Inflate tires\".",
       "sourceNote": "Source: Quiz 2 Prep (Creating, Inserting & Removing DOM Nodes)"
     }

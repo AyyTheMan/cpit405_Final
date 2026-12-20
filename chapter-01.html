@@ -236,14 +236,14 @@
           <p><strong>Rule:</strong> The Internet is the road network (infrastructure using TCP/IP); the Web is one service traveling on those roads (hyperlinked documents over HTTP viewed in a browser). Email, FTP, and DNS use the Internet without being part of the Web.</p>
         </div>
 
-        <div class="topic-check" data-correct="2" data-explanation="FTP transfers files directly over the Internet's TCP/IP infrastructure without relying on HTTP or web browsers, so it uses the Internet rather than the World Wide Web.">
+        <div class="topic-check" data-correct="3" data-explanation="FTP transfers files directly over the Internet's TCP/IP infrastructure without relying on HTTP or web browsers, so it uses the Internet rather than the World Wide Web.">
           <div class="quiz-eyebrow">Topic Knowledge Check</div>
           <p class="quiz-question">A university's IT department runs a nightly backup script that transfers grade archives directly between two campus servers using File Transfer Protocol (FTP), with no web browser and no HTTP traffic involved. Which statement best describes this activity?</p>
           <div class="quiz-options">
-            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>It uses the World Wide Web because any data exchange between remote servers is part of the Web.</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>It uses neither the Internet nor the Web because browsers are required for TCP/IP communication.</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>It uses the Internet infrastructure directly without using the World Wide Web.</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>It uses the World Wide Web through Mosaic's hypertext layer.</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>It uses the World Wide Web because any file transfer between remote servers counts as web traffic.</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>It uses both the Internet and the Web because FTP runs as an extension built on top of HTTP.</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>It bypasses the TCP/IP Internet completely and relies only on a local DNS directory lookup.</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>It uses the Internet's TCP/IP infrastructure directly without using the World Wide Web.</span></button>
           </div>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
@@ -511,14 +511,14 @@
           <p><strong>Rule:</strong> OSI (7 layers) is theoretical and conceptual; TCP/IP (4 layers) is the concrete, dominant Internet suite. HTTP/1.1 and HTTP/2 run over TCP, whereas HTTP/3 switches to QUIC over UDP.</p>
         </div>
 
-        <div class="topic-check" data-correct="3" data-explanation="HTTP/3 (2022) uses QUIC over UDP with built-in encryption and specifically addresses performance problems when a smartphone switches from one network to another.">
+        <div class="topic-check" data-correct="0" data-explanation="HTTP/3 (2022) uses QUIC over UDP with built-in encryption and specifically addresses performance problems when a smartphone switches from one network to another.">
           <div class="quiz-eyebrow">Topic Knowledge Check</div>
           <p class="quiz-question">A commuter is checking live train arrivals in a mobile web browser while walking from a station's Wi-Fi onto cellular data. Which protocol upgrade was specifically designed to keep performance smooth during this type of network switch?</p>
           <div class="quiz-options">
-            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>HTTP/1.1 using sequential plain-text requests</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>The 7-layer OSI Session Layer protocol</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>HTTP/2 using header compression on TCP/IP</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>HTTP/3 using QUIC over UDP with built-in encryption</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>HTTP/3 running on QUIC over UDP with built-in encryption</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>HTTP/2 using binary multiplexing on one TCP connection</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>HTTP/1.1 using persistent keep-alive streams over TCP</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>HTTPS over HTTP/1.1 with TLS caching on TCP port 443</span></button>
           </div>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
@@ -831,14 +831,14 @@
           <p><strong>Rule:</strong> <code>POST</code> moves form data into the request body (avoiding URL exposure and length limits), while <strong>HTTPS</strong> provides encryption. <code>PUT</code> replaces a whole resource; <code>PATCH</code> modifies only part of it.</p>
         </div>
 
-        <div class="topic-check" data-correct="2" data-explanation="Because the nurse is already logged in (authenticated) but lacks director privileges to perform the deletion, the server refuses authorization with 403 Forbidden.">
+        <div class="topic-check" data-correct="1" data-explanation="Because the nurse is already logged in (authenticated) but lacks director privileges to perform the deletion, the server refuses authorization with 403 Forbidden rather than 401 Unauthorized.">
           <div class="quiz-eyebrow">Topic Knowledge Check</div>
           <p class="quiz-question">In a hospital scheduling web application, logged-in nurses can view clinic shifts, whereas only department directors can remove shifts. A logged-in nurse sends a <code>DELETE</code> request to <code>/shifts/42</code>, and the server rejects it because the nurse's account does not have director permissions. Which status code should the server return?</p>
           <div class="quiz-options">
             <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>400 Bad Request</code></span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>401 Unauthorized</code></span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>403 Forbidden</code></span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>502 Bad Gateway</code></span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>403 Forbidden</code></span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>401 Unauthorized</code></span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>404 Not Found</code></span></button>
           </div>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
@@ -1047,14 +1047,14 @@
           <p><strong>Rule:</strong> Always follow <code>URL -&gt; DNS (UDP 53) -&gt; TCP (443) -&gt; TLS -&gt; HTTP</code>. During TLS, the server's public key only encrypts the newly generated session key; after the server decrypts it with its private key, both sides use that shared symmetric session key for the rest of the session.</p>
         </div>
 
-        <div class="topic-check" data-correct="1" data-explanation="Immediately after the TCP three-way handshake completes on port 443 for an HTTPS site, the browser and server perform the TLS handshake to verify the server certificate with a CA and establish a shared symmetric session key before sending the HTTP GET request.">
+        <div class="topic-check" data-correct="2" data-explanation="Immediately after the TCP three-way handshake completes on port 443 for an HTTPS site, the browser and server perform the TLS handshake to verify the server certificate with a CA and establish a shared symmetric session key before sending the HTTP GET request.">
           <div class="quiz-eyebrow">Topic Knowledge Check</div>
           <p class="quiz-question">A traveler enters <code>https://flights.airline.example</code> into a browser. The browser has just resolved the domain name via DNS and finished the TCP <code>SYN</code>, <code>SYN-ACK</code>, and <code>ACK</code> exchange on port <code>443</code>. What happens immediately next?</p>
           <div class="quiz-options">
-            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>The browser sends a second DNS query on port 80 to confirm the port number.</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>The browser and server complete a TLS handshake to verify the server certificate and agree on a shared symmetric session key.</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>The server immediately sends HTML, CSS, and JavaScript before receiving any HTTP request.</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>The browser closes the TCP connection and switches to FTP to download the page.</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>The browser immediately sends an HTTP GET request for the landing page before any encryption keys are negotiated.</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>The browser requests the server's private key from a Certificate Authority so it can decrypt the incoming HTML file.</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>The browser and server run a TLS handshake to verify the server certificate and agree on a symmetric session key.</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>The server immediately starts streaming the HTML, CSS, and JavaScript files to the browser without an HTTP request.</span></button>
           </div>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
@@ -1261,14 +1261,14 @@
           <p><strong>Rule:</strong> Static sites can still include client-side JavaScript; a site is <strong>dynamic</strong> only when server-side code generates or personalizes content. GitHub Pages hosts static sites, whereas AWS, Google Cloud, Azure, and Heroku deploy dynamic apps.</p>
         </div>
 
-        <div class="topic-check" data-correct="0" data-explanation="Writing server-side business logic in Python belongs to the Application Tier, running CRUD queries against PostgreSQL interacts with the Data Tier, and handling server programming plus database management defines a Backend Developer.">
+        <div class="topic-check" data-correct="0" data-explanation="Writing server-side business logic in Python belongs to the Application Tier, running CRUD queries against PostgreSQL interacts with the Data Tier, and handling server programming plus database management without UI work defines a Backend Developer.">
           <div class="quiz-eyebrow">Topic Knowledge Check</div>
           <p class="quiz-question">A software engineer writes server-side Python rules that calculate parcel shipping fees by destination city and runs CRUD queries against a PostgreSQL database, without writing any HTML or CSS. Which tiers and developer role match this work?</p>
           <div class="quiz-options">
             <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Application Tier and Data Tier; Backend Developer</span></button>
             <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Presentation Tier and Data Tier; Frontend Developer</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Presentation Tier only; Full Stack Developer</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Static hosting layer only; Frontend Developer</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Application Tier and Data Tier; Full Stack Developer</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Presentation Tier and Application Tier; Backend Developer</span></button>
           </div>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
@@ -1293,76 +1293,76 @@
     {
       "question": "Which statement accurately describes the difference between the Internet and the World Wide Web?",
       "options": [
-        "The Internet is a web browser for reading documents, while the Web is the hardware cable infrastructure.",
-        "The Internet is the global network infrastructure of interconnected devices, while the Web is an information system of hyperlinked documents accessed on top of it via browsers and HTTP.",
-        "The Internet and the World Wide Web are two names for the exact same TCP/IP protocol.",
-        "The World Wide Web was created in 1969 as ARPANET, and the Internet was invented in 1989 by Tim Berners-Lee."
+        "The Internet is a software application for viewing hyperlinked pages, while the Web is the physical network connecting global servers.",
+        "The Internet and the World Wide Web are interchangeable terms for the TCP/IP suite that carries email, FTP, and browser requests alike.",
+        "The Internet is the global TCP/IP network infrastructure, while the Web is an information system of hyperlinked documents over HTTP.",
+        "The Internet was invented in 1989 by Tim Berners-Lee for hypertext, while the World Wide Web began in 1969 as the U.S. DoD ARPANET."
       ],
-      "correctAnswerIndex": 1,
-      "explanation": "The Internet is the large interconnected network infrastructure that allows devices to communicate globally; the World Wide Web is an information system built on top of the Internet that connects documents via hyperlinks and displays them in web browsers using HTTP.",
+      "correctAnswerIndex": 2,
+      "explanation": "The Internet is the global interconnected network infrastructure using TCP/IP that allows devices to communicate worldwide; the World Wide Web is an information system built on top of the Internet that links documents via hyperlinks and serves them in browsers over HTTP.",
       "sourceNote": "Source: Past Exam (Fall 2023 & Fall 2024 Midterms)"
     },
     {
       "scenario": "A client sent a request to the server to fetch an image at https://example.com/profile.jpeg, and the web server returned status code 401.",
       "question": "What does status code 401 mean in this situation?",
       "options": [
-        "The server timed out waiting for the request to finish and shut down the connection.",
-        "The server informs the client that the requested image does not exist anymore.",
-        "The server has moved the image to a different URL path permanently.",
-        "The server requires a login in order to access the image and considers the client's request unauthorized."
+        "The server requires valid authentication credentials before allowing the client to access the image.",
+        "The client is already authenticated, but the account lacks role permissions to view the requested image.",
+        "The server could not find the requested profile image at that URL path because it was removed or renamed.",
+        "The server rejected the request because the client sent malformed HTTP headers or invalid URL syntax."
       ],
-      "correctAnswerIndex": 3,
-      "explanation": "HTTP 401 Unauthorized indicates an authentication failure: the client tried to access a protected resource that requires valid login credentials.",
+      "correctAnswerIndex": 0,
+      "explanation": "HTTP 401 Unauthorized indicates an authentication failure: the client tried to access a protected resource that requires valid login credentials. By contrast, 403 Forbidden means an authenticated user lacks permission, 404 means the resource is missing, and 400 indicates malformed request syntax.",
       "sourceNote": "Source: Past Exam (Fall 2023 Midterm)"
     },
     {
       "scenario": "A client sent a request to fetch https://example.com/info/about.html, and the web server returned status code 301.",
       "question": "What is the server communicating to the client?",
       "options": [
-        "The server failed to respond to a valid request because it experienced an internal error.",
-        "The server did not understand the request due to malformed client syntax.",
-        "The server understood the request, and the requested resource has been moved permanently to a different URL.",
-        "The server is signaling to the client that it should continue with an informational process."
+        "The requested page has been moved temporarily to another URL, so the client should keep using the old address.",
+        "The requested page has not changed since the client's last visit, so the browser may reuse its cached copy.",
+        "The server could not fulfill the request because the client sent an unsupported HTTP header or malformed URL.",
+        "The requested page has been moved permanently to a new URL, and future requests should use the new address."
       ],
-      "correctAnswerIndex": 2,
-      "explanation": "HTTP 301 Moved Permanently belongs to the 3xx Redirection class and tells the client that the resource has permanently relocated to a new URL.",
+      "correctAnswerIndex": 3,
+      "explanation": "HTTP 301 Moved Permanently belongs to the 3xx Redirection class and tells the client that the resource has permanently relocated to a new URL, unlike 302 which signals a temporary redirect.",
       "sourceNote": "Source: Past Exam (Fall 2023 Midterm)"
     },
     {
       "question": "Which HTTP method is used when a client browser first loads a webpage?",
       "options": [
         "POST",
-        "PULL",
         "GET",
-        "FETCH"
+        "PUT",
+        "PATCH"
       ],
-      "correctAnswerIndex": 2,
-      "explanation": "HTTP GET is the standard method browsers send to retrieve a webpage or resource from a web server.",
+      "correctAnswerIndex": 1,
+      "explanation": "HTTP GET is the standard method browsers send to retrieve a webpage or resource from a web server, whereas POST submits data, PUT replaces a resource, and PATCH updates part of a resource.",
       "sourceNote": "Source: Past Exam (Fall 2023 Midterm)"
     },
     {
       "scenario": "A client sent a request to fetch https://example.com/profile.jpeg, and the web server returned status code 500.",
       "question": "What does status code 500 indicate?",
       "options": [
-        "The requested image was permanently moved to a static folder.",
-        "The server encountered an unexpected internal error or runtime crash that prevented it from fulfilling the request.",
-        "The client is logged in but lacks administrator permission to view the image.",
-        "The image was successfully created in the database."
+        "The web server hit an unexpected internal error or runtime crash while processing the request.",
+        "The web server received a corrupted response while calling an upstream third-party API service.",
+        "The web server is temporarily overloaded by heavy traffic and timed out before serving the file.",
+        "The client sent a valid login session but lacks the required permission to view the profile image."
       ],
-      "correctAnswerIndex": 1,
-      "explanation": "HTTP 500 Internal Server Error is a 5xx Server Error indicating that the server application hit an unexpected condition or runtime crash while processing the request.",
+      "correctAnswerIndex": 0,
+      "explanation": "HTTP 500 Internal Server Error indicates an unexpected error or runtime crash inside the web application itself. By contrast, 502 Bad Gateway points to a bad upstream API response, 503 Service Unavailable signals temporary overload, and 403 Forbidden indicates missing permissions.",
       "sourceNote": "Source: Past Exam (Fall 2024 Midterm)"
     },
     {
       "scenario": "A client sent a request to fetch https://example.com/info/about.html, and the web server returned status code 302.",
       "question": "What does status code 302 mean?",
       "options": [
-        "The requested resource was moved permanently to a new URL.",
-        "The requested resource was moved temporarily to a different URL.",
-        "The client's request is missing a required header or query parameter.",
-        "A third-party API called by the server returned an invalid response."
+        "The requested resource was moved permanently to a new URL and the old link is retired.",
+        "The requested resource has not changed since the last fetch, so the cache stays valid.",
+        "The requested resource was moved temporarily to a different URL while keeping the original.",
+        "The upstream gateway returned an invalid redirect response while forwarding the request."
       ],
-      "correctAnswerIndex": 1,
+      "correctAnswerIndex": 2,
       "explanation": "HTTP 302 Moved Temporarily tells the client that the resource is temporarily located at a different URL, unlike 301 which signals a permanent move.",
       "sourceNote": "Source: Past Exam (Fall 2024 Midterm)"
     },
@@ -1370,37 +1370,37 @@
       "scenario": "A developer configures an account signup form containing a password and a long biography text area to submit using an HTTP GET request.",
       "question": "Why is submitting this form with HTTP GET considered bad practice?",
       "options": [
-        "GET requests cannot be sent over HTTPS connections.",
-        "GET sends form data in plain text visible in the URL and browser history (security risk) and is restricted by URL length limits (size limit).",
-        "GET automatically replaces every existing database record on the server like PUT.",
-        "GET requires a third-party Certificate Authority check on every field."
+        "GET cannot be encrypted by HTTPS, whereas switching to POST automatically encrypts every form field in transit.",
+        "GET sends form values inside the HTTP request body without headers, which prevents the server from parsing text.",
+        "GET creates a persistent server session for each field, which violates HTTP's stateless request-response design.",
+        "GET appends form values in plain text to the URL and browser history, and hits strict URL length limits."
       ],
-      "correctAnswerIndex": 1,
-      "explanation": "Submitting forms with GET exposes sensitive inputs in plain text inside the URL and browser history, and URLs have strict length limits that cannot safely carry large form payloads.",
+      "correctAnswerIndex": 3,
+      "explanation": "Submitting forms with GET exposes sensitive inputs in plain text inside the URL and browser history, and URLs have strict length limits that cannot safely carry large form payloads. POST moves values into the request body, while HTTPS provides transport encryption.",
       "sourceNote": "Source: Past Exam (Fall 2023 Final)"
     },
     {
       "scenario": "Inspect the two identifiers below: (1) https://portal.uni.edu:443/courses/schedule?dept=cs#exams and (2) mailto:registrar@uni.edu.",
       "question": "Which statement correctly classifies these strings and their parts?",
       "options": [
-        "Both strings are URLs because both begin with a protocol name.",
-        "?dept=cs is the fragment and #exams is the query string in the first string.",
-        "?dept=cs is the query string and #exams is the fragment in the first URL, while mailto:registrar@uni.edu is a URI that names an email resource without giving a web server location.",
-        "443 is the default port for plain HTTP, and /courses/schedule is the domain name."
+        "?dept=cs is the fragment and #exams is the query string in (1), while both (1) and (2) qualify as web URLs.",
+        "?dept=cs is the query string and #exams is the fragment in (1), while (2) is a URI without a web server location.",
+        "443 is the default HTTP port and /courses/schedule is the domain in (1), while (2) is a URL for a mail server.",
+        "?dept=cs is the path and #exams is the query parameter in (1), while (2) is neither a URI nor a valid scheme."
       ],
-      "correctAnswerIndex": 2,
-      "explanation": "In a URL, ? starts the query string (?dept=cs) and # starts the fragment (#exams). mailto:registrar@uni.edu is a URI (Uniform Resource Identifier) because it identifies an email address without specifying a web resource's server location."
+      "correctAnswerIndex": 1,
+      "explanation": "In a URL, ? starts the query string (?dept=cs) and # starts the fragment (#exams). mailto:registrar@uni.edu is a URI (Uniform Resource Identifier) because it identifies an email resource without giving a web server location."
     },
     {
       "scenario": "A customer opens a browser and visits https://tickets.cinema.example to reserve a movie seat. The site verifies seat availability and stores the confirmed reservation in a database.",
       "question": "Which network sequence runs before the browser receives the page, and which tier of the three-tier architecture enforces the seat-reservation business rules?",
       "options": [
-        "TLS handshake -> DNS lookup -> TCP handshake -> HTTP GET; enforced by the Presentation Tier.",
+        "TLS handshake (port 443) -> DNS lookup (UDP port 53) -> TCP three-way handshake -> HTTP GET; enforced by the Presentation Tier.",
+        "DNS lookup (UDP port 53) -> HTTP GET (port 443) -> TCP three-way handshake -> TLS handshake; enforced by the Application Tier.",
         "DNS lookup (UDP port 53) -> TCP three-way handshake (port 443) -> TLS handshake -> HTTP GET; enforced by the Application Tier.",
-        "TCP three-way handshake (port 80) -> DNS lookup (port 443) -> HTTP POST -> TLS handshake; enforced by the Data Tier.",
-        "DNS lookup -> HTTP GET -> TCP three-way handshake -> TLS handshake; enforced by the Presentation Tier."
+        "TCP three-way handshake (port 80) -> DNS lookup (UDP port 53) -> TLS handshake -> HTTP POST; enforced by the Data Tier."
       ],
-      "correctAnswerIndex": 1,
+      "correctAnswerIndex": 2,
       "explanation": "An HTTPS page load always runs DNS lookup (UDP port 53), then TCP three-way handshake (port 443), then the TLS handshake, and finally the encrypted HTTP GET request. In three-tier architecture, the Application Tier (backend) handles the business logic."
     }
   ]

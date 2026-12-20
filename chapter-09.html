@@ -274,14 +274,14 @@
             <p><strong>Rule:</strong> Inside a PHP function, global variables are invisible until declared with <code>global $rate;</code> or accessed via <code>$GLOBALS['rate']</code>. Variable names are strictly case-sensitive, whereas PHP keywords like <code>ECHO</code> and function names are case-insensitive.</p>
           </div>
 
-          <div class="topic-check" data-correct="2" data-explanation="PHP functions cannot read global variables directly. Declaring global $lockerFee; or reading $GLOBALS['lockerFee'] inside the function gives access to the global value 25, while constants like CAMPUS are automatically global.">
+          <div class="topic-check" data-correct="1" data-explanation="PHP functions cannot read global variables directly, and variable names are strictly case-sensitive ($LockerFee differs from $lockerFee). Constants like CAMPUS are automatically global without using the global keyword, while $GLOBALS['lockerFee'] accesses the global variable by its string key name.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">In a Library Locker Assignment script, <code>$lockerFee = 25;</code> and <code>define("CAMPUS", "North");</code> are written outside a function named <code>showLocker()</code>. Inside <code>showLocker()</code>, which statement accesses both values without an undefined variable error?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>echo CAMPUS . " " . $lockerFee;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>global CAMPUS; echo CAMPUS . " " . $LockerFee;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>echo CAMPUS . " " . $GLOBALS['lockerFee'];</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>echo $_ENV['CAMPUS'] . " " . $_GET['lockerFee'];</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>echo CAMPUS . " " . $GLOBALS[$lockerFee];</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>echo CAMPUS . " " . $GLOBALS['lockerFee'];</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>global $LockerFee; echo CAMPUS . " " . $LockerFee;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>global CAMPUS; echo CAMPUS . " " . $lockerFee;</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -556,14 +556,14 @@
             <p><strong>Rule:</strong> Always join strings with <code>.</code> (or <code>.=</code>), and remember <code>str_replace(search, replace, subject)</code> puts the target text <strong>last</strong>. Also watch <code>&lt;&gt;</code>, which means "not equal" just like <code>!=</code>.</p>
           </div>
 
-          <div class="topic-check" data-correct="0" data-explanation="substr('BAG-742', -3) counts 3 characters from the right ('742'). str_replace('742', '900', 'BAG-742') replaces '742' with '900' to produce 'BAG-900'. Because '742' (string) !== 742 (integer), the strict check returns false.">
+          <div class="topic-check" data-correct="3" data-explanation="substr('BAG-742', -3) counts 3 characters from the right ('742'). str_replace('742', '900', 'BAG-742') replaces '742' with '900' to produce 'BAG-900'. Because '742' (string) !== 742 (integer), the strict check returns false.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">An Airline Baggage script executes: <code>$tag = "BAG-742"; $num = substr($tag, -3); $next = str_replace("742", "900", $tag);</code> What are <code>$num</code>, <code>$next</code>, and the result of <code>$num === 742</code>?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>"742"</code>, <code>"BAG-900"</code>, and <code>bool(false)</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>"BAG"</code>, <code>"BAG-900"</code>, and <code>bool(true)</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>"742"</code>, <code>"BAG-742"</code>, and <code>bool(true)</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>"-74"</code>, <code>"900"</code>, and <code>bool(false)</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>"BAG"</code>, <code>"BAG-900"</code>, and <code>bool(true)</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>"742"</code>, <code>"BAG-742"</code>, and <code>bool(true)</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>"G-74"</code>, <code>"BAG-900"</code>, and <code>bool(false)</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>"742"</code>, <code>"BAG-900"</code>, and <code>bool(false)</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -743,14 +743,14 @@ require_once './auth_check.php';</pre>
             <p><strong>Rule:</strong> Both run valid files identically. The only difference is on failure: <code>include</code> (and <code>include_once</code>) issues a <strong>warning and continues</strong>, whereas <code>require</code> (and <code>require_once</code>) triggers an <strong>error and stops</strong>. The <code>_once</code> suffix only prevents loading the same file twice.</p>
           </div>
 
-          <div class="topic-check" data-correct="3" data-explanation="Because require_once halts the script with an error if the target file is missing and refuses to load the same file a second time, it guarantees the cafeteria pricing module is present once without duplicate declarations.">
+          <div class="topic-check" data-correct="0" data-explanation="Because require_once halts the script with an error if the target file is missing and refuses to load the same file a second time, it guarantees the cafeteria pricing module is present once without duplicate declarations.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A Campus Cafeteria Menu Loader needs <code>./meal_prices.php</code> to calculate checkout totals. The page must stop running if <code>meal_prices.php</code> is missing, and it must never be loaded twice even if two helper files reference it. Which statement should be used?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>include './meal_prices.php';</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>require_once './meal_prices.php';</code></span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>include_once './meal_prices.php';</code></span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>require './meal_prices.php';</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>require_once './meal_prices.php';</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>include './meal_prices.php';</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -944,14 +944,14 @@ require_once './auth_check.php';</pre>
             <p><strong>Rule:</strong> Client-side validation is strictly for UX and can be disabled or bypassed. Always run server-side <strong>sanitization</strong> (cleaning bad characters) followed by <strong>validation</strong> (confirming valid format) in PHP.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="FILTER_SANITIZE_EMAIL strips illegal email characters first, and FILTER_VALIDATE_EMAIL verifies that the resulting string is actually a properly formatted email address.">
+          <div class="topic-check" data-correct="2" data-explanation="FILTER_SANITIZE_EMAIL strips illegal email characters first from $_POST['email'], and FILTER_VALIDATE_EMAIL then verifies that the cleaned string matches a valid email format. Remember that filter_var($value, $filter) takes the value first and the filter constant second.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">An Alumni Event RSVP Form receives <code>$_POST["email"]</code> containing extra illegal characters. Which PHP sequence cleans those illegal characters first and then verifies that the remaining address has a valid email format?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>$e = filter_var($_GET["email"], FILTER_VALIDATE_EMAIL);</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>$e = filter_var($_POST["email"], FILTER_SANITIZE_EMAIL); if (filter_var($e, FILTER_VALIDATE_EMAIL)) { ... }</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>$e = str_replace("@", "", $_POST["email"]); echo $e;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Rely solely on <code>&lt;input type="email" required&gt;</code> in HTML so PHP does not need to inspect the email.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>$e = filter_var($_POST["email"], FILTER_VALIDATE_EMAIL); if (filter_var($e, FILTER_SANITIZE_EMAIL)) { ... }</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>$e = filter_var($_GET["email"], FILTER_SANITIZE_EMAIL); if (filter_var($e, FILTER_VALIDATE_EMAIL)) { ... }</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>$e = filter_var($_POST["email"], FILTER_SANITIZE_EMAIL); if (filter_var($e, FILTER_VALIDATE_EMAIL)) { ... }</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>$e = filter_var(FILTER_SANITIZE_EMAIL, $_POST["email"]); if (filter_var(FILTER_VALIDATE_EMAIL, $e)) { ... }</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -1151,14 +1151,14 @@ require_once './auth_check.php';</pre>
             <p><strong>Rule:</strong> Both cookies and session IDs rely on HTTP response headers, so <code>setcookie()</code> and <code>session_start()</code> must execute <strong>before any HTML or text output</strong>. Always resume the session with <code>session_start();</code> before calling <code>session_destroy();</code>.</p>
           </div>
 
-          <div class="topic-check" data-correct="2" data-explanation="Sessions store data on the server (making them more secure than client-side cookies), require session_start() before any HTML tags, and are cleared by calling session_start() followed by session_destroy().">
+          <div class="topic-check" data-correct="1" data-explanation="Sessions store data on the server (making them more secure than client-side cookies), require session_start() before any HTML tags on every page, and are cleared by calling session_start() followed by session_destroy().">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A University Course Registration Cart needs to keep a student's selected CRNs securely on the server across 4 checkout pages and clear them when the student clicks Logout. Which implementation is correct?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Output <code>&lt;html&gt;&lt;body&gt;</code> first, then call <code>session_start();</code> and store CRNs in <code>$_COOKIE["crns"]</code>.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Store CRNs with <code>setcookie()</code> inside <code>&lt;body&gt;</code> and delete them with <code>time() + 3600</code> on logout.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Call <code>session_start();</code> before any HTML on every page, store CRNs in <code>$_SESSION["crns"]</code>, and run <code>session_start(); session_destroy();</code> on logout.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Store CRNs in <code>$_SESSION["crns"]</code> without <code>session_start()</code> because sessions persist permanently across server reboots.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Output <code>&lt;html&gt;&lt;body&gt;</code> first on each page, call <code>session_start();</code>, save CRNs in <code>$_SESSION["crns"]</code>, and run <code>session_destroy();</code> alone on logout.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Call <code>session_start();</code> before any HTML on every page, store CRNs in <code>$_SESSION["crns"]</code>, and run <code>session_start(); session_destroy();</code> on logout.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Call <code>setcookie("crns", $list, time() + 3600);</code> before HTML on each page, read <code>$_COOKIE["crns"]</code>, and pass <code>time() + 86400</code> on logout.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Call <code>session_start();</code> before HTML on page 1 only, store CRNs in <code>$_SESSION["crns"]</code>, and call <code>session_destroy();</code> alone on logout.</span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -1185,13 +1185,13 @@ require_once './auth_check.php';</pre>
       "scenario": "1: <?php\n2: $url = \"https://cpit405.gitlab.io\";\n3: $text = \"CPIT-405\";\n4: function generateLink() {\n5:   // Line 6 has two bugs:\n6:   return '<a href=\"' + $url + '\">' + $text + '</a>';\n7: }\n8: echo generateLink();\n9: ?>",
       "question": "What two problems prevent generateLink() from returning the HTML anchor tag, and how do you fix them?",
       "options": [
-        "Variables must be declared with var, and return cannot output HTML tags; change $url to var url and use echo instead of return.",
-        "PHP strings require double quotes everywhere, and functions cannot take zero parameters; add default parameters to generateLink().",
-        "Global variables $url and $text cannot be accessed directly inside a PHP function (use global $url, $text; or $GLOBALS['url'] / $GLOBALS['text']), and PHP string concatenation uses . rather than +.",
-        "The function name generateLink() is case-sensitive and must be uppercase, and single quotes disable the return statement."
+        "PHP functions cannot return HTML strings inside single quotes (switch to double quotes so variables interpolate automatically), and $url and $text must be declared with var before line 4.",
+        "Global variables must be imported inside generateLink() using $GLOBALS[$url] and $GLOBALS[$text] instead of bare names, and string concatenation in PHP uses the .= operator rather than +.",
+        "Global variables $url and $text are inaccessible inside a function (use global $url, $text; or $GLOBALS['url'] / $GLOBALS['text']), and PHP joins strings with . instead of +.",
+        "The function generateLink() must declare global $_SERVER['url'] and global $_SERVER['text'] at the top of the body, and PHP only allows concatenation when both operands use double quotes."
       ],
       "correctAnswerIndex": 2,
-      "explanation": "In PHP, global variables are not automatically visible inside functions, so you must declare global $url, $text; (or read $GLOBALS['url'] and $GLOBALS['text']). Also, PHP concatenates strings with the dot operator (.), not the arithmetic + operator.",
+      "explanation": "In PHP, global variables are not automatically visible inside functions, so you must declare global $url, $text; (or read $GLOBALS['url'] and $GLOBALS['text'] using string keys). Also, PHP concatenates strings with the dot operator (.), not the arithmetic + operator.",
       "sourceNote": "Source: Fall 2023 Final Exam, Q5.1 (PHP Global Scope & String Concatenation)"
     },
     {
@@ -1199,45 +1199,45 @@ require_once './auth_check.php';</pre>
       "question": "Which PHP code snippet properly sanitizes $email to remove invalid characters and then validates whether it is a properly formatted email address using filter_var()?",
       "options": [
         "$email = filter_var($email, FILTER_SANITIZE_EMAIL);\nif (filter_var($email, FILTER_VALIDATE_EMAIL)) {\n  echo \"Valid email address.\";\n} else {\n  echo \"Invalid email address.\";\n}",
-        "$email = filter_var($email, FILTER_VALIDATE_EMAIL);\nif (strpos($email, \"@\")) {\n  echo \"Valid email address.\";\n}",
-        "$email = str_replace(\" \", \"\", $email);\nif (var_dump($email)) {\n  echo \"Valid email address.\";\n}",
-        "$email = setcookie(\"email\", $email);\nif (isset($_COOKIE[\"email\"])) {\n  echo \"Valid email address.\";\n}"
+        "$email = filter_var($email, FILTER_VALIDATE_EMAIL);\nif (filter_var($email, FILTER_SANITIZE_EMAIL)) {\n  echo \"Valid email address.\";\n} else {\n  echo \"Invalid email address.\";\n}",
+        "$email = filter_var(FILTER_SANITIZE_EMAIL, $email);\nif (filter_var(FILTER_VALIDATE_EMAIL, $email)) {\n  echo \"Valid email address.\";\n} else {\n  echo \"Invalid email address.\";\n}",
+        "$email = filter_var($email, FILTER_SANITIZE_EMAIL);\nif (strpos($email, \"@\") && strpos($email, \".\")) {\n  echo \"Valid email address.\";\n} else {\n  echo \"Invalid email address.\";\n}"
       ],
       "correctAnswerIndex": 0,
-      "explanation": "filter_var($email, FILTER_SANITIZE_EMAIL) cleans illegal characters from the email string first, and filter_var($email, FILTER_VALIDATE_EMAIL) checks that the cleaned string matches a valid email format.",
+      "explanation": "filter_var($email, FILTER_SANITIZE_EMAIL) cleans illegal characters from the email string first, and filter_var($email, FILTER_VALIDATE_EMAIL) checks that the cleaned string matches a valid email format. Always pass the value first and the filter constant second.",
       "sourceNote": "Source: Fall 2023 Final Exam, Q5.2 (Server-Side Email Sanitization & Validation)"
     },
     {
       "question": "Why must HTML forms always be validated on the server side even when client-side validation is already implemented?",
       "options": [
-        "Because HTML5 input attributes like required only work in PHP files and never run in web browsers.",
-        "Because JavaScript cannot check whether a form field is empty or trimmed on the client.",
-        "Because server-side validation automatically compresses HTTP POST payloads into URL query strings.",
-        "For security, data integrity, and protection against web attacks like SQL injection, because client-side validation can be easily disabled or bypassed by a user or attacker."
+        "Because client-side checks only inspect $_GET query strings in the address bar and cannot access form fields submitted inside an HTTP POST request body.",
+        "For security, data integrity, and protection against web attacks like SQL injection, because client-side validation can be easily disabled or bypassed by an attacker.",
+        "Because HTML5 attributes like required and type=\"email\" only format form values visually and do not prevent empty fields from being submitted by modern browsers.",
+        "Because PHP automatically rejects any $_POST request that does not pass through filter_var() on the server before the script body begins executing."
       ],
-      "correctAnswerIndex": 3,
+      "correctAnswerIndex": 1,
       "explanation": "Client-side validation improves user experience with immediate feedback, but it can be bypassed or turned off. Server-side validation is mandatory for security, data integrity, and defending against attacks such as SQL injection.",
       "sourceNote": "Source: Fall 2023 Final Exam, Q5.3 (Importance of Server-Side Form Validation)"
     },
     {
       "question": "Why is it bad practice to submit an HTML form using an HTTP GET request?",
       "options": [
-        "HTTP GET requests cannot reach .php files and cannot populate the $_GET superglobal.",
-        "Security (GET sends form data in plain text visible in the URL and browser history) and size limit (GET cannot send large payloads because it is restricted by URL length).",
-        "HTTP GET forces the browser to encrypt the request body twice, slowing down server responses.",
-        "HTTP GET automatically deletes all active PHP sessions and cookies on the server."
+        "Caching and encoding limits: GET sends form fields inside the HTTP request body in plain text, which causes browsers to duplicate submissions on reload.",
+        "Server compatibility: GET requests cannot target .php scripts directly and prevent PHP from populating the $_REQUEST superglobal array on the server side.",
+        "Session conflict: GET strips active PHPSESSID cookies from HTTP headers during form submission, forcing the server to terminate the user's current session.",
+        "Security and size limits: GET sends form data as plain text visible in the URL and browser history, and it cannot carry large payloads due to URL length limits."
       ],
-      "correctAnswerIndex": 1,
+      "correctAnswerIndex": 3,
       "explanation": "HTTP GET appends form parameters directly to the URL query string in plain text, exposing sensitive data in the address bar and browser history, and it is constrained by URL length limits. Use HTTP POST to submit form data in the request body.",
       "sourceNote": "Source: Fall 2023 Final Exam, Q4.1 (GET vs POST Form Submission)"
     },
     {
       "question": "Which statement accurately describes PHP server-side execution, basic syntax, and output tools?",
       "options": [
-        "PHP runs on the web server and hides its source code from clients; variable names are case-sensitive while keywords are not; echo is a language construct for outputting strings, and var_dump() is a debugging function that prints both type and value.",
-        "PHP runs inside the browser DOM just like JavaScript; variable names are case-insensitive; echo requires parentheses, and var_dump() hides variable types.",
-        "PHP supports only 4 data types (Integer, String, Boolean, Array) and requires explicit fixed type declarations before every variable name.",
-        "PHP scripts use the .html extension exclusively and support only // comments, not # or /* */ comments."
+        "PHP runs on the server and hides source code from clients; variable names are case-sensitive while keywords are not; echo is a language construct, and var_dump() prints both type and value.",
+        "PHP runs on the server and hides source code from clients; both variable names and keywords are strictly case-sensitive; echo is a function needing parentheses, and var_dump() prints only values.",
+        "PHP runs on the server and sends raw .php source alongside HTML; variable names are case-insensitive while keywords are case-sensitive; echo returns a boolean, and var_dump() formats HTML tables.",
+        "PHP runs on the client browser before DOM rendering; variable names require explicit type declarations like int or string; echo prints arrays directly, and var_dump() deletes unused variables."
       ],
       "correctAnswerIndex": 0,
       "explanation": "PHP executes on the server (hiding source code and returning HTML or JSON), has 8 data types with dynamic typing, treats variable names as case-sensitive, uses //, #, and /* */ comments, and distinguishes echo (language construct) from var_dump() (debugging function showing type and value).",
@@ -1246,10 +1246,10 @@ require_once './auth_check.php';</pre>
     {
       "question": "Which statement correctly compares PHP superglobals and constants created with define()?",
       "options": [
-        "Superglobals like $_SERVER and $_FILES require the global keyword inside every function, while constants are strictly local to the line where they are defined.",
-        "Constants start with a $ sign and can be reassigned at runtime, whereas superglobals are read-only strings.",
-        "Both superglobals (such as $GLOBALS, $_GET, $_POST, $_REQUEST, $_SERVER, $_FILES, $_COOKIE, $_SESSION, $_ENV) and define() constants are accessible in all scopes; constants cannot change at runtime and can hold scalar or array values.",
-        "PHP has only 2 superglobals ($_GET and $_POST), and define() cannot store arrays."
+        "Superglobals like $_SERVER and $_SESSION are accessible in all scopes without global, whereas define() constants are local to the file or function where declared and start with a $ sign.",
+        "Both superglobals and define() constants are automatically global across all scopes, but define() constants can be reassigned at runtime and can only store primitive scalar values, never arrays.",
+        "Both superglobals (such as $GLOBALS, $_GET, $_POST, $_SERVER, $_COOKIE, $_SESSION) and define() constants are accessible in all scopes; constants are immutable and can hold scalars or arrays.",
+        "Superglobals like $_POST and $_FILES require the global keyword inside user-defined functions, whereas define() constants are automatically global, case-insensitive by default, and immutable."
       ],
       "correctAnswerIndex": 2,
       "explanation": "All 9 PHP superglobals are automatically available in every scope. Constants created with define(\"NAME\", value) are also automatically global, immutable at runtime, case-sensitive, and support both scalar and array values.",
@@ -1274,7 +1274,7 @@ require_once './auth_check.php';</pre>
       "options": [
         "AB-IT",
         "AC-IT",
-        "ABCD-IT",
+        "ACD-IT",
         "A-IT"
       ],
       "correctAnswerIndex": 1,
@@ -1286,9 +1286,9 @@ require_once './auth_check.php';</pre>
       "question": "After these lines run, what are the values of $a, $b, and $c?",
       "options": [
         "$a is \"305\", $b is \"CPIT 405\", and $c is 5",
-        "$a is \"CPI\", $b is \"CPIT 305\", and $c is 6",
-        "$a is \"305\", $b is \"305\", and $c is 4",
-        "$a is \"503\", $b is \"CPIT 405\", and $c is 1"
+        "$a is \"CPI\", $b is \"CPIT 405\", and $c is 6",
+        "$a is \"305\", $b is \"CPIT 305\", and $c is 4",
+        "$a is \" 305\", $b is \"CPIT 405\", and $c is 6"
       ],
       "correctAnswerIndex": 0,
       "explanation": "substr(\"CPIT 305\", -3) takes the last 3 characters (\"305\"). str_replace(\"305\", \"405\", \"CPIT 305\") follows (search, replace, subject) to return \"CPIT 405\". strpos(\"CPIT 405\", \"405\") counts from index 0: C(0) P(1) I(2) T(3) space(4) 4(5), returning 5.",
@@ -1298,36 +1298,36 @@ require_once './auth_check.php';</pre>
       "scenario": "$rooms = array(\n  array(\"Lab-1\", 30),\n  array(\"Lab-2\", 25)\n);\n$lead = array(\"Lab-1\" => \"Dr. Rami\", \"Lab-2\" => \"Dr. Lana\");",
       "question": "How do you read \"Dr. Lana\" and 25, and what happens if a script calls require './missing.php' versus include './missing.php'?",
       "options": [
-        "$lead[1] and $rooms[2][2]; require gives a warning and continues while include stops the script.",
-        "$lead[\"Lab-2\"] and $rooms[1][0]; both require and include silently ignore missing files.",
-        "$lead[\"Lab-2\"] and $rooms[1][1]; require produces an error and stops the script, whereas include produces a warning and continues running.",
-        "$lead(\"Lab-2\") and $rooms[0][1]; require_once loads a file twice while include_once stops on error."
+        "$lead[1] and $rooms[2][2]; require emits a warning and continues running, whereas include produces a fatal error and halts the script.",
+        "$lead[\"Lab-2\"] and $rooms[1][0]; require emits a warning and continues running, whereas include silently ignores any missing PHP file.",
+        "$lead[\"Lab-2\"] and $rooms[2][2]; both require and include trigger a fatal error on a missing file, differing only when _once is added.",
+        "$lead[\"Lab-2\"] and $rooms[1][1]; require produces an error and stops the script, whereas include produces a warning and continues."
       ],
-      "correctAnswerIndex": 2,
+      "correctAnswerIndex": 3,
       "explanation": "Associative arrays use string keys ($lead[\"Lab-2\"] gives \"Dr. Lana\"), and multidimensional arrays are zero-indexed ($rooms[1][1] gives 25). When a file is missing, require stops execution with an error while include emits a warning and continues.",
       "sourceNote": "Topic 3: PHP Arrays & include vs. require"
     },
     {
       "question": "Which rule set is completely accurate for creating, reading, and deleting cookies in PHP?",
       "options": [
-        "Call setcookie() inside <body>, read with $_SESSION[\"name\"], and delete by passing time() + 3600.",
-        "Call setcookie() only after echo, store cookies on the web server, and delete them with session_destroy().",
-        "Call setcookie(name, value) anywhere in HTML; cookies cannot be deleted once created by PHP.",
-        "Call setcookie(name, value, expire, path, domain, secure, httponly) before <html> or any output, read via $_COOKIE[\"name\"], and delete by setting a past expiration timestamp such as time() - 3600."
+        "Call setcookie(name, value, expire, path, domain, secure, httponly) inside <body> after HTML starts, read via $_COOKIE[\"name\"], and delete by passing time() + 3600.",
+        "Call setcookie(name, value, expire, path, domain, secure, httponly) before <html> or any output, read via $_COOKIE[\"name\"], and delete by passing time() - 3600.",
+        "Call setcookie(name, value, expire, path, domain, secure, httponly) before <html> or any output, read via $_SESSION[\"name\"], and delete by calling session_destroy().",
+        "Call setcookie(name, value, expire, path, domain, secure, httponly) after echo prints headers, store values on the server, and delete by passing an expiration of 0."
       ],
-      "correctAnswerIndex": 3,
+      "correctAnswerIndex": 1,
       "explanation": "Cookies are sent inside HTTP headers, so setcookie() must run before <html> and any output. Cookie values are stored on the user's computer, read via $_COOKIE, and deleted by setting an expiration time in the past (such as time() - 3600).",
       "sourceNote": "Topic 5: PHP Cookies"
     },
     {
       "question": "Which statement correctly describes how PHP sessions work?",
       "options": [
-        "Sessions store variables as small files on the user's computer and remain permanently even after the server reboots.",
-        "session_start() must be the very first line before any HTML tags; PHP generates a unique session ID and stores $_SESSION variables on the server across pages, making sessions more secure than cookies, though temporary (cleared by session_destroy(), exit, inactivity, or server reboot).",
-        "session_destroy() can be called on a logout script without calling session_start(), and sessions are less secure than cookies.",
-        "Sessions replace $_POST for reading HTML form fields and only work on a single PHP page."
+        "session_start() must appear inside <body> after headers load; PHP saves $_SESSION data as small files on the user's computer across pages, making sessions permanent even after server reboots.",
+        "session_start() must appear before any HTML tags on page 1 only; PHP saves $_SESSION values on the server across pages, and a logout script can call session_destroy() directly without session_start().",
+        "session_start() must run before any HTML tags; PHP assigns a unique session ID and stores $_SESSION values on the server across pages, making them more secure than cookies but temporary.",
+        "session_start() runs automatically whenever $_SESSION is accessed; PHP stores session values inside the URL query string across pages, making them less secure than cookies and limited by URL size."
       ],
-      "correctAnswerIndex": 1,
+      "correctAnswerIndex": 2,
       "explanation": "PHP sessions keep per-user data on the server across multiple pages using a unique session ID. You must call session_start() before any HTML tags (including before calling session_destroy()). Sessions are more secure than cookies, but their data is temporary.",
       "sourceNote": "Topic 5: PHP Session Management"
     }

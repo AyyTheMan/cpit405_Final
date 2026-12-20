@@ -234,14 +234,14 @@ console.log(roastBatch);      // { origin: "Yemen", grams: 500, roast: "Medium" 
             <p><strong>Rule:</strong> External JavaScript ALWAYS uses <code>&lt;script src="pricing.js"&gt;&lt;/script&gt;</code> inside <code>&lt;head&gt;</code> or <code>&lt;body&gt;</code>. And <code>const</code> locks the variable binding, NOT the properties inside an object or items inside an array.</p>
           </div>
 
-          <div class="topic-check" data-correct="2" data-explanation="A top-level var attaches to the global window object and allows redeclaration, whereas a top-level let stays accessible across the script without attaching to window and cannot be redeclared in the same scope.">
+          <div class="topic-check" data-correct="0" data-explanation="A top-level var attaches to the global window object and allows redeclaration, whereas a top-level let stays accessible across the script without attaching to window and cannot be redeclared in the same scope.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A hotel booking script declares <code>var hotelCode = "H12";</code> and <code>let guestRoom = 408;</code> outside any function. Which statement accurately describes how JavaScript treats both variables?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Both variables are added to the global <code>window</code> object and cannot be reassigned.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Neither variable can be accessed inside a function declared later in the same file.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>hotelCode</code> attaches to the global <code>window</code> object, while <code>guestRoom</code> does not attach to <code>window</code> and cannot be redeclared in the same scope.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>guestRoom</code> attaches to <code>window</code>, while <code>hotelCode</code> is restricted to the first <code>if</code> block.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>hotelCode</code> attaches to <code>window</code> and allows redeclaration, while <code>guestRoom</code> skips <code>window</code> and forbids redeclaration.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Both <code>hotelCode</code> and <code>guestRoom</code> attach to <code>window</code>, and neither can be redeclared in the same global script.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>guestRoom</code> attaches to <code>window</code> and allows reassignment, while <code>hotelCode</code> stays hidden from nested functions.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Neither variable attaches to <code>window</code>, and both variables can be redeclared freely inside the same script.</span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -430,14 +430,14 @@ console.log('10 === "10":', 10 === "10");</code></pre>
             <p><strong>Rule:</strong> Evaluate <code>+</code> strictly left-to-right: <code>"4" + 1</code> becomes <code>"41"</code> first, then <code>"41" + 2</code> becomes <code>"412"</code> (whereas <code>1 + 2 + "4"</code> gives <code>"34"</code>). And <code>typeof null</code> ALWAYS returns <code>"object"</code>, even though <code>null</code> is primitive.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="Postfix tokens++ returns the original value 4 to shown and then increments tokens to 5. Next, the subtraction operator coerces '12' to the number 12, giving 12 - 4 = 8.">
+          <div class="topic-check" data-correct="3" data-explanation="Postfix tokens++ returns the original value 4 to shown and then increments tokens to 5. Next, the subtraction operator coerces '12' to the number 12, giving 12 - 4 = 8.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A vending machine script runs: <code>let tokens = 4; let shown = tokens++; let balance = "12" - shown;</code> What are the final values of <code>shown</code>, <code>tokens</code>, and <code>balance</code>?</p>
             <div class="quiz-options">
               <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>shown = 5</code>, <code>tokens = 5</code>, <code>balance = 7</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>shown = 4</code>, <code>tokens = 5</code>, <code>balance = 8</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>shown = 4</code>, <code>tokens = 5</code>, <code>balance = "124"</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>shown = 5</code>, <code>tokens = 4</code>, <code>balance = NaN</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>shown = 4</code>, <code>tokens = 5</code>, <code>balance = "124"</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>shown = 5</code>, <code>tokens = 4</code>, <code>balance = NaN</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>shown = 4</code>, <code>tokens = 5</code>, <code>balance = 8</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -622,14 +622,14 @@ new Date().getMonth(); // 0 = Jan, 11 = Dec</pre>
             <p><strong>Rule:</strong> <code>reverse()</code> exists ONLY on arrays, so always run <code>str.split("").reverse().join("")</code>. And JavaScript months start at <code>0</code> (January = <code>0</code>, April = <code>3</code>, December = <code>11</code>).</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="Strings are immutable, so wing[0] = 'W' leaves wing as 'east'. Calling slice(1, 3) returns characters at indices 1 and 2 ('as'), and Math.max(4, 9, 2) returns 9.">
+          <div class="topic-check" data-correct="2" data-explanation="Strings are immutable, so wing[0] = 'W' leaves wing as 'east'. Calling slice(1, 3) returns characters at indices 1 and 2 ('as'), and Math.max(4, 9, 2) returns 9.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">An art gallery script runs: <code>let wing = "east"; wing[0] = "W"; let tag = wing.slice(1, 3); let topFloor = Math.max(4, 9, 2);</code> What are the final values of <code>wing</code>, <code>tag</code>, and <code>topFloor</code>?</p>
             <div class="quiz-options">
               <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>"Wast"</code>, <code>"as"</code>, and <code>9</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>"east"</code>, <code>"as"</code>, and <code>9</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>"east"</code>, <code>"ast"</code>, and <code>9</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>"Wast"</code>, <code>"eas"</code>, and <code>4</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>"east"</code>, <code>"ast"</code>, and <code>9</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>"east"</code>, <code>"as"</code>, and <code>9</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>"Wast"</code>, <code>"ast"</code>, and <code>9</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -866,14 +866,14 @@ for (let s of priority) {
             <p><strong>Rule:</strong> <code>push()</code> returns the NEW LENGTH (a number), <code>for...in</code> yields KEYS (use <code>obj[key]</code> or switch to <code>for...of</code> for array values), and default <code>sort()</code> sorts as STRINGS (<code>"1" &lt; "10" &lt; "2"</code>).</p>
           </div>
 
-          <div class="topic-check" data-correct="2" data-explanation="A while loop tests its condition first, so with retries = 5 the condition retries < 3 is immediately false (0 runs). A do...while loop executes its body once before checking the condition, incrementing retries to 6. In object spread, later keys overwrite earlier keys, so finalCfg.mode becomes 'express'.">
+          <div class="topic-check" data-correct="3" data-explanation="A while loop tests its condition first, so with retries = 5 the condition retries &lt; 3 is immediately false (0 runs). A do...while loop executes its body once before checking the condition, incrementing retries to 6. In object spread, later keys overwrite earlier keys, so finalCfg.mode becomes 'express'.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A shipping script runs: <code>let retries = 5; while (retries &lt; 3) { retries++; } do { retries++; } while (retries &lt; 3); let finalCfg = { ...{ mode: "standard", tax: 5 }, mode: "express" };</code> What are <code>retries</code> and <code>finalCfg.mode</code>?</p>
             <div class="quiz-options">
               <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>5</code> and <code>"standard"</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>5</code> and <code>"express"</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>6</code> and <code>"express"</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>7</code> and <code>"standard"</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>6</code> and <code>"standard"</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>5</code> and <code>"express"</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>6</code> and <code>"express"</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -1050,8 +1050,8 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
             <div class="quiz-options">
               <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>112</code> and <code>6</code></span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>12</code> and <code>NaN</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>TypeError</code> and <code>6</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>12</code> and <code>undefined</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>12</code> and <code>undefined</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>TypeError</code> and <code>6</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -1078,7 +1078,7 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
       "question": "What is the primary goal of using JavaScript on the client side?",
       "options": [
         "Creating a rich and interactive user experience in the browser",
-        "Handling user input and validating data before sending it to a server",
+        "Handling user input and validating data before server submission",
         "Communicating with web servers asynchronously in the background",
         "All of the above"
       ],
@@ -1089,9 +1089,9 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
     {
       "question": "Which of the following statements is TRUE about JavaScript?",
       "options": [
-        "It is a dynamically typed language whose variable types are determined at runtime.",
-        "Functions do not need to be declared inside a class.",
-        "It is interpreted and executed directly by the web browser.",
+        "It is dynamically typed, so variable types are decided at runtime.",
+        "Functions are first-class values and need not live inside a class.",
+        "It is interpreted and executed directly inside the web browser.",
         "All of the above"
       ],
       "correctAnswerIndex": 3,
@@ -1101,60 +1101,60 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
     {
       "question": "When is it recommended to place JavaScript inside the <head> section of an HTML document?",
       "options": [
-        "When the code needs to load and execute early, before the browser renders HTML in the body",
-        "Whenever you want to guarantee that every element in <body> has already finished loading",
-        "Only when linking an external script with the <link> element",
-        "When you want the browser to ignore the script until a user clicks a button"
+        "When the script must wait until every element inside <body> finishes rendering",
+        "When the code needs to load and execute early, before the browser renders the HTML body",
+        "When linking an external script via <link> so styles and code share one tag",
+        "When the script updates body DOM elements immediately after the closing body tag"
       ],
-      "correctAnswerIndex": 0,
+      "correctAnswerIndex": 1,
       "explanation": "Scripts inside <head> load and execute before the browser renders the HTML body, which is recommended when early initialization must happen before rendering begins.",
       "sourceNote": "Source: Past Exam (Final Fall 2023, Q1.1D)"
     },
     {
       "question": "When is it recommended to place JavaScript inside the <body> section of an HTML document?",
       "options": [
-        "When the code must execute before any HTML tags are parsed",
-        "When the code needs to access and update elements inside the body after the page content has loaded",
-        "Only when writing CSS rules alongside JavaScript variables",
-        "Because browsers refuse to run external <script src> tags inside <head>"
+        "When setup code must run before the browser parses any HTML markup in the document body",
+        "When linking external .js files, because browsers disallow <script src> inside <head>",
+        "When the script needs to read or update body elements after the page content has loaded",
+        "When you want global var declarations to stay private instead of attaching to the window object"
       ],
-      "correctAnswerIndex": 1,
+      "correctAnswerIndex": 2,
       "explanation": "Placing scripts in <body> (especially near the end) lets the browser load and render the body's HTML elements first so the script can find and work with them safely.",
       "sourceNote": "Source: Past Exam (Final Fall 2023, Q1.1E)"
     },
     {
       "question": "Which one of the following statements is FALSE?",
       "options": [
-        "In JavaScript, identifier names are case-sensitive.",
-        "JavaScript code can appear in both <head> and <body> sections.",
         "An external JavaScript file can be linked using the <link> element.",
-        "JavaScript can be turned off by users because of security concerns."
+        "In JavaScript, variable and function identifier names are case-sensitive.",
+        "JavaScript <script> elements can appear in both <head> and <body> sections.",
+        "Users can disable JavaScript in browser settings due to security concerns."
       ],
-      "correctAnswerIndex": 2,
+      "correctAnswerIndex": 0,
       "explanation": "External JavaScript files MUST be attached using the script element with a src attribute (for example, src=\"file.js\"), never with <link> (which is used for CSS stylesheets).",
       "sourceNote": "Source: Past Exam (Midterm Fall 2023, Q1.5)"
     },
     {
       "question": "Where can external JavaScript code be added to an HTML document?",
       "options": [
-        "Only inside the <head> tag",
-        "Only inside the <body> tag",
-        "Inside either the <head> or <body> tags",
-        "Inside <head>, <body>, or inline inside any HTML tag using an attribute named script"
+        "Only inside the <head> section using a <script> tag",
+        "Inside either the <head> or <body> section of the page",
+        "Only at the end of <body> using a <script src> element",
+        "Inside <head> using <link> or inside <body> using <script>"
       ],
-      "correctAnswerIndex": 2,
+      "correctAnswerIndex": 1,
       "explanation": "An external script tag with a src attribute is valid in both the <head> section and the <body> section of an HTML document.",
       "sourceNote": "Source: Past Exams (Midterm Fall 2023 Q1.9 & Midterm Fall 2024 Q7)"
     },
     {
       "question": "What is the key scoping difference between var and let in JavaScript?",
       "options": [
-        "var can only store numbers, while let can store any data type.",
-        "var is block-scoped to curly braces, while let is always global.",
-        "var is scoped throughout the function in which it is declared (or globally outside functions), while let is scoped only to the block in which it is declared.",
-        "let variables cannot be reassigned once initialized, while var variables can."
+        "var is function-scoped (or global outside functions), while let is scoped to its enclosing block.",
+        "var is scoped strictly to its enclosing curly-brace block, while let is always globally scoped.",
+        "var allows reassignment across blocks, while let behaves like a constant that cannot be reassigned.",
+        "var is restricted to top-level global scripts, while let can only be declared inside a function."
       ],
-      "correctAnswerIndex": 2,
+      "correctAnswerIndex": 0,
       "explanation": "var has function (or global) scope and ignores block walls like if statements, whereas let is block-scoped to its enclosing { ... } block.",
       "sourceNote": "Source: Past Exam (Final Fall 2023, Q1.1H)"
     },
@@ -1162,12 +1162,12 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
       "scenario": "function foo() {\n  var x = 1;\n  let y = 2;\n  if (true) {\n    var x = 3;\n    let y = 4;\n    console.log(x, y);\n  }\n  console.log(x, y);\n}\nfoo();",
       "question": "What will be printed to the console when foo() runs?",
       "options": [
-        "3 4 followed by 3 2",
         "3 4 followed by 1 2",
         "3 4 followed by 3 4",
-        "1 2 followed by 3 4"
+        "3 4 followed by 3 2",
+        "3 4 followed by 1 4"
       ],
-      "correctAnswerIndex": 0,
+      "correctAnswerIndex": 2,
       "explanation": "Inside the if block, both x (3) and y (4) print '3 4'. Because var is function-scoped, var x = 3 overwrote the outer x, while let y = 4 stayed trapped inside the if block, so the second log prints '3 2'.",
       "sourceNote": "Source: Past Exam (Midterm Fall 2024, Q8)"
     },
@@ -1175,24 +1175,24 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
       "scenario": "var x = \"5\" + 2 + 3;\ndocument.write(x);",
       "question": "What will be the output of the JavaScript snippet above?",
       "options": [
+        "55",
         "523",
         "10",
-        "55",
-        "Uncaught TypeError"
+        "NaN"
       ],
-      "correctAnswerIndex": 0,
+      "correctAnswerIndex": 1,
       "explanation": "JavaScript evaluates + from left to right. Starting with the string \"5\", \"5\" + 2 becomes \"52\", and \"52\" + 3 becomes \"523\".",
       "sourceNote": "Source: Past Exam (Midterm Fall 2023, Q1.6)"
     },
     {
       "question": "What is the difference between the == and === operators in JavaScript?",
       "options": [
-        "== checks for value equality (performing type coercion), while === checks for both value and data type equality without coercion.",
-        "== compares data types only, while === compares values only.",
-        "== is used exclusively for strings, while === is used exclusively for numbers.",
-        "== assigns a value to a variable, while === checks if two variables are equal."
+        "== checks both value and data type strictly, while === converts types automatically before comparing.",
+        "== compares numeric and string values only, while === compares object memory references only.",
+        "== assigns a value after checking its type, while === checks value equality without type coercion.",
+        "== compares values after automatic type coercion, while === checks both value and exact data type."
       ],
-      "correctAnswerIndex": 0,
+      "correctAnswerIndex": 3,
       "explanation": "Loose equality (==) converts operands to a common type before comparing values, whereas strict equality (===) requires both the value and the exact data type to match.",
       "sourceNote": "Source: Past Exam (Final Fall 2023, Q1.1F)"
     },
@@ -1200,12 +1200,12 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
       "scenario": "let empty = null;\nconst device = { model: \"K9\" };\ndevice.model = \"K10\";\nconsole.log(typeof empty, device.model);",
       "question": "What is printed to the console when this code executes?",
       "options": [
-        "null K10",
         "object K10",
-        "undefined K9",
-        "TypeError: Assignment to constant variable"
+        "null K10",
+        "object K9",
+        "Throws TypeError"
       ],
-      "correctAnswerIndex": 1,
+      "correctAnswerIndex": 0,
       "explanation": "Due to a historical quirk, typeof null returns \"object\" (even though null is a primitive). Updating device.model succeeds because const locks the variable binding, not the properties inside the object.",
       "sourceNote": "Source: Chapter 4 Study Guide Transfer (typeof null & const Mutation)"
     },
@@ -1213,52 +1213,52 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
       "scenario": "let word = \"drawer\";",
       "question": "Which expression correctly reverses the string \"drawer\" into \"reward\" without causing a runtime error?",
       "options": [
-        "word.reverse()",
-        "word.split(\"\").reverse().join(\"\")",
         "word.split(\" \").reverse().join(\"\")",
+        "word.split(\"\").reverse().toString()",
+        "word.split(\"\").reverse().join(\"\")",
         "word.join(\"\").reverse().split(\"\")"
       ],
-      "correctAnswerIndex": 1,
-      "explanation": "Strings have no .reverse() method (word.reverse() throws a TypeError). Splitting on \"\" creates an array of single characters, .reverse() reverses the array, and .join(\"\") builds \"reward\".",
+      "correctAnswerIndex": 2,
+      "explanation": "Strings have no built-in reverse() or join() method. Splitting on \"\" creates an array of single characters, .reverse() reverses the array, and .join(\"\") builds \"reward\" (whereas split(\" \") keeps one whole word and toString() inserts commas).",
       "sourceNote": "Source: Past Exam (Midterm Fall 2023, Q4B)"
     },
     {
       "scenario": "function hasWord(statement, word) {\n  // return true if statement contains word (case-insensitive)\n}",
       "question": "Which function body correctly performs a case-insensitive check to see whether statement contains word?",
       "options": [
-        "return statement.indexOf(word) !== -1;",
-        "statement = statement.toLowerCase(); word = word.toLowerCase(); return statement.indexOf(word) !== -1;",
-        "return statement.toLowerCase() === word.toLowerCase();",
-        "return statement.indexOf(word) === 0;"
+        "return statement.toLowerCase().indexOf(word.toLowerCase()) !== -1;",
+        "return statement.toLowerCase().indexOf(word.toLowerCase()) >= 1;",
+        "return statement.toLowerCase().indexOf(word.toUpperCase()) !== -1;",
+        "return statement.toLowerCase() === word.toLowerCase() && word !== \"\";"
       ],
-      "correctAnswerIndex": 1,
-      "explanation": "Converting both statement and word with .toLowerCase() removes case differences, and checking indexOf(word) !== -1 returns true whenever the word appears at any index (including index 0).",
+      "correctAnswerIndex": 0,
+      "explanation": "Converting both statement and word with .toLowerCase() removes case differences, and checking indexOf(...) !== -1 returns true whenever the word appears at any index (including index 0).",
       "sourceNote": "Source: Past Exam (Midterm Fall 2023, Q4C)"
     },
     {
       "scenario": "let studentInfo = {\n  studentName: \"Rami\",\n  grades: { Math: 92, Physics: 88 },\n  hobbies: [\"Reading\", \"Cycling\"],\n  contactDetails: { address: { building: \"B12\", street: \"King Rd\" } },\n  profileUpdated: null\n};",
       "question": "Which set of statements correctly reads the Physics grade, reads the building and street, and appends \"Basketball\" to hobbies?",
       "options": [
-        "studentInfo.grades.Physics; studentInfo.contactDetails.address.building; studentInfo.contactDetails.address.street; studentInfo.hobbies.push(\"Basketball\");",
-        "studentInfo.Physics; studentInfo.address.building; studentInfo.address.street; studentInfo.hobbies.add(\"Basketball\");",
-        "studentInfo.grades[Physics]; studentInfo.contactDetails.building; studentInfo.contactDetails.street; studentInfo.hobbies.concat(\"Basketball\");",
-        "studentInfo.grades.Physics(); studentInfo.contactDetails.address[0]; studentInfo.hobbies.pop(\"Basketball\");"
+        "studentInfo.grades[Physics]; studentInfo.contactDetails.address.building; studentInfo.contactDetails.address.street; studentInfo.hobbies.push(\"Basketball\");",
+        "studentInfo.grades.Physics; studentInfo.contactDetails.address.building; studentInfo.contactDetails.address.street; studentInfo.hobbies.concat(\"Basketball\");",
+        "studentInfo.grades.Physics; studentInfo.contactDetails.building; studentInfo.contactDetails.street; studentInfo.hobbies.add(\"Basketball\");",
+        "studentInfo.grades.Physics; studentInfo.contactDetails.address.building; studentInfo.contactDetails.address.street; studentInfo.hobbies.push(\"Basketball\");"
       ],
-      "correctAnswerIndex": 0,
-      "explanation": "You walk each nested object level with dot notation (grades.Physics and contactDetails.address.building / street) and append to the hobbies array in place with .push(\"Basketball\").",
+      "correctAnswerIndex": 3,
+      "explanation": "You walk each nested object level with dot notation (grades.Physics and contactDetails.address.building / street) and append to the hobbies array in place with .push(\"Basketball\") (whereas .concat() does not mutate the original array).",
       "sourceNote": "Source: Past Exam (Midterm Fall 2024, Q3B Parts A-C)"
     },
     {
       "scenario": "On the same studentInfo object, profileUpdated currently holds null.",
       "question": "Which code assigns profileUpdated to a function that returns the current date and time, and then invokes it?",
       "options": [
-        "studentInfo.profileUpdated = new Date(); studentInfo.profileUpdated();",
+        "studentInfo.profileUpdated = function() { new Date(); }; studentInfo.profileUpdated();",
+        "studentInfo.profileUpdated = function() { return new Date(); }; studentInfo.profileUpdated;",
         "studentInfo.profileUpdated = function() { return new Date(); }; studentInfo.profileUpdated();",
-        "studentInfo.profileUpdated = function() { console.log(Date); }; studentInfo.profileUpdated;",
-        "function profileUpdated() { return Date(); } studentInfo.profileUpdated;"
+        "studentInfo.profileUpdated = () => { console.log(new Date()); }; studentInfo.profileUpdated();"
       ],
-      "correctAnswerIndex": 1,
-      "explanation": "Assigning an anonymous function that returns new Date() turns profileUpdated into a method on studentInfo, and adding parentheses () invokes that method.",
+      "correctAnswerIndex": 2,
+      "explanation": "Assigning an anonymous function that explicitly returns new Date() turns profileUpdated into a method on studentInfo, and adding parentheses () invokes that method.",
       "sourceNote": "Source: Past Exam (Midterm Fall 2024, Q3B Part D)"
     },
     {
@@ -1266,11 +1266,11 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
       "question": "What are the values of allNumbers and result after this code runs?",
       "options": [
         "allNumbers is [[1, 2, 3], [4, 5, 6]] and result is \"digit\"",
-        "allNumbers is [1, 2, 3, 4, 5, 6] and result is \"digit\"",
         "allNumbers is [1, 2, 3, 4, 5, 6] and result is \"number\"",
-        "allNumbers is [1, 2, 3, 4, 5, 6] and result is true"
+        "allNumbers is [1, 2, 3, 4, 5, 6] and result is \"digit\"",
+        "allNumbers is [[1, 2, 3], [4, 5, 6]] and result is \"number\""
       ],
-      "correctAnswerIndex": 2,
+      "correctAnswerIndex": 1,
       "explanation": "The spread operator unpacks both arrays into one flat array [1, 2, 3, 4, 5, 6]. Loose equality == coerces \"5\" == 5 to true, so the ternary selects the first branch, \"number\".",
       "sourceNote": "Source: Past Exam (Midterm Fall 2024, Q4A)"
     },
@@ -1278,24 +1278,24 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
       "scenario": "let studentScores = { Ali: 95, Sara: 89, Omar: 91 };",
       "question": "Which arrow function correctly logs each student name and corresponding score from studentScores?",
       "options": [
-        "const printScores = (scores) => { for (let student in scores) { console.log(`Student: ${student}, Score: ${scores[student]}`); } };",
-        "const printScores = (scores) => { for (let student of scores) { console.log(`Student: ${student}, Score: ${scores.student}`); } };",
+        "const printScores = (scores) => { for (let student of scores) { console.log(`Student: ${student}, Score: ${scores[student]}`); } };",
         "const printScores = (scores) => { for (let student in scores) { console.log(`Student: ${student}, Score: ${scores.student}`); } };",
-        "const printScores = (scores) => return scores.forEach(s => console.log(s));"
+        "const printScores = (scores) => { for (let student in scores) { console.log(`Student: ${student}, Score: ${scores[student]}`); } };",
+        "const printScores = (scores) => { for (let student in scores) { console.log(`Student: ${student}, Score: ${scores[\"student\"]}`); } };"
       ],
-      "correctAnswerIndex": 0,
-      "explanation": "for...in iterates over each property key (student) in the object, and bracket notation scores[student] dynamically looks up that key's value (whereas scores.student looks for a literal property named 'student').",
+      "correctAnswerIndex": 2,
+      "explanation": "for...in iterates over each property key (student) in the object, and unquoted bracket notation scores[student] dynamically looks up that key's value (whereas scores.student and scores[\"student\"] look for a literal key named 'student').",
       "sourceNote": "Source: Past Exam (Midterm Fall 2024, Q4B)"
     },
     {
       "question": "Which one of the following statements about JavaScript is FALSE?",
       "options": [
-        "In JavaScript, identifier names are case-sensitive.",
-        "All JavaScript functions must have a return statement to be valid.",
-        "The typeof operator always returns a string representing the type of the operand.",
-        "Variables declared with let can be reassigned, while variables declared with const cannot be reassigned."
+        "All JavaScript functions must include a return statement to be valid.",
+        "In JavaScript, variable and function identifiers are always case-sensitive.",
+        "The typeof operator always returns a string naming the operand's type.",
+        "Variables declared with let can be reassigned, whereas const bindings cannot."
       ],
-      "correctAnswerIndex": 1,
+      "correctAnswerIndex": 0,
       "explanation": "A return statement is optional in JavaScript functions. Any function that runs without hitting a return statement is completely valid and automatically returns undefined.",
       "sourceNote": "Source: Past Exam (Midterm Fall 2024, Q4)"
     },
@@ -1303,12 +1303,12 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
       "scenario": "function calculateTotal(base, ...extras) {\n  let sum = base;\n  for (let n of extras) {\n    sum += n;\n  }\n  return sum;\n}\nlet values = [4, 6, 8];\nconsole.log(calculateTotal(2, ...values));",
       "question": "What does the snippet print, and which role does each ... play?",
       "options": [
-        "Prints 20; ...extras is a rest parameter collecting arguments into an array, and ...values is the spread operator unpacking the array.",
-        "Prints 20; ...extras is the spread operator, and ...values is a rest parameter.",
-        "Prints \"24,6,8\" because spreading an array converts its elements into a string.",
-        "Throws a SyntaxError because ... cannot appear in both a function definition and its call."
+        "Prints 20; ...extras is the spread operator unpacking values, and ...values is a rest parameter.",
+        "Prints 20; ...extras is a rest parameter collecting arguments, and ...values spreads the array.",
+        "Prints \"24,6,8\"; ...extras joins incoming items as text, and ...values converts the array to a string.",
+        "Prints 18; ...extras skips the first array element, and ...values replaces the base parameter value."
       ],
-      "correctAnswerIndex": 0,
+      "correctAnswerIndex": 1,
       "explanation": "At the call site, ...values spreads [4, 6, 8] into calculateTotal(2, 4, 6, 8). In the definition, ...extras is a rest parameter collecting [4, 6, 8] into an array, so sum = 2 + 4 + 6 + 8 = 20.",
       "sourceNote": "Source: Chapter 4 Study Guide Transfer (Rest Parameters & Spread Operator)"
     }

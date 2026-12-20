@@ -314,14 +314,14 @@ JSON.parse("{'zone': 'Lobby'}");</code></pre>
             <p><strong>Rule:</strong> Check 4 things before calling a string valid JSON: double quotes on every key, double quotes on every string value, zero comments, and zero trailing commas.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="raw is a JSON string, so raw.elevation returns undefined until you decode it. JSON.parse(raw) converts the string into a JavaScript object so telemetry.elevation reads 42.5, whereas JSON.stringify(raw) re-encodes the string into a quoted string.">
+          <div class="topic-check" data-correct="3" data-explanation="raw is a JSON string, so wrapping or splitting it does not expose object properties. JSON.parse(raw) decodes the string into a JavaScript object so telemetry.elevation evaluates to 42.5, whereas JSON.stringify(raw) re-encodes the string into a quoted string.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A Satellite Dish Telemetry receiver stores an incoming HTTP text payload as <code>const raw = '{"dish":"S-12","elevation":42.5,"locked":true}';</code>. Which expression evaluates to the number <code>42.5</code>?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>raw.elevation</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>const telemetry = JSON.parse(raw); telemetry.elevation;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>const telemetry = JSON.stringify(raw); telemetry.elevation;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>const telemetry = raw.split(","); telemetry.elevation;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>const telemetry = Object(raw); telemetry.elevation;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>const telemetry = JSON.stringify(raw); telemetry.elevation;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>const telemetry = raw.split(","); telemetry.elevation;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>const telemetry = JSON.parse(raw); telemetry.elevation;</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -513,13 +513,13 @@ beltCheck.then(
             <p><strong>Rule:</strong> <code>setTimeout</code> is always asynchronous, so the synchronous line after it prints first even with a <code>0</code> ms delay. AJAX is a non-blocking update technique that prefers JSON over XML today.</p>
           </div>
 
-          <div class="topic-check" data-correct="2" data-explanation="Because Promises resolve or reject asynchronously, the synchronous line console.log('Checking...') runs first. When the Promise calls reject('Out of stock'), the second callback of .then(onFulfilled, onRejected) runs and logs 'Error: Out of stock'.">
+          <div class="topic-check" data-correct="0" data-explanation="Because Promises resolve or reject asynchronously, the synchronous line console.log('Checking...') runs first. When the Promise calls reject('Out of stock'), the second callback of .then(onFulfilled, onRejected) runs and logs 'Error: Out of stock'.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">On a Pharmacy Prescription Refill Portal, a script runs:<br /><code>let req = new Promise((resolve, reject) =&gt; { reject("Out of stock"); }); req.then(v =&gt; console.log("OK: " + v), err =&gt; console.log("Error: " + err)); console.log("Checking...");</code><br />What prints to the console, and in what order?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>Error: Out of stock</code> then <code>Checking...</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>Checking...</code> then <code>OK: Out of stock</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>Checking...</code> then <code>Error: Out of stock</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>Checking...</code> then <code>Error: Out of stock</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>Error: Out of stock</code> then <code>Checking...</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>Checking...</code> then <code>OK: Out of stock</code></span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>OK: Out of stock</code> then <code>Checking...</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
@@ -771,14 +771,14 @@ xhr.send();</pre>
             <p><strong>Rule:</strong> <code>fetch(url)</code> resolves to a <code>Response</code> object (not parsed JSON), so you always need <code>response.json()</code> as a second step. Any function containing <code>await</code> must be declared with <code>async</code>.</p>
           </div>
 
-          <div class="topic-check" data-correct="3" data-explanation="Option D is correct: xhr.readyState === 2 means HEADERS_RECEIVED (send() was called and headers/status are available), whereas the full response body is only guaranteed complete at readyState === 4 (DONE).">
+          <div class="topic-check" data-correct="1" data-explanation="xhr.readyState === 2 means HEADERS_RECEIVED (send() has been called and response headers and status code are available), whereas 1 is OPENED, 3 is LOADING, and 4 is DONE when the full body is ready.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">While debugging a Water Utility Outage Map API call built with <code>XMLHttpRequest</code>, your breakpoint inside <code>onreadystatechange</code> reports <code>xhr.readyState === 2</code>. What stage has the request reached?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>UNSENT</code>: the XHR client was created, and <code>open()</code> has not been called yet.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>LOADING</code>: <code>xhr.responseText</code> is actively downloading partial body chunks.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>DONE</code>: the entire JSON response has finished downloading and is ready for <code>JSON.parse()</code>.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>HEADERS_RECEIVED</code>: <code>send()</code> has been called, and the response headers and status code are available.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>OPENED</code>: <code>xhr.open()</code> configured the HTTP method and URL, and <code>send()</code> has not run yet.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>HEADERS_RECEIVED</code>: <code>send()</code> has been called, and the response headers and status are available.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>LOADING</code>: <code>xhr.responseText</code> is actively receiving partial body chunks from the server.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>DONE</code>: the entire JSON response has finished downloading and is ready for <code>JSON.parse()</code>.</span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -953,13 +953,13 @@ console.log(isHeavy(35)); // false (35 &gt; 50)</code></pre>
             <p><strong>Rule:</strong> Pass a function reference <em>without</em> parentheses when handing it to a higher-order function. When a higher-order function returns a function, invoke the returned function with its own argument to get the final value.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="Option B is correct: makeOffset(10) returns a new function that adds 10 to its argument. Calling calibrate(14) computes 14 + 10 = 24, and calling applyTwice(calibrate, 14) computes calibrate(calibrate(14)) = calibrate(24) = 34.">
+          <div class="topic-check" data-correct="2" data-explanation="makeOffset(10) returns a new function that adds 10 to its argument. Calling calibrate(14) computes 14 + 10 = 24, and calling applyTwice(calibrate, 14) computes calibrate(calibrate(14)) = calibrate(24) = 34.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">Trace this Marine Buoy Depth Classifier snippet. What does <code>console.log(result)</code> print?<br /><code>function makeOffset(delta) { return function(d) { return d + delta; }; }</code><br /><code>function applyTwice(fn, x) { return fn(fn(x)); }</code><br /><code>const calibrate = makeOffset(10);</code><br /><code>const result = applyTwice(calibrate, 14);</code></p>
             <div class="quiz-options">
               <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>24</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>34</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>140</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>28</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>34</code></span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>undefined</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
@@ -1222,14 +1222,14 @@ const allHigh  = kwh.every(n =&gt; n &gt;= 10);
             <p><strong>Rule:</strong> <code>forEach()</code> always returns <code>undefined</code>. Use <code>map()</code> to transform every element into a new value and <code>filter()</code> to keep only elements passing a condition.</p>
           </div>
 
-          <div class="topic-check" data-correct="2" data-explanation="Option C is correct: reduce() starts at initial value 100 and subtracts each drift: 100 - 4 = 96, 96 - 6 = 90, 90 - 5 = 85. Because none of the 6 functional array methods mutate the original array, drifts stays [4, 6, 5].">
+          <div class="topic-check" data-correct="1" data-explanation="reduce() starts at initial value 100 and subtracts each drift: 100 - 4 = 96, 96 - 6 = 90, 90 - 5 = 85. Because none of the 6 functional array methods mutate the original array, drifts stays [4, 6, 5].">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A Hydroponic Tank pH monitor runs the following code. What are the final values of <code>score</code> and <code>drifts</code>?<br /><code>const drifts = [4, 6, 5];</code><br /><code>const score = drifts.reduce((acc, d) =&gt; acc - d, 100);</code></p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>score</code> is <code>15</code>, and <code>drifts</code> is <code>[]</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>score</code> is <code>-15</code>, and <code>drifts</code> is <code>[4, 6, 5]</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>score</code> is <code>85</code>, and <code>drifts</code> is <code>[4, 6, 5]</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>score</code> is <code>[96, 90, 85]</code>, and <code>drifts</code> is <code>[96, 90, 85]</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>score</code> is <code>-15</code>, and <code>drifts</code> is <code>[4, 6, 5]</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>score</code> is <code>85</code>, and <code>drifts</code> is <code>[4, 6, 5]</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>score</code> is <code>85</code>, and <code>drifts</code> is <code>[96, 90, 85]</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>score</code> is <code>[96, 90, 85]</code>, and <code>drifts</code> is <code>[4, 6, 5]</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -1255,36 +1255,36 @@ const allHigh  = kwh.every(n =&gt; n &gt;= 10);
     {
       "question": "What does AJAX stand for, and why is it used in web development?",
       "options": [
-        "Automated JSON Application eXchange; it compiles JavaScript directly on the web server before sending HTML.",
-        "Asynchronous JavaScript and XML; it sends non-blocking HTTP requests to fetch or update data from a server without refreshing the entire web page.",
-        "Active JavaScript Access eXtension; it forces every HTTP request to block the browser until an XML document finishes loading.",
-        "Asynchronous Java Archive eXecution; it replaces HTTP with a local database inside the browser."
+        "Automated JSON Application eXchange; it compiles client-side JavaScript on the web server before sending static HTML pages.",
+        "Active JavaScript Access eXtension; it pauses the main browser thread until each incoming XML response finishes downloading.",
+        "Asynchronous JavaScript and XML; it sends non-blocking HTTP requests to fetch or update data without reloading the full page.",
+        "Asynchronous Java Archive eXecution; it replaces standard HTTP requests with a persistent local database inside the browser."
       ],
-      "correctAnswerIndex": 1,
+      "correctAnswerIndex": 2,
       "explanation": "AJAX stands for Asynchronous JavaScript and XML. It allows web pages to send non-blocking HTTP requests in the background and update specific parts of the page without a full page reload, making applications faster and more responsive.",
       "sourceNote": "Source: Past Exam (Final Fall 2023, Q1.2)"
     },
     {
       "question": "How do synchronous and asynchronous requests differ, and which approach is recommended to keep web pages responsive?",
       "options": [
-        "Synchronous requests continue running the next line immediately, while asynchronous requests pause the script; synchronous requests are recommended.",
-        "Both synchronous and asynchronous requests freeze the browser tab until a reply arrives, so neither affects responsiveness.",
-        "Synchronous requests wait for the task to finish before moving to the next line, whereas asynchronous requests move on without waiting; asynchronous requests are recommended because they are non-blocking and keep the page responsive.",
-        "Asynchronous requests can only send XML payloads, while synchronous requests are recommended whenever JSON is used."
+        "Synchronous requests block until completion, while asynchronous requests continue without waiting; asynchronous is recommended for responsiveness.",
+        "Synchronous requests continue to the next line immediately, while asynchronous requests pause execution; synchronous is recommended for reliability.",
+        "Both synchronous and asynchronous requests pause browser rendering until a server replies; synchronous is recommended to keep response ordering fixed.",
+        "Asynchronous requests only support XML payloads while synchronous requests handle JSON; synchronous is recommended whenever JSON APIs are queried."
       ],
-      "correctAnswerIndex": 2,
+      "correctAnswerIndex": 0,
       "explanation": "In a synchronous request, execution blocks until the task completes. In an asynchronous request, the script continues running without waiting, which keeps the user interface responsive to user input while the network request is processed.",
       "sourceNote": "Source: Past Exam (Final Fall 2023, Q1.3)"
     },
     {
       "question": "Which sequence accurately describes client-server communication when exchanging data in JSON format?",
       "options": [
-        "A user action triggers a request; the client encodes its JavaScript object into a JSON string with JSON.stringify(), the server processes it and replies in JSON, and the client decodes the reply into a JavaScript object with JSON.parse().",
-        "The client sends a raw JavaScript object with JSON.parse(), the server converts it into XML comments, and the browser runs JSON.stringify() to read object properties.",
-        "The browser sends HTML tags directly as application/json, and the server invokes XMLHttpRequest inside the client DOM without parsing.",
-        "The client calls JSON.stringify() on the server response first and then calls JSON.parse() before transmitting the HTTP request."
+        "The client decodes an outgoing JS object using JSON.parse(), the server converts it into XML text, and the browser calls JSON.stringify() to inspect each property.",
+        "The client transmits a raw JavaScript object without encoding, the server returns HTML markup, and the browser calls JSON.stringify() to render the response data.",
+        "The client encodes the request with JSON.stringify(), the server replies with a raw JS object, and the browser reads response properties directly without parsing.",
+        "The client encodes a JS object with JSON.stringify(), the server processes it and replies in JSON, and the client decodes the reply into an object with JSON.parse()."
       ],
-      "correctAnswerIndex": 0,
+      "correctAnswerIndex": 3,
       "explanation": "HTTP transfers text strings. Outbound JavaScript objects are serialized with JSON.stringify(), the server processes and returns a JSON text response, and the browser decodes that JSON text back into a JavaScript object using JSON.parse().",
       "sourceNote": "Source: Past Exam (Final Fall 2023, Q4.2)"
     },
@@ -1292,12 +1292,12 @@ const allHigh  = kwh.every(n =&gt; n &gt;= 10);
       "scenario": "var url = \"https://api.github.com/users/facebook\";",
       "question": "Which XMLHttpRequest implementation correctly sends an asynchronous HTTP GET request to url, verifies completion and HTTP success, and parses the JSON response?",
       "options": [
-        "const xhr = new XMLHttpRequest();\nxhr.send();\nxhr.open('GET', url);\nconsole.log(JSON.stringify(xhr.responseText));",
-        "const xhr = new XMLHttpRequest();\nxhr.onreadystatechange = function() {\n  if (xhr.readyState == 2 && xhr.status == 404) {\n    console.log(JSON.parse(xhr.responseText));\n  }\n};\nxhr.open('GET', url);\nxhr.send();",
-        "const xhr = new XMLHttpRequest();\nxhr.open('POST', url);\nxhr.onreadystatechange = JSON.parse(xhr.responseText);\nxhr.send();",
-        "const xhr = new XMLHttpRequest();\nxhr.onreadystatechange = function() {\n  if (xhr.readyState == 4 && xhr.status == 200) {\n    const data = JSON.parse(xhr.responseText);\n    console.log(data);\n  }\n};\nxhr.open('GET', url);\nxhr.send();"
+        "const xhr = new XMLHttpRequest();\nxhr.onreadystatechange = function() {\n  if (xhr.readyState == 2 && xhr.status == 200) {\n    const data = JSON.parse(xhr.responseText);\n    console.log(data);\n  }\n};\nxhr.open('GET', url);\nxhr.send();",
+        "const xhr = new XMLHttpRequest();\nxhr.onreadystatechange = function() {\n  if (xhr.readyState == 4 && xhr.status == 200) {\n    const data = JSON.parse(xhr.responseText);\n    console.log(data);\n  }\n};\nxhr.open('GET', url);\nxhr.send();",
+        "const xhr = new XMLHttpRequest();\nxhr.onreadystatechange = function() {\n  if (xhr.readyState == 4 && xhr.status == 200) {\n    const data = JSON.stringify(xhr.responseText);\n    console.log(data);\n  }\n};\nxhr.open('GET', url);\nxhr.send();",
+        "const xhr = new XMLHttpRequest();\nxhr.onreadystatechange = function() {\n  if (xhr.readyState == 4 && xhr.status == 200) {\n    const data = JSON.parse(xhr.responseText);\n    console.log(data);\n  }\n};\nxhr.send();\nxhr.open('GET', url);"
       ],
-      "correctAnswerIndex": 3,
+      "correctAnswerIndex": 1,
       "explanation": "XMLHttpRequest checks xhr.readyState == 4 (DONE) and xhr.status == 200 (OK) inside onreadystatechange, parses xhr.responseText with JSON.parse(), configures the request with xhr.open('GET', url), and dispatches it with xhr.send().",
       "sourceNote": "Source: Past Exam (Final Fall 2023, Q4.3)"
     },
@@ -1305,24 +1305,24 @@ const allHigh  = kwh.every(n =&gt; n &gt;= 10);
       "scenario": "var url = \"https://api.github.com/users/facebook\";",
       "question": "Which pair of Fetch API implementations (Promise .then() AND async/await) BOTH correctly send an HTTP GET request to url and log the parsed JavaScript object?",
       "options": [
-        "Promise: fetch(url).then(data => console.log(data));\nAsync/Await: function getUser() { let d = await fetch(url); console.log(d); }",
+        "Promise: fetch(url).then(r => JSON.parse(r)).then(data => console.log(data));\nAsync/Await: function getUser() { let r = await fetch(url); let data = await r.json(); console.log(data); }",
+        "Promise: fetch(url).then(r => JSON.stringify(r)).then(data => console.log(data));\nAsync/Await: async function getUser() { let r = await fetch(url); let data = r.json(); console.log(data); }",
         "Promise: fetch(url).then(r => r.json()).then(data => console.log(data));\nAsync/Await: async function getUser() { let r = await fetch(url); let data = await r.json(); console.log(data); }",
-        "Promise: fetch(url).then(r => JSON.stringify(r));\nAsync/Await: async function getUser() { let r = fetch(url); console.log(r.responseText); }",
-        "Promise: fetch('GET', url).send();\nAsync/Await: await async function getUser() { return JSON.parse(fetch(url)); }"
+        "Promise: fetch(url).then(r => r.responseText).then(data => console.log(data));\nAsync/Await: async function getUser() { let r = fetch(url); let data = JSON.parse(r.responseText); console.log(data); }"
       ],
-      "correctAnswerIndex": 1,
+      "correctAnswerIndex": 2,
       "explanation": "fetch(url) resolves to a Response object, so both approaches require two steps: resolving fetch(url) and parsing the body with response.json(). In the async/await version, await must sit inside an async function.",
       "sourceNote": "Source: Past Exam (Final Fall 2023, Q4.3)"
     },
     {
       "question": "Which statement about JSON syntax, its MIME type, and its comparison with XML is completely accurate?",
       "options": [
-        "JSON uses single quotes for keys, supports // comments, and uses the MIME type text/json.",
-        "JSON requires an external XML parser in browsers and allows trailing commas after the last property.",
-        "JSON requires double quotes on all keys and string values, does not support comments, uses MIME type application/json, and is parsed natively with JSON.parse() rather than an XML parser.",
-        "JSON distinguishes integers from floating-point numbers as two separate data types and is more verbose than XML."
+        "JSON requires double quotes on keys and string values, disallows comments, uses MIME type application/json, and parses natively with JSON.parse().",
+        "JSON allows single or double quotes on keys, supports // comments, uses MIME type text/json, and parses natively in browsers with JSON.stringify().",
+        "JSON permits unquoted object keys and trailing commas, uses MIME type application/xml, and requires a built-in XML parser before reading properties.",
+        "JSON separates integers and floats into distinct types, allows /* */ comments, uses MIME type text/plain, and is typically more verbose than XML."
       ],
-      "correctAnswerIndex": 2,
+      "correctAnswerIndex": 0,
       "explanation": "Strict JSON mandates double quotes on every key and string value, forbids comments, uses MIME type application/json (extension .json), and is shorter than XML while being decoded directly by JavaScript's built-in JSON.parse().",
       "sourceNote": "Source: Quiz 2 Prep (JSON Syntax & XML Comparison)"
     },
@@ -1330,12 +1330,12 @@ const allHigh  = kwh.every(n =&gt; n &gt;= 10);
       "scenario": "const sensor = { id: 9, ok: true };\nconst out = JSON.stringify(sensor);\nconst broken = \"{id: 9, 'ok': true}\";",
       "question": "What is typeof out, and what happens when JavaScript executes JSON.parse(broken)?",
       "options": [
-        "typeof out is \"string\", and JSON.parse(broken) throws a SyntaxError because keys and strings must use double quotes.",
-        "typeof out is \"object\", and JSON.parse(broken) returns { id: 9, ok: true }.",
-        "typeof out is \"string\", and JSON.parse(broken) returns null instead of throwing an error.",
-        "typeof out is \"json\", and JSON.parse(broken) strips the single quotes automatically."
+        "typeof out is \"object\", and JSON.parse(broken) returns { id: 9, ok: true } by normalizing the quotes.",
+        "typeof out is \"string\", and JSON.parse(broken) returns null instead of throwing a runtime exception.",
+        "typeof out is \"json\", and JSON.parse(broken) strips the single quotes and parses both properties.",
+        "typeof out is \"string\", and JSON.parse(broken) throws a SyntaxError due to invalid JSON quoting."
       ],
-      "correctAnswerIndex": 0,
+      "correctAnswerIndex": 3,
       "explanation": "JSON.stringify() always produces a plain text string (typeof out === \"string\"). Passing malformed JSON with unquoted keys or single quotes to JSON.parse() throws a SyntaxError.",
       "sourceNote": "Source: Quiz 2 Prep (JSON.stringify & JSON.parse)"
     },
@@ -1344,11 +1344,11 @@ const allHigh  = kwh.every(n =&gt; n &gt;= 10);
       "question": "What does fetch() return immediately into pending, and which xhr.readyState values represent HEADERS_RECEIVED versus DONE in XMLHttpRequest?",
       "options": [
         "pending holds the parsed JSON object immediately; readyState 1 is HEADERS_RECEIVED and readyState 3 is DONE.",
-        "pending holds xhr.responseText as a string; readyState 0 is HEADERS_RECEIVED and readyState 2 is DONE.",
-        "pending holds undefined until the server replies; readyState 3 is HEADERS_RECEIVED and readyState 5 is DONE.",
-        "pending immediately holds a Promise object; readyState 2 is HEADERS_RECEIVED and readyState 4 is DONE."
+        "pending immediately holds a Promise object; readyState 2 is HEADERS_RECEIVED and readyState 4 is DONE.",
+        "pending holds xhr.responseText as a raw string; readyState 0 is HEADERS_RECEIVED and readyState 2 is DONE.",
+        "pending holds undefined until the server replies; readyState 3 is HEADERS_RECEIVED and readyState 5 is DONE."
       ],
-      "correctAnswerIndex": 3,
+      "correctAnswerIndex": 1,
       "explanation": "Calling fetch(url) returns a Promise right away without blocking. In XMLHttpRequest, the 5 readyState numbers are 0 UNSENT, 1 OPENED, 2 HEADERS_RECEIVED, 3 LOADING, and 4 DONE.",
       "sourceNote": "Source: Quiz 2 Prep (Promises, fetch & XHR readyState)"
     },
@@ -1357,11 +1357,11 @@ const allHigh  = kwh.every(n =&gt; n &gt;= 10);
       "question": "In what exact order do the three lines print to the console?",
       "options": [
         "Start, Timer, End",
-        "Start, End, Timer",
         "Timer, Start, End",
-        "End, Start, Timer"
+        "End, Start, Timer",
+        "Start, End, Timer"
       ],
-      "correctAnswerIndex": 1,
+      "correctAnswerIndex": 3,
       "explanation": "Even with a 0 ms delay, setTimeout schedules its callback asynchronously. Synchronous lines execute first (\"Start\", then \"End\"), and the queued asynchronous callback prints \"Timer\" last.",
       "sourceNote": "Source: Quiz 2 Prep (Asynchronous Execution Order)"
     },
@@ -1369,12 +1369,12 @@ const allHigh  = kwh.every(n =&gt; n &gt;= 10);
       "scenario": "function multiplier(factor) {\n  return function(value) {\n    return value * factor;\n  };\n}\nfunction applyTwice(fn, x) {\n  return fn(fn(x));\n}\nconst triple = multiplier(3);\nconsole.log(applyTwice(triple, 2));",
       "question": "What value is logged to the console?",
       "options": [
+        "18",
         "6",
         "12",
-        "18",
         "27"
       ],
-      "correctAnswerIndex": 2,
+      "correctAnswerIndex": 0,
       "explanation": "multiplier(3) returns a function that multiplies its input by 3. applyTwice(triple, 2) evaluates triple(triple(2)) = triple(6) = 18.",
       "sourceNote": "Source: Quiz 2 Prep (Higher-Order Functions)"
     },
@@ -1382,12 +1382,12 @@ const allHigh  = kwh.every(n =&gt; n &gt;= 10);
       "scenario": "const temps = [4, 7, 10, 3];\nconst high = temps.filter(t => t >= 5);\nconst doubled = high.map(t => t * 2);\nconst total = doubled.reduce((acc, n) => acc + n, 10);",
       "question": "After this code runs, what are the values of total and the original temps array?",
       "options": [
-        "total is 44, and temps is still [4, 7, 10, 3]",
         "total is 34, and temps is still [4, 7, 10, 3]",
         "total is 44, and temps has been modified to [14, 20]",
+        "total is 44, and temps is still [4, 7, 10, 3]",
         "total is 58, and temps has been modified to [8, 14, 20, 6]"
       ],
-      "correctAnswerIndex": 0,
+      "correctAnswerIndex": 2,
       "explanation": "filter() produces [7, 10]; map() produces [14, 20]; reduce() starts at initial value 10 -> 10 + 14 = 24 -> 24 + 20 = 44. None of these methods mutate temps, so temps remains [4, 7, 10, 3].",
       "sourceNote": "Source: Quiz 2 Prep (map, filter, reduce & Immutability)"
     },
@@ -1396,11 +1396,11 @@ const allHigh  = kwh.every(n =&gt; n &gt;= 10);
       "question": "What are the values of a, b, and c?",
       "options": [
         "a is [24, 10, 38, 16], b is true, c is false",
+        "a is undefined, b is true, c is false",
         "a is undefined, b is false, c is true",
-        "a is [12, 19], b is true, c is true",
-        "a is undefined, b is true, c is false"
+        "a is [12, 19], b is true, c is true"
       ],
-      "correctAnswerIndex": 3,
+      "correctAnswerIndex": 1,
       "explanation": "forEach() always returns undefined; some(n => n > 15) returns true because 19 passes; every(n => n > 10) returns false because 5 and 8 fail the condition.",
       "sourceNote": "Source: Quiz 2 Prep (forEach, some, every)"
     }

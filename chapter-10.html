@@ -302,10 +302,10 @@ require_once('./db_connection.php');
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A Student Club Events backend needs a database-agnostic PHP connection to <code>club_events_db</code> on <code>localhost</code> port <code>3306</code> that throws exceptions on database errors. Which snippet is valid?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>$conn = new PDO("localhost", "club_user", "secret", "club_events_db"); if ($conn-&gt;connect_error) { die(); }</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>$conn = new mysqli("mysql:host=localhost;dbname=club_events_db", "club_user", "secret");</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>$dsn = "mysql:host=localhost;port=3306;dbname=club_events_db"; $conn = new PDO($dsn, "club_user", "secret"); $conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);</code> inside a <code>try / catch (PDOException $e)</code> block.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>require_once('./club_events_db'); $conn = $GLOBALS['PDO'];</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>$conn = new PDO("localhost", "club_user", "secret", "club_events_db", 3306); $conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); if ($conn-&gt;connect_error) { die($conn-&gt;connect_error); }</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>try { $dsn = "mysql:host=localhost;port=3306;dbname=club_events_db"; $conn = new mysqli($dsn, "club_user", "secret"); $conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); } catch (PDOException $e) {}</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>try { $dsn = "mysql:host=localhost;port=3306;dbname=club_events_db"; $conn = new PDO($dsn, "club_user", "secret"); $conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); } catch (PDOException $e) {}</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>try { $dsn = "host=localhost;port=3306;db=club_events_db"; $conn = new PDO($dsn, "club_user", "secret"); $conn-&gt;setAttribute(PDO::FETCH_ASSOC, PDO::ERRMODE_EXCEPTION); } catch (SQLException $e) {}</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -515,14 +515,14 @@ if ($stmt) {
             <p><strong>Rule:</strong> Never put raw variables inside the <code>prepare()</code> string. Always count your <code>?</code> marks so the <code>bind_param()</code> type string has the exact same length and matching <code>s</code>/<code>i</code> order, and always follow binding with <code>$stmt-&gt;execute()</code>.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="There are three ? placeholders (rider_name as string, route_code as string, trip_count as integer), so bind_param() must use the 3-character type string 'ssi' followed by the three variables, then execute() and close().">
+          <div class="topic-check" data-correct="0" data-explanation="There are three ? placeholders (rider_name as string, route_code as string, trip_count as integer), so bind_param() must use the 3-character type string 'ssi' followed by the three variables, then execute() and close().">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A Campus Shuttle Pass Registry inserts <code>$rider_name</code> (string), <code>$route_code</code> (string), and <code>$trip_count</code> (integer) into <code>shuttle_passes</code> using MySQLi. Which code safely completes the insert?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes (rider_name, route_code, trip_count) VALUES ('$rider_name', '$route_code', $trip_count)"); $stmt-&gt;execute();</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes (rider_name, route_code, trip_count) VALUES (?, ?, ?)"); $stmt-&gt;bind_param("ssi", $rider_name, $route_code, $trip_count); $stmt-&gt;execute(); $stmt-&gt;close();</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes (rider_name, route_code, trip_count) VALUES (?, ?, ?)"); $stmt-&gt;bind_param("ss", $rider_name, $route_code, $trip_count); $stmt-&gt;close();</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes VALUES (:rider, :route, :trips)"); $stmt-&gt;bind_param("ssi", $rider_name, $route_code, $trip_count); $stmt-&gt;execute();</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes (rider_name, route_code, trip_count) VALUES (?, ?, ?)"); $stmt-&gt;bind_param("ssi", $rider_name, $route_code, $trip_count); $stmt-&gt;execute(); $stmt-&gt;close();</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes (rider_name, route_code, trip_count) VALUES (?, ?, ?)"); $stmt-&gt;bind_param("sss", $rider_name, $route_code, $trip_count); $stmt-&gt;execute(); $stmt-&gt;close();</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes (rider_name, route_code, trip_count) VALUES (:rider, :route, :trips)"); $stmt-&gt;bind_param("ssi", $rider_name, $route_code, $trip_count); $stmt-&gt;execute(); $stmt-&gt;close();</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes (rider_name, route_code, trip_count) VALUES ('$rider_name', '$route_code', $trip_count)"); $stmt-&gt;execute(); if ($stmt-&gt;rowCount() == 1) { $stmt-&gt;close(); }</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -895,14 +895,14 @@ function delete_tickets_mysqli($checkedIds)
             <p><strong>Rule:</strong> Every targeted <code>UPDATE</code> and <code>DELETE</code> must include a <code>WHERE</code> clause (otherwise every row in the table is modified or deleted). Match the fetch API to the driver: <strong>PDO</strong> uses <code>fetchAll(PDO::FETCH_ASSOC)</code> and <code>rowCount()</code>; <strong>MySQLi</strong> uses <code>num_rows</code>, <code>fetch_array()</code>, and <code>close()</code>.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="With MySQLi, $GLOBALS['conn']->query($sql) runs a static SELECT query, $response && $response->num_rows > 0 verifies at least one row came back, and while ($row = $response->fetch_array()) iterates through each row so you can read $row['lab_name'].">
+          <div class="topic-check" data-correct="3" data-explanation="With MySQLi, $GLOBALS['conn']->query($sql) runs a static SELECT query, $res && $res->num_rows > 0 verifies at least one row came back, and while ($row = $res->fetch_array()) iterates through each row so you can read $row['lab_name'].">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A Lab Reservations page uses MySQLi via <code>$GLOBALS['conn']</code> to list every pending booking from the <code>lab_reservations</code> table (no user input in the query). Which code block safely checks for rows and loops through each result?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>$res = $GLOBALS['conn']-&gt;prepare("SELECT id, lab_name FROM lab_reservations WHERE approved = 0"); echo $res["lab_name"];</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>$res = $GLOBALS['conn']-&gt;query("SELECT id, lab_name FROM lab_reservations WHERE approved = 0;"); if ($res &amp;&amp; $res-&gt;num_rows &gt; 0) { while ($row = $res-&gt;fetch_array()) { echo $row["lab_name"]; } }</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>$res = $GLOBALS['conn']-&gt;query("SELECT id, lab_name FROM lab_reservations WHERE approved = 0;"); if ($res-&gt;rowCount() == 1) { foreach ($res as $row) { echo $row; } }</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>$res = $GLOBALS['conn']-&gt;execute("SELECT id, lab_name FROM lab_reservations WHERE approved = 0;"); while ($row = $res-&gt;close()) { echo $row["lab_name"]; }</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>$res = $GLOBALS['conn']-&gt;query("SELECT id, lab_name FROM lab_reservations WHERE approved = 0;"); if ($res &amp;&amp; $res-&gt;num_rows &gt; 0) { foreach ($res-&gt;fetchAll(PDO::FETCH_ASSOC) as $row) { echo $row["lab_name"]; } }</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>$res = $GLOBALS['conn']-&gt;query("SELECT id, lab_name FROM lab_reservations WHERE approved = 0;"); if ($res &amp;&amp; $res-&gt;rowCount() &gt; 0) { while ($row = $res-&gt;fetch_array()) { echo $row["lab_name"]; } }</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>$res = $GLOBALS['conn']-&gt;prepare("SELECT id, lab_name FROM lab_reservations WHERE approved = 0;"); if ($res &amp;&amp; $res-&gt;num_rows &gt; 0) { while ($row = $res-&gt;fetch_array()) { echo $row["lab_name"]; } }</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>$res = $GLOBALS['conn']-&gt;query("SELECT id, lab_name FROM lab_reservations WHERE approved = 0;"); if ($res &amp;&amp; $res-&gt;num_rows &gt; 0) { while ($row = $res-&gt;fetch_array()) { echo $row["lab_name"]; } }</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -1108,14 +1108,14 @@ echo json_encode($rooms);
             <p><strong>Rule:</strong> Embedding PHP database code inside HTML is strictly for classroom demos and violates <strong>Separation of Concerns</strong>; production PHP backends should return <strong>JSON</strong>. Pair <code>readAll.php</code> with retrieving the full collection and <code>readOne.php</code> with retrieving a single item.</p>
           </div>
 
-          <div class="topic-check" data-correct="0" data-explanation="Separation of Concerns requires decoupling server PHP/database logic from HTML presentation by returning JSON, and the standard CRUD REST endpoints map Create to POST /api/create, Read All to GET /api/readAll.php, Read One to GET /api/readOne.php, Update to PUT /api/update, and Delete to DELETE /api/delete.">
+          <div class="topic-check" data-correct="1" data-explanation="Separation of Concerns requires decoupling server PHP/database logic from HTML presentation by returning JSON, and the standard CRUD REST endpoints map Create to POST /api/create, Read All to GET /api/readAll.php, Read One to GET /api/readOne.php, Update to PUT /api/update, and Delete to DELETE /api/delete.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A Student Gradebook team wants to refactor an embedded PHP-and-HTML page into a decoupled RESTful API backed by MariaDB. Which design follows Separation of Concerns and the course CRUD endpoint mapping?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Have PHP scripts query MariaDB and return JSON through <code>POST /api/create</code>, <code>GET /api/readAll.php</code>, <code>GET /api/readOne.php</code>, <code>PUT /api/update</code>, and <code>DELETE /api/delete</code>, while client HTML/JS renders the UI.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Keep all SQL <code>SELECT</code> loops echoing <code>&lt;tr&gt;</code> tags inside HTML files so the browser never has to parse JSON.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Use <code>GET /api/create</code> to insert rows, <code>POST /api/delete</code> to read all rows, and <code>DELETE /api/readOne.php</code> to update a grade.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Connect browser JavaScript directly to MariaDB without any PHP server layer or HTTP endpoints.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Have PHP query MariaDB and echo <code>&lt;table&gt;</code> HTML via <code>POST /api/create</code>, <code>GET /api/readAll.php</code>, <code>GET /api/readOne.php</code>, <code>PUT /api/update</code>, and <code>DELETE /api/delete</code> instead of JSON.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Have PHP scripts query MariaDB and return JSON through <code>POST /api/create</code>, <code>GET /api/readAll.php</code>, <code>GET /api/readOne.php</code>, <code>PUT /api/update</code>, and <code>DELETE /api/delete</code>, while client HTML/JS renders the UI.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Have PHP scripts query MariaDB and return JSON through <code>GET /api/create</code>, <code>POST /api/readAll.php</code>, <code>POST /api/readOne.php</code>, <code>GET /api/update</code>, and <code>POST /api/delete</code>, while client HTML/JS renders the UI.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Have PHP return JSON via <code>PUT /api/create</code>, <code>GET /api/readOne.php</code> for all rows, <code>GET /api/readAll.php</code> for one ID, <code>POST /api/update</code>, and <code>DELETE /api/delete</code>, while client HTML/JS renders the UI.</span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -1142,10 +1142,10 @@ echo json_encode($rooms);
       "scenario": "A PHP recipes web application needs to connect to a MySQL database using MySQLi with the following credentials: Host: localhost, Username: db_user, Password: rAnDoM, Database: recipes_db.",
       "question": "Which PHP code snippet correctly establishes the MySQLi connection and terminates the script with an error message if the connection fails?",
       "options": [
-        "$conn = new mysqli(\"recipes_db\", \"localhost\", \"db_user\", \"rAnDoM\");\nif ($conn->rowCount() == 0) { echo \"Connected\"; }",
+        "$conn = new mysqli(\"recipes_db\", \"localhost\", \"db_user\", \"rAnDoM\");\nif ($conn->connect_error) {\n  die(\"Connection failed: \" . $conn->connect_error);\n}",
         "$conn = new mysqli(\"localhost\", \"db_user\", \"rAnDoM\", \"recipes_db\");\nif ($conn->connect_error) {\n  die(\"Connection failed: \" . $conn->connect_error);\n}",
-        "$conn = mysqli_connect(\"mysql:host=localhost;dbname=recipes_db\", \"db_user\", \"rAnDoM\");\ncatch (PDOException $e) { die($e); }",
-        "$conn = new mysqli(\"localhost\", \"db_user\", \"rAnDoM\");\n$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);"
+        "$conn = mysqli_connect(\"mysql:host=localhost;dbname=recipes_db\", \"db_user\", \"rAnDoM\");\nif ($conn->rowCount() == 0) {\n  die(\"Connection failed: \" . $conn->error);\n}",
+        "$conn = new mysqli(\"localhost\", \"db_user\", \"rAnDoM\");\n$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\nif ($conn->connect_error) { die($conn->error); }"
       ],
       "correctAnswerIndex": 1,
       "explanation": "MySQLi connects with new mysqli(host, user, password, database) (or procedural mysqli_connect(host, user, password, database)) in that exact order, then checks $conn->connect_error and halts with die() if an error occurred.",
@@ -1155,22 +1155,22 @@ echo json_encode($rooms);
       "scenario": "In the same PHP recipes application, a user submits a form with three string variables: $recipe_name, $ingredients, and $instructions. They must be inserted into the recipes table using the open MySQLi connection $conn.",
       "question": "Which PHP code safely inserts the new recipe into the recipes table using a MySQLi prepared statement?",
       "options": [
-        "$stmt = $conn->prepare(\"INSERT INTO recipes (recipe_name, ingredients, instructions) VALUES (:name, :ing, :inst)\");\n$stmt->bind_param(\"ssi\", $recipe_name, $ingredients, $instructions);\n$stmt->execute();",
-        "$stmt = $conn->prepare(\"INSERT INTO recipes (recipe_name, ingredients, instructions) VALUES (?, ?, ?)\");\n$stmt->bind_param(\"s\", $recipe_name, $ingredients, $instructions);\n$stmt->close();",
-        "$stmt = $conn->prepare(\"INSERT INTO recipes (recipe_name, ingredients, instructions) VALUES (?, ?, ?)\");\n$stmt->bind_param(\"sss\", $recipe_name, $ingredients, $instructions);\n$stmt->execute();\n$stmt->close();",
-        "$conn->query(\"INSERT INTO recipes VALUES ($recipe_name, $ingredients, $instructions)\");\n$conn->fetch_array();"
+        "$stmt = $conn->prepare(\"INSERT INTO recipes (recipe_name, ingredients, instructions) VALUES (:name, :ing, :inst)\");\n$stmt->bind_param(\"sss\", $recipe_name, $ingredients, $instructions);\n$stmt->execute();\n$stmt->close();",
+        "$stmt = $conn->prepare(\"INSERT INTO recipes (recipe_name, ingredients, instructions) VALUES (?, ?, ?)\");\n$stmt->bind_param(\"ssi\", $recipe_name, $ingredients, $instructions);\n$stmt->execute();\n$stmt->close();",
+        "$stmt = $conn->prepare(\"INSERT INTO recipes (recipe_name, ingredients, instructions) VALUES ('$recipe_name', '$ingredients', '$instructions')\");\n$stmt->execute();\nif ($stmt->num_rows == 1) { $stmt->close(); }",
+        "$stmt = $conn->prepare(\"INSERT INTO recipes (recipe_name, ingredients, instructions) VALUES (?, ?, ?)\");\n$stmt->bind_param(\"sss\", $recipe_name, $ingredients, $instructions);\n$stmt->execute();\n$stmt->close();"
       ],
-      "correctAnswerIndex": 2,
+      "correctAnswerIndex": 3,
       "explanation": "MySQLi prepared statements use ? placeholders matched by a type string in bind_param(). Because all three columns (recipe_name, ingredients, instructions) are strings, bind_param(\"sss\", ...) is required, followed by execute() and close().",
       "sourceNote": "Source: Fall 2023 Final Exam, Q5.4 (MySQLi Prepared Statement INSERT)"
     },
     {
       "question": "What is PDO (PHP Data Objects), and what are its four key benefits?",
       "options": [
-        "A database abstraction layer for PHP whose four benefits are Flexibility (works across many databases via PDO drivers), Consistency (uniform object-oriented interface), Security (prepared statements against SQL injection and better performance), and Error handling (exceptions).",
-        "A MySQL-only CLI client whose four benefits are HTML templating, CSS styling, cookie encryption, and automatic page routing.",
-        "A browser-side JavaScript library whose four benefits are DOM rendering, local storage, JSON stringifying, and client-side form alerts.",
-        "A MariaDB table type whose four benefits are AUTO_INCREMENT keys, VARCHAR columns, DATETIME defaults, and TINYINT booleans."
+        "A database abstraction layer for PHP whose four benefits are Flexibility (multiple DB drivers), Consistency (uniform OOP API), Security (prepared statements and efficiency), and Error handling (exceptions).",
+        "A MySQL-only extension for PHP whose four benefits are Flexibility (auto-creating tables), Consistency (procedural helper functions), Security (encrypting passwords), and Error handling (die() checks).",
+        "A server-side query builder for MariaDB whose four benefits are Portability (running SQL in browsers), Speed (caching HTML pages), Validation (email filters), and Logging (writing connect_error files).",
+        "A PHP session and ORM framework whose four benefits are Flexibility (JSON routing), Consistency (global $conn sharing), Security (cookie signing), and Error handling (suppressing database warnings)."
       ],
       "correctAnswerIndex": 0,
       "explanation": "PDO is a database abstraction layer representing a connection between PHP and a database server. Its four syllabus benefits are Flexibility, Consistency, Security, and Error handling.",
@@ -1180,12 +1180,12 @@ echo json_encode($rooms);
       "scenario": "A developer is writing a PDO connection helper function db_connection($host, $port, $dbname, $username, $password) that should throw exceptions whenever a database error happens.",
       "question": "Which combination of DSN string, attribute configuration, and exception handler matches PDO syntax?",
       "options": [
-        "$dsn = \"host=$host;db=$dbname\"; $conn->connect_error; catch (MySQLiException $e)",
-        "$dsn = \"pdo://$host:$port/$dbname\"; $conn->setAttribute(PDO::FETCH_ASSOC, true); catch (Error $e)",
-        "$dsn = \"mysql:$host,$port,$dbname\"; $conn->bindParam(PDO::ATTR_ERRMODE); catch (SQLException $e)",
-        "$dsn = \"mysql:host=$host;port=$port;dbname=$dbname\"; $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); try { ... } catch (PDOException $e)"
+        "$dsn = \"host=$host;port=$port;db=$dbname\"; $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING); try { ... } catch (MySQLiException $e)",
+        "$dsn = \"pdo://$host:$port/$dbname\"; $conn->setAttribute(PDO::FETCH_ASSOC, PDO::ERRMODE_EXCEPTION); try { ... } catch (DatabaseException $e)",
+        "$dsn = \"mysql:host=$host;port=$port;dbname=$dbname\"; $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); try { ... } catch (PDOException $e)",
+        "$dsn = \"mysql:host=$host;dbname=$dbname\"; $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); try { ... } catch (SQLException $e)"
       ],
-      "correctAnswerIndex": 3,
+      "correctAnswerIndex": 2,
       "explanation": "A MySQL/MariaDB PDO DSN uses \"mysql:host=$host;port=$port;dbname=$dbname\". Calling $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION) makes PDO throw PDOException objects caught in the catch block.",
       "sourceNote": "Topic 1: PDO DSN and Exception Handling"
     },
@@ -1193,10 +1193,10 @@ echo json_encode($rooms);
       "scenario": "A PHP project stores its MySQLi $conn initialization inside db_connection.php so multiple pages can share one connection setup.",
       "question": "How should another PHP script load db_connection.php and access $conn inside its helper functions?",
       "options": [
-        "Load it with include_css('./db_connection.php'); and access $_POST['conn'] inside every function.",
-        "Load it with require_once('./db_connection.php'); and reference $GLOBALS['conn'] inside functions.",
-        "Load it with session_start('./db_connection.php'); and reference $_COOKIE['conn'] inside functions.",
-        "Copy the password into every function because PHP cannot share connection objects across files."
+        "Load it with include './db_connection.php'; and access $conn directly inside helper functions without global.",
+        "Load it with require_once('./db_connection.php'); and reference $GLOBALS['conn'] inside helper functions.",
+        "Load it with require './db_connection.php'; inside each function and reference $_SESSION['conn'] globally.",
+        "Load it with include_once('./db_connection.php'); and reference $GLOBALS[$conn] inside helper functions."
       ],
       "correctAnswerIndex": 1,
       "explanation": "require_once('./db_connection.php') imports the connection file exactly once (halting on error if missing), and $GLOBALS['conn'] allows functions to access the global $conn object.",
@@ -1206,12 +1206,12 @@ echo json_encode($rooms);
       "scenario": "A MySQLi prepared statement is defined as: $stmt = $conn->prepare(\"INSERT INTO lab_equipment (label, serial_code, qty) VALUES (?, ?, ?)\"); where $label and $serial_code are strings and $qty is an integer.",
       "question": "Which bind_param() call matches the placeholder count and data types accurately?",
       "options": [
-        "$stmt->bind_param(\"ssi\", $label, $serial_code, $qty);",
         "$stmt->bind_param(\"sss\", $label, $serial_code, $qty);",
         "$stmt->bind_param(\"si\", $label, $serial_code, $qty);",
+        "$stmt->bind_param(\"ssi\", $label, $serial_code, $qty);",
         "$stmt->bind_param(\"iss\", $label, $serial_code, $qty);"
       ],
-      "correctAnswerIndex": 0,
+      "correctAnswerIndex": 2,
       "explanation": "Each character in the first argument of bind_param() corresponds positionally to one ? placeholder: 's' for $label (string), 's' for $serial_code (string), and 'i' for $qty (integer), giving \"ssi\".",
       "sourceNote": "Topic 2: MySQLi Prepared Statements and bind_param()"
     },
@@ -1219,9 +1219,9 @@ echo json_encode($rooms);
       "scenario": "A PDO function runs: $sql = \"UPDATE courses SET title = :title_val, credits = :credits_val WHERE id = :id_val\";",
       "question": "Which sequence of PDO method calls correctly binds the parameters, runs the update, and verifies that one record changed?",
       "options": [
-        "$stmt->bind_param(\"sii\", $title, $credits, $id); $stmt->execute(); $stmt->num_rows == 1",
-        "$stmt->bindParam(\"title_val\", $title, \"s\"); $stmt->bindParam(\"credits_val\", $credits, \"i\"); $stmt->fetch_array();",
-        "$stmt->query($sql); $stmt->fetchAll(PDO::FETCH_ASSOC); $stmt->close();",
+        "$stmt->bindParam(\"title_val\", $title, PDO::PARAM_INT); $stmt->bindParam(\"credits_val\", $credits, PDO::PARAM_STR); $stmt->bindParam(\"id_val\", $id, PDO::PARAM_STR); $stmt->execute(); if ($stmt->num_rows == 1) { ... }",
+        "$stmt->bindParam(\"title_val\", $title, PDO::PARAM_STR); $stmt->bindParam(\"credits_val\", $credits, PDO::PARAM_STR); $stmt->bindParam(\"id_val\", $id, PDO::PARAM_STR); $stmt->execute(); if ($stmt->num_rows == 1) { ... }",
+        "$stmt->bindParam(\"title_val\", $title, PDO::PARAM_STR); $stmt->bindParam(\"credits_val\", $credits, PDO::PARAM_INT); $stmt->bindParam(\"id_val\", $id, PDO::PARAM_INT); $stmt->fetchAll(PDO::FETCH_ASSOC); if ($stmt->rowCount() == 1) { ... }",
         "$stmt->bindParam(\"title_val\", $title, PDO::PARAM_STR); $stmt->bindParam(\"credits_val\", $credits, PDO::PARAM_INT); $stmt->bindParam(\"id_val\", $id, PDO::PARAM_INT); $stmt->execute(); if ($stmt->rowCount() == 1) { ... }"
       ],
       "correctAnswerIndex": 3,
@@ -1231,12 +1231,12 @@ echo json_encode($rooms);
     {
       "question": "How do PDO and MySQLi differ when reading rows returned by a SELECT query?",
       "options": [
-        "Both PDO and MySQLi require calling $conn->connect_error inside a while loop to fetch each row.",
-        "PDO uses $response->fetch_array() after checking num_rows > 0, whereas MySQLi uses $stmt->fetchAll(PDO::FETCH_ASSOC).",
-        "PDO prepares and executes the query and retrieves associative rows with $stmt->fetchAll(PDO::FETCH_ASSOC), whereas MySQLi runs $GLOBALS['conn']->query($sql), checks $response && $response->num_rows > 0, and loops with while ($row = $response->fetch_array()).",
-        "Neither PDO nor MySQLi can read columns by name; both return only numeric indexes."
+        "PDO prepares and executes the query and retrieves rows via $stmt->fetchAll(PDO::FETCH_ASSOC), whereas MySQLi runs $GLOBALS['conn']->query($sql), checks $response->num_rows > 0, and loops with $response->fetch_array().",
+        "PDO runs $GLOBALS['conn']->query($sql), checks $response->num_rows > 0, and loops with $response->fetch_array(), whereas MySQLi prepares and executes the query and retrieves rows via $stmt->fetchAll(PDO::FETCH_ASSOC).",
+        "PDO prepares and executes the query and retrieves rows via $stmt->fetchAll(PDO::FETCH_ASSOC), whereas MySQLi runs $GLOBALS['conn']->query($sql), checks $response->rowCount() > 0, and loops with $response->close().",
+        "PDO runs $conn->query($sql), checks $conn->connect_error == 0, and loops with $stmt->fetch_array(), whereas MySQLi uses $stmt->bind_param() to return all columns as associative arrays without calling execute()."
       ],
-      "correctAnswerIndex": 2,
+      "correctAnswerIndex": 0,
       "explanation": "In the course patterns, PDO retrieves all rows as associative arrays using $stmt->fetchAll(PDO::FETCH_ASSOC), while MySQLi runs query($sql), checks $response && $response->num_rows > 0, and iterates row by row with $response->fetch_array().",
       "sourceNote": "Topic 3: Reading Rows with PDO and MySQLi"
     },
@@ -1244,24 +1244,24 @@ echo json_encode($rooms);
       "scenario": "A student submits checkboxes with IDs [4, 9] to delete two selected records from a MySQL table using MySQLi.",
       "question": "Which practice is essential when writing the UPDATE or DELETE PHP function?",
       "options": [
-        "Include a WHERE id = ? (or WHERE id = :id_value) clause inside a prepared statement, iterate the IDs with foreach, bind each ID, check for execute() errors via $stmt->error, and close the statement.",
-        "Omit the WHERE clause so MySQL automatically guesses which checkboxes the user clicked.",
-        "Concatenate the SQL pieces using the + operator and print $stmt->err if execution fails.",
-        "Use INSERT INTO inside the foreach loop because DELETE cannot accept a ? placeholder."
+        "Use DELETE FROM table_name with a named :id placeholder inside a MySQLi prepared statement, iterate the IDs with foreach, check $stmt->rowCount(), and leave the statement open.",
+        "Concatenate each checkbox ID into the SQL string using the + operator inside $conn->query(), loop through the array with foreach, check $stmt->err on failure, and call $conn->close().",
+        "Include a WHERE id = ? clause inside a prepared statement, iterate the IDs with foreach, bind each ID, check for execute() errors via $stmt->error, and call $stmt->close().",
+        "Omit the WHERE clause so MySQLi filters matching rows from the bound array, pass the entire $ids array to bind_param(\"i\", $ids), check $conn->connect_error, and call $stmt->close()."
       ],
-      "correctAnswerIndex": 0,
+      "correctAnswerIndex": 2,
       "explanation": "Omitting WHERE would update or erase every row in the table. Using a prepared statement with WHERE id = ?, looping through IDs with foreach, checking $stmt->error (not $stmt->err), and calling $stmt->close() keeps batch updates and deletes safe and valid.",
       "sourceNote": "Topic 3: Safe UPDATE and DELETE Operations"
     },
     {
       "question": "Why is embedding PHP database code directly inside HTML discouraged for real applications, and what CRUD REST API endpoints should replace it?",
       "options": [
-        "Because HTML files cannot contain <?php tags; it should be replaced with SQL commands embedded inside CSS files.",
-        "Because MySQL does not support SELECT queries from HTML; it should be replaced with a single GET /api/all endpoint that handles Create, Update, and Delete.",
-        "Because mixing server/database logic with HTML presentation breaks Separation of Concerns; instead, PHP should talk to the database and return JSON via POST /api/create, GET /api/readAll.php, GET /api/readOne.php, PUT /api/update, and DELETE /api/delete.",
-        "Because PDO only works inside Postman; it should be replaced with cookies storing the entire database on the user's computer."
+        "Mixing server database logic with HTML presentation violates Separation of Concerns; instead, PHP should return JSON via POST /api/create, GET /api/readAll.php, GET /api/readOne.php, PUT /api/update, and DELETE /api/delete.",
+        "Mixing server database logic with HTML presentation violates Separation of Concerns; instead, PHP should return JSON via GET /api/create, POST /api/readAll.php, POST /api/readOne.php, GET /api/update, and POST /api/delete.",
+        "Because web servers block SQL queries inside .php files containing HTML tags; instead, PHP should return HTML tables via POST /api/create, GET /api/readAll.php, GET /api/readOne.php, PUT /api/update, and DELETE /api/delete.",
+        "Mixing server database logic with HTML presentation violates Separation of Concerns; instead, PHP should return JSON via PUT /api/create, GET /api/readOne.php (all rows), GET /api/readAll.php (one row), and POST /api/delete."
       ],
-      "correctAnswerIndex": 2,
+      "correctAnswerIndex": 0,
       "explanation": "Embedding PHP database code in HTML violates Separation of Concerns by mixing server logic with presentation markup. Decoupling the backend into a PHP JSON REST API with POST /api/create, GET /api/readAll.php, GET /api/readOne.php, PUT /api/update, and DELETE /api/delete keeps each layer clean and testable with tools like Postman or browser fetch().",
       "sourceNote": "Topic 4: Separation of Concerns and CRUD REST APIs"
     }

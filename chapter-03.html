@@ -240,14 +240,14 @@ footer {
             <p><strong>Rule:</strong> <code>&lt;link&gt;</code> always uses <code>href</code> (never <code>src</code>) plus <code>rel="stylesheet"</code>, and an external <code>.css</code> file contains pure CSS rules and <code>/* */</code> comments only, with zero HTML tags.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="External stylesheets use the void &lt;link&gt; tag inside &lt;head&gt; with rel=&quot;stylesheet&quot;, href pointing to the CSS path, and media=&quot;print&quot; to load conditionally for printing.">
+          <div class="topic-check" data-correct="3" data-explanation="External stylesheets use the void &lt;link&gt; tag inside &lt;head&gt; with rel=&quot;stylesheet&quot;, href pointing to the CSS path, and media=&quot;print&quot; to load conditionally for printing.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A Campus Weather Dashboard needs a stylesheet named <code>print-forecast.css</code> to load only when a visitor prints the page. Which HTML tag inside <code>&lt;head&gt;</code> achieves this correctly?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>&lt;style src="print-forecast.css" media="print"&gt;&lt;/style&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>&lt;link rel="stylesheet" href="print-forecast.css" media="print"&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>&lt;link rel="print" src="print-forecast.css"&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>&lt;a rel="stylesheet" href="print-forecast.css" media="print"&gt;&lt;/a&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>&lt;style rel="stylesheet" href="print-forecast.css" media="print"&gt;&lt;/style&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>&lt;link rel="stylesheet" src="print-forecast.css" media="print"&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>&lt;link rel="print" href="print-forecast.css" type="text/css"&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>&lt;link rel="stylesheet" href="print-forecast.css" media="print"&gt;</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -535,14 +535,14 @@ footer {
             <p><strong>Rule:</strong> No space (<code>p.note</code>) means one <code>&lt;p&gt;</code> element that itself carries <code>class="note"</code>; a space (<code>p .note</code>) means an element with <code>class="note"</code> inside a <code>&lt;p&gt;</code>. Likewise, <code>~=</code> requires spaces around the whole word, while <code>*=</code> matches substrings even inside hyphenated or joined words.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="li.open (no space) matches an &lt;li&gt; that itself has class=&quot;open&quot; (Tools). li .open (with a space) matches a descendant with class=&quot;open&quot; inside an &lt;li&gt; (Lighting). li[class*=&quot;open&quot;] matches any &lt;li&gt; whose class value contains the substring &quot;open&quot; anywhere (Tools and Plumbing).">
+          <div class="topic-check" data-correct="2" data-explanation="li.open (no space) matches an &lt;li&gt; that itself has class=&quot;open&quot; (Tools). li .open (with a space) matches a descendant with class=&quot;open&quot; inside an &lt;li&gt; (Lighting). li[class*=&quot;open&quot;] matches any &lt;li&gt; whose class value contains the substring &quot;open&quot; anywhere (Tools and Plumbing).">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A Hardware Store Aisle Directory uses <code>&lt;ul class="aisles"&gt;&lt;li class="open"&gt;Tools&lt;/li&gt;&lt;li&gt;&lt;span class="open"&gt;Lighting&lt;/span&gt;&lt;/li&gt;&lt;li class="open-late"&gt;Plumbing&lt;/li&gt;&lt;/ul&gt;</code>. What do <code>li.open</code>, <code>li .open</code>, and <code>li[class*="open"]</code> match?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>li.open</code> matches Tools and Lighting; <code>li .open</code> matches Plumbing only; <code>li[class*="open"]</code> matches Tools only.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>li.open</code> matches Tools only; <code>li .open</code> matches Lighting only; <code>li[class*="open"]</code> matches Tools and Plumbing.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>li.open</code> matches Tools and Plumbing; <code>li .open</code> matches Tools and Lighting; <code>li[class*="open"]</code> matches all three.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>li.open</code> and <code>li .open</code> both match Tools and Lighting; <code>li[class*="open"]</code> matches Plumbing only.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>li.open</code> matches Tools and Lighting; <code>li .open</code> matches Tools only; <code>li[class*="open"]</code> matches Tools and Plumbing.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>li.open</code> matches Lighting only; <code>li .open</code> matches Tools only; <code>li[class*="open"]</code> matches Tools, Lighting, and Plumbing.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>li.open</code> matches Tools only; <code>li .open</code> matches Lighting only; <code>li[class*="open"]</code> matches Tools and Plumbing.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>li.open</code> matches Tools and Plumbing; <code>li .open</code> matches Lighting only; <code>li[class*="open"]</code> matches Plumbing only.</span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -755,9 +755,9 @@ p::selection { background-color: gold; color: black; }</code></pre>
             <p class="quiz-question">On a scholarship application page, you want three CSS effects: (1) highlight a mandatory text field when a user clicks or tabs into it, (2) bold only the first wrapped line of an instructions paragraph, and (3) give user-highlighted paragraph text a soft yellow background. Which three selectors match those effects?</p>
             <div class="quiz-options">
               <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>input:required:focus</code>, <code>p::first-line</code>, and <code>p::selection</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>input:optional:hover</code>, <code>p:first-child</code>, and <code>p::after</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>input::required::focus</code>, <code>p::before</code>, and <code>p:visited</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>input:required:hover</code>, <code>p::first-line</code>, and <code>p::before</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>input:required:active</code>, <code>p:first-child</code>, and <code>p::after</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>input::required:focus</code>, <code>p::first-line</code>, and <code>p:selected</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>input:required:hover</code>, <code>p::first-letter</code>, and <code>p::before</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -983,14 +983,14 @@ p::selection { background-color: gold; color: black; }</code></pre>
             <p><strong>Rule:</strong> Exam prompts intentionally list sides out of order (for example, Top, Bottom, Left, Right). Always re-sort them clockwise into <strong>Top, Right, Bottom, Left</strong> before picking an option. For units, remember the <strong>r</strong> in <strong>rem</strong> stands for <strong>root</strong> (<code>&lt;html&gt;</code>).</p>
           </div>
 
-          <div class="topic-check" data-correct="0" data-explanation="With 2-value padding (10px top/bottom, 15px left/right) and 2px border on every side, total border-box width equals 240 + 15 + 15 + 2 + 2 = 274px. Outer margin sits outside the border box.">
+          <div class="topic-check" data-correct="1" data-explanation="With 2-value padding (10px top/bottom, 15px left/right) and 2px border on every side, total border-box width equals 240 + 15 + 15 + 2 + 2 = 274px. Outer margin sits outside the border box.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">In a Photo Framing Tool, an image container has <code>width: 240px; padding: 10px 15px; border: 2px solid black; margin: 20px;</code>. What is its total rendered width from left border edge to right border edge?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>274px</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>264px</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>264px</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>274px</span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>314px</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>240px</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>257px</span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -1185,14 +1185,14 @@ h1.title {
             <p><strong>Rule:</strong> Internal and external stylesheets share the same author origin; on equal specificity, whichever one is placed <strong>last</strong> in <code>&lt;head&gt;</code> wins. And <code>!important</code> locks only the single declaration where it is written, letting non-conflicting properties merge normally.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="Both selectors have identical specificity (0, 1, 0), and theme.css is linked after &lt;style&gt; in &lt;head&gt;, so theme.css wins the color conflict (navy). Because theme.css does not set border, the solid border from &lt;style&gt; merges and stays visible.">
+          <div class="topic-check" data-correct="2" data-explanation="Both selectors have identical specificity (0, 1, 0), and theme.css is linked after &lt;style&gt; in &lt;head&gt;, so theme.css wins the color conflict (navy). Because theme.css does not set border, the solid border from &lt;style&gt; merges and stays visible.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">In a Campus Radio Player page, <code>&lt;head&gt;</code> contains <code>&lt;style&gt;.track { color: coral; border: 1px solid black; }&lt;/style&gt;</code> followed directly by <code>&lt;link rel="stylesheet" href="theme.css"&gt;</code>, where <code>theme.css</code> defines <code>.track { color: navy; }</code>. How does <code>&lt;div class="track"&gt;</code> render?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Coral text with a black border, because internal CSS always beats external CSS.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Navy text with a black border, because the later stylesheet wins the tie and non-conflicting properties merge.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Navy text with no border, because <code>theme.css</code> completely replaces the earlier <code>.track</code> rule block.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Browser default black text with no border, because duplicate class selectors cancel each other out.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Coral text with a black border, because internal <code>&lt;style&gt;</code> rules always outrank external linked stylesheets.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Navy text with no border, because the external <code>.track</code> rule block completely replaces the earlier internal rule.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Navy text with a black border, because the later stylesheet wins the color tie and the border merges.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Coral text with a black border, because CSS keeps the first matching declaration when specificity ties.</span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -1218,24 +1218,24 @@ h1.title {
               {
                 "question": "In the CSS Box Model, padding is the space between which two regions?",
                 "options": [
-                  "Content and border",
                   "Border and outside elements",
-                  "Content and parent element",
+                  "Padding edge and parent box",
+                  "Element content and border",
                   "Content and outside elements"
                 ],
-                "correctAnswerIndex": 0,
+                "correctAnswerIndex": 2,
                 "explanation": "From inside to outside, the Box Model order is Content, Padding, Border, Margin. Padding always sits between the content and the border.",
                 "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q1.4)"
               },
               {
                 "question": "In the CSS Box Model, margin is the space between which two regions?",
                 "options": [
-                  "Content and border",
-                  "Border and outside elements",
-                  "Content and parent element",
-                  "Content and outside elements"
+                  "The border and outside elements",
+                  "Element content and border",
+                  "Content and outside elements",
+                  "Element content and padding"
                 ],
-                "correctAnswerIndex": 1,
+                "correctAnswerIndex": 0,
                 "explanation": "Margin is the outermost transparent layer of the Box Model, creating space outside the border between the element and outside elements.",
                 "sourceNote": "Source: Past Exam (Fall 2024 Midterm Q3)"
               },
@@ -1244,35 +1244,35 @@ h1.title {
                 "question": "Which single CSS declaration sets all four border widths accurately?",
                 "options": [
                   "border-width: 20px 15px 10px 3px;",
-                  "border-width: 20px 3px 15px 10px;",
                   "border-width: 20px 10px 15px 3px;",
-                  "border-width: 20px 15px 3px 10px;"
+                  "border-width: 20px 15px 3px 10px;",
+                  "border-width: 20px 3px 15px 10px;"
                 ],
-                "correctAnswerIndex": 1,
+                "correctAnswerIndex": 3,
                 "explanation": "Four-value CSS shorthand runs clockwise in Top, Right, Bottom, Left (TRBL) order: 20px (top), 3px (right), 15px (bottom), and 10px (left).",
                 "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q1.7 & Fall 2024 Midterm Q5)"
               },
               {
                 "question": "When does the CSS rule a:hover { color: red; } make the anchor text turn red?",
                 "options": [
-                  "When you move the mouse pointer over the anchor",
-                  "When you click the anchor with the mouse button and release it",
-                  "Only while holding the mouse button down before releasing it",
-                  "Only after the user has visited the link previously"
+                  "When the user clicks the link and releases the mouse button",
+                  "Whenever the user moves the mouse pointer over the anchor link",
+                  "Only while the user holds the mouse button down on the link",
+                  "Only after the user has previously visited the target page"
                 ],
-                "correctAnswerIndex": 0,
+                "correctAnswerIndex": 1,
                 "explanation": "The :hover pseudo-class matches an element whenever the mouse pointer moves over it.",
                 "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q1.8)"
               },
               {
                 "question": "When does the CSS rule a:visited { color: red; } make the anchor text appear red?",
                 "options": [
-                  "When the mouse pointer moves over the link",
-                  "While the user presses the mouse button down on the link",
-                  "When the link receives keyboard focus using the Tab key",
-                  "When the link has already been visited by the user"
+                  "After the link's URL has already been visited by the user",
+                  "Whenever the user moves the mouse pointer over the anchor",
+                  "While the user is actively holding down the mouse button",
+                  "Whenever the anchor receives keyboard focus via the Tab key"
                 ],
-                "correctAnswerIndex": 3,
+                "correctAnswerIndex": 0,
                 "explanation": "The :visited pseudo-class specifically targets hyperlinks whose destination URL the user has previously visited.",
                 "sourceNote": "Source: Past Exam (Fall 2024 Midterm Q6)"
               },
@@ -1280,12 +1280,12 @@ h1.title {
                 "scenario": "An NBA Teams table needs solid black borders on the table, rows, and cells, a grey background on every header cell, and a grey background highlight whenever the mouse moves over a table row.",
                 "question": "Which CSS rule set fulfills all three visual requirements?",
                 "options": [
-                  "table { border: 1px solid black; } th { color: grey; } tr:focus { background-color: grey; }",
-                  "th, td { margin: 1px solid black; } th { background-color: grey; } td:visited { background-color: grey; }",
+                  "table, th, tr, td { border: 1px solid black; } th { color: grey; } tr:hover { background-color: grey; }",
                   "table, th, tr, td { border: 1px solid black; } th { background-color: grey; } tr:hover { background-color: grey; }",
-                  "table > td { border: 1px solid black; } tr { background-color: grey; } th:hover { color: grey; }"
+                  "table, th, tr, td { border: 1px solid black; } th { background-color: grey; } tr:active { background-color: grey; }",
+                  "table > tr, table > td { border: 1px solid black; } th { background-color: grey; } td:hover { background-color: grey; }"
                 ],
-                "correctAnswerIndex": 2,
+                "correctAnswerIndex": 1,
                 "explanation": "Grouping table, th, tr, td applies borders across the table and cells, th { background-color: grey; } shades the header cells, and tr:hover { background-color: grey; } highlights rows on mouseover.",
                 "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q2C)"
               },
@@ -1293,25 +1293,25 @@ h1.title {
                 "scenario": "An unordered list <ul> contains 9 NBA player names as <li> items, and you must NOT modify the HTML to add classes or IDs.",
                 "question": "Which CSS rule adds a solid black border to ONLY the first, third, and last items in the list?",
                 "options": [
-                  "li:first, li:third, li:last { border: 1px solid black; }",
-                  "li:first-child, li:nth-child(3), li:last-child { border: 1px solid black; }",
-                  "ul > li:nth-child(0), ul > li:nth-child(2), ul > li:nth-child(8) { border: 1px solid black; }",
-                  "li::first-child, li::nth-child(3), li::last-child { border: 1px solid black; }"
+                  "li:first-child, li:nth-child(3n), li:last-child { border: 1px solid black; }",
+                  "li:nth-child(0), li:nth-child(2), li:nth-child(8) { border: 1px solid black; }",
+                  "li::first-child, li::nth-child(3), li::last-child { border: 1px solid black; }",
+                  "li:first-child, li:nth-child(3), li:last-child { border: 1px solid black; }"
                 ],
-                "correctAnswerIndex": 1,
-                "explanation": "Structural pseudo-classes use a single colon and 1-based numbering: li:first-child targets item 1, li:nth-child(3) targets item 3, and li:last-child targets the final item (item 9).",
+                "correctAnswerIndex": 3,
+                "explanation": "Structural pseudo-classes use a single colon and 1-based numbering: li:first-child targets item 1, li:nth-child(3) targets item 3 (not 3n, which targets every third item), and li:last-child targets the final item (item 9).",
                 "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q2D & Fall 2024 Midterm Q2D)"
               },
               {
                 "scenario": "Given <ul><li>Coffee</li><li>Cheese</li><li>bread</li></ul>, the three items must display side by side in a single horizontal row, each framed in a 1px solid black border with inner padding around the text.",
                 "question": "Which CSS rule produces this horizontal bordered box layout?",
                 "options": [
-                  "li { display: block; border: 1px solid black; margin: 20px; }",
-                  "ul { display: inline; border: 1px solid black; padding: 20px; }",
                   "li { display: inline; border: 1px solid black; padding: 20px 20px 20px 10px; }",
-                  "li { visibility: inline; border-width: 1px; margin: 20px; }"
+                  "li { display: inline; border: 1px solid black; margin: 20px 20px 20px 10px; }",
+                  "ul { display: inline; border: 1px solid black; padding: 20px 20px 20px 10px; }",
+                  "li { display: block; border: 1px solid black; padding: 20px 20px 20px 10px; }"
                 ],
-                "correctAnswerIndex": 2,
+                "correctAnswerIndex": 0,
                 "explanation": "List items default to block elements stacked vertically. Setting display: inline on li arranges them horizontally, border draws the box around each item, and padding creates the inner spacing between the text and the border.",
                 "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q3A)"
               },
@@ -1319,25 +1319,25 @@ h1.title {
                 "scenario": "A <nav> element holds a <ul> with four <li> menu links. The menu items must sit horizontally on one line and change their background color to grey when hovered.",
                 "question": "Which pair of CSS rules correctly implements this horizontal hoverable navigation bar?",
                 "options": [
-                  "nav ul { display: inline; } nav ul li:visited { background-color: grey; }",
-                  "nav > li { display: block; } nav li:focus { color: grey; }",
-                  "nav ul li { position: inline; } nav ul li::hover { background-color: grey; }",
-                  "nav ul li { display: inline; } nav ul li:hover { background-color: grey; }"
+                  "nav ul { display: inline; } nav ul li:hover { background-color: grey; }",
+                  "nav > li { display: inline; } nav > li:hover { background-color: grey; }",
+                  "nav ul li { display: inline; } nav ul li:hover { background-color: grey; }",
+                  "nav ul li { display: inline; } nav ul li:active { background-color: grey; }"
                 ],
-                "correctAnswerIndex": 3,
-                "explanation": "Applying display: inline to nav ul li aligns the menu items horizontally, and nav ul li:hover changes the background color when the pointer moves over an item.",
+                "correctAnswerIndex": 2,
+                "explanation": "Applying display: inline to nav ul li aligns the menu items horizontally (whereas nav > li fails because li sits inside ul), and nav ul li:hover changes the background color when the pointer moves over an item.",
                 "sourceNote": "Source: Past Exam (Fall 2024 Midterm Q2C)"
               },
               {
                 "scenario": "A Basketball Stats table has two header rows in <thead> and four player rows in <tbody>. You need single merged cell borders and light grey shading applied only to even-numbered player rows.",
                 "question": "Which CSS combination collapses double cell borders and stripes every even data row?",
                 "options": [
+                  "table { border-collapse: separate; } th, td { border: 1px solid black; } tbody tr:nth-child(even) { background-color: lightgrey; }",
                   "table { border-collapse: collapse; } th, td { border: 1px solid black; } tbody tr:nth-child(even) { background-color: lightgrey; }",
-                  "table { border-radius: collapse; } th, td { border: 1px solid black; } tbody tr:nth-child(odd) { background-color: lightgrey; }",
-                  "table { border-collapse: separate; } tr { margin: 1px solid black; } tbody td:nth-child(even) { background-color: lightgrey; }",
-                  "table, th, td { border: 1px solid black; } tbody tr::nth-child(even) { color: lightgrey; }"
+                  "table { border-collapse: collapse; } th, td { border: 1px solid black; } tbody td:nth-child(even) { background-color: lightgrey; }",
+                  "table { border-collapse: collapse; } th, td { border: 1px solid black; } thead, tbody tr:nth-child(odd) { background-color: lightgrey; }"
                 ],
-                "correctAnswerIndex": 0,
+                "correctAnswerIndex": 1,
                 "explanation": "border-collapse: collapse merges adjacent cell borders into crisp single lines, th, td sets the cell borders, and tbody tr:nth-child(even) shades only even rows inside the table body.",
                 "sourceNote": "Source: Past Exam (Fall 2024 Midterm Q3A)"
               },
@@ -1346,11 +1346,11 @@ h1.title {
                 "question": "Which statement accurately describes the matches for a[href^=\"https\"][href$=\".pdf\"] and a[class~=\"box\"]?",
                 "options": [
                   "a[href^=\"https\"][href$=\".pdf\"] matches A, C, and D; a[class~=\"box\"] matches all four links.",
-                  "a[href^=\"https\"][href$=\".pdf\"] matches B only; a[class~=\"box\"] matches A, B, and D.",
-                  "a[href^=\"https\"][href$=\".pdf\"] matches A and C only; a[class~=\"box\"] matches B only.",
-                  "a[href^=\"https\"][href$=\".pdf\"] matches A and D only; a[class~=\"box\"] matches B and C."
+                  "a[href^=\"https\"][href$=\".pdf\"] matches A and C only; a[class~=\"box\"] matches A, B, and D.",
+                  "a[href^=\"https\"][href$=\".pdf\"] matches A and D only; a[class~=\"box\"] matches B and C.",
+                  "a[href^=\"https\"][href$=\".pdf\"] matches A and C only; a[class~=\"box\"] matches B only."
                 ],
-                "correctAnswerIndex": 2,
+                "correctAnswerIndex": 3,
                 "explanation": "^= checks the start (\"https\") and $= checks the end (\".pdf\"), which both hold only for links A and C. Meanwhile, ~= matches only a whole space-separated word, so \"box\" matches class=\"box info\" (B) and ignores doc-box, inbox, and card-box.",
                 "sourceNote": "Source: Course CSS Slides (Attribute Selectors) & Quiz 2 Prep"
               },
@@ -1359,11 +1359,11 @@ h1.title {
                 "question": "Which paragraphs match div > p, h2 + p, and h2 ~ p?",
                 "options": [
                   "div > p matches P1, P2, P3; h2 + p matches P1 and P2; h2 ~ p matches P1, P2, P3.",
+                  "div > p matches P1 and P2; h2 + p matches P1 and P2; h2 ~ p matches P1, P2, P3.",
                   "div > p matches P1 and P2; h2 + p matches P1 only; h2 ~ p matches P1 and P2.",
-                  "div > p matches P1 only; h2 + p matches P1 and P2; h2 ~ p matches P2 only.",
-                  "div > p matches P1 and P2; h2 + p matches P1 and P2; h2 ~ p matches P3 only."
+                  "div > p matches P1 only; h2 + p matches P1 only; h2 ~ p matches P1, P2, and P3."
                 ],
-                "correctAnswerIndex": 1,
+                "correctAnswerIndex": 2,
                 "explanation": "div > p matches direct children only (P1 and P2, skipping P3 nested inside section). h2 + p matches only the immediate sibling right after h2 (P1). h2 ~ p matches all following <p> siblings under the same parent (P1 and P2).",
                 "sourceNote": "Source: Course CSS Slides (Combinator Selectors) & Quiz 2 Prep"
               },
@@ -1371,12 +1371,12 @@ h1.title {
                 "scenario": "The root <html> font size is 16px. A container <div class=\"wrapper\"> sets font-size: 40px;. Inside .wrapper sit <p class=\"a\"> with font-size: 2rem; and <p class=\"b\"> with font-size: 2em;.",
                 "question": "What are the computed font sizes of .a and .b?",
                 "options": [
-                  "Both .a and .b compute to 32px.",
-                  "Both .a and .b compute to 80px.",
                   ".a computes to 80px and .b computes to 32px.",
-                  ".a computes to 32px and .b computes to 80px."
+                  ".a computes to 32px and .b computes to 80px.",
+                  ".a computes to 32px and .b computes to 32px.",
+                  ".a computes to 80px and .b computes to 80px."
                 ],
-                "correctAnswerIndex": 3,
+                "correctAnswerIndex": 1,
                 "explanation": "rem is relative to the root <html> font size (2 x 16px = 32px), ignoring .wrapper. em is relative to the parent's font size (2 x 40px = 80px).",
                 "sourceNote": "Source: Course CSS Slides (CSS Units: rem vs em) & Quiz 2 Prep"
               },
@@ -1384,12 +1384,12 @@ h1.title {
                 "scenario": "An element <h1 id=\"banner\" class=\"highlight\" style=\"color: orange;\">Notice</h1> is matched by three rules: h1 { color: green !important; }, #banner { color: blue; background-color: silver; }, and .highlight { color: red; background-color: yellow; }.",
                 "question": "What final text color and background color will the <h1> element display?",
                 "options": [
-                  "Orange text on a yellow background",
-                  "Blue text on a silver background",
                   "Green text on a silver background",
-                  "Green text on a yellow background"
+                  "Orange text on a silver background",
+                  "Green text on a yellow background",
+                  "Blue text on a silver background"
                 ],
-                "correctAnswerIndex": 2,
+                "correctAnswerIndex": 0,
                 "explanation": "!important on h1 overrides the inline style, ID, and class rules for color alone (green text). For background-color, #banner (1,0,0) has higher specificity than .highlight (0,1,0), so the background is silver.",
                 "sourceNote": "Source: Course CSS Slides (Specificity & !important) & Quiz 2 Prep"
               }

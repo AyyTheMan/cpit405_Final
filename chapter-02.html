@@ -237,14 +237,14 @@
             <p><strong>Rule:</strong> Void elements never take a separate closing tag. Put <code>&lt;title&gt;</code> inside <code>&lt;head&gt;</code> for the browser tab name, and put <code>&lt;h1&gt;</code> inside <code>&lt;body&gt;</code> for the visible page heading.</p>
           </div>
 
-          <div class="topic-check" data-correct="2" data-explanation="Omitting <!DOCTYPE html> lets browsers fall back to quirks mode, and <meta> and <img> are void elements that must not have separate closing tags like </meta> or </img>.">
+          <div class="topic-check" data-correct="0" data-explanation="Omitting &lt;!DOCTYPE html&gt; lets browsers fall back to quirks mode, and &lt;meta&gt; and &lt;img&gt; are void elements that must not have separate closing tags like &lt;/meta&gt; or &lt;/img&gt;.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A student saves a weather forecast file starting directly with <code>&lt;html&gt;</code> (no doctype) and writes <code>&lt;meta charset="UTF-8"&gt;&lt;/meta&gt;</code> plus <code>&lt;img src="rain.png" alt="Rain"&gt;&lt;/img&gt;</code>. Which two issues exist in this file?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>&lt;meta&gt;</code> belongs inside <code>&lt;body&gt;</code>, and <code>&lt;img&gt;</code> requires a trailing slash to load.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>HTML requires two <code>&lt;body&gt;</code> tags, and <code>charset</code> must be a boolean attribute.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Missing <code>&lt;!DOCTYPE html&gt;</code> risks quirks mode, and void elements must not have closing tags.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>&lt;html&gt;</code> cannot contain <code>&lt;head&gt;</code>, and <code>alt</code> is only allowed on <code>&lt;link&gt;</code> elements.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Missing <code>&lt;!DOCTYPE html&gt;</code> risks quirks mode, and void elements must not have closing tags.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Missing <code>&lt;!DOCTYPE html&gt;</code> disables <code>&lt;head&gt;</code>, and void elements require a trailing slash.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>The <code>&lt;html&gt;</code> tag needs a <code>charset</code> attribute, and <code>&lt;img&gt;</code> cannot take <code>alt</code> text.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>The <code>&lt;meta&gt;</code> tag belongs in <code>&lt;body&gt;</code>, and <code>&lt;img&gt;</code> wraps caption text before <code>&lt;/img&gt;</code>.</span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -476,14 +476,14 @@
             <p><strong>Rule:</strong> <code>&lt;a&gt;</code> and <code>&lt;link&gt;</code> use <code>href</code>, while embedded resources (<code>&lt;img&gt;</code>, <code>&lt;source&gt;</code>, <code>&lt;iframe&gt;</code>) use <code>src</code>. External links must start with <code>https://</code> or <code>http://</code>, otherwise the browser searches for a local file named <code>example.com</code>.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="An iframe embeds an external page with src (not href) and requires a closing </iframe> tag, while a clickable image nests <img src alt> inside <a href>.">
+          <div class="topic-check" data-correct="3" data-explanation="An iframe embeds an external page with src (not href) and requires a closing &lt;/iframe&gt; tag, while a clickable image nests &lt;img src alt&gt; inside &lt;a href&gt;.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A botanical garden webpage needs to embed an interactive trail map from <code>https://garden.example/map</code> and turn a ticket icon into a link to <code>https://garden.example/tickets</code>. Which markup is valid for both?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>&lt;iframe href="https://garden.example/map"&gt;&lt;/iframe&gt;</code> and <code>&lt;img src="ticket.png" href="https://garden.example/tickets"&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>&lt;iframe src="https://garden.example/map"&gt;&lt;/iframe&gt;</code> and <code>&lt;a href="https://garden.example/tickets"&gt;&lt;img src="ticket.png" alt="Tickets"&gt;&lt;/a&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>&lt;iframe src="https://garden.example/map"&gt;</code> (void) and <code>&lt;a src="https://garden.example/tickets"&gt;&lt;img src="ticket.png"&gt;&lt;/a&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>&lt;embed href="https://garden.example/map"&gt;&lt;/embed&gt;</code> and <code>&lt;img src="ticket.png"&gt;&lt;a href="https://garden.example/tickets"&gt;&lt;/a&gt;&lt;/img&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>&lt;iframe href="https://garden.example/map"&gt;&lt;/iframe&gt;</code> and <code>&lt;img src="ticket.png" alt="Tickets" href="https://garden.example/tickets"&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>&lt;iframe src="https://garden.example/map"&gt;</code> and <code>&lt;a src="https://garden.example/tickets"&gt;&lt;img src="ticket.png" alt="Tickets"&gt;&lt;/a&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>&lt;iframe src="https://garden.example/map"&gt;&lt;/iframe&gt;</code> and <code>&lt;img src="ticket.png" alt="Tickets"&gt;&lt;a href="https://garden.example/tickets"&gt;&lt;/a&gt;&lt;/img&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>&lt;iframe src="https://garden.example/map"&gt;&lt;/iframe&gt;</code> and <code>&lt;a href="https://garden.example/tickets"&gt;&lt;img src="ticket.png" alt="Tickets"&gt;&lt;/a&gt;</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -702,13 +702,13 @@
             <p><strong>Rule:</strong> Always place <code>colspan</code> and <code>rowspan</code> on <code>&lt;th&gt;</code> or <code>&lt;td&gt;</code> (never on <code>&lt;tr&gt;</code>). Never write a placeholder <code>&lt;td&gt;</code> for a slot already covered by <code>rowspan</code> from an earlier row; omit that cell completely.</p>
           </div>
 
-          <div class="topic-check" data-correct="2" data-explanation="A 4-column table whose first row has <th>Region</th> (1 column) plus <th colspan='3'>Quarterly Sales</th> (3 columns) totals 4 logical columns cleanly, and colspan belongs on <th> or <td> rather than <tr>.">
+          <div class="topic-check" data-correct="1" data-explanation="A 4-column table whose first row has &lt;th&gt;Region&lt;/th&gt; (1 column) plus &lt;th colspan='3'&gt;Quarterly Sales&lt;/th&gt; (3 columns) totals 4 logical columns cleanly, and colspan belongs on &lt;th&gt; or &lt;td&gt; rather than &lt;tr&gt;.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">You are building a 4-column quarterly sales table with columns <code>Region</code>, <code>Q1</code>, <code>Q2</code>, and <code>Q3</code>. You want the top header row to show <code>Region</code> over Column 1 and a single merged heading <code>Quarterly Sales</code> spanning Columns 2 through 4. Which header row markup is valid and aligns to all 4 columns?</p>
             <div class="quiz-options">
               <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>&lt;tr colspan="3"&gt;&lt;th&gt;Region&lt;/th&gt;&lt;th&gt;Quarterly Sales&lt;/th&gt;&lt;/tr&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>&lt;tr&gt;&lt;th&gt;Region&lt;/th&gt;&lt;th colspan="3"&gt;Quarterly Sales&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>&lt;tr&gt;&lt;th&gt;Region&lt;/th&gt;&lt;th colspan="3"&gt;Quarterly Sales&lt;/th&gt;&lt;/tr&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>&lt;tr&gt;&lt;th&gt;Region&lt;/th&gt;&lt;th colspan="3"&gt;Quarterly Sales&lt;/th&gt;&lt;/tr&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>&lt;tr&gt;&lt;th&gt;Region&lt;/th&gt;&lt;th colspan="3"&gt;Quarterly Sales&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;</code></span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>&lt;tr&gt;&lt;th&gt;Region&lt;/th&gt;&lt;th rowspan="3"&gt;Quarterly Sales&lt;/th&gt;&lt;/tr&gt;</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
@@ -986,14 +986,14 @@
             <p><strong>Rule:</strong> Check all three every time: (1) every submitted input needs <code>name</code>, (2) every radio in one choice group shares the same <code>name</code>, and (3) use <code>type="submit"</code> (or <code>&lt;button type="submit"&gt;</code>) to send the form.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="An input without a name attribute is omitted from normal form submission even when it has an id, and type='button' does not submit a form unless changed to type='submit' (or <button type='submit'>).">
+          <div class="topic-check" data-correct="2" data-explanation="An input without a name attribute is omitted from normal form submission even when it has an id, and type='button' does not submit a form unless changed to type='submit' (or &lt;button type='submit'&gt;).">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A checkout discount form has <code>&lt;form action="/apply-coupon" method="post"&gt;&lt;label for="code"&gt;Coupon:&lt;/label&gt;&lt;input type="text" id="code"&gt;&lt;input type="button" value="Apply"&gt;&lt;/form&gt;</code>. Clicking the label focuses the box, yet clicking Apply never sends the coupon code to the server. Which fix resolves both problems?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Change <code>method="post"</code> to <code>method="send"</code> and add a closing <code>&lt;/input&gt;</code> tag.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Add <code>name="code"</code> to the text input and change the button to <code>type="submit"</code>.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Replace <code>id="code"</code> with <code>placeholder="code"</code> and change the button to <code>type="reset"</code>.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Change <code>action</code> to <code>href="/apply-coupon"</code> and move the button outside <code>&lt;/form&gt;</code>.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Change <code>method="post"</code> to <code>method="get"</code> and add <code>required</code> to the text input.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Replace <code>id="code"</code> with <code>value="code"</code> and change the button to <code>type="reset"</code>.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Add <code>name="code"</code> to the text input and change the button to <code>type="submit"</code>.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Change <code>action</code> to <code>href="/apply-coupon"</code> and add <code>name="apply"</code> to the button.</span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -1190,14 +1190,14 @@
             <p><strong>Rule:</strong> <code>&lt;head&gt;</code> is invisible metadata outside <code>&lt;body&gt;</code>, whereas <code>&lt;header&gt;</code> is a visible banner inside <code>&lt;body&gt;</code>. Always keep inline tags inside block tags, never block tags inside inline tags.</p>
           </div>
 
-          <div class="topic-check" data-correct="2" data-explanation="<aside> is specifically designed for related secondary content such as a sidebar of cooking tips that is not essential to the main recipe instructions.">
+          <div class="topic-check" data-correct="3" data-explanation="&lt;aside&gt; is specifically designed for tangential sidebar content such as optional cooking tips, whereas &lt;section&gt; groups thematic main content and &lt;header&gt;/&lt;footer&gt; mark top or bottom regions.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">On a recipe blog page, the main area displays the step-by-step dish instructions inside <code>&lt;article&gt;</code>, while a side column shows optional "Ingredient Substitutions" tips. Which semantic element best represents that side column?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>&lt;head&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>&lt;nav&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>&lt;aside&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>&lt;span&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>&lt;section&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>&lt;header&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>&lt;footer&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>&lt;aside&gt;</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -1224,23 +1224,23 @@
                 "scenario": "A developer finishes an HTML product sheet containing <meta>, <img>, <br>, and <input> tags, and adds </meta>, </img>, and </input> at the end of those lines.",
                 "question": "Which statement accurately describes the HTML rule for these elements?",
                 "options": [
-                  "They are void elements that hold no child content and must not have separate closing tags.",
-                  "Only <meta> is a void element; <img> and <input> require closing tags in no-quirks mode.",
-                  "Closing tags are required on every HTML element unless <!DOCTYPE html> is omitted.",
-                  "Void elements must always contain fallback text between their opening and closing tags."
+                  "Only <meta> and <br> are void elements; <img> and <input> require closing tags in no-quirks mode.",
+                  "Separate closing tags are optional on void elements, though adding them helps browsers parse attributes.",
+                  "Void elements must wrap fallback text inside an opening and closing tag pair whenever they load media.",
+                  "They are void elements that cannot hold child content and must never take separate closing tags."
                 ],
-                "correctAnswerIndex": 0,
+                "correctAnswerIndex": 3,
                 "explanation": "Elements such as <meta>, <img>, <br>, <hr>, <link>, and <input> are self-contained void elements. They cannot wrap child content and must never have separate closing tags like </img> or </input>."
               },
               {
                 "question": "Which HTML snippet creates a clickable image that navigates to the Google homepage?",
                 "options": [
-                  "<img src=\"logo.png\" href=\"https://google.com\" alt=\"Google\">",
                   "<a href=\"https://google.com\"><img src=\"logo.png\" alt=\"Google\"></a>",
-                  "<img src=\"logo.png\"><a href=\"https://google.com\">Google</a></img>",
+                  "<img src=\"logo.png\" href=\"https://google.com\" alt=\"Google\">",
+                  "<img src=\"logo.png\" alt=\"Google\"><a href=\"https://google.com\"></a></img>",
                   "<a src=\"https://google.com\"><img href=\"logo.png\" alt=\"Google\"></a>"
                 ],
-                "correctAnswerIndex": 1,
+                "correctAnswerIndex": 0,
                 "explanation": "A clickable image wraps the void <img> element (using src and alt) inside an anchor <a> element (using href with the full https:// URL).",
                 "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q2E)"
               },
@@ -1261,12 +1261,12 @@
                 "scenario": "A 4-column basketball standings table lists Conference, Team, City, and State. The first data row begins with <td rowspan=\"3\">East</td> followed by 3 cells for the first East team.",
                 "question": "How should the next two <tr> rows for the remaining two East teams be written?",
                 "options": [
-                  "Write 4 <td> cells per row, repeating <td rowspan=\"3\">East</td> in each row.",
-                  "Write 4 <td> cells per row, leaving the first <td></td> empty in both rows.",
-                  "Place rowspan=\"3\" on the <tr> tag instead and write 3 <td> cells per row.",
-                  "Write only 3 <td> cells per row (Team, City, State), omitting the Conference cell already occupied from Row 1."
+                  "Write 4 <td> cells per row, repeating <td rowspan=\"3\">East</td> in Column 1 each time.",
+                  "Write only 3 <td> cells per row (Team, City, State), omitting the spanned Conference cell.",
+                  "Write 4 <td> cells per row, leaving an empty <td></td> cell in Column 1 of both rows.",
+                  "Move rowspan=\"3\" onto the <tr> opening tag instead and write 3 <td> cells in each row."
                 ],
-                "correctAnswerIndex": 3,
+                "correctAnswerIndex": 1,
                 "explanation": "Because <td rowspan=\"3\">East</td> occupies Column 1 across 3 rows, the next two rows must omit that first cell and supply only the remaining 3 cells so columns stay aligned.",
                 "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q2C)"
               },
@@ -1274,12 +1274,12 @@
                 "scenario": "A player statistics table needs a 2-row header: 'Player' spans both header rows vertically in Column 1, while 'Statistics' spans Columns 2 and 3 horizontally above 'Points' and 'Rebounds'.",
                 "question": "Which header markup builds this exact layout?",
                 "options": [
-                  "<tr><th rowspan=\"2\">Player</th><th colspan=\"2\">Statistics</th></tr><tr><th>Points</th><th>Rebounds</th></tr>",
                   "<tr><th colspan=\"2\">Player</th><th rowspan=\"2\">Statistics</th></tr><tr><th>Points</th><th>Rebounds</th></tr>",
                   "<tr><th rowspan=\"2\">Player</th><th colspan=\"2\">Statistics</th></tr><tr><th></th><th>Points</th><th>Rebounds</th></tr>",
-                  "<tr rowspan=\"2\"><th>Player</th><th colspan=\"2\">Statistics</th></tr><tr><th>Points</th><th>Rebounds</th></tr>"
+                  "<tr rowspan=\"2\"><th>Player</th><th colspan=\"2\">Statistics</th></tr><tr><th>Points</th><th>Rebounds</th></tr>",
+                  "<tr><th rowspan=\"2\">Player</th><th colspan=\"2\">Statistics</th></tr><tr><th>Points</th><th>Rebounds</th></tr>"
                 ],
-                "correctAnswerIndex": 0,
+                "correctAnswerIndex": 3,
                 "explanation": "Row 1 uses rowspan=\"2\" on Player (vertical span) and colspan=\"2\" on Statistics (horizontal span). Row 2 omits Column 1 and places Points and Rebounds under Statistics.",
                 "sourceNote": "Source: Past Exam (Fall 2024 Midterm Q3A)"
               },
@@ -1287,12 +1287,12 @@
                 "scenario": "An event signup form must collect a user's Name, Email address, and City from a dropdown menu, then send the values when the user clicks 'Sign up'.",
                 "question": "Which combination of form controls is valid and ensures every field submits its value?",
                 "options": [
-                  "<input type=\"text\" id=\"name\">, <input type=\"mail\" id=\"email\">, <dropdown id=\"city\">, and <input type=\"button\" value=\"Sign up\">",
-                  "<input type=\"text\" name=\"name\">, <input type=\"email\" name=\"email\">, <select name=\"city\"> with <option> items, and <input type=\"submit\" value=\"Sign up\">",
-                  "<input type=\"name\">, <input type=\"email\">, <select> without name, and <input type=\"reset\" value=\"Sign up\">",
-                  "<textarea name=\"name\"></textarea>, <input type=\"text\" name=\"email\">, <ul name=\"city\">, and <input type=\"button\" value=\"Sign up\">"
+                  "<input type=\"text\" name=\"name\">, <input type=\"email\" name=\"email\">, <select name=\"city\"> with <option> tags, and <input type=\"submit\" value=\"Sign up\">",
+                  "<input type=\"text\" id=\"name\">, <input type=\"mail\" id=\"email\">, <dropdown id=\"city\"> with <option> tags, and <input type=\"button\" value=\"Sign up\">",
+                  "<input type=\"name\" name=\"user\">, <input type=\"email\" name=\"email\">, <select id=\"city\"> with <option> tags, and <input type=\"reset\" value=\"Sign up\">",
+                  "<textarea name=\"name\"></textarea>, <input type=\"text\" id=\"email\">, <select name=\"city\"> with <item> tags, and <input type=\"button\" value=\"Sign up\">"
                 ],
-                "correctAnswerIndex": 1,
+                "correctAnswerIndex": 0,
                 "explanation": "Use type=\"text\" for Name, type=\"email\" for Email, <select> with <option> children for a dropdown, name attributes on every submitted control, and type=\"submit\" (or <button type=\"submit\">) to submit.",
                 "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q2B)"
               },
@@ -1300,12 +1300,12 @@
                 "scenario": "On a user profile form, clicking both radio buttons ('Male' and 'Female') leaves both selected at the same time. In addition, the submit button must be temporarily locked out so visitors cannot click or submit it until verification finishes.",
                 "question": "Which two HTML fixes solve both requirements?",
                 "options": [
-                  "Give both radio inputs unique name attributes and add required to the submit button.",
-                  "Change both radio inputs to type=\"checkbox\" and remove the form's action attribute.",
-                  "Give both radio inputs the same name attribute (such as name=\"gender\") and add the disabled attribute to the submit button.",
-                  "Give both radio inputs the same id attribute and change the submit button to type=\"reset\"."
+                  "Give both radio inputs unique name attributes and add the required attribute to the submit button.",
+                  "Give both radio inputs the same name attribute and add the disabled attribute to the submit button.",
+                  "Give both radio inputs the same id attribute and change the submit button attribute to type=\"reset\".",
+                  "Change both radio inputs to type=\"checkbox\" and add the readonly attribute to the submit button."
                 ],
-                "correctAnswerIndex": 2,
+                "correctAnswerIndex": 1,
                 "explanation": "Radio buttons form a mutually exclusive single-selection group only when they share the same name attribute, and the boolean disabled attribute disables the submit button.",
                 "sourceNote": "Source: Past Exam (Fall 2024 Midterm Q2E)"
               },
@@ -1313,12 +1313,12 @@
                 "scenario": "A customer callback form needs a clickable 'Phone number:' label that moves focus straight into a telephone input field.",
                 "question": "Which HTML snippet correctly wires the label and input?",
                 "options": [
-                  "<label name=\"phone\">Phone number:</label><input name=\"phone\" type=\"number\">",
-                  "<label id=\"phone\">Phone number:</label><input for=\"phone\" type=\"tel\">",
-                  "<label for=\"phone\">Phone number:</label><input name=\"phone\" type=\"phone\">",
-                  "<label for=\"phone\">Phone number:</label><input id=\"phone\" name=\"phone\" type=\"tel\">"
+                  "<label name=\"phone\">Phone number:</label><input id=\"phone\" name=\"phone\" type=\"number\">",
+                  "<label id=\"phone\">Phone number:</label><input for=\"phone\" name=\"phone\" type=\"tel\">",
+                  "<label for=\"phone\">Phone number:</label><input id=\"phone\" name=\"phone\" type=\"tel\">",
+                  "<label for=\"phone\">Phone number:</label><input id=\"tel\" name=\"phone\" type=\"phone\">"
                 ],
-                "correctAnswerIndex": 3,
+                "correctAnswerIndex": 2,
                 "explanation": "The label's for attribute must match the input's id attribute (for=\"phone\" with id=\"phone\"), and telephone fields use type=\"tel\".",
                 "sourceNote": "Source: Past Exam (Fall 2023 Final Q3.2.1)"
               },
@@ -1326,24 +1326,24 @@
                 "scenario": "A support contact form must ask visitors for a Phone Number input, a Preferred Contact Time dropdown menu with options Morning, Afternoon, and Evening, and a Submit button.",
                 "question": "Which HTML form markup builds all three controls properly?",
                 "options": [
-                  "<form method=\"post\"><label for=\"phone\">Phone Number:</label><input type=\"tel\" id=\"phone\" name=\"phone\" required><label for=\"time\">Preferred Contact Time:</label><select id=\"time\" name=\"time\"><option value=\"morning\">Morning</option><option value=\"afternoon\">Afternoon</option><option value=\"evening\">Evening</option></select><input type=\"submit\" value=\"Submit\"></form>",
-                  "<form method=\"post\"><label name=\"phone\">Phone Number:</label><input type=\"phone\" id=\"phone\"><label name=\"time\">Preferred Contact Time:</label><dropdown id=\"time\"><item>Morning</item><item>Afternoon</item><item>Evening</item></dropdown><input type=\"button\" value=\"Submit\"></form>",
-                  "<form method=\"send\"><input type=\"text\" id=\"phone\"><select id=\"time\"><option>Morning</option></select><input type=\"reset\" value=\"Submit\"></form>",
-                  "<form method=\"post\"><label for=\"phone\">Phone Number:</label><textarea id=\"phone\" name=\"phone\"></textarea><label for=\"time\">Preferred Contact Time:</label><ul id=\"time\"><li>Morning</li><li>Afternoon</li><li>Evening</li></ul><input type=\"submit\" value=\"Submit\"></form>"
+                  "<form method=\"post\"><label name=\"phone\">Phone Number:</label><input type=\"phone\" id=\"phone\" name=\"phone\" required><label name=\"time\">Preferred Contact Time:</label><dropdown id=\"time\" name=\"time\"><choice value=\"morning\">Morning</choice><choice value=\"afternoon\">Afternoon</choice><choice value=\"evening\">Evening</choice></dropdown><input type=\"button\" value=\"Submit\"></form>",
+                  "<form method=\"send\"><label for=\"phone\">Phone Number:</label><input type=\"tel\" id=\"phone\" required><label for=\"time\">Preferred Contact Time:</label><select id=\"time\"><option value=\"morning\">Morning</option><option value=\"afternoon\">Afternoon</option><option value=\"evening\">Evening</option></select><input type=\"reset\" value=\"Submit\"></form>",
+                  "<form method=\"post\"><label for=\"phone\">Phone Number:</label><textarea id=\"phone\" name=\"phone\" required></textarea><label for=\"time\">Preferred Contact Time:</label><ul id=\"time\" name=\"time\"><li value=\"morning\">Morning</li><li value=\"afternoon\">Afternoon</li><li value=\"evening\">Evening</li></ul><input type=\"submit\" value=\"Submit\"></form>",
+                  "<form method=\"post\"><label for=\"phone\">Phone Number:</label><input type=\"tel\" id=\"phone\" name=\"phone\" required><label for=\"time\">Preferred Contact Time:</label><select id=\"time\" name=\"time\"><option value=\"morning\">Morning</option><option value=\"afternoon\">Afternoon</option><option value=\"evening\">Evening</option></select><input type=\"submit\" value=\"Submit\"></form>"
                 ],
-                "correctAnswerIndex": 0,
+                "correctAnswerIndex": 3,
                 "explanation": "Use type=\"tel\" with matching label for/id and a name attribute for the phone number, <select> containing <option> elements for the contact-time dropdown, and type=\"submit\" (with valid method=\"post\") to submit the form.",
                 "sourceNote": "Source: Past Exam (Fall 2024 Midterm Q2B)"
               },
               {
                 "question": "While auditing a news template, which HTML snippet violates the block-vs-inline nesting rule?",
                 "options": [
-                  "<h1><span>Breaking News</span></h1>",
                   "<span><h2>Breaking News</h2></span>",
+                  "<h1><span>Breaking News</span></h1>",
                   "<nav><a href=\"#top\">Home</a></nav>",
                   "<article><p>Full story text.</p></article>"
                 ],
-                "correctAnswerIndex": 1,
+                "correctAnswerIndex": 0,
                 "explanation": "<span> is an inline element and <h2> is a block-level element. Inline elements must never wrap block elements; the valid form is <h2><span>Breaking News</span></h2>."
               }
             ]
