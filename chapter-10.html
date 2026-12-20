@@ -26,9 +26,9 @@
     <aside class="toc-sidebar" aria-label="Chapter contents">
       <h2 class="toc-title">On This Page</h2>
       <ul class="toc-list">
-        <li><a href="#topic-1">1. PDO &amp; MySQL Connection, SQL Background, and Error Handling</a></li>
-        <li><a href="#topic-2">2. Prepared Statements and SQL Injection Defense</a></li>
-        <li><a href="#topic-3">3. PDO CRUD Queries: SELECT, INSERT, UPDATE, and DELETE</a></li>
+        <li><a href="#topic-1">1. PDO Connection, SQL Background, and Exception Error Handling</a></li>
+        <li><a href="#topic-2">2. PDO Prepared Statements and SQL Injection Defense</a></li>
+        <li><a href="#topic-3">3. PDO CRUD Queries, fetch vs. fetchAll, and rowCount</a></li>
         <li><a href="#chapter-checkpoint">Chapter Checkpoint &amp; Mock Exam</a></li>
       </ul>
     </aside>
@@ -37,10 +37,10 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 10</span>
-          <span class="tag">13 min read</span>
+          <span class="tag">~13 min read</span>
         </div>
         <h1>PDO and MySQL: Prepared Statements and CRUD Queries</h1>
-        <p class="chapter-overview">Connect PHP scripts to MySQL and MariaDB databases with <code>new PDO(...)</code> and exception error handling (<code>PDO::ATTR_ERRMODE</code>, <code>PDO::ERRMODE_EXCEPTION</code>, <code>PDOException</code>); defeat SQL injection using prepared statements with named placeholders, <code>bindParam()</code>, and <code>execute()</code>; run <code>SELECT</code> (<code>fetch</code> vs. <code>fetchAll</code> with <code>PDO::FETCH_ASSOC</code>), <code>INSERT</code>, <code>UPDATE</code>, and <code>DELETE</code> queries with <code>rowCount()</code>; and review concise MySQLi prepared statements for past-exam readiness.</p>
+        <p class="chapter-overview">Connect PHP scripts to MySQL and MariaDB databases with <code>new PDO(...)</code> and exception error handling (<code>PDO::ATTR_ERRMODE</code>, <code>PDO::ERRMODE_EXCEPTION</code>, <code>PDOException</code>); stop SQL injection using PDO prepared statements with <code>:named</code> placeholders, <code>bindParam()</code>, and <code>execute()</code>; and run all four CRUD queries (<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>) using <code>fetch(PDO::FETCH_ASSOC)</code>, <code>fetchAll(PDO::FETCH_ASSOC)</code>, and <code>rowCount()</code>.</p>
       </header>
 
       <div class="quick-review-banner" role="status">
@@ -50,25 +50,25 @@
       <!-- ==================== TOPIC 1 ==================== -->
       <section id="topic-1" class="topic-section">
         <div class="topic-head">
-          <h2>1. PDO &amp; MySQL Connection, SQL Background, and Error Handling</h2>
+          <h2>1. PDO Connection, SQL Background, and Exception Error Handling</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">PDO (PHP Data Objects) connects PHP to MySQL or MariaDB using a DSN string, enables structured exceptions via <code>PDO::ERRMODE_EXCEPTION</code>, and catches connection failures cleanly in <code>catch (PDOException $e)</code>.</p>
+        <p class="topic-summary">PDO (PHP Data Objects) connects PHP to MySQL or MariaDB through a DSN string, enables structured exceptions with <code>PDO::ERRMODE_EXCEPTION</code>, and catches failures cleanly in <code>catch (PDOException $e)</code>.</p>
 
         <div class="block-a-prose">
-          <p>A database-backed PHP app connects to a relational database such as MySQL or MariaDB (tables of rows and columns) to perform the four core <strong>CRUD</strong> operations: <strong>Create</strong> (<code>INSERT</code>), <strong>Read</strong> (<code>SELECT</code>), <strong>Update</strong> (<code>UPDATE</code>), and <strong>Delete</strong> (<code>DELETE</code>). Once a database and table exist on the server, PHP queries them through a database extension like PDO or MySQLi.</p>
+          <p>A database-backed PHP application stores records in a relational database such as MySQL or MariaDB, where data lives in tables of rows and columns. Server-side PHP scripts connect to that database to perform the four core <strong>CRUD</strong> operations: <strong>Create</strong> (<code>INSERT</code>), <strong>Read</strong> (<code>SELECT</code>), <strong>Update</strong> (<code>UPDATE</code>), and <strong>Delete</strong> (<code>DELETE</code>).</p>
 
-          <p><strong>PDO (PHP Data Objects)</strong> is PHP's recommended database abstraction layer with four key benefits:</p>
+          <p><strong>PDO (PHP Data Objects)</strong> is PHP's database abstraction layer representing a connection between PHP and a database server. It provides four key benefits tested in the syllabus:</p>
           <ol>
-            <li><strong>Flexibility:</strong> Works across multiple database engines (MySQL, MariaDB, PostgreSQL) via PDO drivers.</li>
-            <li><strong>Consistency:</strong> Exposes one uniform, object-oriented API regardless of the database backend.</li>
-            <li><strong>Security:</strong> Supports prepared statements that block SQL injection and improve query efficiency.</li>
-            <li><strong>Error handling:</strong> Uses structured exceptions through <code>PDOException</code>.</li>
+            <li><strong>Flexibility:</strong> Works with multiple database engines (MySQL, MariaDB, PostgreSQL, and others) by installing the corresponding PDO driver.</li>
+            <li><strong>Consistency:</strong> Exposes one uniform, object-oriented API for data access regardless of the underlying database server.</li>
+            <li><strong>Security:</strong> Supports prepared statements that block SQL injection attacks and improve SQL execution performance.</li>
+            <li><strong>Error handling:</strong> Offers structured error reporting and exception handling through <code>PDOException</code>.</li>
           </ol>
 
-          <p>To connect with PDO, pass a <strong>Data Source Name (DSN)</strong> string (<code>"mysql:host=localhost;dbname=schooldb"</code>), username, and password to <code>new PDO(...)</code> inside a <code>try</code> block. Then call <code>$conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);</code> so errors throw exceptions caught in <code>catch (PDOException $e)</code> via <code>$e-&gt;getMessage()</code>.</p>
+          <p>To open a connection, pass a <strong>Data Source Name (DSN)</strong> string such as <code>"mysql:host=localhost;dbname=equipment_db"</code> along with the username and password into <code>new PDO(...)</code> inside a <code>try</code> block. Immediately call <code>$conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);</code> so database errors throw exceptions instead of failing silently.</p>
 
-          <p>For example, connecting to <code>equipment_db</code> with PDO exception handling:</p>
+          <p>Pair the <code>try</code> block with <code>catch (PDOException $e)</code> and print <code>$e-&gt;getMessage()</code> (with <code>echo</code> or <code>die()</code>) so connection problems display a clear message instead of crashing with an unhandled fatal error. For example, here is a clean PDO connection to <code>equipment_db</code>:</p>
 
           <div class="code-block">
             <div class="code-block-head"><span>PHP (PDO)</span><span>PDO Connection with Exception Error Mode</span></div>
@@ -83,14 +83,20 @@ try {
 ?&gt;</code></pre>
           </div>
 
-          <p>You should also recognize the concise <strong>MySQLi</strong> connection pattern used in older MySQL-only scripts: instantiate <code>new mysqli($host, $username, $password, $database)</code> with four separate arguments (no DSN string), check <code>if ($conn-&gt;connect_error)</code>, and halt safely with <code>die("Connection failed: " . $conn-&gt;connect_error);</code>.</p>
+          <p>Before PHP queries a database, the database and its tables are created once in MySQL or MariaDB (for example, <code>CREATE DATABASE equipment_db;</code> followed by <code>USE equipment_db;</code> and <code>CREATE TABLE ...</code>). In larger projects, you can wrap the PDO connection inside a reusable helper function that also accepts an optional port inside the DSN string:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>PHP (MySQLi)</span><span>Concise MySQLi Connection Check</span></div>
+            <div class="code-block-head"><span>PHP (PDO)</span><span>Reusable PDO Connection Function with Optional Port</span></div>
             <pre><code>&lt;?php
-$conn = new mysqli("localhost", "equip_user", "equip_pw", "equipment_db");
-if ($conn-&gt;connect_error) {
-    die("Connection failed: " . $conn-&gt;connect_error);
+function db_connection($host, $port, $dbname, $username, $password) {
+    $dsn = "mysql:host=$host;port=$port;dbname=$dbname";
+    try {
+        $conn = new PDO($dsn, $username, $password);
+        $conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        return $conn;
+    } catch (PDOException $e) {
+        die("Connection failed: " . $e-&gt;getMessage());
+    }
 }
 ?&gt;</code></pre>
           </div>
@@ -98,20 +104,17 @@ if ($conn-&gt;connect_error) {
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">Connecting PHP to MySQL/MariaDB: PDO vs. MySQLi</h3>
+            <h3 class="block-b-title">PDO Connection Flow, Exception Catching, and DSN Anatomy</h3>
             <div class="fig-controls">
               <button type="button" class="fig-pill is-active" data-target="pdo-conn" data-variant="amber" data-note="PDO builds a DSN string, instantiates new PDO(), enables PDO::ERRMODE_EXCEPTION, and catches PDOException failures with $e->getMessage().">PDO Connection Flow</button>
-              <button type="button" class="fig-pill" data-target="mysqli-conn" data-variant="cobalt" data-note="MySQLi takes 4 separate arguments (host, user, password, db), inspects $conn->connect_error, and halts with die() on failure.">MySQLi Connection Flow</button>
+              <button type="button" class="fig-pill" data-target="dsn-anatomy" data-variant="cobalt" data-note="The DSN string names the PDO driver, host, and database name separated by semicolons, while PDO adds Flexibility, Consistency, Security, and Error Handling.">DSN &amp; 4 PDO Benefits</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 250" role="img" aria-label="Comparison of PDO connection flow and MySQLi connection flow">
+            <svg viewBox="0 0 880 250" role="img" aria-label="PDO connection flow with exception handling and DSN string anatomy">
               <defs>
                 <marker id="arr-t1-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)" />
-                </marker>
-                <marker id="arr-t1-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--cobalt)" />
                 </marker>
                 <marker id="arr-t1-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--coral)" />
@@ -120,59 +123,71 @@ if ($conn-&gt;connect_error) {
               <rect x="0" y="0" width="880" height="250" rx="10" fill="var(--svg-bg)" />
 
               <g data-fig-panel="pdo-conn">
-                <text x="28" y="32" fill="var(--amber)" font-size="13" font-weight="700">PDO (Recommended Database Abstraction Layer): equipment_db</text>
+                <text x="28" y="32" fill="var(--amber)" font-size="13" font-weight="700">PDO (PHP Data Objects) Connection &amp; Error Handling Flow</text>
 
-                <rect x="24" y="54" width="212" height="86" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="130" y="80" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">1. Build DSN &amp; Connect</text>
-                <text x="130" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">new PDO("mysql:host=localhost;</text>
-                <text x="130" y="120" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">dbname=equipment_db", ...)</text>
+                <rect x="24" y="54" width="218" height="86" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="133" y="80" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">1. Build DSN &amp; Connect</text>
+                <text x="133" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">new PDO("mysql:host=localhost;</text>
+                <text x="133" y="120" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">dbname=equipment_db", "root", "")</text>
 
-                <line x1="236" y1="97" x2="268" y2="97" stroke="var(--amber)" stroke-width="2" marker-end="url(#arr-t1-a)" />
+                <line x1="242" y1="97" x2="274" y2="97" stroke="var(--amber)" stroke-width="2" marker-end="url(#arr-t1-a)" />
 
-                <rect x="274" y="54" width="212" height="86" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="380" y="80" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">2. Enable Exceptions</text>
-                <text x="380" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">$conn-&gt;setAttribute(</text>
-                <text x="380" y="120" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">ATTR_ERRMODE, EXCEPTION)</text>
+                <rect x="280" y="54" width="218" height="86" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="389" y="80" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">2. Enable Exceptions</text>
+                <text x="389" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">$conn-&gt;setAttribute(</text>
+                <text x="389" y="120" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">ATTR_ERRMODE, ERRMODE_EXCEPTION)</text>
 
-                <line x1="486" y1="97" x2="518" y2="97" stroke="var(--amber)" stroke-width="2" marker-end="url(#arr-t1-a)" />
+                <line x1="498" y1="97" x2="530" y2="97" stroke="var(--amber)" stroke-width="2" marker-end="url(#arr-t1-a)" />
 
-                <rect x="524" y="54" width="332" height="86" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="690" y="82" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">3. Ready for Prepared CRUD</text>
-                <text x="690" y="106" text-anchor="middle" fill="var(--svg-text)" font-size="12">prepare() -&gt; bindParam() -&gt; execute()</text>
-                <text x="690" y="124" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">fetch() / fetchAll() / rowCount()</text>
+                <rect x="536" y="54" width="320" height="86" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="696" y="82" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">3. Ready for Prepared CRUD</text>
+                <text x="696" y="106" text-anchor="middle" fill="var(--svg-text)" font-size="12">prepare() -&gt; bindParam() -&gt; execute()</text>
+                <text x="696" y="124" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">fetch() / fetchAll() / rowCount()</text>
 
-                <line x1="380" y1="140" x2="380" y2="174" stroke="var(--coral)" stroke-width="2" marker-end="url(#arr-t1-r)" />
-                <rect x="200" y="180" width="480" height="50" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.8" />
+                <line x1="389" y1="140" x2="389" y2="174" stroke="var(--coral)" stroke-width="2" marker-end="url(#arr-t1-r)" />
+                <rect x="190" y="180" width="500" height="50" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.8" />
                 <text x="440" y="201" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">On Failure: catch (PDOException $e)</text>
                 <text x="440" y="219" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">echo $e-&gt;getMessage();  or  die("Connection failed: " . $e-&gt;getMessage());</text>
               </g>
 
-              <g data-fig-panel="mysqli-conn" style="display:none">
-                <text x="28" y="32" fill="var(--cobalt)" font-size="13" font-weight="700">MySQLi (MySQL/MariaDB Direct Extension)</text>
+              <g data-fig-panel="dsn-anatomy" style="display:none">
+                <text x="28" y="32" fill="var(--cobalt)" font-size="13" font-weight="700">PDO Constructor Arguments &amp; Four Core Syllabus Benefits</text>
 
-                <rect x="24" y="54" width="256" height="86" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="152" y="80" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">1. Instantiate Connection</text>
-                <text x="152" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">$conn = new mysqli(</text>
-                <text x="152" y="120" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">$host, $user, $pw, $db);</text>
+                <rect x="24" y="48" width="160" height="62" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.8" />
+                <text x="104" y="72" text-anchor="middle" fill="var(--cobalt)" font-size="12.5" font-weight="700">Driver Prefix</text>
+                <text x="104" y="94" text-anchor="middle" fill="var(--svg-text)" font-size="12">mysql:</text>
 
-                <line x1="280" y1="97" x2="316" y2="97" stroke="var(--cobalt)" stroke-width="2" marker-end="url(#arr-t1-c)" />
+                <rect x="198" y="48" width="196" height="62" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.8" />
+                <text x="296" y="72" text-anchor="middle" fill="var(--amber)" font-size="12.5" font-weight="700">Host Segment</text>
+                <text x="296" y="94" text-anchor="middle" fill="var(--svg-text)" font-size="12">host=localhost;</text>
 
-                <rect x="322" y="54" width="234" height="86" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="439" y="80" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">2. Check connect_error</text>
-                <text x="439" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">if ($conn-&gt;connect_error)</text>
-                <text x="439" y="120" text-anchor="middle" fill="var(--sage)" font-size="11.5">No error: continue</text>
+                <rect x="408" y="48" width="224" height="62" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
+                <text x="520" y="72" text-anchor="middle" fill="var(--sage)" font-size="12.5" font-weight="700">Database Segment</text>
+                <text x="520" y="94" text-anchor="middle" fill="var(--svg-text)" font-size="12">dbname=equipment_db</text>
 
-                <line x1="556" y1="97" x2="592" y2="97" stroke="var(--cobalt)" stroke-width="2" marker-end="url(#arr-t1-c)" />
+                <rect x="646" y="48" width="210" height="62" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.8" />
+                <text x="751" y="72" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Credentials (Args 2 &amp; 3)</text>
+                <text x="751" y="94" text-anchor="middle" fill="var(--svg-muted)" font-size="12">"root", ""</text>
 
-                <rect x="598" y="54" width="258" height="86" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="727" y="82" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">3. Run Prepared Query</text>
-                <text x="727" y="106" text-anchor="middle" fill="var(--svg-text)" font-size="12">prepare() -&gt; bind_param()</text>
-                <text x="727" y="124" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">execute() -&gt; close()</text>
+                <rect x="24" y="132" width="196" height="96" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.6" />
+                <text x="122" y="158" text-anchor="middle" fill="var(--cobalt)" font-size="13" font-weight="700">1. Flexibility</text>
+                <text x="122" y="182" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">MySQL, MariaDB,</text>
+                <text x="122" y="200" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">PostgreSQL via drivers</text>
 
-                <line x1="439" y1="140" x2="439" y2="174" stroke="var(--coral)" stroke-width="2" marker-end="url(#arr-t1-r)" />
-                <rect x="210" y="180" width="460" height="50" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.8" />
-                <text x="440" y="201" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">On Failure: Halt Script Immediately</text>
-                <text x="440" y="219" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">die("Connection failed: " . $conn-&gt;connect_error);</text>
+                <rect x="236" y="132" width="196" height="96" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.6" />
+                <text x="334" y="158" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">2. Consistency</text>
+                <text x="334" y="182" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">One uniform OOP API</text>
+                <text x="334" y="200" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">across DB backends</text>
+
+                <rect x="448" y="132" width="196" height="96" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.6" />
+                <text x="546" y="158" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">3. Security</text>
+                <text x="546" y="182" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Prepared statements</text>
+                <text x="546" y="200" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">block SQL injection</text>
+
+                <rect x="660" y="132" width="196" height="96" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.6" />
+                <text x="758" y="158" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">4. Error Handling</text>
+                <text x="758" y="182" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Structured exceptions</text>
+                <text x="758" y="200" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">via PDOException</text>
               </g>
             </svg>
           </div>
@@ -183,17 +198,17 @@ if ($conn-&gt;connect_error) {
           <div class="block-c-versus">
             <div class="versus-pair">
               <div class="versus-card">
-                <h4>PDO Connection</h4>
-                <p><strong>Scope:</strong> Database abstraction layer supporting MySQL, MariaDB, PostgreSQL, and other databases via PDO drivers.</p>
-                <p><strong>Constructor:</strong> Takes a DSN string plus user and password: <code>new PDO("mysql:host=localhost;dbname=locker_db", "root", "")</code>.</p>
-                <p><strong>Error Handling:</strong> Calls <code>$conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION)</code> inside <code>try / catch (PDOException $e)</code> and prints <code>$e-&gt;getMessage()</code>.</p>
+                <h4>Success Path (<code>try</code> Block)</h4>
+                <p><strong>Constructor:</strong> Passes a DSN string plus username and password: <code>new PDO("mysql:host=localhost;dbname=locker_db", "root", "")</code>.</p>
+                <p><strong>Error Mode:</strong> Calls <code>$conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION)</code> right after connecting.</p>
+                <p><strong>Next Step:</strong> Uses <code>$conn-&gt;prepare(...)</code> to run safe parameterized CRUD queries against the database.</p>
               </div>
               <span class="versus-badge">VS</span>
               <div class="versus-card">
-                <h4>MySQLi Connection</h4>
-                <p><strong>Scope:</strong> Built specifically for MySQL and MariaDB databases (no driver portability to PostgreSQL).</p>
-                <p><strong>Constructor:</strong> Takes four separate string arguments in order: <code>new mysqli($host, $user, $pw, $db)</code>.</p>
-                <p><strong>Error Handling:</strong> Checks <code>if ($conn-&gt;connect_error)</code> and halts with <code>die("Connection failed: " . $conn-&gt;connect_error)</code>.</p>
+                <h4>Failure Path (<code>catch (PDOException $e)</code>)</h4>
+                <p><strong>Trigger:</strong> Runs automatically when the host is unreachable, credentials fail, the database name is wrong, or an SQL error occurs.</p>
+                <p><strong>Message Call:</strong> Retrieves the diagnostic text through the method <code>$e-&gt;getMessage()</code> (with parentheses).</p>
+                <p><strong>Safe Exit:</strong> Prints the error with <code>echo</code> or stops execution with <code>die("Connection failed: " . $e-&gt;getMessage())</code> instead of crashing.</p>
               </div>
             </div>
           </div>
@@ -201,8 +216,8 @@ if ($conn-&gt;connect_error) {
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
             <h4>Breaking PDO DSN Syntax or Calling <code>$e-&gt;message</code> Instead of <code>$e-&gt;getMessage()</code></h4>
-            <p><strong>Trap:</strong> Writing <code>dbname:shop</code> (colon instead of <code>=</code>), passing 4 separate arguments to <code>new PDO()</code>, catching <code>SQLException</code> instead of <code>PDOException</code>, or accessing <code>$e-&gt;message</code> as a property.</p>
-            <p><strong>Rule:</strong> Use <code>"mysql:host=localhost;dbname=..."</code>, call <code>$conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION)</code>, catch <code>PDOException $e</code>, and invoke the method <code>$e-&gt;getMessage()</code> with parentheses.</p>
+            <p><strong>Trap:</strong> Writing <code>dbname:shop</code> (colon instead of <code>=</code>), passing 4 separate arguments to <code>new PDO()</code>, omitting the <code>new</code> keyword, catching <code>SQLException</code> instead of <code>PDOException</code>, or reading <code>$e-&gt;message</code> as a property.</p>
+            <p><strong>Rule:</strong> Use <code>new PDO("mysql:host=localhost;dbname=...", "root", "")</code>, set <code>PDO::ATTR_ERRMODE</code> to <code>PDO::ERRMODE_EXCEPTION</code>, catch <code>PDOException $e</code>, and call the method <code>$e-&gt;getMessage()</code> with parentheses.</p>
           </div>
 
           <div class="topic-check" data-correct="2" data-explanation="PDO requires a DSN string ('mysql:host=localhost;dbname=...') as its first constructor argument, enables exceptions via setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION), catches PDOException $e, and prints the error via the $e->getMessage() method.">
@@ -210,9 +225,9 @@ if ($conn-&gt;connect_error) {
             <p class="quiz-question">A Student Club Events backend needs a PDO connection to <code>club_events_db</code> on <code>localhost</code> that throws exceptions on failure and prints the error message cleanly. Which snippet is valid?</p>
             <div class="quiz-options">
               <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>try { $conn = new PDO("localhost", "root", "", "club_events_db"); $conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); } catch (PDOException $e) { echo $e-&gt;getMessage(); }</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>try { $conn = new PDO("mysql:host=localhost;dbname:club_events_db", "root", ""); $conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING); } catch (PDOException $e) { echo $e-&gt;message; }</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>try { $conn = new PDO("mysql:host=localhost;dbname=club_events_db", "root", ""); $conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING); } catch (PDOException $e) { echo $e-&gt;message; }</code></span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>try { $conn = new PDO("mysql:host=localhost;dbname=club_events_db", "root", ""); $conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); } catch (PDOException $e) { echo $e-&gt;getMessage(); }</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>try { $conn = new mysqli("mysql:host=localhost;dbname=club_events_db", "root", ""); $conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); } catch (SQLException $e) { echo $e-&gt;getError(); }</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>try { $conn = new PDO("mysql:host=localhost;dbname:club_events_db", "root", ""); $conn-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); } catch (SQLException $e) { echo $e-&gt;getError(); }</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -222,58 +237,68 @@ if ($conn-&gt;connect_error) {
       <!-- ==================== TOPIC 2 ==================== -->
       <section id="topic-2" class="topic-section">
         <div class="topic-head">
-          <h2>2. Prepared Statements and SQL Injection Defense</h2>
+          <h2>2. PDO Prepared Statements and SQL Injection Defense</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">Prepared statements send SQL structure separately from bound user data using PDO <code>:named</code> placeholders, <code>bindParam()</code>, and <code>execute()</code>, neutralizing SQL injection attacks like <code>' OR '1'='1</code>.</p>
+        <p class="topic-summary">PDO prepared statements send SQL structure separately from bound user data using <code>:named</code> placeholders, <code>bindParam()</code>, and <code>execute()</code>, neutralizing SQL injection attacks like <code>' OR '1'='1</code>.</p>
 
         <div class="block-a-prose">
-          <p><strong>SQL injection</strong> happens when user input is interpolated or concatenated directly into an SQL string, such as <code>"SELECT * FROM users WHERE email = '$email'"</code>. If an attacker types <code>' OR '1'='1</code> into the email field, the injected condition alters the SQL query logic and can expose or destroy private database rows.</p>
+          <p><strong>SQL injection</strong> happens when user input is interpolated or concatenated directly into an SQL string, such as <code>"SELECT * FROM users WHERE email = '$email'"</code>. If an attacker submits <code>' OR '1'='1</code> as the email, the resulting query becomes <code>WHERE email = '' OR '1'='1'</code>, which always evaluates to true and can expose, modify, or delete private records.</p>
 
-          <p>A <strong>prepared (parameterized) statement</strong> defeats SQL injection because <strong>the SQL command template and the user data are sent to the database separately</strong>. The database parses the fixed SQL structure first and treats every bound value strictly as plain data, never as executable SQL syntax. Thus input like <code>' OR '1'='1</code> is searched literally as a text string and cannot alter the query.</p>
+          <p>A <strong>PDO prepared (parameterized) statement</strong> prevents SQL injection because <strong>the SQL command template and the user data are sent to the database separately</strong>. The database compiles the fixed SQL structure first and treats every bound variable strictly as a plain data value, never as executable SQL code. Even <code>' OR '1'='1</code> is matched only as a literal string.</p>
 
-          <p>In <strong>PDO</strong>, write named placeholders starting with a colon (such as <code>:email</code> or <code>:id</code>) inside <code>$conn-&gt;prepare($sql)</code>. Next, bind each PHP variable with <code>$stmt-&gt;bindParam(":id", $id, PDO::PARAM_INT)</code> (for integers) or <code>PDO::PARAM_STR</code> (for strings, the default), and finally call <code>$stmt-&gt;execute()</code>.</p>
+          <p>To write a PDO prepared statement, follow three exact steps:</p>
+          <ol>
+            <li><strong>Prepare:</strong> Write named placeholders starting with a colon (such as <code>:email</code> or <code>:id</code>) inside <code>$conn-&gt;prepare($sql)</code>.</li>
+            <li><strong>Bind:</strong> Attach each PHP variable with <code>$stmt-&gt;bindParam(":email", $email, PDO::PARAM_STR)</code> for strings (the default type) or <code>PDO::PARAM_INT</code> for integers.</li>
+            <li><strong>Execute:</strong> Run the prepared query by calling <code>$stmt-&gt;execute()</code>.</li>
+          </ol>
 
-          <p>Watch two common exam mistakes in PDO: (1) placing a PHP variable directly inside the <code>prepare()</code> SQL string instead of a <code>:name</code> placeholder, and (2) calling <code>bindParam()</code> but forgetting to call <code>$stmt-&gt;execute()</code> afterward so the query never actually runs.</p>
+          <p>Avoid two top exam mistakes in PDO: first, never put a PHP variable directly inside the SQL string instead of a <code>:name</code> placeholder; second, never forget <code>$stmt-&gt;execute()</code> after calling <code>bindParam()</code>, because binding alone does not send or run the query.</p>
 
-          <p>For example, here is a Public Library Book Catalog inserting a new book safely with PDO named parameters, followed by the concise MySQLi <code>?</code> and <code>bind_param()</code> equivalent:</p>
+          <p>For example, compare an unsafe interpolated query with a safe PDO prepared statement in a Public Library Book Catalog:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>PHP (PDO &amp; MySQLi)</span><span>Public Library Catalog: PDO Named Parameters and MySQLi ? Equivalent</span></div>
+            <div class="code-block-head"><span>PHP (PDO)</span><span>Unsafe Interpolation vs. Safe PDO Prepared Statement</span></div>
             <pre><code>&lt;?php
-// 1. PDO Prepared Statement (Named :placeholders + bindParam + execute)
+// UNSAFE: attacker input like ' OR '1'='1 breaks the SQL structure
+// $badSql = "SELECT * FROM users WHERE email = '$email'";
+
+// SAFE 1: PDO SELECT lookup with :email placeholder
+$stmt = $conn-&gt;prepare("SELECT * FROM users WHERE email = :email");
+$stmt-&gt;bindParam(":email", $email, PDO::PARAM_STR);
+$stmt-&gt;execute();
+
+// SAFE 2: PDO INSERT with multiple :named placeholders and types
 $sql = "INSERT INTO books (title, author, pub_year) VALUES (:title, :author, :pub_year)";
 $stmt = $conn-&gt;prepare($sql);
 $stmt-&gt;bindParam(":title", $title_var, PDO::PARAM_STR);
 $stmt-&gt;bindParam(":author", $author_var, PDO::PARAM_STR);
 $stmt-&gt;bindParam(":pub_year", $year_var, PDO::PARAM_INT);
 $stmt-&gt;execute();
-
-// 2. MySQLi Prepared Statement (Positional ? + bind_param + execute + close)
-$stmt2 = $conn-&gt;prepare("INSERT INTO books (title, author, pub_year) VALUES (?, ?, ?)");
-$stmt2-&gt;bind_param("ssi", $title_var, $author_var, $year_var); // s=string, i=int
-$stmt2-&gt;execute();
-$stmt2-&gt;close();
 ?&gt;</code></pre>
           </div>
         </div>
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">SQL Injection vs. Prepared Statements (PDO &amp; MySQLi Anatomy)</h3>
+            <h3 class="block-b-title">SQL Injection vs. PDO Prepared Statement Anatomy</h3>
             <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="sqli-shield" data-variant="coral" data-note="String interpolation lets ' OR '1'='1 hijack the SQL command; prepared statements separate SQL code from user data so input stays a literal value.">Injection vs. Shield</button>
-              <button type="button" class="fig-pill" data-target="bind-anatomy" data-variant="sage" data-note="PDO binds each :named slot with bindParam() and PDO::PARAM_STR or PDO::PARAM_INT; MySQLi matches positional ? slots with a type string like 'ssi'.">PDO :named vs. MySQLi ?</button>
+              <button type="button" class="fig-pill is-active" data-target="sqli-shield" data-variant="coral" data-note="String interpolation lets ' OR '1'='1 hijack the SQL command; PDO prepared statements separate SQL code from user data so input stays a literal value.">Injection vs. Shield</button>
+              <button type="button" class="fig-pill" data-target="bind-anatomy" data-variant="sage" data-note="PDO matches each :named placeholder in prepare() to a bindParam() call using PDO::PARAM_STR or PDO::PARAM_INT, then executes the query with $stmt->execute().">PDO :named Binding</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 260" role="img" aria-label="SQL injection defense and prepared statement placeholder comparison">
+            <svg viewBox="0 0 880 260" role="img" aria-label="SQL injection defense and PDO named placeholder binding anatomy">
               <defs>
                 <marker id="arr-t2-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--coral)" />
                 </marker>
                 <marker id="arr-t2-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--sage)" />
+                </marker>
+                <marker id="arr-t2-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)" />
                 </marker>
               </defs>
               <rect x="0" y="0" width="880" height="260" rx="10" fill="var(--svg-bg)" />
@@ -299,7 +324,7 @@ $stmt2-&gt;close();
                 <text x="752" y="96" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Returns all user rows</text>
 
                 <rect x="24" y="138" width="832" height="102" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="42" y="162" fill="var(--sage)" font-size="13" font-weight="700">SAFE: Prepared Statement Separates SQL Code from Bound Data</text>
+                <text x="42" y="162" fill="var(--sage)" font-size="13" font-weight="700">SAFE: PDO Prepared Statement Separates SQL Code from Bound Data</text>
 
                 <rect x="42" y="174" width="236" height="50" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
                 <text x="160" y="194" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">1. SQL Template Compiled</text>
@@ -319,47 +344,41 @@ $stmt2-&gt;close();
               </g>
 
               <g data-fig-panel="bind-anatomy" style="display:none">
-                <rect x="24" y="24" width="406" height="212" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="44" y="50" fill="var(--amber)" font-size="14" font-weight="700">PDO: Named :tokens + bindParam()</text>
+                <rect x="24" y="22" width="474" height="216" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="44" y="48" fill="var(--amber)" font-size="14" font-weight="700">Step 1 &amp; 2: PDO Named :placeholders + bindParam()</text>
 
-                <rect x="44" y="66" width="366" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="227" y="89" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">INSERT INTO books VALUES (:title, :author, :pub_year)</text>
+                <rect x="44" y="64" width="434" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="261" y="87" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">INSERT INTO books (title, author, pub_year) VALUES (:title, :author, :pub_year)</text>
 
-                <rect x="44" y="116" width="366" height="26" rx="5" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.4" />
-                <text x="227" y="133" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">bindParam(":title", $title_var, PDO::PARAM_STR)</text>
+                <rect x="44" y="112" width="434" height="28" rx="5" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.4" />
+                <text x="261" y="131" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">$stmt-&gt;bindParam(":title", $title_var, PDO::PARAM_STR);</text>
 
-                <rect x="44" y="148" width="366" height="26" rx="5" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.4" />
-                <text x="227" y="165" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">bindParam(":author", $author_var, PDO::PARAM_STR)</text>
+                <rect x="44" y="148" width="434" height="28" rx="5" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.4" />
+                <text x="261" y="167" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">$stmt-&gt;bindParam(":author", $author_var, PDO::PARAM_STR);</text>
 
-                <rect x="44" y="180" width="366" height="26" rx="5" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.4" />
-                <text x="227" y="197" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">bindParam(":pub_year", $year_var, PDO::PARAM_INT)</text>
+                <rect x="44" y="184" width="434" height="28" rx="5" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.4" />
+                <text x="261" y="203" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">$stmt-&gt;bindParam(":pub_year", $year_var, PDO::PARAM_INT);</text>
 
-                <text x="227" y="224" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Then call $stmt-&gt;execute(); and check $stmt-&gt;rowCount()</text>
+                <line x1="498" y1="130" x2="536" y2="130" stroke="var(--amber)" stroke-width="2" marker-end="url(#arr-t2-a)" />
 
-                <rect x="450" y="24" width="406" height="212" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="470" y="50" fill="var(--cobalt)" font-size="14" font-weight="700">MySQLi: Positional ? + bind_param("ssi", ...)</text>
+                <rect x="542" y="22" width="314" height="216" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="562" y="48" fill="var(--sage)" font-size="14" font-weight="700">Step 3: Execute &amp; Key Types</text>
 
-                <rect x="470" y="66" width="366" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="653" y="89" text-anchor="middle" fill="var(--svg-text)" font-size="12">INSERT INTO books VALUES ( ? , ? , ? )</text>
+                <rect x="562" y="64" width="274" height="44" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.6" />
+                <text x="699" y="83" text-anchor="middle" fill="var(--sage)" font-size="12.5" font-weight="700">$stmt-&gt;execute();</text>
+                <text x="699" y="100" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Mandatory! Runs the bound query</text>
 
-                <rect x="470" y="116" width="110" height="56" rx="6" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="525" y="138" text-anchor="middle" fill="var(--cobalt)" font-size="13" font-weight="700">1st: "s"</text>
-                <text x="525" y="158" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">$title_var</text>
+                <rect x="562" y="122" width="274" height="44" rx="6" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.4" />
+                <text x="699" y="141" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700">PDO::PARAM_STR (default)</text>
+                <text x="699" y="158" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Text strings (emails, names, dates)</text>
 
-                <rect x="598" y="116" width="110" height="56" rx="6" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="653" y="138" text-anchor="middle" fill="var(--cobalt)" font-size="13" font-weight="700">2nd: "s"</text>
-                <text x="653" y="158" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">$author_var</text>
-
-                <rect x="726" y="116" width="110" height="56" rx="6" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="781" y="138" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">3rd: "i"</text>
-                <text x="781" y="158" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">$year_var</text>
-
-                <text x="653" y="200" text-anchor="middle" fill="var(--svg-text)" font-size="12">$stmt-&gt;bind_param("ssi", $title_var, $author_var, $year_var);</text>
-                <text x="653" y="220" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Then call $stmt-&gt;execute(); and $stmt-&gt;close();</text>
+                <rect x="562" y="176" width="274" height="44" rx="6" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.4" />
+                <text x="699" y="195" text-anchor="middle" fill="var(--cobalt)" font-size="12" font-weight="700">PDO::PARAM_INT</text>
+                <text x="699" y="212" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Whole numbers (IDs, counts, years)</text>
               </g>
             </svg>
           </div>
-          <figcaption class="block-b-note">String interpolation lets ' OR '1'='1 hijack the SQL command; prepared statements separate SQL code from user data so input stays a literal value.</figcaption>
+          <figcaption class="block-b-note">String interpolation lets ' OR '1'='1 hijack the SQL command; PDO prepared statements separate SQL code from user data so input stays a literal value.</figcaption>
         </figure>
 
         <div class="block-c">
@@ -367,40 +386,40 @@ $stmt2-&gt;close();
             <div class="track-card">
               <span class="track-step">Step 1</span>
               <h4>Prepare the SQL Template</h4>
-              <p>Call <code>$conn-&gt;prepare($sql)</code> with <code>:named</code> placeholders in PDO (or <code>?</code> in MySQLi). Fresh example: <code>SELECT * FROM lab_samples WHERE id = :id</code>.</p>
+              <p>Call <code>$conn-&gt;prepare($sql)</code> using <code>:named</code> placeholders. Fresh example: <code>SELECT * FROM lab_samples WHERE id = :id</code>.</p>
             </div>
             <div class="track-card">
               <span class="track-step">Step 2</span>
               <h4>Bind Values &amp; Types</h4>
-              <p>Bind each parameter with <code>$stmt-&gt;bindParam(":id", $id, PDO::PARAM_INT)</code> or <code>PDO::PARAM_STR</code> (or MySQLi <code>bind_param("i", $id)</code>).</p>
+              <p>Attach each variable with <code>$stmt-&gt;bindParam(":id", $id, PDO::PARAM_INT)</code> for integers or <code>PDO::PARAM_STR</code> for strings.</p>
             </div>
             <div class="track-card">
               <span class="track-step">Step 3</span>
               <h4>Execute the Statement</h4>
-              <p>Always call <code>$stmt-&gt;execute()</code> after binding. Forgetting <code>execute()</code> is a top exam error: no query runs without it.</p>
+              <p>Always call <code>$stmt-&gt;execute()</code> after binding. Forgetting <code>execute()</code> is a top exam mistake: no query runs without it.</p>
             </div>
             <div class="track-card">
               <span class="track-step">Step 4</span>
               <h4>Read or Verify Result</h4>
-              <p>For <code>SELECT</code>, read rows with <code>fetch()</code> or <code>fetchAll()</code>. For <code>INSERT</code>, <code>UPDATE</code>, or <code>DELETE</code>, verify <code>$stmt-&gt;rowCount()</code>.</p>
+              <p>For <code>SELECT</code>, read rows with <code>fetch()</code> or <code>fetchAll()</code>. For <code>INSERT</code>, <code>UPDATE</code>, or <code>DELETE</code>, check <code>$stmt-&gt;rowCount()</code>.</p>
             </div>
           </div>
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Interpolating Variables in SQL, Forgetting <code>execute()</code>, or Mixing PDO with <code>bind_param()</code></h4>
-            <p><strong>Trap:</strong> Putting <code>'$email'</code> directly inside <code>prepare()</code>, calling <code>bind_param("s", $email)</code> on a PDO statement, writing <code>PDO::PARAM_INTEGER</code> instead of <code>PDO::PARAM_INT</code>, or forgetting <code>$stmt-&gt;execute()</code>.</p>
-            <p><strong>Rule:</strong> Use <code>:name</code> placeholders inside PDO <code>prepare()</code>, bind with <code>bindParam(":name", $var, PDO::PARAM_INT / PARAM_STR)</code>, and always follow with <code>$stmt-&gt;execute()</code>.</p>
+            <h4>Interpolating Variables in SQL, Forgetting <code>execute()</code>, or Typing <code>PARAM_INTEGER</code></h4>
+            <p><strong>Trap:</strong> Putting <code>'$email'</code> directly inside <code>prepare()</code>, calling <code>bindParam()</code> without calling <code>$stmt-&gt;execute()</code> afterward, writing <code>PDO::PARAM_INTEGER</code> instead of <code>PDO::PARAM_INT</code>, or mismatching placeholder names.</p>
+            <p><strong>Rule:</strong> Use matching <code>:name</code> placeholders inside <code>$conn-&gt;prepare()</code>, bind with <code>$stmt-&gt;bindParam(":name", $var, PDO::PARAM_INT / PARAM_STR)</code>, and always follow with <code>$stmt-&gt;execute()</code>.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="PDO prepared statements use :named placeholders inside prepare(), bind each placeholder via bindParam() with PDO::PARAM_STR or PDO::PARAM_INT (never PARAM_INTEGER or MySQLi's bind_param), and run the query with $stmt->execute().">
+          <div class="topic-check" data-correct="1" data-explanation="PDO prepared statements use :named placeholders inside prepare(), bind each placeholder via bindParam() with PDO::PARAM_STR or PDO::PARAM_INT (never PARAM_INTEGER), and must call $stmt->execute() to run the query.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A Campus Shuttle Registry uses PDO connection <code>$conn</code> to insert <code>$rider</code> (string) and <code>$trips</code> (integer) into <code>shuttle_passes</code>. Which snippet is completely valid and safe?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes (rider, trips) VALUES (:r, :t)"); $stmt-&gt;bind_param("si", $rider, $trips); $stmt-&gt;execute(); if ($stmt-&gt;rowCount() == 1) { echo "OK"; }</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes (rider, trips) VALUES (:r, :t)"); $stmt-&gt;bindParam(":r", $rider, PDO::PARAM_STR); $stmt-&gt;bindParam(":t", $trips, PDO::PARAM_INT);</code></span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes (rider, trips) VALUES (:r, :t)"); $stmt-&gt;bindParam(":r", $rider, PDO::PARAM_STR); $stmt-&gt;bindParam(":t", $trips, PDO::PARAM_INT); $stmt-&gt;execute();</code></span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes (rider, trips) VALUES (:r, :t)"); $stmt-&gt;bindParam(":r", $rider, PDO::PARAM_STR); $stmt-&gt;bindParam(":t", $trips, PDO::PARAM_INTEGER); $stmt-&gt;execute();</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes (rider, trips) VALUES ('$rider', $trips)"); $stmt-&gt;bindParam(":r", $rider, PDO::PARAM_STR); $stmt-&gt;bindParam(":t", $trips, PDO::PARAM_INT);</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>$stmt = $conn-&gt;prepare("INSERT INTO shuttle_passes (rider, trips) VALUES ('$rider', $trips)"); $stmt-&gt;bindParam(":r", $rider, PDO::PARAM_STR); $stmt-&gt;bindParam(":t", $trips, PDO::PARAM_INT); $stmt-&gt;execute();</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -410,24 +429,24 @@ $stmt2-&gt;close();
       <!-- ==================== TOPIC 3 ==================== -->
       <section id="topic-3" class="topic-section">
         <div class="topic-head">
-          <h2>3. PDO CRUD Queries: SELECT, INSERT, UPDATE, and DELETE</h2>
+          <h2>3. PDO CRUD Queries, fetch vs. fetchAll, and rowCount</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">PDO runs all four CRUD queries through prepared statements, returning one associative row via <code>fetch(PDO::FETCH_ASSOC)</code>, all rows via <code>fetchAll(PDO::FETCH_ASSOC)</code>, and affected write counts via <code>rowCount()</code>.</p>
+        <p class="topic-summary">PDO runs all four CRUD queries through prepared statements, returning one associative row with <code>fetch(PDO::FETCH_ASSOC)</code>, all rows with <code>fetchAll(PDO::FETCH_ASSOC)</code>, and affected write counts with <code>rowCount()</code>.</p>
 
         <div class="block-a-prose">
-          <p>After opening a PDO connection <code>$conn</code>, every CRUD operation follows the same clean prepared-statement lifecycle. Pay close attention to the two PDO reading methods for <strong><code>SELECT</code></strong> queries, because exams test which one matches how you access the returned variable:</p>
+          <p>Once your PDO connection <code>$conn</code> is open, every CRUD operation uses the same prepared-statement lifecycle. For <strong><code>SELECT</code></strong> queries, choose the fetch method that matches how your code reads the returned array:</p>
           <ul>
-            <li><strong><code>$stmt-&gt;fetch(PDO::FETCH_ASSOC)</code>:</strong> reads <strong>one single row</strong> as an associative array keyed by column name, so you access columns directly as <code>$row["name"]</code> or <code>$row["issue"]</code>.</li>
-            <li><strong><code>$stmt-&gt;fetchAll(PDO::FETCH_ASSOC)</code>:</strong> reads <strong>all matching rows</strong> at once as an array of associative arrays, so you loop over it with <code>foreach ($rows as $row)</code>.</li>
+            <li><strong><code>$stmt-&gt;fetch(PDO::FETCH_ASSOC)</code>:</strong> returns <strong>one single row</strong> as an associative array keyed by column name (or <code>false</code> if no row matches), so you read columns directly as <code>$row["name"]</code> or <code>$row["issue"]</code>.</li>
+            <li><strong><code>$stmt-&gt;fetchAll(PDO::FETCH_ASSOC)</code>:</strong> returns <strong>all matching rows</strong> at once as an indexed array of associative arrays, so you loop through every record with <code>foreach ($rows as $row)</code>.</li>
           </ul>
 
-          <p>For write operations (<strong><code>INSERT</code></strong>, <strong><code>UPDATE</code></strong>, and <strong><code>DELETE</code></strong>), call <strong><code>$stmt-&gt;rowCount()</code></strong> after <code>$stmt-&gt;execute()</code> to see how many database rows were inserted, modified, or removed. Every targeted <code>UPDATE</code> and <code>DELETE</code> must include a <code>WHERE</code> clause so you never overwrite or erase the entire table.</p>
+          <p>For write operations (<strong><code>INSERT</code></strong>, <strong><code>UPDATE</code></strong>, and <strong><code>DELETE</code></strong>), call <strong><code>$stmt-&gt;rowCount()</code></strong> after <code>$stmt-&gt;execute()</code> to verify how many rows were created, changed, or removed. Every targeted <code>UPDATE</code> and <code>DELETE</code> must include a parameterized <code>WHERE</code> clause so you never overwrite or erase the entire table.</p>
 
-          <p>For example, consider a <strong>Tech Support Helpdesk</strong> script running all four PDO CRUD operations on the <code>support_tickets</code> table:</p>
+          <p>For example, consider a <strong>Tech Support Helpdesk</strong> script running single-row and multi-row PDO <code>SELECT</code> queries on the <code>support_tickets</code> table:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>PHP (PDO)</span><span>SELECT (Single Row fetch vs. All Rows fetchAll)</span></div>
+            <div class="code-block-head"><span>PHP (PDO)</span><span>SELECT: Single Row fetch() vs. All Rows fetchAll()</span></div>
             <pre><code>&lt;?php
 // 1. Read ONE row with fetch(PDO::FETCH_ASSOC)
 $id = 5;
@@ -447,10 +466,10 @@ foreach ($rows as $r) {
 ?&gt;</code></pre>
           </div>
 
-          <p>And here are the corresponding PDO <code>INSERT</code>, <code>UPDATE</code>, and <code>DELETE</code> queries verifying <code>$stmt-&gt;rowCount()</code>:</p>
+          <p>Here are the matching PDO <code>INSERT</code>, <code>UPDATE</code>, and <code>DELETE</code> queries checking <code>$stmt-&gt;rowCount()</code> after <code>execute()</code>:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>PHP (PDO)</span><span>INSERT, UPDATE, and DELETE with rowCount()</span></div>
+            <div class="code-block-head"><span>PHP (PDO)</span><span>INSERT, UPDATE, and DELETE with WHERE and rowCount()</span></div>
             <pre><code>&lt;?php
 // 3. Create (INSERT)
 $stmt = $conn-&gt;prepare("INSERT INTO support_tickets (issue, resolved) VALUES (:issue, 0)");
@@ -659,13 +678,13 @@ if ($stmt-&gt;rowCount() == 1) { echo "Ticket deleted"; }
             <p><strong>Rule:</strong> Use <code>fetch(PDO::FETCH_ASSOC)</code> when reading a single row directly as <code>$row["col"]</code>, use <code>fetchAll(PDO::FETCH_ASSOC)</code> when looping over multiple rows, and always include a parameterized <code>WHERE</code> clause on targeted <code>UPDATE</code> and <code>DELETE</code> queries.</p>
           </div>
 
-          <div class="topic-check" data-correct="0" data-explanation="$stmt->fetch(PDO::FETCH_ASSOC) returns a single associative array so $row['lab_name'] works directly. fetchAll() returns a 2D array of rows (causing an undefined key 'lab_name'), while fetch_array() and num_rows belong to MySQLi rather than PDO.">
+          <div class="topic-check" data-correct="0" data-explanation="$stmt->fetch(PDO::FETCH_ASSOC) returns a single associative array so $row['lab_name'] works directly. fetchAll() returns a 2D list of rows (causing an undefined key 'lab_name'), execute() returns a boolean, and rowCount() returns an integer row count rather than a row array.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A Lab Reservations page runs a PDO prepared query <code>SELECT lab_name FROM lab_reservations WHERE id = :id</code> and prints <code>echo $row["lab_name"];</code> immediately on the next line. Which line must precede the <code>echo</code>?</p>
+            <p class="quiz-question">A Lab Reservations page executes a PDO prepared query <code>SELECT lab_name FROM lab_reservations WHERE id = :id</code> and prints <code>echo $row["lab_name"];</code> immediately on the next line. Which line must precede the <code>echo</code>?</p>
             <div class="quiz-options">
               <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>$row = $stmt-&gt;fetch(PDO::FETCH_ASSOC);</code></span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>$row = $stmt-&gt;fetchAll(PDO::FETCH_ASSOC);</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>$row = $stmt-&gt;fetch_array(PDO::FETCH_ASSOC);</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>$row = $stmt-&gt;execute(PDO::FETCH_ASSOC);</code></span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>$row = $stmt-&gt;rowCount(PDO::FETCH_ASSOC);</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
@@ -690,82 +709,7 @@ if ($stmt-&gt;rowCount() == 1) { echo "Ticket deleted"; }
 {
   "questions": [
     {
-      "scenario": "A PHP recipes web application needs to connect to a MySQL database using MySQLi with the following credentials: Host: localhost, Username: db_user, Password: rAnDoM, Database: recipes_db.",
-      "question": "Which PHP code snippet correctly establishes the MySQLi connection and terminates the script with an error message if the connection fails?",
-      "options": [
-        "$conn = new mysqli(\"recipes_db\", \"localhost\", \"db_user\", \"rAnDoM\");\nif ($conn->connect_error) {\n  die(\"Connection failed: \" . $conn->connect_error);\n}",
-        "$conn = new mysqli(\"localhost\", \"db_user\", \"rAnDoM\", \"recipes_db\");\nif ($conn->connect_error) {\n  die(\"Connection failed: \" . $conn->connect_error);\n}",
-        "$conn = mysqli_connect(\"mysql:host=localhost;dbname=recipes_db\", \"db_user\", \"rAnDoM\");\nif ($conn->rowCount() == 0) {\n  die(\"Connection failed: \" . $conn->error);\n}",
-        "$conn = new mysqli(\"localhost\", \"db_user\", \"rAnDoM\");\n$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);\nif ($conn->connect_error) { die($conn->error); }"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "MySQLi connects with new mysqli(host, user, password, database) in that exact order, then checks $conn->connect_error and halts with die() if an error occurred.",
-      "sourceNote": "Source: Fall 2023 Final Exam, Q5.4 (MySQLi Database Connection & Error Handling)"
-    },
-    {
-      "scenario": "In the same PHP recipes application, a user submits a form with three string variables: $recipe_name, $ingredients, and $instructions. They must be inserted into the recipes table using the open MySQLi connection $conn.",
-      "question": "Which PHP code safely inserts the new recipe into the recipes table using a MySQLi prepared statement?",
-      "options": [
-        "$stmt = $conn->prepare(\"INSERT INTO recipes (recipe_name, ingredients, instructions) VALUES (:name, :ing, :inst)\");\n$stmt->bind_param(\"sss\", $recipe_name, $ingredients, $instructions);\n$stmt->execute();\n$stmt->close();",
-        "$stmt = $conn->prepare(\"INSERT INTO recipes (recipe_name, ingredients, instructions) VALUES (?, ?, ?)\");\n$stmt->bind_param(\"ssi\", $recipe_name, $ingredients, $instructions);\n$stmt->execute();\n$stmt->close();",
-        "$stmt = $conn->prepare(\"INSERT INTO recipes (recipe_name, ingredients, instructions) VALUES ('$recipe_name', '$ingredients', '$instructions')\");\n$stmt->execute();\nif ($stmt->num_rows == 1) { $stmt->close(); }",
-        "$stmt = $conn->prepare(\"INSERT INTO recipes (recipe_name, ingredients, instructions) VALUES (?, ?, ?)\");\n$stmt->bind_param(\"sss\", $recipe_name, $ingredients, $instructions);\n$stmt->execute();\n$stmt->close();"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "MySQLi prepared statements use ? placeholders matched by a type string in bind_param(). Because all three columns (recipe_name, ingredients, instructions) are strings, bind_param(\"sss\", ...) is required, followed by execute() and close().",
-      "sourceNote": "Source: Fall 2023 Final Exam, Q5.4 (MySQLi Prepared Statement INSERT)"
-    },
-    {
-      "question": "What is PDO (PHP Data Objects), and what are its four key benefits?",
-      "options": [
-        "A database abstraction layer for PHP whose four benefits are Flexibility (multiple DB drivers), Consistency (uniform OOP API), Security (prepared statements and efficiency), and Error handling (exceptions).",
-        "A MySQL-only extension for PHP whose four benefits are Flexibility (auto-creating tables), Consistency (procedural helper functions), Security (encrypting passwords), and Error handling (die() checks).",
-        "A server-side query builder for MariaDB whose four benefits are Portability (running SQL in browsers), Speed (caching HTML pages), Validation (email filters), and Logging (writing connect_error files).",
-        "A PHP session and ORM framework whose four benefits are Flexibility (JSON routing), Consistency (global $conn sharing), Security (cookie signing), and Error handling (suppressing database warnings)."
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "PDO is a database abstraction layer representing a connection between PHP and a database server. Its four syllabus benefits are Flexibility, Consistency, Security, and Error handling.",
-      "sourceNote": "Topic 1: PHP Data Objects (PDO) Benefits"
-    },
-    {
-      "scenario": "A PDO script runs: $sql = \"UPDATE courses SET title = :title_val, credits = :credits_val WHERE id = :id_val\";",
-      "question": "Which sequence of PDO calls correctly binds the parameters, runs the update, and verifies that one record changed?",
-      "options": [
-        "$stmt->bindParam(\":title_val\", $title, PDO::PARAM_INT); $stmt->bindParam(\":credits_val\", $credits, PDO::PARAM_STR); $stmt->bindParam(\":id_val\", $id, PDO::PARAM_STR); $stmt->execute(); if ($stmt->num_rows == 1) { ... }",
-        "$stmt->bindParam(\":title_val\", $title, PDO::PARAM_STR); $stmt->bindParam(\":credits_val\", $credits, PDO::PARAM_INT); $stmt->bindParam(\":id_val\", $id, PDO::PARAM_INT); $stmt->fetchAll(PDO::FETCH_ASSOC); if ($stmt->rowCount() == 1) { ... }",
-        "$stmt->bindParam(\":title_val\", $title, PDO::PARAM_STR); $stmt->bindParam(\":credits_val\", $credits, PDO::PARAM_INT); $stmt->bindParam(\":id_val\", $id, PDO::PARAM_INT); $stmt->execute(); if ($stmt->rowCount() == 1) { ... }",
-        "$stmt->bindParam(\":title_val\", $title, PDO::PARAM_STR); $stmt->bindParam(\":credits_val\", $credits, PDO::PARAM_STR); $stmt->bindParam(\":id_val\", $id, PDO::PARAM_STR); $stmt->execute(); if ($stmt->num_rows == 1) { ... }"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "PDO binds named parameters with bindParam() using PDO::PARAM_STR for strings and PDO::PARAM_INT for integers, executes with $stmt->execute(), and confirms one affected row via $stmt->rowCount() == 1.",
-      "sourceNote": "Topic 3: PDO UPDATE with bindParam() and rowCount()"
-    },
-    {
-      "question": "How do $stmt->fetch(PDO::FETCH_ASSOC) and $stmt->fetchAll(PDO::FETCH_ASSOC) differ after executing a PDO SELECT query?",
-      "options": [
-        "fetch(PDO::FETCH_ASSOC) returns an integer row count of matched records, whereas fetchAll(PDO::FETCH_ASSOC) returns only the first matching record as a flat associative array.",
-        "fetch(PDO::FETCH_ASSOC) retrieves one matching row as an associative array (read via $row[\"col\"]), whereas fetchAll(PDO::FETCH_ASSOC) retrieves all matching rows as an array of associative arrays.",
-        "fetch(PDO::FETCH_ASSOC) retrieves every matching row into a 2D associative array at once, whereas fetchAll(PDO::FETCH_ASSOC) streams one row per call until no rows remain.",
-        "fetch(PDO::FETCH_ASSOC) works only with INSERT and UPDATE queries using named parameters, whereas fetchAll(PDO::FETCH_ASSOC) works exclusively with static SELECT statements."
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "fetch(PDO::FETCH_ASSOC) pulls a single row as an associative array so you read $row[\"col\"] directly. fetchAll(PDO::FETCH_ASSOC) pulls all rows at once into an array of associative arrays suitable for a foreach loop.",
-      "sourceNote": "Topic 3: PDO fetch() vs. fetchAll()"
-    },
-    {
-      "question": "Which practice is essential when writing a PDO UPDATE or DELETE query to modify or remove a specific record?",
-      "options": [
-        "Include a parameterized WHERE id = :id clause, bind :id with PDO::PARAM_INT, call $stmt->execute(), and inspect $stmt->rowCount() to verify the affected row count.",
-        "Omit the WHERE clause so PDO matches the primary key automatically from bindParam(\":id\", $id, PDO::PARAM_INT), call $stmt->execute(), and check $stmt->num_rows.",
-        "Interpolate $id directly inside the WHERE id = $id clause so PDO skips binding overhead, call $stmt->fetchAll(), and inspect $conn->connect_error for failures.",
-        "Include a WHERE id = ? clause, bind the parameter using $stmt->bind_param(\"i\", $id), call $stmt->execute(), and verify the result using $stmt->close()."
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Without a WHERE clause, UPDATE overwrites every row and DELETE erases the entire table. Using WHERE id = :id with bindParam(\":id\", $id, PDO::PARAM_INT), execute(), and rowCount() keeps targeted writes safe.",
-      "sourceNote": "Topic 3: Safe PDO UPDATE and DELETE Operations"
-    },
-    {
-      "question": "In MySQL, which approach prevents SQL injection when querying a database using PDO?",
+      "question": "In MySQL, which PDO mechanism prevents SQL injection when querying a database?",
       "options": [
         "Calling $conn->inject() on every SQL string before sending the query",
         "Wrapping every SQL query string inside PHP's htmlspecialchars() function",
@@ -773,20 +717,20 @@ if ($stmt-&gt;rowCount() == 1) { echo "Ticket deleted"; }
         "Filtering SQL statements through a built-in PDO escapeSQL helper method"
       ],
       "correctAnswerIndex": 2,
-      "explanation": "PDO prevents SQL injection by preparing the SQL template with placeholders via prepare() and binding user values separately before calling execute(). htmlspecialchars() is for HTML output escaping, while $conn->inject() and escapeSQL do not exist.",
+      "explanation": "PDO prevents SQL injection by preparing the SQL template with placeholders via prepare() and binding user values separately with bindParam() before calling execute(). htmlspecialchars() is for HTML output escaping, while $conn->inject() and escapeSQL do not exist.",
       "sourceNote": "Source: Recent Final Exam, Q B.1.5 (Preventing SQL Injection in PDO)"
     },
     {
       "scenario": "<?php\n$conn = new PDO(\"mysql:host=localhost;dbname=db\", \"root\", \"password\");\n$email = \"admin@admin.com\";\n$stmt = $conn->prepare(\"SELECT * FROM users WHERE email = :email\");\n$stmt->________________;\n$stmt->________________;\n?>",
       "question": "Which two lines correctly complete this PDO prepared statement to bind $email and run the query?",
       "options": [
-        "$stmt->bind_param(\"s\", $email);\n$stmt->execute();",
+        "$stmt->bindParam(\":user_email\", $email);\n$stmt->execute();",
         "$stmt->bindParam(\":email\", $email);\n$stmt->fetch();",
         "$stmt->execute(\":email\", $email);\n$stmt->bindParam();",
         "$stmt->bindParam(\":email\", $email);\n$stmt->execute();"
       ],
       "correctAnswerIndex": 3,
-      "explanation": "In PDO, you bind the named placeholder with $stmt->bindParam(\":email\", $email); (optionally passing PDO::PARAM_STR) and then run the statement with $stmt->execute();. bind_param() belongs to MySQLi, and calling fetch() without execute() runs nothing.",
+      "explanation": "In PDO, you bind the matching named placeholder with $stmt->bindParam(\":email\", $email); (optionally passing PDO::PARAM_STR) and then run the statement with $stmt->execute();. A mismatched placeholder name fails, and calling fetch() without execute() runs nothing.",
       "sourceNote": "Source: Recent Final Exam, Q B.3.5 (PDO bindParam() and execute())"
     },
     {
@@ -831,6 +775,69 @@ if ($stmt-&gt;rowCount() == 1) { echo "Ticket deleted"; }
       "correctAnswerIndex": 2,
       "explanation": "Prepared statements send SQL code structure and user-supplied values separately. The database compiles the SQL query first and treats bound values strictly as data, preventing SQL injection payloads like ' OR '1'='1 from changing query grammar.",
       "sourceNote": "Source: Official Final Exam Revision Guide, Practice Question #10 (Why Prepared Statements Prevent SQL Injection)"
+    },
+    {
+      "question": "What is PDO (PHP Data Objects), and what are its four key syllabus benefits?",
+      "options": [
+        "A database abstraction layer for PHP offering Flexibility (multiple DB drivers), Consistency (uniform OOP API), Security (prepared statements), and Error handling (exceptions).",
+        "A browser-side SQL adapter for PHP offering Flexibility (auto-creating tables), Consistency (procedural global calls), Security (password hashing), and Error handling (silent flags).",
+        "A server-side query cache for MariaDB offering Portability (running SQL in HTML), Speed (skipping query parsing), Validation (email filters), and Logging (writing text dumps).",
+        "A PHP session and routing framework offering Flexibility (JSON templates), Consistency (shared form variables), Security (cookie signing), and Error handling (hiding warnings)."
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "PDO is a database abstraction layer representing a connection between PHP and a database server. Its four syllabus benefits are Flexibility, Consistency, Security, and Error handling.",
+      "sourceNote": "Topic 1: PHP Data Objects (PDO) Benefits"
+    },
+    {
+      "scenario": "A course registration script must insert $student_name (string), $email (string), and $credits (integer) into the students table using an open PDO connection $conn.",
+      "question": "Which PDO prepared statement correctly inserts the new student record and checks that one row was created?",
+      "options": [
+        "$stmt = $conn->prepare(\"INSERT INTO students (name, email, credits) VALUES (:name, :email, :credits)\");\n$stmt->bindParam(\":name\", $student_name, PDO::PARAM_STR);\n$stmt->bindParam(\":email\", $email, PDO::PARAM_STR);\n$stmt->bindParam(\":credits\", $credits, PDO::PARAM_INT);\nif ($stmt->rowCount() == 1) { echo \"Saved\"; }",
+        "$stmt = $conn->prepare(\"INSERT INTO students (name, email, credits) VALUES (:name, :email, :credits)\");\n$stmt->bindParam(\":name\", $student_name, PDO::PARAM_STR);\n$stmt->bindParam(\":email\", $email, PDO::PARAM_STR);\n$stmt->bindParam(\":credits\", $credits, PDO::PARAM_INT);\n$stmt->execute();\nif ($stmt->rowCount() == 1) { echo \"Saved\"; }",
+        "$stmt = $conn->prepare(\"INSERT INTO students (name, email, credits) VALUES (:name, :email, :credits)\");\n$stmt->bindParam(\":name\", $student_name, PDO::PARAM_STR);\n$stmt->bindParam(\":email\", $email, PDO::PARAM_STR);\n$stmt->bindParam(\":credits\", $credits, PDO::PARAM_INTEGER);\n$stmt->execute();\nif ($stmt->rowCount() == 1) { echo \"Saved\"; }",
+        "$stmt = $conn->prepare(\"INSERT INTO students (name, email, credits) VALUES ('$student_name', '$email', $credits)\");\n$stmt->bindParam(\":name\", $student_name, PDO::PARAM_STR);\n$stmt->bindParam(\":email\", $email, PDO::PARAM_STR);\n$stmt->bindParam(\":credits\", $credits, PDO::PARAM_INT);\n$stmt->execute();"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "A safe PDO INSERT places :named tokens in prepare(), binds each parameter with PDO::PARAM_STR or PDO::PARAM_INT (not PARAM_INTEGER), calls $stmt->execute() to run the query, and inspects $stmt->rowCount() == 1 to confirm the inserted row.",
+      "sourceNote": "Topic 2 & 3: PDO Prepared INSERT with Named Placeholders"
+    },
+    {
+      "scenario": "A PDO script prepares: $stmt = $conn->prepare(\"UPDATE courses SET title = :title_val, credits = :credits_val WHERE id = :id_val\");",
+      "question": "Which sequence of PDO calls correctly binds the parameters, runs the update, and verifies that one record changed?",
+      "options": [
+        "$stmt->bindParam(\":title_val\", $title, PDO::PARAM_INT); $stmt->bindParam(\":credits_val\", $credits, PDO::PARAM_STR); $stmt->bindParam(\":id_val\", $id, PDO::PARAM_STR); $stmt->execute(); if ($stmt->rowCount() == 1) { echo \"Updated\"; }",
+        "$stmt->bindParam(\":title_val\", $title, PDO::PARAM_STR); $stmt->bindParam(\":credits_val\", $credits, PDO::PARAM_INT); $stmt->bindParam(\":id_val\", $id, PDO::PARAM_INT); $stmt->fetchAll(PDO::FETCH_ASSOC); if ($stmt->rowCount() == 1) { echo \"Updated\"; }",
+        "$stmt->bindParam(\":title_val\", $title, PDO::PARAM_STR); $stmt->bindParam(\":credits_val\", $credits, PDO::PARAM_INT); $stmt->bindParam(\":id_val\", $id, PDO::PARAM_INT); if ($stmt->rowCount() == 1) { echo \"Updated\"; }",
+        "$stmt->bindParam(\":title_val\", $title, PDO::PARAM_STR); $stmt->bindParam(\":credits_val\", $credits, PDO::PARAM_INT); $stmt->bindParam(\":id_val\", $id, PDO::PARAM_INT); $stmt->execute(); if ($stmt->rowCount() == 1) { echo \"Updated\"; }"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "PDO binds :title_val with PDO::PARAM_STR and :credits_val and :id_val with PDO::PARAM_INT, runs the query with $stmt->execute(), and confirms one updated row with $stmt->rowCount() == 1.",
+      "sourceNote": "Topic 3: PDO UPDATE with bindParam(), execute(), and rowCount()"
+    },
+    {
+      "question": "How do $stmt->fetch(PDO::FETCH_ASSOC) and $stmt->fetchAll(PDO::FETCH_ASSOC) differ after executing a PDO SELECT query?",
+      "options": [
+        "fetch(PDO::FETCH_ASSOC) returns an integer row count of matched records, whereas fetchAll(PDO::FETCH_ASSOC) returns only the first matching record as a flat associative array.",
+        "fetch(PDO::FETCH_ASSOC) retrieves one matching row as an associative array (read via $row[\"col\"]), whereas fetchAll(PDO::FETCH_ASSOC) retrieves all matching rows as an array of associative arrays.",
+        "fetch(PDO::FETCH_ASSOC) retrieves every matching row into a 2D associative array at once, whereas fetchAll(PDO::FETCH_ASSOC) streams one row per call until no rows remain.",
+        "fetch(PDO::FETCH_ASSOC) works only with INSERT and UPDATE queries using named parameters, whereas fetchAll(PDO::FETCH_ASSOC) works exclusively with static SELECT statements."
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "fetch(PDO::FETCH_ASSOC) pulls a single row as an associative array so you read $row[\"col\"] directly. fetchAll(PDO::FETCH_ASSOC) pulls all matching rows into an array of associative arrays suitable for a foreach loop.",
+      "sourceNote": "Topic 3: PDO fetch() vs. fetchAll()"
+    },
+    {
+      "scenario": "A developer writes a PDO DELETE snippet to remove one task by $task_id, but wants to avoid deleting every row or leaving the statement unexecuted.",
+      "question": "Which PDO DELETE implementation is both safe against wiping the table and free of the missing execute() bug?",
+      "options": [
+        "$stmt = $conn->prepare(\"DELETE FROM tasks WHERE id = :id\");\n$stmt->bindParam(\":id\", $task_id, PDO::PARAM_INT);\n$stmt->execute();\nif ($stmt->rowCount() == 1) { echo \"Deleted\"; }",
+        "$stmt = $conn->prepare(\"DELETE FROM tasks WHERE id = :id\");\n$stmt->bindParam(\":id\", $task_id, PDO::PARAM_INT);\nif ($stmt->rowCount() == 1) { echo \"Deleted\"; }",
+        "$stmt = $conn->prepare(\"DELETE FROM tasks\");\n$stmt->bindParam(\":id\", $task_id, PDO::PARAM_INT);\n$stmt->execute();\nif ($stmt->rowCount() == 1) { echo \"Deleted\"; }",
+        "$stmt = $conn->prepare(\"DELETE FROM tasks WHERE id = $task_id\");\n$stmt->execute();\nif ($stmt->fetch(PDO::FETCH_ASSOC)) { echo \"Deleted\"; }"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Targeted DELETE queries must include a parameterized WHERE id = :id clause (otherwise every row in tasks is deleted), bind :id with PDO::PARAM_INT, call $stmt->execute() so the query actually runs, and check $stmt->rowCount() == 1.",
+      "sourceNote": "Topic 2 & 3: Safe PDO DELETE (WHERE Clause & Mandatory execute())"
     }
   ]
 }

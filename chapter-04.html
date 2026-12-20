@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chapter 4: JavaScript Fundamentals: Variables, Objects, Arrays, Loops, and Functions | CPIT-405: Internet Applications</title>
+  <title>Chapter 4: JavaScript Tracing: Variables, Objects, Arrays, Loops, and Functions | CPIT-405: Internet Applications</title>
   <link rel="stylesheet" href="assets/styles.css" />
   <link rel="stylesheet" href="assets/topic-tabs.css" />
 </head>
@@ -26,11 +26,9 @@
     <aside class="toc-sidebar" aria-label="Chapter contents">
       <h2 class="toc-title">On This Page</h2>
       <ul class="toc-list">
-        <li><a href="#topic-1">1. Embedding JavaScript, Syntax, and var vs. let vs. const</a></li>
-        <li><a href="#topic-2">2. Data Types, typeof, Operators, Coercion, and == vs. ===</a></li>
-        <li><a href="#topic-3">3. Strings, Objects, Nested Properties, this, and Date</a></li>
-        <li><a href="#topic-4">4. Arrays, Spread (...), Conditionals, and Loops</a></li>
-        <li><a href="#topic-5">5. Functions, Arrow Functions, Nested Functions, and Rest (...)</a></li>
+        <li><a href="#topic-1">1. Variables (let, const, var), Data Types, Coercion, and == vs. ===</a></li>
+        <li><a href="#topic-2">2. Objects, Nested Properties, Dynamic Properties, and Strings</a></li>
+        <li><a href="#topic-3">3. Arrays (push, pop, join, length), Loops, Functions, and Output Tracing</a></li>
         <li><a href="#chapter-checkpoint">Chapter Checkpoint &amp; Mock Exam</a></li>
       </ul>
     </aside>
@@ -39,10 +37,10 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 4</span>
-          <span class="tag">~21 min read</span>
+          <span class="tag">~15 min read</span>
         </div>
-        <h1>JavaScript Fundamentals: Variables, Objects, Arrays, Loops, and Functions</h1>
-        <p class="chapter-overview">Review core JavaScript for exam output tracing: attaching scripts in HTML, tracing <code>var</code>, <code>let</code>, and <code>const</code> scope, evaluating data types, coercion, and equality operators, reading nested objects and adding properties dynamically, tracing arrays (<code>length</code>, <code>push</code>, <code>pop</code>, <code>join</code>), loops, spread and rest syntax, and writing functions.</p>
+        <h1>JavaScript Tracing: Variables, Objects, Arrays, Loops, and Functions</h1>
+        <p class="chapter-overview">Build rock-solid JavaScript output-tracing skills for the Final Exam: track <code>let</code>, <code>const</code>, and <code>var</code> scope, evaluate data types, <code>typeof</code>, coercion, and <code>==</code> vs. <code>===</code>, read nested objects and add properties dynamically, and trace arrays (<code>length</code>, <code>push</code>, <code>pop</code>, <code>join</code>, spread), loops, and functions line by line.</p>
       </header>
 
       <div class="quick-review-banner" role="status">
@@ -52,80 +50,132 @@
       <!-- ==================== TOPIC 1 ==================== -->
       <section id="topic-1" class="topic-section">
         <div class="topic-head">
-          <h2>1. Embedding JavaScript, Syntax, and <code>var</code> vs. <code>let</code> vs. <code>const</code></h2>
+          <h2>1. Variables (<code>let</code>, <code>const</code>, <code>var</code>), Data Types, Coercion, and <code>==</code> vs. <code>===</code></h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">JavaScript runs directly in the browser to make web pages interactive, attaches to HTML through <code>&lt;script&gt;</code> tags, and separates variable scope and mutability across <code>var</code>, <code>let</code>, and <code>const</code>.</p>
+        <p class="topic-summary">Accurate line-by-line tracing starts with knowing how <code>var</code>, <code>let</code>, and <code>const</code> behave inside blocks, what <code>typeof</code> reports for primitives and objects, how <code>+</code> vs. <code>-</code> coerces strings, and how <code>==</code> differs from <code>===</code>.</p>
 
         <div class="block-a-prose">
-          <p>Client-side JavaScript runs directly inside the web browser to create interactive user experiences, handle and validate user input before submission, and communicate asynchronously with web servers (users can also disable JavaScript in browser settings for security). Three core language traits appear repeatedly on exams: JavaScript is <strong>dynamically typed</strong> (variable types are decided at runtime from their values), <strong>interpreted directly in the browser</strong>, and treats <strong>functions as first-class values</strong> that do not need to live inside a class. Identifiers are strictly <strong>case-sensitive</strong>, so <code>roastFee</code> and <code>RoastFee</code> are two different variables.</p>
+          <p>JavaScript is dynamically typed and strictly case-sensitive (<code>roastFee</code> and <code>RoastFee</code> are separate variables). How a variable behaves inside curly-brace blocks like <code>if</code> or <code>for</code> depends on its keyword. A <code>var</code> variable is <strong>function-scoped</strong> (or global outside functions): it ignores block walls and overwrites an outer variable of the same name when redeclared. A <code>let</code> variable is <strong>block-scoped</strong> to its nearest <code>{ ... }</code> and stays isolated from an outer variable of the same name.</p>
 
-          <p>To attach JavaScript to HTML, use <code>&lt;script&gt;...&lt;/script&gt;</code> inside either <code>&lt;head&gt;</code> or <code>&lt;body&gt;</code>. External scripts always use <code>&lt;script src="file.js"&gt;&lt;/script&gt;</code>, never <code>&lt;link&gt;</code> (which is for CSS). Placement controls timing: a script in <code>&lt;head&gt;</code> runs early before the HTML body renders, while a script at the bottom of <code>&lt;body&gt;</code> runs after the body's HTML elements have loaded so it can safely read and update page content.</p>
-
-          <div class="code-block">
-            <div class="code-block-head"><span>HTML</span><span>Internal and External Script Placement</span></div>
-            <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-  &lt;!-- Runs before body HTML renders --&gt;
-  &lt;script src="roastery-config.js"&gt;&lt;/script&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;h2&gt;Roastery Order Counter&lt;/h2&gt;
-  &lt;script&gt;
-    // Runs after the heading above is loaded
-    console.log("Order counter ready");
-  &lt;/script&gt;
-  &lt;script src="checkout.js"&gt;&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-          </div>
-
-          <p>JavaScript declares variables with <code>var</code>, <code>let</code>, and <code>const</code>. A <code>var</code> variable is <strong>function-scoped</strong> (or global outside functions, attaching to <code>window</code>): it ignores curly-brace blocks like <code>if</code> and allows redeclaration that overwrites the outer variable. A <code>let</code> variable is <strong>block-scoped</strong> to its nearest <code>{ ... }</code>, does not attach to <code>window</code>, and cannot be redeclared in the same block:</p>
+          <p>A <code>const</code> variable is also block-scoped, and reassigning its variable binding throws a <code>TypeError</code>. However, when a <code>const</code> holds an object or an array, you can still modify, add, or remove internal properties or array items because the variable still points to the same object or array in memory:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>Tracing var (Function Scope) vs. let (Block Scope)</span></div>
-            <pre><code>// With var: inner declaration overwrites the outer variable
+            <div class="code-block-head"><span>JavaScript</span><span>Tracing var vs. let Scope and const Object Mutation</span></div>
+            <pre><code>// var ignores if-block walls and overwrites the outer variable
 var roastFee = 12;
 if (roastFee == 12) {
   var roastFee = 20;
   console.log(roastFee); // 20
 }
-console.log(roastFee);   // 20 (changed outside the if block!)
+console.log(roastFee);   // 20 (outer value was overwritten!)
 
-// With let: inner declaration creates a separate block-only variable
+// let stays sealed inside its { ... } block
 let bagLimit = 12;
 if (bagLimit == 12) {
   let bagLimit = 20;
   console.log(bagLimit); // 20
 }
-console.log(bagLimit);   // 12 (outer variable stays intact!)</code></pre>
-          </div>
+console.log(bagLimit);   // 12 (outer value stays intact!)
 
-          <p>A <code>const</code> variable is also block-scoped, and its binding cannot be reassigned (attempting to reassign throws a <code>TypeError</code>). However, if a <code>const</code> holds an object or array, you can still update, add, or remove its internal properties or items:</p>
-
-          <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>const Reassignment Error vs. Object Property Mutation</span></div>
-            <pre><code>const taxRate = 0.15;
-// taxRate = 0.20; // Uncaught TypeError: Assignment to constant variable.
-
+// const blocks reassignment, NOT mutating properties inside an object
 const roastBatch = { origin: "Yemen", grams: 250 };
-roastBatch.grams = 500;       // Allowed: mutating a property inside the object
-roastBatch.roast = "Medium";  // Allowed: adding a new property
-console.log(roastBatch);      // { origin: "Yemen", grams: 500, roast: "Medium" }</code></pre>
+roastBatch.grams = 500;       // Allowed
+roastBatch.roast = "Medium";  // Allowed: adds a new property
+// roastBatch = {};           // TypeError: Assignment to constant variable</code></pre>
           </div>
+
+          <p>JavaScript values split into <strong>primitive types</strong> (<code>Number</code> including <code>Infinity</code> and <code>NaN</code> from invalid math like <code>0 / 0</code>, <code>String</code>, <code>Boolean</code>, <code>Undefined</code>, and <code>Null</code>) and the non-primitive <strong><code>Object</code></strong> type (plain objects, arrays, and functions). The <code>typeof</code> operator always returns a lowercase string naming the type. Three exam favorites to remember: <code>typeof []</code> is <code>"object"</code>, <code>typeof NaN</code> is <code>"number"</code>, and <code>typeof null</code> is <code>"object"</code>.</p>
+
+          <div class="note-box">
+            <strong>Note: Why <code>typeof null</code> Returns <code>"object"</code>.</strong> Even though <code>typeof null</code> evaluates to <code>"object"</code>, <code>null</code> is a <strong>primitive</strong> value representing an intentional empty slot. This quirk comes from an early JavaScript implementation detail kept for compatibility.
+          </div>
+
+          <p>When tracing arithmetic, watch postfix <code>x++</code> (returns the old value, then adds 1) versus prefix <code>++x</code> (adds 1 first, then returns the new value). When strings mix with numbers, <code>+</code> evaluates <strong>left-to-right</strong> and switches to string concatenation the moment a string appears: <code>"5" + 2 + 3</code> becomes <code>("5" + 2) + 3</code> = <code>"523"</code>, while <code>2 + 3 + "5"</code> becomes <code>"55"</code>. By contrast, <code>-</code>, <code>*</code>, and <code>/</code> coerce numeric strings to numbers, so <code>"5" - 2</code> evaluates to the number <code>3</code>.</p>
+
+          <p>For comparisons, loose equality (<code>==</code> and <code>!=</code>) converts types automatically before comparing values, so <code>10 == "10"</code>, <code>0 == false</code>, and <code>null == undefined</code> are all <code>true</code>. Strict equality (<code>===</code> and <code>!==</code>) requires BOTH the value and the exact data type to match without coercion, making all three <code>false</code>:</p>
+
+          <div class="mini-table-wrap">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Expression</th>
+                  <th>Loose (<code>==</code>)</th>
+                  <th>Strict (<code>===</code>)</th>
+                  <th>Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>10</code> vs. <code>"10"</code></td><td><code>true</code></td><td><code>false</code></td><td><code>==</code> coerces <code>"10"</code> to <code>10</code>; types differ (Number vs. String)</td></tr>
+                <tr><td><code>0</code> vs. <code>false</code></td><td><code>true</code></td><td><code>false</code></td><td><code>==</code> coerces <code>false</code> to <code>0</code>; types differ (Number vs. Boolean)</td></tr>
+                <tr><td><code>null</code> vs. <code>undefined</code></td><td><code>true</code></td><td><code>false</code></td><td><code>==</code> treats them as equal; types differ (Null vs. Undefined)</td></tr>
+                <tr><td><code>"7"</code> vs. <code>"7"</code></td><td><code>true</code></td><td><code>true</code></td><td>Same value and same String type</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="live-preview-box" data-live-preview>
+          <div class="live-preview-bar">
+            <span class="live-preview-title">Live Output: Tracing Types, ++, + vs. - Coercion, and == vs. ===</span>
+            <span class="tag">Live JS Execution</span>
+          </div>
+          <div class="live-preview-grid">
+            <pre class="live-preview-code"><code>let emptySlot = null;
+let level = 3;
+let shown = level++;
+let boosted = ++level;
+
+console.log("typeof null:", typeof emptySlot);
+console.log("typeof NaN:", typeof (0 / 0));
+console.log("shown (level++):", shown);
+console.log("boosted (++level):", boosted);
+console.log('"5" + 2 + 3:', "5" + 2 + 3);
+console.log('2 + 3 + "5":', 2 + 3 + "5");
+console.log('"5" - 2:', "5" - 2);
+console.log('10 == "10":', 10 == "10");
+console.log('10 === "10":', 10 === "10");</code></pre>
+            <iframe class="live-preview-frame" title="JavaScript Types Coercion and Equality Live Console Output"></iframe>
+          </div>
+          <template class="preview-src">
+            <style>
+              body { margin: 0; padding: 12px; background: #0f172a; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.55; }
+              .hdr { color: #38bdf8; font-weight: 700; margin-bottom: 6px; border-bottom: 1px solid #334155; padding-bottom: 4px; }
+              pre { margin: 0; white-space: pre-wrap; }
+            </style>
+            <div class="hdr">Console Output (Evaluated Live)</div>
+            <script>
+              var emptySlot = null;
+              var level = 3;
+              var shown = level++;
+              var boosted = ++level;
+              var lines = [
+                "typeof null: " + (typeof emptySlot),
+                "typeof NaN: " + (typeof (0 / 0)),
+                "shown (level++): " + shown,
+                "boosted (++level): " + boosted,
+                '"5" + 2 + 3: ' + ("5" + 2 + 3),
+                '2 + 3 + "5": ' + (2 + 3 + "5"),
+                '"5" - 2: ' + ("5" - 2),
+                '10 == "10": ' + (10 == "10"),
+                '10 === "10": ' + (10 === "10")
+              ];
+              document.write("<pre>" + lines.join("\n") + "</pre>");
+            </script>
+          </template>
         </div>
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">Block Scope Trace and Script Placement Timing</h3>
+            <h3 class="block-b-title">Scope Walls, Coercion Flow, and <code>typeof</code> Quirks</h3>
             <div class="fig-controls">
               <button type="button" class="fig-pill is-active" data-target="scope-trace" data-variant="amber" data-note="var leaks out of the if block and overwrites the outer variable; let stays isolated inside { ... }.">var vs. let Block Trace</button>
-              <button type="button" class="fig-pill" data-target="script-timing" data-variant="cobalt" data-note="Scripts in head run before HTML rendering; scripts in body run after earlier HTML tags load.">Script Placement (&lt;head&gt; vs. &lt;body&gt;)</button>
+              <button type="button" class="fig-pill" data-target="coercion-flow" data-variant="cobalt" data-note="+ switches to string concatenation left-to-right as soon as a string appears; - forces numbers; === skips coercion.">+ vs. - Coercion &amp; == vs. ===</button>
+              <button type="button" class="fig-pill" data-target="types-quirks" data-variant="sage" data-note="Remember typeof null === 'object', typeof [] === 'object', and typeof NaN === 'number'.">Primitive vs. Object &amp; typeof</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 270" role="img" aria-label="Comparison of var and let block scope and script placement timing">
+            <svg viewBox="0 0 880 270" role="img" aria-label="Comparison of var and let block scope, coercion flow, and typeof outputs">
               <rect x="0" y="0" width="880" height="270" rx="10" fill="var(--svg-bg)" />
 
               <g data-fig-panel="scope-trace">
@@ -150,226 +200,16 @@ console.log(roastBatch);      // { origin: "Yemen", grams: 500, roast: "Medium" 
                 <text x="475" y="230" fill="var(--sage)" font-size="14" font-weight="700">Outside log: 12 (outer unchanged)</text>
               </g>
 
-              <g data-fig-panel="script-timing" style="display:none">
-                <rect x="30" y="28" width="820" height="96" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="52" y="58" fill="var(--cobalt)" font-size="15" font-weight="700">Option A: Script Inside &lt;head&gt;</text>
-                <rect x="52" y="72" width="215" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="160" y="95" text-anchor="middle" fill="var(--svg-text)" font-size="13">1. Load &amp; run &lt;head&gt; script</text>
-                <text x="295" y="95" text-anchor="middle" fill="var(--svg-muted)" font-size="16">-&gt;</text>
-                <rect x="322" y="72" width="215" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="430" y="95" text-anchor="middle" fill="var(--svg-text)" font-size="13">2. Render &lt;body&gt; HTML</text>
-                <text x="562" y="95" text-anchor="middle" fill="var(--svg-muted)" font-size="16">-&gt;</text>
-                <rect x="588" y="72" width="242" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
-                <text x="709" y="95" text-anchor="middle" fill="var(--coral)" font-size="12" font-weight="700">Runs early; can delay display</text>
-
-                <rect x="30" y="146" width="820" height="96" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="52" y="176" fill="var(--sage)" font-size="15" font-weight="700">Option B: Script at End of &lt;body&gt;</text>
-                <rect x="52" y="190" width="215" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="160" y="213" text-anchor="middle" fill="var(--svg-text)" font-size="13">1. Load &amp; render &lt;body&gt;</text>
-                <text x="295" y="213" text-anchor="middle" fill="var(--svg-muted)" font-size="16">-&gt;</text>
-                <rect x="322" y="190" width="215" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="430" y="213" text-anchor="middle" fill="var(--svg-text)" font-size="13">2. Run &lt;body&gt; script</text>
-                <text x="562" y="213" text-anchor="middle" fill="var(--svg-muted)" font-size="16">-&gt;</text>
-                <rect x="588" y="190" width="242" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="709" y="213" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">Page elements ready to use</text>
-              </g>
-            </svg>
-          </div>
-          <figcaption class="block-b-note">var leaks out of the if block and overwrites the outer variable; let stays isolated inside { ... }.</figcaption>
-        </figure>
-
-        <div class="block-c">
-          <div class="block-c-versus">
-            <div class="versus-pair">
-              <div class="versus-card">
-                <h4><code>var</code> Declaration</h4>
-                <p>Function-scoped or global. Global <code>var</code> attaches to <code>window</code>, ignores <code>if</code> / <code>for</code> block braces, and can be redeclared. Fresh example: a parking meter timer using <code>var mins = 30;</code> inside an <code>if</code> overwrites the outer <code>mins</code>.</p>
-              </div>
-              <span class="versus-badge">VS</span>
-              <div class="versus-card">
-                <h4><code>let</code> Declaration</h4>
-                <p>Block-scoped to <code>{ ... }</code> and re-assignable. Top-level <code>let</code> is not added to <code>window</code> and cannot be redeclared in the same scope. Fresh example: declaring <code>let mins = 60;</code> inside an <code>if</code> leaves an outer <code>mins = 30</code> untouched.</p>
-              </div>
-            </div>
-
-            <div class="versus-pair">
-              <div class="versus-card">
-                <h4>Reassigning a <code>const</code> Variable</h4>
-                <p>Forbidden. Pointing a <code>const</code> identifier to a brand-new value throws a <code>TypeError</code>. Fresh example: setting <code>const ticket = { seat: "B4" };</code> and then running <code>ticket = { seat: "C1" };</code> fails immediately.</p>
-              </div>
-              <span class="versus-badge">VS</span>
-              <div class="versus-card">
-                <h4>Mutating a <code>const</code> Object</h4>
-                <p>Allowed. Changing properties inside an existing object keeps the same variable binding. Fresh example: running <code>ticket.seat = "C1";</code> updates the seat property without any error.</p>
-              </div>
-            </div>
-
-            <div class="versus-pair">
-              <div class="versus-card">
-                <h4><code>&lt;script src="guide.js"&gt;&lt;/script&gt;</code></h4>
-                <p>Correct HTML tag for external JavaScript in <code>&lt;head&gt;</code> or <code>&lt;body&gt;</code>. Supports caching and separation of concerns. Fresh example: loading a museum audio guide script at the bottom of <code>&lt;body&gt;</code>.</p>
-              </div>
-              <span class="versus-badge">VS</span>
-              <div class="versus-card">
-                <h4><code>&lt;link href="guide.js"&gt;</code></h4>
-                <p>Invalid for executing JavaScript. The <code>&lt;link&gt;</code> tag attaches external CSS stylesheets, not scripts. Fresh example: writing <code>&lt;link rel="script" href="guide.js"&gt;</code> will never run the JavaScript file.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="exam-trap">
-            <div class="exam-trap-head">Exam Trap</div>
-            <h4><code>&lt;link&gt;</code> for JS and <code>const</code> Object Mutation</h4>
-            <p><strong>Trap:</strong> Students often confuse external CSS (<code>&lt;link&gt;</code>) with external JavaScript, or assume <code>const card = { points: 10 }; card.points = 25;</code> throws an error because of <code>const</code>.</p>
-            <p><strong>Rule:</strong> External JavaScript ALWAYS uses <code>&lt;script src="pricing.js"&gt;&lt;/script&gt;</code> inside <code>&lt;head&gt;</code> or <code>&lt;body&gt;</code>. And <code>const</code> locks the variable binding, NOT the properties inside an object or items inside an array.</p>
-          </div>
-
-          <div class="topic-check" data-correct="0" data-explanation="A top-level var attaches to the global window object and allows redeclaration, whereas a top-level let stays accessible across the script without attaching to window and cannot be redeclared in the same scope.">
-            <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A hotel booking script declares <code>var hotelCode = "H12";</code> and <code>let guestRoom = 408;</code> outside any function. Which statement accurately describes how JavaScript treats both variables?</p>
-            <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>hotelCode</code> attaches to <code>window</code> and allows redeclaration, while <code>guestRoom</code> skips <code>window</code> and forbids redeclaration.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Both <code>hotelCode</code> and <code>guestRoom</code> attach to <code>window</code>, and neither can be redeclared in the same global script.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>guestRoom</code> attaches to <code>window</code> and allows reassignment, while <code>hotelCode</code> stays hidden from nested functions.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Neither variable attaches to <code>window</code>, and both variables can be redeclared freely inside the same script.</span></button>
-            </div>
-            <div class="quiz-feedback" aria-live="polite"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== TOPIC 2 ==================== -->
-      <section id="topic-2" class="topic-section">
-        <div class="topic-head">
-          <h2>2. Data Types, <code>typeof</code>, Operators, Coercion, and <code>==</code> vs. <code>===</code></h2>
-          <span class="tag tag-tested">Frequently Tested</span>
-        </div>
-        <p class="topic-summary">JavaScript divides values into primitive types and <code>Object</code>, reports type names through <code>typeof</code>, evaluates <code>+</code> vs. <code>-</code> coercion left-to-right, and distinguishes loose <code>==</code> from strict <code>===</code> equality.</p>
-
-        <div class="block-a-prose">
-          <p>The core primitive types you trace on exams are <code>Number</code> (integers, decimals, plus <code>Infinity</code> and <code>NaN</code> from invalid math like <code>0 / 0</code>), <code>String</code> (text), <code>Boolean</code> (<code>true</code>/<code>false</code>), <code>Undefined</code> (declared without a value), and <code>Null</code> (intentional empty value), with <code>BigInt</code> and <code>Symbol</code> as specialized primitives. <code>Object</code> is the non-primitive type, which includes plain objects, arrays, and functions.</p>
-
-          <p>The <code>typeof</code> operator always returns a lowercase string naming the operand's type (<code>"number"</code>, <code>"string"</code>, <code>"boolean"</code>, <code>"undefined"</code>, <code>"function"</code>, or <code>"object"</code>). Three exam-favorite outputs stand out: <code>typeof []</code> returns <code>"object"</code>, <code>typeof NaN</code> returns <code>"number"</code>, and <code>typeof null</code> returns <code>"object"</code>.</p>
-
-          <div class="note-box">
-            <strong>Note: Why <code>typeof null</code> Returns <code>"object"</code>.</strong> Even though <code>typeof null</code> evaluates to <code>"object"</code>, <code>null</code> is a <strong>primitive</strong> type. This quirk comes from a legacy bug in early JavaScript kept for backward compatibility.
-          </div>
-
-          <p>Standard arithmetic uses <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, and increment/decrement (<code>++</code>, <code>--</code>, where postfix <code>x++</code> returns the old value before adding 1 and prefix <code>++x</code> adds 1 first). When strings appear, <code>+</code> performs string concatenation left-to-right as soon as a string is encountered, while <code>-</code>, <code>*</code>, and <code>/</code> coerce numeric strings to numbers. For example, <code>"8" + 2 + 1</code> evaluates as <code>("8" + 2) + 1</code> = <code>"821"</code>, whereas <code>2 + 1 + "8"</code> evaluates to <code>"38"</code> and <code>"8" - 2</code> evaluates to the number <code>6</code>.</p>
-
-          <p>Comparison operators return a Boolean. Loose equality (<code>==</code> and <code>!=</code>) performs automatic type coercion before comparing values, so <code>10 == "10"</code>, <code>0 == false</code>, and <code>null == undefined</code> are all <code>true</code>. Strict equality (<code>===</code> and <code>!==</code>) checks both value AND data type without converting anything, so all three are <code>false</code>.</p>
-
-          <div class="mini-table-wrap">
-            <table class="mini-table">
-              <thead>
-                <tr>
-                  <th>Expression</th>
-                  <th>Loose (<code>==</code>)</th>
-                  <th>Strict (<code>===</code>)</th>
-                  <th>Reason</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><code>10</code> vs. <code>"10"</code></td><td><code>true</code></td><td><code>false</code></td><td><code>==</code> coerces <code>"10"</code> to <code>10</code>; types differ (Number vs. String)</td></tr>
-                <tr><td><code>0</code> vs. <code>false</code></td><td><code>true</code></td><td><code>false</code></td><td><code>==</code> coerces <code>false</code> to <code>0</code>; types differ (Number vs. Boolean)</td></tr>
-                <tr><td><code>null</code> vs. <code>undefined</code></td><td><code>true</code></td><td><code>false</code></td><td><code>==</code> treats them as equal; types differ (Null vs. Undefined)</td></tr>
-                <tr><td><code>"7"</code> vs. <code>"7"</code></td><td><code>true</code></td><td><code>true</code></td><td>Same value and same String type</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="live-preview-box" data-live-preview>
-          <div class="live-preview-bar">
-            <span class="live-preview-title">Live Output: Arcade Scoreboard Types, Coercion, ++, and Equality</span>
-            <span class="tag">Live JS Execution</span>
-          </div>
-          <div class="live-preview-grid">
-            <pre class="live-preview-code"><code>let emptySlot = null;
-let level = 3;
-let shown = level++;
-let boosted = ++level;
-
-console.log("typeof null:", typeof emptySlot);
-console.log("typeof NaN:", typeof (0 / 0));
-console.log("shown (level++):", shown);
-console.log("boosted (++level):", boosted);
-console.log('"8" + 2 + 1:', "8" + 2 + 1);
-console.log('2 + 1 + "8":', 2 + 1 + "8");
-console.log('"8" - 2:', "8" - 2);
-console.log('10 == "10":', 10 == "10");
-console.log('10 === "10":', 10 === "10");</code></pre>
-            <iframe class="live-preview-frame" title="Arcade Scoreboard JavaScript Console Output"></iframe>
-          </div>
-          <template class="preview-src">
-            <style>
-              body { margin: 0; padding: 12px; background: #0f172a; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.55; }
-              .hdr { color: #38bdf8; font-weight: 700; margin-bottom: 6px; border-bottom: 1px solid #334155; padding-bottom: 4px; }
-              pre { margin: 0; white-space: pre-wrap; }
-            </style>
-            <div class="hdr">Console Output (Evaluated Live)</div>
-            <script>
-              var emptySlot = null;
-              var level = 3;
-              var shown = level++;
-              var boosted = ++level;
-              var lines = [
-                "typeof null: " + (typeof emptySlot),
-                "typeof NaN: " + (typeof (0 / 0)),
-                "shown (level++): " + shown,
-                "boosted (++level): " + boosted,
-                '"8" + 2 + 1: ' + ("8" + 2 + 1),
-                '2 + 1 + "8": ' + (2 + 1 + "8"),
-                '"8" - 2: ' + ("8" - 2),
-                '10 == "10": ' + (10 == "10"),
-                '10 === "10": ' + (10 === "10")
-              ];
-              document.write("<pre>" + lines.join("\n") + "</pre>");
-            </script>
-          </template>
-        </div>
-
-        <figure class="block-b-figure" data-fig-tabs>
-          <div class="block-b-head">
-            <h3 class="block-b-title">Data Type Map and Operator Coercion Pipeline</h3>
-            <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="types-quirks" data-variant="amber" data-note="Seven primitives plus one Object type; remember typeof null === 'object' and typeof NaN === 'number'.">Primitive vs. Object &amp; typeof</button>
-              <button type="button" class="fig-pill" data-target="coercion-flow" data-variant="cobalt" data-note="+ switches to string concatenation as soon as a string appears; - forces numbers; === skips coercion.">+ vs. - Coercion &amp; == vs. ===</button>
-            </div>
-          </div>
-          <div class="block-b-canvas">
-            <svg viewBox="0 0 880 270" role="img" aria-label="JavaScript data types typeof outputs and operator coercion flow">
-              <rect x="0" y="0" width="880" height="270" rx="10" fill="var(--svg-bg)" />
-
-              <g data-fig-panel="types-quirks">
-                <rect x="28" y="22" width="465" height="226" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="48" y="50" fill="var(--amber)" font-size="15" font-weight="700">Core Primitive Data Types</text>
-                <text x="48" y="84" fill="var(--svg-text)" font-size="13">Number (37, 3.14, NaN, Infinity) -&gt; "number"</text>
-                <text x="48" y="114" fill="var(--svg-text)" font-size="13">String ("Arcade") -&gt; "string"</text>
-                <text x="48" y="144" fill="var(--svg-text)" font-size="13">Boolean (true / false) -&gt; "boolean"</text>
-                <text x="48" y="174" fill="var(--svg-text)" font-size="13">Undefined (let x;) -&gt; "undefined"</text>
-                <text x="48" y="204" fill="var(--coral)" font-size="13" font-weight="700">Null (null) -&gt; typeof returns "object" (quirk!)</text>
-                <text x="48" y="234" fill="var(--svg-muted)" font-size="12">Specialized primitives: BigInt, Symbol</text>
-
-                <rect x="515" y="22" width="337" height="226" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="535" y="50" fill="var(--cobalt)" font-size="15" font-weight="700">Non-Primitive Type: Object</text>
-                <text x="535" y="84" fill="var(--svg-text)" font-size="13">Plain object { score: 90 } -&gt; "object"</text>
-                <text x="535" y="114" fill="var(--svg-text)" font-size="13">Array [1, 2, 3] -&gt; "object"</text>
-                <text x="535" y="144" fill="var(--sage)" font-size="13">Function () =&gt; {} -&gt; "function"</text>
-                <rect x="535" y="186" width="297" height="46" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="550" y="214" fill="var(--svg-muted)" font-size="12">typeof ALWAYS returns a string value</text>
-              </g>
-
               <g data-fig-panel="coercion-flow" style="display:none">
                 <rect x="28" y="22" width="402" height="226" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
                 <text x="48" y="50" fill="var(--amber)" font-size="15" font-weight="700">Left-to-Right + vs. - Coercion</text>
-                <text x="48" y="84" fill="var(--svg-text)" font-size="13">Expression 1: "8" + 2 + 1</text>
-                <text x="48" y="106" fill="var(--coral)" font-size="13">Step 1: "8" + 2 -&gt; "82" (string wins)</text>
-                <text x="48" y="128" fill="var(--coral)" font-size="13">Step 2: "82" + 1 -&gt; "821"</text>
+                <text x="48" y="84" fill="var(--svg-text)" font-size="13">Expression 1: "5" + 2 + 3</text>
+                <text x="48" y="106" fill="var(--coral)" font-size="13">Step 1: "5" + 2 -&gt; "52" (string wins)</text>
+                <text x="48" y="128" fill="var(--coral)" font-size="13">Step 2: "52" + 3 -&gt; "523"</text>
                 <line x1="48" y1="146" x2="408" y2="146" stroke="var(--svg-border)" stroke-width="1" />
-                <text x="48" y="174" fill="var(--svg-text)" font-size="13">Expression 2: 2 + 1 + "8"</text>
-                <text x="48" y="196" fill="var(--sage)" font-size="13">Step 1: 2 + 1 -&gt; 3, then 3 + "8" -&gt; "38"</text>
-                <text x="48" y="228" fill="var(--cobalt)" font-size="13" font-weight="700">Subtraction: "8" - 2 -&gt; 6 (number!)</text>
+                <text x="48" y="174" fill="var(--svg-text)" font-size="13">Expression 2: 2 + 3 + "5"</text>
+                <text x="48" y="196" fill="var(--sage)" font-size="13">Step 1: 2 + 3 -&gt; 5, then 5 + "5" -&gt; "55"</text>
+                <text x="48" y="228" fill="var(--cobalt)" font-size="13" font-weight="700">Subtraction: "5" - 2 -&gt; 3 (number!)</text>
 
                 <rect x="450" y="22" width="402" height="226" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
                 <text x="470" y="50" fill="var(--cobalt)" font-size="15" font-weight="700">Loose (==) vs. Strict (===)</text>
@@ -380,48 +220,231 @@ console.log('10 === "10":', 10 === "10");</code></pre>
                 <text x="486" y="182" fill="var(--sage)" font-size="14" font-weight="700">10 === "10"  -&gt;  false</text>
                 <text x="486" y="208" fill="var(--svg-muted)" font-size="12">No coercion: Number !== String</text>
               </g>
+
+              <g data-fig-panel="types-quirks" style="display:none">
+                <rect x="28" y="22" width="465" height="226" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="48" y="50" fill="var(--amber)" font-size="15" font-weight="700">Core Primitive Data Types</text>
+                <text x="48" y="84" fill="var(--svg-text)" font-size="13">Number (37, 3.14, NaN, Infinity) -&gt; "number"</text>
+                <text x="48" y="114" fill="var(--svg-text)" font-size="13">String ("Arcade") -&gt; "string"</text>
+                <text x="48" y="144" fill="var(--svg-text)" font-size="13">Boolean (true / false) -&gt; "boolean"</text>
+                <text x="48" y="174" fill="var(--svg-text)" font-size="13">Undefined (let x;) -&gt; "undefined"</text>
+                <text x="48" y="204" fill="var(--coral)" font-size="13" font-weight="700">Null (null) -&gt; typeof returns "object" (quirk!)</text>
+                <text x="48" y="234" fill="var(--svg-muted)" font-size="12">typeof ALWAYS returns a lowercase string</text>
+
+                <rect x="515" y="22" width="337" height="226" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="535" y="50" fill="var(--cobalt)" font-size="15" font-weight="700">Non-Primitive Type: Object</text>
+                <text x="535" y="84" fill="var(--svg-text)" font-size="13">Plain object { score: 90 } -&gt; "object"</text>
+                <text x="535" y="114" fill="var(--svg-text)" font-size="13">Array [1, 2, 3] -&gt; "object"</text>
+                <text x="535" y="144" fill="var(--sage)" font-size="13">Function () =&gt; {} -&gt; "function"</text>
+                <rect x="535" y="186" width="297" height="46" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="550" y="214" fill="var(--svg-muted)" font-size="12">const locks binding, not properties</text>
+              </g>
             </svg>
           </div>
-          <figcaption class="block-b-note">Seven primitives plus one Object type; remember typeof null === 'object' and typeof NaN === 'number'.</figcaption>
+          <figcaption class="block-b-note">var leaks out of the if block and overwrites the outer variable; let stays isolated inside { ... }.</figcaption>
         </figure>
 
         <div class="block-c">
-          <div class="block-c-table-wrap">
-            <table class="block-c-table">
-              <thead>
-                <tr>
-                  <th>Concept</th>
-                  <th>Category</th>
-                  <th><code>typeof</code> / Result</th>
-                  <th>Fresh Drone Telemetry Example</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><code>let altitude = 120.5;</code></td><td>Primitive (Number)</td><td><code>"number"</code></td><td><code>altitude / 0</code> produces <code>Infinity</code></td></tr>
-                <tr><td><code>let badMath = 0 / 0;</code></td><td>Primitive (Number: <code>NaN</code>)</td><td><code>"number"</code></td><td><code>NaN</code> still belongs to the Number type</td></tr>
-                <tr><td><code>let pilotNote = null;</code></td><td>Primitive (Null)</td><td><code>"object"</code> (quirk)</td><td>Intentional empty telemetry note</td></tr>
-                <tr><td><code>let gpsFix;</code></td><td>Primitive (Undefined)</td><td><code>"undefined"</code></td><td>Declared variable not yet assigned</td></tr>
-                <tr><td><code>let sensors = ["GPS", "IMU"];</code></td><td>Non-primitive (Object)</td><td><code>"object"</code></td><td>Arrays report <code>"object"</code> under <code>typeof</code></td></tr>
-                <tr><td><code>"4" + 1 + 2</code> vs. <code>"4" - 1</code></td><td>Operator Coercion</td><td><code>"412"</code> vs. <code>3</code></td><td><code>+</code> concatenates strings; <code>-</code> forces math</td></tr>
-              </tbody>
-            </table>
+          <div class="block-c-versus">
+            <div class="versus-pair">
+              <div class="versus-card">
+                <h4><code>var</code> vs. <code>let</code> Inside Blocks</h4>
+                <p><code>var</code> is function-scoped (or global) and ignores <code>if</code> / <code>for</code> braces, overwriting outer variables. <code>let</code> is block-scoped to <code>{ ... }</code> and keeps inner declarations private.</p>
+              </div>
+              <span class="versus-badge">VS</span>
+              <div class="versus-card">
+                <h4>Reassigning vs. Mutating <code>const</code></h4>
+                <p>Reassigning a <code>const</code> variable (<code>ticket = {}</code>) throws a <code>TypeError</code>, whereas mutating or adding properties inside a <code>const</code> object (<code>ticket.seat = "C1"</code>) works without error.</p>
+              </div>
+            </div>
+
+            <div class="versus-pair">
+              <div class="versus-card">
+                <h4><code>+</code> String Concatenation vs. <code>-</code> Math</h4>
+                <p><code>+</code> runs left-to-right and concatenates once a string appears (<code>"4" + 1 + 2</code> -&gt; <code>"412"</code>). Subtraction coerces numeric strings to numbers (<code>"4" - 1</code> -&gt; <code>3</code>).</p>
+              </div>
+              <span class="versus-badge">VS</span>
+              <div class="versus-card">
+                <h4>Loose <code>==</code> vs. Strict <code>===</code></h4>
+                <p><code>==</code> coerces types before comparing (<code>10 == "10"</code> is <code>true</code>). <code>===</code> skips coercion and requires matching value AND type (<code>10 === "10"</code> is <code>false</code>).</p>
+              </div>
+            </div>
           </div>
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Left-to-Right String Concatenation and <code>typeof null</code></h4>
-            <p><strong>Trap:</strong> On airport gate display traces like <code>"4" + 1 + 2</code>, students add <code>1 + 2</code> first to get <code>"43"</code>, or they answer <code>"null"</code> for <code>typeof null</code>.</p>
-            <p><strong>Rule:</strong> Evaluate <code>+</code> strictly left-to-right: <code>"4" + 1</code> becomes <code>"41"</code> first, then <code>"41" + 2</code> becomes <code>"412"</code> (whereas <code>1 + 2 + "4"</code> gives <code>"34"</code>). And <code>typeof null</code> ALWAYS returns <code>"object"</code>, even though <code>null</code> is primitive.</p>
+            <h4>Left-to-Right <code>+</code> Coercion, <code>const</code> Mutation, and <code>typeof null</code></h4>
+            <p><strong>Trap:</strong> On output traces, students compute <code>"4" + 1 + 2</code> as <code>"43"</code> (adding <code>1 + 2</code> first), assume <code>const obj = {}; obj.x = 5;</code> throws a <code>TypeError</code>, or write <code>"null"</code> for <code>typeof null</code>.</p>
+            <p><strong>Rule:</strong> Evaluate <code>+</code> strictly left-to-right (<code>"4" + 1</code> -&gt; <code>"41"</code> -&gt; <code>"412"</code>), remember <code>const</code> allows editing or adding object properties, and remember <code>typeof null</code> returns <code>"object"</code>.</p>
           </div>
 
-          <div class="topic-check" data-correct="3" data-explanation="Postfix tokens++ returns the original value 4 to shown and then increments tokens to 5. Next, the subtraction operator coerces '12' to the number 12, giving 12 - 4 = 8.">
+          <div class="topic-check" data-correct="2" data-explanation="Postfix tokens++ assigns 4 to shown first and then increments tokens to 5. Next, '12' - 4 coerces '12' to a number (8), and '5' + 2 + 1 concatenates left-to-right into '521'.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A vending machine script runs: <code>let tokens = 4; let shown = tokens++; let balance = "12" - shown;</code> What are the final values of <code>shown</code>, <code>tokens</code>, and <code>balance</code>?</p>
+            <p class="quiz-question">A vending script runs: <code>let tokens = 4; let shown = tokens++; let balance = "12" - shown; let code = "5" + 2 + 1;</code> What are the final values of <code>shown</code>, <code>balance</code>, and <code>code</code>?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>shown = 5</code>, <code>tokens = 5</code>, <code>balance = 7</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>shown = 4</code>, <code>tokens = 5</code>, <code>balance = "124"</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>shown = 5</code>, <code>tokens = 4</code>, <code>balance = NaN</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>shown = 4</code>, <code>tokens = 5</code>, <code>balance = 8</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>shown = 5</code>, <code>balance = 7</code>, and <code>code = "53"</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>shown = 4</code>, <code>balance = "124"</code>, and <code>code = "521"</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>shown = 4</code>, <code>balance = 8</code>, and <code>code = "521"</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>shown = 5</code>, <code>balance = 8</code>, and <code>code = 8</code></span></button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TOPIC 2 ==================== -->
+      <section id="topic-2" class="topic-section">
+        <div class="topic-head">
+          <h2>2. Objects, Nested Properties, Dynamic Properties, and Strings</h2>
+          <span class="tag tag-tested">Frequently Tested</span>
+        </div>
+        <p class="topic-summary">JavaScript objects store mutable key-value pairs (including nested objects, arrays, and <code>this</code>-bound methods), allow adding new properties even when declared with <code>const</code>, and pair cleanly with template literals and basic string helpers.</p>
+
+        <div class="block-a-prose">
+          <p>An <strong>Object</strong> groups related data as key-value pairs inside curly braces <code>{ ... }</code>. Property values can be primitives, arrays, nested objects, or functions called <strong>methods</strong>. Read properties with dot notation (<code>weather.city</code>) by walking every nesting level (<code>weather.info.temperature</code>), or use bracket notation (<code>weather[key]</code>), which is required whenever the property name is stored in a variable.</p>
+
+          <p>You can <strong>add or update properties dynamically</strong> at any time using simple assignment (<code>weather.humidity = 60;</code>). Because <code>const</code> locks only the variable binding, adding a top-level or nested property to a <code>const</code> object works with zero errors. Note that plain objects do NOT have a <code>.push()</code> method (<code>.push()</code> is only for arrays). Inside an object method written with <code>function</code>, <code>this</code> refers to the owning object so the method can read or update its own properties:</p>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>JavaScript</span><span>Nested Object Lookup, Dynamic Property Addition on const, and this</span></div>
+            <pre><code>const weather = {
+  city: "Jeddah",
+  info: {
+    temperature: 34,
+    unit: "C"
+  },
+  alerts: ["UV High"],
+  addAlert: function(note) {
+    this.alerts.push(note);
+  }
+};
+
+// Reading top-level and nested properties (must include .info!)
+console.log(weather.city, weather.info.temperature); // Jeddah 34
+
+// Adding a new top-level property to a const object is valid
+weather.humidity = 60;
+weather.addAlert("Windy");
+console.log(weather.humidity, weather.alerts[1]);    // 60 Windy</code></pre>
+          </div>
+
+          <p>Strings appear frequently alongside objects in output-tracing questions. Backtick <strong>template literals</strong> embed any expression inside <code>${...}</code> (for example, <code>`${weather.city}: ${weather.info.temperature}C`</code>). Strings are immutable (methods return a new string rather than changing characters in place) and expose three handy tracing tools: <code>.length</code> for character count, <code>.toLowerCase()</code> / <code>.toUpperCase()</code> for case normalization, and <code>.indexOf(sub)</code>, which returns the starting index or <code>-1</code> when the substring is absent.</p>
+        </div>
+
+        <figure class="block-b-figure" data-fig-tabs>
+          <div class="block-b-head">
+            <h3 class="block-b-title">Nested Object Paths and Dynamic Properties on <code>const</code></h3>
+            <div class="fig-controls">
+              <button type="button" class="fig-pill is-active" data-target="nested-obj" data-variant="amber" data-note="Walk every nested key with dot notation (weather.info.temperature) and index arrays inside objects with [i].">Nested Object &amp; Array Access</button>
+              <button type="button" class="fig-pill" data-target="dynamic-const" data-variant="cobalt" data-note="Adding weather.humidity = 60 works on a const object; reassigning weather = {} or calling weather.push() fails.">Adding Properties on a const Object</button>
+            </div>
+          </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 270" role="img" aria-label="Nested object access path and dynamic property addition on const objects">
+              <rect x="0" y="0" width="880" height="270" rx="10" fill="var(--svg-bg)" />
+
+              <g data-fig-panel="nested-obj">
+                <rect x="30" y="88" width="165" height="94" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="112" y="122" text-anchor="middle" fill="var(--amber)" font-size="16" font-weight="700">weather</text>
+                <text x="112" y="148" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Root Object</text>
+
+                <line x1="195" y1="112" x2="275" y2="62" stroke="var(--cobalt)" stroke-width="2" />
+                <line x1="195" y1="135" x2="275" y2="135" stroke="var(--sage)" stroke-width="2" />
+                <line x1="195" y1="158" x2="275" y2="208" stroke="var(--coral)" stroke-width="2" />
+
+                <rect x="275" y="26" width="245" height="62" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="397" y="52" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">.info.temperature</text>
+                <text x="397" y="74" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Nested object property</text>
+                <text x="550" y="61" text-anchor="middle" fill="var(--svg-muted)" font-size="15">-&gt;</text>
+                <rect x="580" y="34" width="270" height="46" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="715" y="62" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">34</text>
+
+                <rect x="275" y="104" width="245" height="62" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="397" y="130" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">.alerts[0]</text>
+                <text x="397" y="152" text-anchor="middle" fill="var(--svg-muted)" font-size="12">0-based array inside object</text>
+                <text x="550" y="139" text-anchor="middle" fill="var(--svg-muted)" font-size="15">-&gt;</text>
+                <rect x="580" y="112" width="270" height="46" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="715" y="140" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">"UV High"</text>
+
+                <rect x="275" y="182" width="245" height="62" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+                <text x="397" y="208" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">.addAlert("Windy")</text>
+                <text x="397" y="230" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Method updates this.alerts</text>
+                <text x="550" y="217" text-anchor="middle" fill="var(--svg-muted)" font-size="15">-&gt;</text>
+                <rect x="580" y="190" width="270" height="46" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="715" y="218" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">["UV High", "Windy"]</text>
+              </g>
+
+              <g data-fig-panel="dynamic-const" style="display:none">
+                <rect x="28" y="26" width="400" height="218" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="48" y="56" fill="var(--sage)" font-size="15" font-weight="700">Valid on const Objects</text>
+                <text x="48" y="88" fill="var(--svg-text)" font-size="13">const weather = { city: "Jeddah" };</text>
+                <rect x="48" y="106" width="360" height="54" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
+                <text x="64" y="130" fill="var(--svg-text)" font-size="13">weather.humidity = 60;</text>
+                <text x="64" y="150" fill="var(--sage)" font-size="12">Adds top-level property dynamically</text>
+                <rect x="48" y="172" width="360" height="54" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
+                <text x="64" y="196" fill="var(--svg-text)" font-size="13">weather.city = "Abha";</text>
+                <text x="64" y="216" fill="var(--sage)" font-size="12">Updates existing property in place</text>
+
+                <rect x="452" y="26" width="400" height="218" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+                <text x="472" y="56" fill="var(--coral)" font-size="15" font-weight="700">Invalid Operations (Common Traps)</text>
+                <rect x="472" y="84" width="360" height="66" rx="8" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
+                <text x="488" y="110" fill="var(--coral)" font-size="13">weather = { city: "Abha" };</text>
+                <text x="488" y="134" fill="var(--svg-muted)" font-size="12">TypeError: cannot reassign const binding</text>
+                <rect x="472" y="164" width="360" height="66" rx="8" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
+                <text x="488" y="190" fill="var(--coral)" font-size="13">weather.push({ humidity: 60 });</text>
+                <text x="488" y="214" fill="var(--svg-muted)" font-size="12">TypeError: plain objects have no .push()</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption class="block-b-note">Walk every nested key with dot notation (weather.info.temperature) and index arrays inside objects with [i].</figcaption>
+        </figure>
+
+        <div class="block-c">
+          <div class="block-c-field">
+            <div class="field-card">
+              <div class="field-top"><h4>Nested Dot &amp; Bracket Access</h4><span class="tag">Objects</span></div>
+              <pre class="field-code">sensor.meta.altitude;
+sensor[keyName];</pre>
+              <div class="field-note">Walk every nested object key with dots; use <code>obj[key]</code> when the property name lives in a variable.</div>
+            </div>
+
+            <div class="field-card">
+              <div class="field-top"><h4>Dynamic Properties on <code>const</code></h4><span class="tag">Mutation</span></div>
+              <pre class="field-code">const box = { id: "A4" };
+box.weight = 12; // Valid on const!</pre>
+              <div class="field-note">Assigning a new key adds it directly to the object; never call <code>.push()</code> on a plain object.</div>
+            </div>
+
+            <div class="field-card">
+              <div class="field-top"><h4>Object Methods &amp; <code>this</code></h4><span class="tag">Methods</span></div>
+              <pre class="field-code">const car = { km: 10, drive(d) { this.km += d; } };
+car.drive(5); // car.km is now 15</pre>
+              <div class="field-note">Inside a method, <code>this</code> refers to the owning object so it can read or update sibling properties.</div>
+            </div>
+
+            <div class="field-card">
+              <div class="field-top"><h4>Template Literals &amp; Strings</h4><span class="tag">Strings</span></div>
+              <pre class="field-code">let msg = `Code: ${tag.toLowerCase()} (${tag.length})`;
+msg.indexOf("code"); // 0 (or -1 if not found)</pre>
+              <div class="field-note">Strings are immutable; <code>.length</code> counts characters and <code>.indexOf()</code> returns <code>-1</code> when missing.</div>
+            </div>
+          </div>
+
+          <div class="exam-trap">
+            <div class="exam-trap-head">Exam Trap</div>
+            <h4>Skipping Nested Keys or Using <code>.push()</code> on an Object</h4>
+            <p><strong>Trap:</strong> On object tracing questions, students write <code>weather.temperature</code> (skipping <code>.info</code>, which gives <code>undefined</code>), try <code>weather.push({ humidity: 60 })</code>, or think adding a property to a <code>const</code> object throws a <code>TypeError</code>.</p>
+            <p><strong>Rule:</strong> Follow the exact nesting chain (<code>weather.info.temperature</code>), add top-level properties directly with <code>weather.humidity = 60;</code>, and save <code>.push()</code> strictly for arrays.</p>
+          </div>
+
+          <div class="topic-check" data-correct="1" data-explanation="Walking the nested object reads gallery.info.city ('Abha'), and assigning gallery.floors = 3 works on a const object because const locks only the variable binding, not object properties.">
+            <div class="quiz-eyebrow">Topic Knowledge Check</div>
+            <p class="quiz-question">A museum script runs: <code>const gallery = { info: { city: "Abha" } }; gallery.floors = 3; console.log(gallery.info.city, gallery.floors);</code> What are the values of <code>gallery.info.city</code> and <code>gallery.floors</code>?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>city</code> is <code>undefined</code>, <code>floors</code> is <code>3</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>city</code> is <code>"Abha"</code>, <code>floors</code> is <code>3</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>city</code> is <code>"Abha"</code>, throws <code>TypeError</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>city</code> is <code>"Jeddah"</code>, <code>floors</code> is <code>3</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -431,229 +454,61 @@ console.log('10 === "10":', 10 === "10");</code></pre>
       <!-- ==================== TOPIC 3 ==================== -->
       <section id="topic-3" class="topic-section">
         <div class="topic-head">
-          <h2>3. Strings, Objects, Nested Properties, <code>this</code>, and <code>Date</code></h2>
+          <h2>3. Arrays (<code>push</code>, <code>pop</code>, <code>join</code>, <code>length</code>), Loops, Functions, and Output Tracing</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">Strings use template literals and chain <code>split</code>/<code>reverse</code>/<code>join</code> or <code>toLowerCase</code>/<code>indexOf</code>, while objects store mutable nested properties, methods with <code>this</code>, and dynamically added properties even on <code>const</code> objects.</p>
+        <p class="topic-summary">Trace arrays, loops, conditionals, and functions step by step by tracking each variable as it changes, watching <code>push</code>/<code>pop</code>/<code>join</code> return values, separating <code>for...of</code> from <code>for...in</code>, and checking every function's <code>return</code>.</p>
 
         <div class="block-a-prose">
-          <p>Strings hold text in single quotes (<code>'...'</code>), double quotes (<code>"..."</code>), or backticks (<code>`...`</code>). Backtick <strong>template literals</strong> embed expressions directly with <code>${expression}</code>. Strings are immutable (methods return a new string rather than changing characters in place) and expose <code>.length</code>.</p>
+          <p>Arrays store zero-based lists where <code>.length</code> is the item count and <code>arr[arr.length - 1]</code> is always the <strong>last element</strong> (while <code>arr[arr.length]</code> is <code>undefined</code>). Four array operations dominate tracing questions: <code>push(item)</code> appends to the end in place and returns the <strong>new length</strong> (not the array); <code>pop()</code> removes the last item in place and returns the <strong>removed item</strong>; <code>join(sep)</code> builds one string separated by <code>sep</code> without mutating; and spread <code>[...a, ...b]</code> unpacks arrays into one flat array (whereas <code>[a, b]</code> nests two sub-arrays). Higher-order array methods (<code>map</code>, <code>filter</code>, <code>reduce</code>, <code>forEach</code>) build on this foundation in Chapter 6.</p>
 
-          <p>Two string patterns are classic exam tasks. First, strings do NOT have a <code>.reverse()</code> method (only arrays do), so reversing a string requires splitting into characters, reversing the array, and joining back: <code>str.split("").reverse().join("")</code>. Second, case-insensitive search converts both strings with <code>.toLowerCase()</code> and checks <code>indexOf() !== -1</code> (<code>indexOf</code> returns <code>-1</code> when not found):</p>
+          <p>Conditionals use <code>if / else if / else</code> or the inline ternary <code>condition ? ifTrue : ifFalse</code>. Loops include index-controlled <code>for</code>, condition-checked <code>while</code>, <strong><code>for...of</code></strong> (iterates over <strong>values</strong> of an array or string), and <strong><code>for...in</code></strong> (iterates over <strong>property keys</strong> of an object or string indices of an array, paired with <code>obj[key]</code>).</p>
+
+          <p>Functions run only when called with <code>()</code> and appear as declarations (<code>function add(a, b) { ... }</code>), expressions (<code>const fn = function(x) { ... };</code>), or arrow functions. A <code>return</code> statement is optional: omitting it returns <code>undefined</code>, and an arrow function with curly braces <code>(x) =&gt; { x * 2; }</code> ALSO returns <code>undefined</code> unless you write <code>return</code> (without braces, <code>(x) =&gt; x * 2</code> returns implicitly). A rest parameter (<code>...items</code>, always last) collects remaining arguments into an array.</p>
+
+          <p><strong>Line-by-Line Output Tracing Method:</strong> On exam output questions, never guess in your head. Work one line at a time, write down each variable's current value whenever it changes, and check whether each <code>console.log()</code> prints on a new line:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>String Reversing and Case-Insensitive Search</span></div>
-            <pre><code>let tag = "planet";
-let reversed = tag.split("").reverse().join(""); // "tenalp"
+            <div class="code-block-head"><span>JavaScript</span><span>Step-by-Step Output Trace Walkthrough</span></div>
+            <pre><code>let items = [3, 8, 5];
+let count = items.push(6);        // items=[3,8,5,6], count=4
+let removed = items.pop();        // items=[3,8,5],   removed=6
+const bonus = (n) =&gt; n * 2;       // implicit return
+const broken = (n) =&gt; { n * 2; }; // missing return -&gt; undefined
 
-function containsTopic(summary, keyword) {
-  let cleanSummary = summary.toLowerCase();
-  let cleanKey = keyword.toLowerCase();
-  return cleanSummary.indexOf(cleanKey) !== -1;
+let sum = 0;
+for (let v of items) {            // v = 3, then 8, then 5
+  if (v &gt;= 5) sum += v;           // sum = 0 -&gt; 8 -&gt; 13
 }
 
-console.log(`Reversed: ${reversed}`);                      // Reversed: tenalp
-console.log(containsTopic("Deep Ocean Audio", "ocean"));   // true</code></pre>
+console.log(count, removed);      // Line 1: 4 6
+console.log(sum, items.join("-"));// Line 2: 13 3-8-5
+console.log(bonus(4), broken(4)); // Line 3: 8 undefined</code></pre>
           </div>
 
-          <p>An <strong>Object</strong> stores mutable key-value pairs whose values can be primitives, arrays, nested objects, or functions called <strong>methods</strong>. Access properties with dot notation (<code>episode.title</code>) or bracket notation (<code>episode["title"]</code>), which is required whenever the key name is stored in a variable.</p>
-
-          <p>Inside a method, <code>this</code> refers to the owning object so the method can read or update its own properties. You can also <strong>dynamically add a new property or method</strong> to an existing object (<code>obj.newProp = value;</code>), even on a <code>const</code> object, because <code>const</code> locks only the variable binding. Calling <code>new Date()</code> returns the current date and time:</p>
-
-          <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>Nested Objects, Dynamic Property Addition on const, this, and new Date()</span></div>
-            <pre><code>const episode = {
-  title: "Ocean Acoustics",
-  host: { first: "Nadia", last: "Saleh" },
-  guests: ["Tariq", "Lina"],
-  studio: { city: "Jeddah", booth: 4 },
-  addGuest: function(guestName) {
-    this.guests.push(guestName);
-  }
-};
-
-// Reading top-level and nested properties in one statement
-console.log(episode.title, episode.studio.city); // "Ocean Acoustics" "Jeddah"
-console.log(episode.host.first, episode.guests[1]); // "Nadia" "Lina"
-
-// Dynamically adding a new property to an existing const object works!
-episode.durationMins = 45;
-episode.addGuest("Omar"); // guests is now ["Tariq", "Lina", "Omar"]
-
-// Dynamically assign a method returning the current Date, then invoke it
-episode.publishedAt = function() {
-  return new Date();
-};
-console.log(episode.durationMins, episode.publishedAt());</code></pre>
-          </div>
-        </div>
-
-        <figure class="block-b-figure" data-fig-tabs>
-          <div class="block-b-head">
-            <h3 class="block-b-title">Nested Object Paths and String Reversal Pipeline</h3>
-            <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="nested-obj" data-variant="amber" data-note="Chain dot notation for nested objects and square brackets [index] for arrays inside objects.">Nested Object &amp; Array Access</button>
-              <button type="button" class="fig-pill" data-target="string-pipe" data-variant="cobalt" data-note="Strings are immutable and have no .reverse() method: split into an array, reverse it, then join.">String Immutability &amp; Reverse Pipeline</button>
-            </div>
-          </div>
-          <div class="block-b-canvas">
-            <svg viewBox="0 0 880 270" role="img" aria-label="Nested object access path and string split reverse join pipeline">
-              <rect x="0" y="0" width="880" height="270" rx="10" fill="var(--svg-bg)" />
-
-              <g data-fig-panel="nested-obj">
-                <rect x="30" y="88" width="165" height="94" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="112" y="122" text-anchor="middle" fill="var(--amber)" font-size="16" font-weight="700">episode</text>
-                <text x="112" y="148" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Root Object</text>
-
-                <line x1="195" y1="112" x2="275" y2="62" stroke="var(--cobalt)" stroke-width="2" />
-                <line x1="195" y1="135" x2="275" y2="135" stroke="var(--sage)" stroke-width="2" />
-                <line x1="195" y1="158" x2="275" y2="208" stroke="var(--coral)" stroke-width="2" />
-
-                <rect x="275" y="26" width="235" height="62" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="392" y="52" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">.studio.city</text>
-                <text x="392" y="74" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Nested object property</text>
-                <text x="545" y="61" text-anchor="middle" fill="var(--svg-muted)" font-size="15">-&gt;</text>
-                <rect x="575" y="34" width="275" height="46" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="712" y="62" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">"Jeddah"</text>
-
-                <rect x="275" y="104" width="235" height="62" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="392" y="130" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">.guests[1]</text>
-                <text x="392" y="152" text-anchor="middle" fill="var(--svg-muted)" font-size="12">0-based array inside object</text>
-                <text x="545" y="139" text-anchor="middle" fill="var(--svg-muted)" font-size="15">-&gt;</text>
-                <rect x="575" y="112" width="275" height="46" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="712" y="140" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">"Lina"</text>
-
-                <rect x="275" y="182" width="235" height="62" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
-                <text x="392" y="208" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">.addGuest("Omar")</text>
-                <text x="392" y="230" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Method mutates this.guests</text>
-                <text x="545" y="217" text-anchor="middle" fill="var(--svg-muted)" font-size="15">-&gt;</text>
-                <rect x="575" y="190" width="275" height="46" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="712" y="218" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">["Tariq", "Lina", "Omar"]</text>
-              </g>
-
-              <g data-fig-panel="string-pipe" style="display:none">
-                <rect x="28" y="34" width="175" height="92" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="115" y="68" text-anchor="middle" fill="var(--amber)" font-size="14" font-weight="700">Original String</text>
-                <text x="115" y="96" text-anchor="middle" fill="var(--svg-text)" font-size="15">"planet"</text>
-
-                <text x="224" y="84" text-anchor="middle" fill="var(--svg-muted)" font-size="15">-&gt;</text>
-
-                <rect x="246" y="34" width="185" height="92" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="338" y="64" text-anchor="middle" fill="var(--cobalt)" font-size="13" font-weight="700">.split("")</text>
-                <text x="338" y="92" text-anchor="middle" fill="var(--svg-text)" font-size="12">["p","l","a","n","e","t"]</text>
-                <text x="338" y="112" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Now an Array</text>
-
-                <text x="452" y="84" text-anchor="middle" fill="var(--svg-muted)" font-size="15">-&gt;</text>
-
-                <rect x="474" y="34" width="185" height="92" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="566" y="64" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">.reverse()</text>
-                <text x="566" y="92" text-anchor="middle" fill="var(--svg-text)" font-size="12">["t","e","n","a","l","p"]</text>
-                <text x="566" y="112" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Array method works</text>
-
-                <text x="680" y="84" text-anchor="middle" fill="var(--svg-muted)" font-size="15">-&gt;</text>
-
-                <rect x="702" y="34" width="150" height="92" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="777" y="64" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">.join("")</text>
-                <text x="777" y="96" text-anchor="middle" fill="var(--svg-text)" font-size="15" font-weight="700">"tenalp"</text>
-
-                <rect x="28" y="156" width="824" height="84" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
-                <text x="52" y="188" fill="var(--coral)" font-size="14" font-weight="700">Why Direct Mutation and .reverse() Fail on Strings:</text>
-                <text x="52" y="216" fill="var(--svg-text)" font-size="13">tag[0] = "P" -&gt; ignored (immutable)   |   tag.reverse() -&gt; TypeError: tag.reverse is not a function</text>
-              </g>
-            </svg>
-          </div>
-          <figcaption class="block-b-note">Chain dot notation for nested objects and square brackets [index] for arrays inside objects.</figcaption>
-        </figure>
-
-        <div class="block-c">
-          <div class="block-c-field">
-            <div class="field-card">
-              <div class="field-top"><h4>Template Literals</h4><span class="tag">Strings</span></div>
-              <pre class="field-code">let pass = `Visitor: ${visitor} (${days}d)`;</pre>
-              <div class="field-note">Backticks embed variables or expressions with <code>${...}</code> and support multiple lines cleanly.</div>
-            </div>
-
-            <div class="field-card">
-              <div class="field-top"><h4>Reverse &amp; Search</h4><span class="tag">String Pattern</span></div>
-              <pre class="field-code">"orchid".split("").reverse().join("");
-note.toLowerCase().indexOf(key.toLowerCase()) !== -1;</pre>
-              <div class="field-note">Convert a string to an array before reversing; normalize both strings to lowercase before calling <code>indexOf()</code>.</div>
-            </div>
-
-            <div class="field-card">
-              <div class="field-top"><h4>Nested Object + <code>this</code></h4><span class="tag">Objects</span></div>
-              <pre class="field-code">garden.zones[0].label;
-garden.logVisit = function() { return this.name; };</pre>
-              <div class="field-note">Dot notation walks nested keys, <code>[0]</code> indexes embedded arrays, and <code>this</code> targets the owning object.</div>
-            </div>
-
-            <div class="field-card">
-              <div class="field-top"><h4>Dynamic Property &amp; <code>new Date()</code></h4><span class="tag">const &amp; Built-in</span></div>
-              <pre class="field-code">const sensor = { city: "Abha", meta: { alt: 2270 } };
-sensor.active = true; // Allowed on const objects!
-sensor.checkedAt = function() { return new Date(); };</pre>
-              <div class="field-note"><code>const</code> objects allow adding properties or methods directly via dot notation; <code>new Date()</code> returns the current date and time.</div>
-            </div>
-          </div>
-
-          <div class="exam-trap">
-            <div class="exam-trap-head">Exam Trap</div>
-            <h4>Calling <code>.reverse()</code> on a String, Skipping Nested Keys, and <code>const</code> Objects</h4>
-            <p><strong>Trap:</strong> Students write <code>tracking.reverse()</code> on a string, write <code>sensor.alt</code> while skipping the nested <code>meta</code> object, or think adding <code>sensor.active = true</code> to a <code>const</code> object throws a <code>TypeError</code>.</p>
-            <p><strong>Rule:</strong> Use <code>str.split("").reverse().join("")</code> to reverse a string, walk every nested key (<code>sensor.meta.alt</code>), and remember <code>obj.newProp = value</code> works on <code>const</code> objects without error.</p>
-          </div>
-
-          <div class="topic-check" data-correct="2" data-explanation="Splitting 'east' into characters, reversing, and joining yields 'tsae'. Walking the nested object reads gallery.info.city ('Jeddah'), and adding gallery.floors = 3 works on a const object because const locks only the variable binding.">
-            <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">An art gallery script runs: <code>let code = "east".split("").reverse().join(""); const gallery = { info: { city: "Jeddah" } }; gallery.floors = 3;</code> What are the values of <code>code</code>, <code>gallery.info.city</code>, and <code>gallery.floors</code>?</p>
-            <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>"east"</code>, <code>"Jeddah"</code>, and <code>3</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>"tsae"</code>, <code>undefined</code>, and <code>3</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>"tsae"</code>, <code>"Jeddah"</code>, and <code>3</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>"tsae"</code>, <code>"Jeddah"</code>, and <code>TypeError</code></span></button>
-            </div>
-            <div class="quiz-feedback" aria-live="polite"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== TOPIC 4 ==================== -->
-      <section id="topic-4" class="topic-section">
-        <div class="topic-head">
-          <h2>4. Arrays, Spread (<code>...</code>), Conditionals, and Loops</h2>
-          <span class="tag tag-tested">Frequently Tested</span>
-        </div>
-        <p class="topic-summary">Arrays store zero-based lists with core tracing methods (<code>push</code>, <code>pop</code>, <code>join</code>, <code>reverse</code>, <code>indexOf</code>), the spread operator <code>...</code> unpacks arrays and objects flat, and conditionals plus loops control execution.</p>
-
-        <div class="block-a-prose">
-          <p>An array stores an ordered list starting at index <code>0</code>, with <code>.length</code> giving the element count. The <strong>last element</strong> of any non-empty array is always <code>arr[arr.length - 1]</code> (whereas <code>arr[arr.length]</code> is <code>undefined</code>). On output-tracing questions, trace line by line, track every variable as it changes, and remember each <code>console.log()</code> prints on a new line.</p>
-
-          <p>Six core array methods cover exam output tracing: <code>push(item)</code> appends to the end (mutates) and returns the <strong>new length</strong>, not the array; <code>pop()</code> removes the last element (mutates) and returns the <strong>removed item</strong>; <code>join(sep)</code> merges all elements into one string separated by <code>sep</code> without mutating; <code>reverse()</code> flips element order in place; <code>indexOf(val)</code> returns the first matching index or <code>-1</code>; and <code>forEach(fn)</code> runs a callback on every element (returning <code>undefined</code>).</p>
-
-          <p>The <strong>spread operator (<code>...</code>)</strong> unpacks an array or object into individual items. Writing <code>[...prioritySeats, ...seats]</code> creates one flat merged array, whereas <code>[prioritySeats, seats]</code> creates a nested array of two sub-arrays. You can also spread an array into a function call (<code>add(...nums)</code>) or merge objects (<code>{ ...flightBase, gate: "B7" }</code>).</p>
-
-          <p>Conditionals use <code>if / else if / else</code> or the inline <strong>ternary operator</strong> <code>condition ? exprIfTrue : exprIfFalse</code>. Core loops include <code>for</code> (index-controlled), <code>while</code> (checks condition before each run), <code>for...of</code> (iterates over the <strong>values</strong> of an array or string), and <code>for...in</code> (iterates over the <strong>property keys</strong> of an object or string indices of an array, using bracket notation <code>obj[key]</code> to read each value):</p>
-
-          <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>Ternary, for...of (Values), and for...in (Keys)</span></div>
-            <pre><code>let cabin = "Business";
-let bagFee = (cabin === "Business") ? "$0" : "$35";
-
-let boardingGroups = ["1A", "2B"];
-for (let seat of boardingGroups) {
-  console.log(seat); // Values: "1A", then "2B"
-}
-
-let gateStatus = { gate: "B7", status: "Boarding" };
-for (let key in gateStatus) {
-  console.log(`${key}: ${gateStatus[key]}`); // Keys + bracket lookup
-}</code></pre>
+          <div class="mini-table-wrap">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Step</th>
+                  <th><code>items</code></th>
+                  <th><code>sum</code> / Vars</th>
+                  <th>Console Line Printed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>After <code>push(6)</code></td><td><code>[3, 8, 5, 6]</code></td><td><code>count = 4</code></td><td><em>(none yet)</em></td></tr>
+                <tr><td>After <code>pop()</code></td><td><code>[3, 8, 5]</code></td><td><code>removed = 6</code></td><td><em>(none yet)</em></td></tr>
+                <tr><td>Loop finishes</td><td><code>[3, 8, 5]</code></td><td><code>sum = 8 + 5 = 13</code></td><td><em>(none yet)</em></td></tr>
+                <tr><td>3 <code>console.log</code> calls</td><td><code>[3, 8, 5]</code></td><td><code>bonus(4)=8, broken(4)=undefined</code></td><td>Line 1: <code>4 6</code> | Line 2: <code>13 3-8-5</code> | Line 3: <code>8 undefined</code></td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
         <div class="live-preview-box" data-live-preview>
           <div class="live-preview-bar">
-            <span class="live-preview-title">Live Output: Airline Boarding Queue Array Methods, Spread, and Loops</span>
+            <span class="live-preview-title">Live Output: Array Methods, Spread, Loops, and Function Tracing</span>
             <span class="tag">Live JS Execution</span>
           </div>
           <div class="live-preview-grid">
@@ -662,15 +517,15 @@ let cabin = ["12C", "12D"];
 let newLen = cabin.push("14A");
 let removed = cabin.pop();
 let allSeats = [...priority, ...cabin];
+const double = (n) =&gt; n * 2;
+const noReturn = (n) =&gt; { n * 2; };
 
-console.log("push() returned length:", newLen);
-console.log("pop() returned item:", removed);
-console.log("last merged seat:", allSeats[allSeats.length - 1]);
-console.log("spread merged:", allSeats.join(" | "));
-for (let s of priority) {
-  console.log("for...of value:", s);
-}</code></pre>
-            <iframe class="live-preview-frame" title="Airline Boarding Queue Array and Loop Output"></iframe>
+console.log("push() length:", newLen);
+console.log("pop() item:", removed);
+console.log("last seat:", allSeats[allSeats.length - 1]);
+console.log("joined:", allSeats.join(" | "));
+console.log("arrow returns:", double(5), noReturn(5));</code></pre>
+            <iframe class="live-preview-frame" title="Array Methods Loops and Functions Live Output"></iframe>
           </div>
           <template class="preview-src">
             <style>
@@ -684,16 +539,16 @@ for (let s of priority) {
               var cabin = ["12C", "12D"];
               var newLen = cabin.push("14A");
               var removed = cabin.pop();
-              var allSeats = [...priority, ...cabin];
+              var allSeats = priority.concat(cabin);
+              var double = function(n) { return n * 2; };
+              var noReturn = function(n) { var x = n * 2; };
               var out = [
-                "push() returned length: " + newLen,
-                "pop() returned item: " + removed,
-                "last merged seat: " + allSeats[allSeats.length - 1],
-                "spread merged: " + allSeats.join(" | ")
+                "push() length: " + newLen,
+                "pop() item: " + removed,
+                "last seat: " + allSeats[allSeats.length - 1],
+                "joined: " + allSeats.join(" | "),
+                "arrow returns: " + double(5) + " " + noReturn(5)
               ];
-              for (var i = 0; i < priority.length; i++) {
-                out.push("for...of value: " + priority[i]);
-              }
               document.write("<pre>" + out.join("\n") + "</pre>");
             </script>
           </template>
@@ -701,14 +556,15 @@ for (let s of priority) {
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">Array Return Values, Spread Unpacking, and Loop Variables</h3>
+            <h3 class="block-b-title">Array Return Values, Loop Variables, and Function Returns</h3>
             <div class="fig-controls">
               <button type="button" class="fig-pill is-active" data-target="push-spread" data-variant="amber" data-note="push() returns the new array length, pop() returns the removed item, and ... unpacks elements flat.">push/pop &amp; Spread (...)</button>
               <button type="button" class="fig-pill" data-target="of-vs-in" data-variant="cobalt" data-note="for...of gives element values directly; for...in gives property keys (or string indices) for bracket lookup.">for...of vs. for...in</button>
+              <button type="button" class="fig-pill" data-target="fn-forms" data-variant="sage" data-note="Arrow functions return implicitly without braces, return undefined if braces omit return, and collect extra args with ...rest.">Arrow Return &amp; Rest (...)</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 270" role="img" aria-label="Array push pop return values spread unpacking and for of versus for in">
+            <svg viewBox="0 0 880 270" role="img" aria-label="Array push pop return values, for of versus for in, and function return rules">
               <rect x="0" y="0" width="880" height="270" rx="10" fill="var(--svg-bg)" />
 
               <g data-fig-panel="push-spread">
@@ -752,6 +608,26 @@ for (let s of priority) {
                 <rect x="472" y="176" width="360" height="52" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
                 <text x="488" y="207" fill="var(--amber)" font-size="13" font-weight="700">Output: "gate B7", then "row 4"</text>
               </g>
+
+              <g data-fig-panel="fn-forms" style="display:none">
+                <rect x="28" y="24" width="400" height="222" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="48" y="54" fill="var(--sage)" font-size="15" font-weight="700">Arrow Functions &amp; Optional return</text>
+                <rect x="48" y="72" width="360" height="46" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
+                <text x="62" y="100" fill="var(--svg-text)" font-size="12.5">const dbl = (x) =&gt; x * 2;  // returns x * 2</text>
+                <rect x="48" y="128" width="360" height="46" rx="8" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
+                <text x="62" y="156" fill="var(--coral)" font-size="12.5">const bad = (x) =&gt; { x * 2; }; // undefined!</text>
+                <rect x="48" y="184" width="360" height="46" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="62" y="212" fill="var(--svg-text)" font-size="12.5">const ok = (x) =&gt; { return x * 2; };</text>
+
+                <rect x="452" y="24" width="400" height="222" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="472" y="54" fill="var(--cobalt)" font-size="15" font-weight="700">Rest Parameters (...items)</text>
+                <text x="472" y="86" fill="var(--svg-muted)" font-size="12">Collects all remaining arguments into an array</text>
+                <rect x="472" y="104" width="360" height="54" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <text x="488" y="136" fill="var(--svg-text)" font-size="13">function total(prep, ...steps)</text>
+                <rect x="472" y="172" width="360" height="58" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
+                <text x="488" y="198" fill="var(--svg-text)" font-size="12.5">total(5, 10, 15) -&gt; prep=5, steps=[10, 15]</text>
+                <text x="488" y="218" fill="var(--cobalt)" font-size="12" font-weight="700">Rule: ...rest MUST be the last parameter</text>
+              </g>
             </svg>
           </div>
           <figcaption class="block-b-note">push() returns the new array length, pop() returns the removed item, and ... unpacks elements flat.</figcaption>
@@ -769,42 +645,42 @@ for (let s of priority) {
             </div>
             <script type="application/json" class="pin-data">
               {
-                "fields": ["Behavior", "Mutates Original?", "Return / Yield", "Fresh Festival Lineup Example"],
+                "fields": ["Behavior", "Mutates Original?", "Return / Output", "Fresh Tracing Example"],
                 "items": [
                   {
                     "name": "push() vs. pop()",
                     "values": {
-                      "Behavior": "push() adds to the end; pop() removes from the end.",
-                      "Mutates Original?": "Yes, both change the array in place.",
-                      "Return / Yield": "push() returns the new length; pop() returns the removed item.",
-                      "Fresh Festival Lineup Example": "bands.push('Atlas') returns 4; bands.pop() returns 'Atlas'."
+                      "Behavior": "push() appends to the end; pop() removes from the end.",
+                      "Mutates Original?": "Yes, both modify the array in place.",
+                      "Return / Output": "push() returns the NEW length; pop() returns the REMOVED item.",
+                      "Fresh Tracing Example": "bands.push('Atlas') returns 4; bands.pop() returns 'Atlas'."
                     }
                   },
                   {
-                    "name": "[...a, ...b] vs. [a, b]",
+                    "name": "join() & Spread (...)",
                     "values": {
-                      "Behavior": "Spread unpacks items into one flat array; omitting ... nests sub-arrays.",
-                      "Mutates Original?": "No, source arrays stay unchanged.",
-                      "Return / Yield": "A brand-new combined array (spread also merges objects and function args).",
-                      "Fresh Festival Lineup Example": "[...day1Acts, ...day2Acts] merges both stage rosters cleanly."
+                      "Behavior": "join(sep) turns an array into a string; [...a, ...b] unpacks flat.",
+                      "Mutates Original?": "No, source arrays remain unchanged.",
+                      "Return / Output": "join() returns a string; spread builds a flat combined array.",
+                      "Fresh Tracing Example": "[...day1, ...day2].join(', ') merges and formats both lists."
                     }
                   },
                   {
                     "name": "for...of vs. for...in",
                     "values": {
-                      "Behavior": "for...of loops over iterable values; for...in loops over keys or array indices.",
-                      "Mutates Original?": "No, read-only iteration unless body mutates.",
-                      "Return / Yield": "for...of yields values directly; for...in yields property key strings.",
-                      "Fresh Festival Lineup Example": "Use for...in on stageTimes = { Main: '8PM' } with stageTimes[stage]."
+                      "Behavior": "for...of walks iterable values; for...in walks object keys or indices.",
+                      "Mutates Original?": "No, read-only iteration unless loop body mutates.",
+                      "Return / Output": "for...of gives values directly; for...in gives key strings for obj[key].",
+                      "Fresh Tracing Example": "Use for...in on stageTimes = { Main: '8PM' } with stageTimes[k]."
                     }
                   },
                   {
-                    "name": "if / else vs. ternary (? :)",
+                    "name": "Arrow Implicit vs. Block { }",
                     "values": {
-                      "Behavior": "if / else runs statement blocks; ternary evaluates a single inline expression.",
+                      "Behavior": "No braces returns the expression; braces { } require explicit return.",
                       "Mutates Original?": "No.",
-                      "Return / Yield": "Ternary returns exprIfTrue or exprIfFalse directly into a variable.",
-                      "Fresh Festival Lineup Example": "let pass = hasVip ? 'Backstage' : 'Lawn';"
+                      "Return / Output": "Omitting return inside { } or any function returns undefined.",
+                      "Fresh Tracing Example": "const f = (m) => { m * 5; }; returns undefined, not 15."
                     }
                   }
                 ]
@@ -814,196 +690,31 @@ for (let s of priority) {
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4><code>arr[arr.length - 1]</code>, <code>push()</code> Return Value, and <code>for...in</code> Keys</h4>
-            <p><strong>Trap:</strong> On output-tracing questions, students read the last element with <code>bins[bins.length]</code> (which is <code>undefined</code>), assume <code>let x = bins.push("C4");</code> stores the updated array in <code>x</code>, or expect <code>for (let b in bins)</code> to print values instead of string indices <code>"0", "1"</code>.</p>
-            <p><strong>Rule:</strong> Always read the last item with <code>bins[bins.length - 1]</code>, trace every variable line by line (<code>push()</code> returns the NEW LENGTH), and use <code>for...of</code> for array values or <code>obj[key]</code> inside <code>for...in</code>.</p>
+            <h4>Output-Tracing Traps: <code>arr[arr.length]</code>, <code>push()</code> Return, Block Arrows, and Line Breaks</h4>
+            <p><strong>Trap:</strong> On output questions, students index <code>arr[arr.length]</code> (which is <code>undefined</code>), assume <code>let n = arr.push(x)</code> stores the array instead of the new length, assume <code>(x) =&gt; { x * 2; }</code> returns <code>x * 2</code>, or forget that every <code>console.log()</code> starts a new line.</p>
+            <p><strong>Rule:</strong> Trace line by line writing each variable's value as it changes: read the last item with <code>arr[arr.length - 1]</code>, treat <code>push()</code> as returning the new length, check for explicit <code>return</code> inside <code>{ }</code>, and place each <code>console.log()</code> on its own line.</p>
           </div>
 
-          <div class="topic-check" data-correct="3" data-explanation="stops.push('D4') mutates stops to ['A1', 'B2', 'D4'] and returns the new length 3. Spread merges stops with ['E5'] into ['A1', 'B2', 'D4', 'E5'], so route[route.length - 1] is 'E5'.">
+          <div class="topic-check" data-correct="3" data-explanation="stops.push('D4') mutates stops to ['A1', 'B2', 'D4'] and returns the new length 3. Spread merges stops with 'E5' into ['A1', 'B2', 'D4', 'E5'], so route[route.length - 1] is 'E5', and label('Ship') returns undefined because its curly-brace body omits return.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A shipping script runs: <code>let stops = ["A1", "B2"]; let count = stops.push("D4"); let route = [...stops, "E5"]; let last = route[route.length - 1];</code> What are <code>count</code> and <code>last</code>?</p>
+            <p class="quiz-question">A shipping script runs: <code>let stops = ["A1", "B2"]; let count = stops.push("D4"); let route = [...stops, "E5"]; const label = (s) =&gt; { s + "-OK"; };</code> What are <code>count</code>, <code>route[route.length - 1]</code>, and <code>label("Ship")</code>?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>"D4"</code> and <code>"E5"</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>3</code> and <code>undefined</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>["A1", "B2", "D4"]</code> and <code>"E5"</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>3</code> and <code>"E5"</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>"D4"</code>, <code>"E5"</code>, and <code>"Ship-OK"</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>3</code>, <code>"D4"</code>, and <code>"Ship-OK"</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>3</code>, <code>"E5"</code>, and <code>"Ship-OK"</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>3</code>, <code>"E5"</code>, and <code>undefined</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== TOPIC 5 ==================== -->
-      <section id="topic-5" class="topic-section">
-        <div class="topic-head">
-          <h2>5. Functions, Arrow Functions, Nested Functions, and Rest Parameters (<code>...</code>)</h2>
-          <span class="tag tag-tested">Frequently Tested</span>
-        </div>
-        <p class="topic-summary">Functions are reusable first-class objects written as declarations, expressions, or arrow functions; they do not require a class or a <code>return</code> statement, support nesting, and collect variable argument lists with rest parameters.</p>
-
-        <div class="block-a-prose">
-          <p>A function is a reusable block of code that runs only when <strong>invoked</strong> with parentheses <code>()</code>. JavaScript functions do not need to live inside a class, can be stored in variables or passed as callbacks, and report <code>typeof fn === "function"</code>. A <code>return</code> statement is <strong>optional</strong>: a function that finishes without hitting <code>return</code> (including one that only calls <code>console.log()</code>) is valid and automatically returns <code>undefined</code>.</p>
-
-          <p>Three function forms appear across exams: a <strong>Function Declaration</strong> (<code>function convertCups(n) { ... }</code>), a <strong>Function Expression</strong> assigned to a variable (<code>let formatTimer = function(m) { ... };</code>), and an <strong>Arrow Function</strong> (<code>const doubleBatch = (grams) =&gt; grams * 2;</code>). In an arrow function, omitting curly braces gives an implicit return, whereas adding <code>{ ... }</code> requires an explicit <code>return</code> statement.</p>
-
-          <div class="note-box">
-            <strong>Note: Arrow Function Syntax.</strong> Writing <code>() =&gt; return "IT"</code> without curly braces is a syntax error. Either omit <code>return</code> (<code>() =&gt; "IT"</code>) or use braces (<code>() =&gt; { return "IT"; }</code>).
-          </div>
-
-          <p>Functions can also be <strong>nested</strong> inside another function to keep helpers private, and a <strong>rest parameter (<code>...steps</code>)</strong> placed at the end of the parameter list collects all remaining arguments into an array:</p>
-
-          <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>Nested Function and Rest Parameters</span></div>
-            <pre><code>// 1. Nested helper function
-function calcMealKcal(carbs, protein) {
-  function toKcal(grams) {
-    return grams * 4;
-  }
-  return toKcal(carbs) + toKcal(protein);
-}
-console.log(calcMealKcal(30, 20)); // 200
-
-// 2. Rest parameter (...steps) collects remaining arguments into an array
-function totalMinutes(prep, ...steps) {
-  let sum = prep;
-  for (let i = 0; i &lt; steps.length; i++) {
-    sum += steps[i];
-  }
-  return sum;
-}
-console.log(totalMinutes(5, 10, 15, 20)); // prep=5, steps=[10, 15, 20] -&gt; 50
-console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pre>
-          </div>
-
-          <p>Position tells rest and spread apart: <code>...</code> inside a <strong>parameter list</strong> is a <strong>rest parameter</strong> that gathers arguments into an array, while <code>...</code> inside a <strong>function call or array/object literal</strong> is the <strong>spread operator</strong> that unpacks items.</p>
-        </div>
-
-        <figure class="block-b-figure" data-fig-tabs>
-          <div class="block-b-head">
-            <h3 class="block-b-title">Core Function Forms and Rest vs. Spread Context</h3>
-            <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="fn-forms" data-variant="amber" data-note="Functions can be declarations, expressions, or arrow functions; return is optional and nested helpers stay private.">Function Forms &amp; Nesting</button>
-              <button type="button" class="fig-pill" data-target="rest-vs-spread" data-variant="cobalt" data-note="Same three dots (...): Spread unpacks at the call site; Rest collects into an array in the parameter list.">Spread vs. Rest (...)</button>
-            </div>
-          </div>
-          <div class="block-b-canvas">
-            <svg viewBox="0 0 880 280" role="img" aria-label="Core JavaScript function forms and spread versus rest parameter diagram">
-              <rect x="0" y="0" width="880" height="280" rx="10" fill="var(--svg-bg)" />
-
-              <g data-fig-panel="fn-forms">
-                <rect x="28" y="20" width="400" height="72" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="46" y="45" fill="var(--amber)" font-size="13" font-weight="700">1. Function Declaration</text>
-                <text x="46" y="72" fill="var(--svg-text)" font-size="12">function convert(c) { return c * 240; }</text>
-
-                <rect x="452" y="20" width="400" height="72" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="470" y="45" fill="var(--cobalt)" font-size="13" font-weight="700">2. Function Expression</text>
-                <text x="470" y="72" fill="var(--svg-text)" font-size="12">let timer = function(m) { return m * 60; };</text>
-
-                <rect x="28" y="106" width="400" height="72" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
-                <text x="46" y="131" fill="var(--coral)" font-size="13" font-weight="700">3. Optional return (undefined)</text>
-                <text x="46" y="158" fill="var(--svg-text)" font-size="12">function log(m) { console.log(m); } // -&gt; undefined</text>
-
-                <rect x="452" y="106" width="400" height="72" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="470" y="131" fill="var(--sage)" font-size="13" font-weight="700">4. Arrow Function (Implicit vs. Block)</text>
-                <text x="470" y="158" fill="var(--svg-text)" font-size="12">const dbl = (g) =&gt; g * 2;  // returns g * 2</text>
-
-                <rect x="140" y="192" width="600" height="68" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="440" y="217" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">Nested Helper Functions (Private Scope)</text>
-                <text x="440" y="242" text-anchor="middle" fill="var(--svg-text)" font-size="12">function outer(a) { function helper(x) { return x * 4; } return helper(a); }</text>
-              </g>
-
-              <g data-fig-panel="rest-vs-spread" style="display:none">
-                <rect x="28" y="28" width="380" height="224" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="48" y="58" fill="var(--cobalt)" font-size="15" font-weight="700">SPREAD (...) at Call Site</text>
-                <text x="48" y="84" fill="var(--svg-muted)" font-size="12">Unpacks an array into separate arguments</text>
-                <rect x="48" y="102" width="340" height="54" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="64" y="134" fill="var(--svg-text)" font-size="13">let times = [10, 15, 20];</text>
-                <rect x="48" y="172" width="340" height="58" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="64" y="198" fill="var(--svg-text)" font-size="13">totalMinutes(5, ...times)</text>
-                <text x="64" y="218" fill="var(--cobalt)" font-size="12" font-weight="700">Becomes: totalMinutes(5, 10, 15, 20)</text>
-
-                <text x="440" y="145" text-anchor="middle" fill="var(--amber)" font-size="20" font-weight="700">-&gt;</text>
-
-                <rect x="472" y="28" width="380" height="224" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="492" y="58" fill="var(--sage)" font-size="15" font-weight="700">REST (...) in Parameters</text>
-                <text x="492" y="84" fill="var(--svg-muted)" font-size="12">Collects extra arguments into an array</text>
-                <rect x="492" y="102" width="340" height="54" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="508" y="134" fill="var(--svg-text)" font-size="13">function totalMinutes(prep, ...steps)</text>
-                <rect x="492" y="172" width="340" height="58" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="508" y="198" fill="var(--svg-text)" font-size="13">prep = 5,  steps = [10, 15, 20]</text>
-                <text x="508" y="218" fill="var(--sage)" font-size="12" font-weight="700">Rule: ...steps MUST be the LAST param</text>
-              </g>
-            </svg>
-          </div>
-          <figcaption class="block-b-note">Functions can be declarations, expressions, or arrow functions; return is optional and nested helpers stay private.</figcaption>
-        </figure>
-
-        <div class="block-c">
-          <div class="block-c-bento">
-            <div class="bento-card">
-              <h4>1. Function Declaration</h4>
-              <p>Standard named statement callable anywhere in its scope via parentheses <code>()</code>.</p>
-              <div class="bento-foot"><code>function checkPh(v) { return v &gt;= 7; }</code></div>
-            </div>
-
-            <div class="bento-card">
-              <h4>2. Function Expression</h4>
-              <p>Stores an anonymous function inside a variable so it behaves like any other value.</p>
-              <div class="bento-foot"><code>let feedFish = function(g) { return g * 2; };</code></div>
-            </div>
-
-            <div class="bento-card">
-              <h4>3. Optional <code>return</code></h4>
-              <p>A <code>return</code> statement is optional; a function without one returns <code>undefined</code>.</p>
-              <div class="bento-foot"><code>function ping() { console.log("OK"); } // returns undefined</code></div>
-            </div>
-
-            <div class="bento-card">
-              <h4>4. Arrow Function</h4>
-              <p>Concise <code>=&gt;</code> syntax; implicit return without braces, explicit <code>return</code> inside <code>{ }</code>.</p>
-              <div class="bento-foot"><code>const liters = (l, w, h) =&gt; (l * w * h) / 1000;</code></div>
-            </div>
-
-            <div class="bento-card">
-              <h4>5. Nested Functions</h4>
-              <p>Declaring a helper inside an outer function keeps the helper private to that outer block.</p>
-              <div class="bento-foot"><code>function tankCalc(v) { function dbl(x) { return x * 2; } return dbl(v); }</code></div>
-            </div>
-
-            <div class="bento-card">
-              <h4>6. Rest vs. Spread (<code>...</code>)</h4>
-              <p>Rest gathers extra args into an array (must be last param); Spread unpacks an array at call time.</p>
-              <div class="bento-foot"><code>function logTanks(lead, ...others)</code> + <code>logTanks("T1", ...list)</code></div>
-            </div>
-          </div>
-
-          <div class="exam-trap">
-            <div class="exam-trap-head">Exam Trap</div>
-            <h4>Missing <code>return</code> and Block Arrow Functions</h4>
-            <p><strong>Trap:</strong> On billing traces, students assume <code>const fee = (m) =&gt; { m * 50 };</code> returns <code>150</code>, or assume <code>console.log()</code> returns the value it prints.</p>
-            <p><strong>Rule:</strong> Whenever an arrow function uses curly braces <code>{ ... }</code>, you MUST write <code>return</code> or it returns <code>undefined</code>. And <code>console.log()</code> only prints to the console without returning a value.</p>
-          </div>
-
-          <div class="topic-check" data-correct="1" data-explanation="fee uses curly braces { ... } without a return statement, so fee(3) returns undefined. In countExtra(10, 20, 30), base receives 10 and the rest parameter ...others collects [20, 30], whose length is 2.">
-            <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A delivery script defines <code>const fee = (m) =&gt; { m * 5; };</code> and <code>function countExtra(base, ...others) { return others.length; }</code>. What do <code>fee(3)</code> and <code>countExtra(10, 20, 30)</code> return?</p>
-            <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>15</code> and <code>2</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>undefined</code> and <code>2</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>undefined</code> and <code>3</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>15</code> and <code>3</code></span></button>
-            </div>
-            <div class="quiz-feedback" aria-live="polite"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== CHAPTER CHECKPOINT (19 QUESTIONS) ==================== -->
+      <!-- ==================== CHAPTER CHECKPOINT (10 QUESTIONS) ==================== -->
       <section id="chapter-checkpoint" class="checkpoint">
         <div class="checkpoint-head">
           <div>
             <h2>Chapter Checkpoint &amp; Mock Exam</h2>
-            <p>Use Practice Mode for instant explanations after each question, or switch to Mock Exam Mode to test yourself on every recurring past-exam pattern and get scored at the end.</p>
+            <p>Use Practice Mode for instant explanations after each question, or switch to Mock Exam Mode to test your JavaScript output-tracing accuracy under exam conditions.</p>
           </div>
           <div class="mode-switch" role="group" aria-label="Checkpoint mode">
             <button type="button" class="mode-btn is-active" data-mode="practice" aria-pressed="true">Practice Mode</button>
@@ -1015,88 +726,30 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
 {
   "questions": [
     {
-      "question": "What is the primary goal of using JavaScript on the client side?",
+      "scenario": "const weather = {\n  city: \"Jeddah\",\n  info: {\n    temperature: 34,\n    unit: \"C\"\n  }\n};",
+      "question": "Which single JavaScript statement logs both the city name and the temperature from the weather object?",
       "options": [
-        "Creating a rich and interactive user experience directly in the browser",
-        "Handling user input and validating data before submitting to a server",
-        "Communicating with web servers asynchronously in the background",
-        "All three goals listed above are primary roles of client-side JavaScript"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Client-side JavaScript serves all three goals: building interactive user interfaces, handling and validating user input, and communicating asynchronously with web servers.",
-      "sourceNote": "Source: Past Exam (Final Fall 2023, Q1.1A)"
-    },
-    {
-      "question": "Which of the following statements is TRUE about JavaScript?",
-      "options": [
-        "It is dynamically typed, so variable types are decided at runtime.",
-        "Functions are first-class values and need not live inside a class.",
-        "All three other statements listed here are true about JavaScript.",
-        "It is interpreted and executed directly inside the web browser."
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "All three traits define JavaScript: it is dynamically typed, treats functions as first-class citizens without requiring classes, and runs directly in the browser via interpretation and JIT compilation.",
-      "sourceNote": "Source: Past Exam (Final Fall 2023, Q1.1C)"
-    },
-    {
-      "question": "When is it recommended to place JavaScript inside the <head> section of an HTML document?",
-      "options": [
-        "When the script must wait until every element inside <body> finishes rendering",
-        "When the code needs to load and execute early, before the HTML body renders",
-        "When linking an external script via <link> so styles and code share one tag",
-        "When the script updates body DOM elements immediately after the closing body tag"
+        "console.log(weather.city, weather.temperature);",
+        "console.log(weather.city, weather.info.temperature);",
+        "console.log(weather.info.city, weather.temperature);",
+        "console.log(weather[\"city\"], weather[\"temperature\"]);"
       ],
       "correctAnswerIndex": 1,
-      "explanation": "Scripts inside <head> load and execute before the browser renders the HTML body, which is recommended when early initialization must happen before rendering begins.",
-      "sourceNote": "Source: Past Exam (Final Fall 2023, Q1.1D)"
+      "explanation": "city sits directly on weather (weather.city), while temperature is nested inside weather.info (weather.info.temperature). Skipping info returns undefined.",
+      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.A.2.3)"
     },
     {
-      "question": "When is it recommended to place JavaScript inside the <body> section of an HTML document?",
+      "scenario": "const weather = {\n  city: \"Jeddah\",\n  info: {\n    temperature: 34,\n    unit: \"C\"\n  }\n};",
+      "question": "Using the weather object above, how do you add a new top-level property called humidity with the value 60?",
       "options": [
-        "When the script needs to read or update body elements after the page content has loaded",
-        "When setup code must run before the browser parses any HTML markup in the document body",
-        "When linking external .js files, because browsers disallow <script src> inside <head>",
-        "When you want global var declarations to stay private instead of attaching to window"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Placing scripts in <body> (especially near the end) lets the browser load and render the body's HTML elements first so the script can find and work with them safely.",
-      "sourceNote": "Source: Past Exam (Final Fall 2023, Q1.1E)"
-    },
-    {
-      "question": "Which one of the following statements is FALSE?",
-      "options": [
-        "In JavaScript, variable and function identifier names are case-sensitive.",
-        "JavaScript <script> elements can appear in both <head> and <body> sections.",
-        "Users can disable JavaScript in browser settings due to security concerns.",
-        "An external JavaScript file can be linked using the HTML <link> element."
+        "Run weather.info.humidity = 60; so humidity attaches directly to the weather object.",
+        "Run weather.push({ humidity: 60 }); to append a new key-value pair onto weather.",
+        "It cannot be added because declaring weather with const freezes all its properties.",
+        "Run weather.humidity = 60; because const locks the variable binding, not properties."
       ],
       "correctAnswerIndex": 3,
-      "explanation": "External JavaScript files MUST be attached using the script element with a src attribute (for example, src=\"file.js\"), never with <link> (which is used for CSS stylesheets).",
-      "sourceNote": "Source: Past Exam (Midterm Fall 2023, Q1.5)"
-    },
-    {
-      "question": "Where can external JavaScript code be added to an HTML document?",
-      "options": [
-        "Only inside the <head> section using a <script> tag",
-        "Inside either the <head> or <body> section of the page",
-        "Only at the end of <body> using a <script src> element",
-        "Inside <head> using <link> or inside <body> using <script>"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "An external script tag with a src attribute is valid in both the <head> section and the <body> section of an HTML document.",
-      "sourceNote": "Source: Past Exams (Midterm Fall 2023 Q1.9 & Midterm Fall 2024 Q7)"
-    },
-    {
-      "question": "What is the key scoping difference between var and let in JavaScript?",
-      "options": [
-        "var is function-scoped (or global outside functions), while let is scoped to its enclosing block.",
-        "var is scoped strictly to its enclosing curly-brace block, while let is always globally scoped.",
-        "var allows reassignment across blocks, while let behaves like a constant that cannot be reassigned.",
-        "var is restricted to top-level global scripts, while let can only be declared inside a function."
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "var has function (or global) scope and ignores block walls like if statements, whereas let is block-scoped to its enclosing { ... } block.",
-      "sourceNote": "Source: Past Exam (Final Fall 2023, Q1.1H)"
+      "explanation": "Assigning weather.humidity = 60; adds the new top-level property directly to weather. Declaring an object with const only prevents reassigning the variable itself, not adding or modifying its properties, and plain objects do not have a .push() method.",
+      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.A.2.4)"
     },
     {
       "scenario": "function foo() {\n  var x = 1;\n  let y = 2;\n  if (true) {\n    var x = 3;\n    let y = 4;\n    console.log(x, y);\n  }\n  console.log(x, y);\n}\nfoo();",
@@ -1108,149 +761,99 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
         "3 4 followed by 1 4"
       ],
       "correctAnswerIndex": 2,
-      "explanation": "Inside the if block, both x (3) and y (4) print '3 4'. Because var is function-scoped, var x = 3 overwrote the outer x, while let y = 4 stayed trapped inside the if block, so the second log prints '3 2'.",
-      "sourceNote": "Source: Past Exam (Midterm Fall 2024, Q8)"
+      "explanation": "Inside the if block, both x (3) and y (4) print '3 4'. Because var is function-scoped, var x = 3 overwrote the outer x, while let y = 4 stayed sealed inside the if block, so the second log prints '3 2'.",
+      "sourceNote": "Source: Core Tracing Pattern (var vs. let Scope)"
     },
     {
-      "scenario": "var x = \"5\" + 2 + 3;\ndocument.write(x);",
-      "question": "What will be the output of the JavaScript snippet above?",
+      "scenario": "let a = \"5\" + 2 + 3;\nlet b = \"5\" - 2;\nconsole.log(a, b);",
+      "question": "What are the values of a and b after this JavaScript snippet runs?",
       "options": [
-        "55",
-        "523",
-        "10",
-        "NaN"
+        "a is \"523\" and b is 3",
+        "a is \"55\" and b is 3",
+        "a is \"523\" and b is NaN",
+        "a is 10 and b is \"3\""
       ],
-      "correctAnswerIndex": 1,
-      "explanation": "JavaScript evaluates + from left to right. Starting with the string \"5\", \"5\" + 2 becomes \"52\", and \"52\" + 3 becomes \"523\".",
-      "sourceNote": "Source: Past Exam (Midterm Fall 2023, Q1.6)"
+      "correctAnswerIndex": 0,
+      "explanation": "JavaScript evaluates + from left to right: \"5\" + 2 becomes \"52\", and \"52\" + 3 becomes \"523\". By contrast, the subtraction operator coerces \"5\" to the number 5, giving 5 - 2 = 3.",
+      "sourceNote": "Source: Core Tracing Pattern (+ vs. - Type Coercion)"
     },
     {
-      "question": "What is the difference between the == and === operators in JavaScript?",
+      "scenario": "let code = \"7\";\nlet loose = (code == 7) ? \"match\" : \"miss\";\nlet strict = (code === 7) ? \"same\" : \"diff\";\nconsole.log(loose, strict);",
+      "question": "What are the values of loose and strict after this code executes?",
       "options": [
-        "== checks both value and data type strictly, while === converts types automatically before comparing.",
-        "== compares numeric and string values only, while === compares object memory references only.",
-        "== assigns a value after checking its type, while === checks value equality without type coercion.",
-        "== compares values after automatic type coercion, while === checks both value and exact data type."
+        "loose is \"match\", strict is \"same\"",
+        "loose is \"miss\", strict is \"same\"",
+        "loose is \"miss\", strict is \"diff\"",
+        "loose is \"match\", strict is \"diff\""
       ],
       "correctAnswerIndex": 3,
-      "explanation": "Loose equality (==) converts operands to a common type before comparing values, whereas strict equality (===) requires both the value and the exact data type to match.",
-      "sourceNote": "Source: Past Exam (Final Fall 2023, Q1.1F)"
+      "explanation": "Loose equality (==) coerces \"7\" to 7 so \"7\" == 7 is true (\"match\"). Strict equality (===) checks value AND data type without coercion, so String \"7\" === Number 7 is false (\"diff\").",
+      "sourceNote": "Source: Core Tracing Pattern (== vs. === & Ternary)"
     },
     {
-      "scenario": "let word = \"drawer\";",
-      "question": "Which expression correctly reverses the string \"drawer\" into \"reward\" without causing a runtime error?",
+      "scenario": "let tags = [\"HTML\", \"CSS\"];\nlet len = tags.push(\"JS\", \"PHP\");\nlet removed = tags.pop();\nconsole.log(len, removed, tags[tags.length - 1]);",
+      "question": "What three values are printed by console.log()?",
       "options": [
-        "word.split(\" \").reverse().join(\"\")",
-        "word.split(\"\").reverse().toString()",
-        "word.split(\"\").reverse().join(\"\")",
-        "word.join(\"\").reverse().split(\"\")"
+        "4, \"PHP\", and \"JS\"",
+        "4, \"JS\", and \"CSS\"",
+        "3, \"PHP\", and \"JS\"",
+        "4, \"PHP\", and \"PHP\""
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "tags.push(\"JS\", \"PHP\") mutates tags to [\"HTML\", \"CSS\", \"JS\", \"PHP\"] and returns the new length 4. Next, tags.pop() removes and returns \"PHP\", leaving [\"HTML\", \"CSS\", \"JS\"], so tags[tags.length - 1] is \"JS\".",
+      "sourceNote": "Source: Revision Guide Checklist (push, pop, length)"
+    },
+    {
+      "scenario": "let front = [\"GET\", \"POST\"];\nlet back = [\"PUT\", \"DELETE\"];\nlet methods = [...front, ...back];\nconsole.log(methods.length, methods.join(\"-\"));",
+      "question": "What is logged to the console by this snippet?",
+      "options": [
+        "2 and \"GET,POST-PUT,DELETE\"",
+        "4 and \"GET-POST-PUT-DELETE\"",
+        "4 and \"GET,POST,PUT,DELETE\"",
+        "2 and \"GET-POST-PUT-DELETE\""
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The spread operator unpacks both arrays into one flat 4-element array [\"GET\", \"POST\", \"PUT\", \"DELETE\"], and join(\"-\") concatenates every element with hyphens into \"GET-POST-PUT-DELETE\".",
+      "sourceNote": "Source: Revision Guide Checklist (Arrays, Spread, join)"
+    },
+    {
+      "scenario": "let scores = { M1: 95, M2: 89 };\nlet items = [\"A\", \"B\"];\nlet keys = [];\nlet vals = [];\nfor (let k in scores) { keys.push(k); }\nfor (let v of items) { vals.push(v); }\nconsole.log(keys.join(\",\"), vals.join(\",\"));",
+      "question": "What two strings are printed by console.log()?",
+      "options": [
+        "\"95,89\" and \"A,B\"",
+        "\"M1,M2\" and \"0,1\"",
+        "\"M1,M2\" and \"A,B\"",
+        "\"95,89\" and \"0,1\""
       ],
       "correctAnswerIndex": 2,
-      "explanation": "Strings have no built-in reverse() or join() method. Splitting on \"\" creates an array of single characters, .reverse() reverses the array, and .join(\"\") builds \"reward\" (whereas split(\" \") keeps one whole word and toString() inserts commas).",
-      "sourceNote": "Source: Past Exam (Midterm Fall 2023, Q4B)"
+      "explanation": "for...in iterates over the property keys of an object (\"M1\", \"M2\"), whereas for...of iterates over the element values of an array (\"A\", \"B\").",
+      "sourceNote": "Source: Core Tracing Pattern (for...in vs. for...of)"
     },
     {
-      "scenario": "function hasWord(statement, word) {\n  // return true if statement contains word (case-insensitive)\n}",
-      "question": "Which function body correctly performs a case-insensitive check to see whether statement contains word?",
+      "scenario": "const double = (n) => n * 2;\nconst triple = (n) => { n * 3; };\nconsole.log(double(5), triple(5));",
+      "question": "What values are returned by double(5) and triple(5)?",
       "options": [
-        "return statement.toLowerCase().indexOf(word.toLowerCase()) !== -1;",
-        "return statement.toLowerCase().indexOf(word.toLowerCase()) >= 1;",
-        "return statement.toLowerCase().indexOf(word.toUpperCase()) !== -1;",
-        "return statement.toLowerCase() === word.toLowerCase() && word !== \"\";"
+        "double(5) returns 10; triple(5) returns undefined",
+        "double(5) returns 10; triple(5) returns 15",
+        "double(5) returns undefined; triple(5) returns 15",
+        "double(5) returns 10; triple(5) throws TypeError"
       ],
       "correctAnswerIndex": 0,
-      "explanation": "Converting both statement and word with .toLowerCase() removes case differences, and checking indexOf(...) !== -1 returns true whenever the word appears at any index (including index 0).",
-      "sourceNote": "Source: Past Exam (Midterm Fall 2023, Q4C)"
+      "explanation": "An arrow function without curly braces implicitly returns its expression (double(5) -> 10). Adding curly braces { ... } creates a function body that returns undefined unless an explicit return statement is written.",
+      "sourceNote": "Source: Core Tracing Pattern (Arrow Functions & Optional return)"
     },
     {
-      "scenario": "let studentInfo = {\n  studentName: \"Rami\",\n  grades: { Math: 92, Physics: 88 },\n  hobbies: [\"Reading\", \"Cycling\"],\n  contactDetails: { address: { building: \"B12\", street: \"King Rd\" } },\n  profileUpdated: null\n};",
-      "question": "Which set of statements correctly reads the Physics grade, reads the building and street, and appends \"Basketball\" to hobbies?",
+      "scenario": "let nums = [4, 7, 2];\nlet total = 0;\nnums.push(5);\nfor (let i = 0; i < nums.length; i++) {\n  if (nums[i] >= 5) {\n    total += nums[i];\n  }\n}\nconsole.log(nums.length);\nconsole.log(total);\nconsole.log(nums[nums.length - 1]);",
+      "question": "Tracing the code line by line, what exact output does this script print?",
       "options": [
-        "studentInfo.grades[Physics]; studentInfo.contactDetails.address.building; studentInfo.contactDetails.address.street; studentInfo.hobbies.push(\"Basketball\");",
-        "studentInfo.grades.Physics; studentInfo.contactDetails.address.building; studentInfo.contactDetails.address.street; studentInfo.hobbies.concat(\"Basketball\");",
-        "studentInfo.grades.Physics; studentInfo.contactDetails.building; studentInfo.contactDetails.street; studentInfo.hobbies.add(\"Basketball\");",
-        "studentInfo.grades.Physics; studentInfo.contactDetails.address.building; studentInfo.contactDetails.address.street; studentInfo.hobbies.push(\"Basketball\");"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "You walk each nested object level with dot notation (grades.Physics and contactDetails.address.building / street) and append to the hobbies array in place with .push(\"Basketball\") (whereas .concat() does not mutate the original array).",
-      "sourceNote": "Source: Past Exam (Midterm Fall 2024, Q3B Parts A-C)"
-    },
-    {
-      "scenario": "On the same studentInfo object, profileUpdated currently holds null.",
-      "question": "Which code assigns profileUpdated to a function that returns the current date and time, and then invokes it?",
-      "options": [
-        "studentInfo.profileUpdated = function() { new Date(); }; studentInfo.profileUpdated();",
-        "studentInfo.profileUpdated = function() { return new Date(); }; studentInfo.profileUpdated();",
-        "studentInfo.profileUpdated = function() { return new Date(); }; studentInfo.profileUpdated;",
-        "studentInfo.profileUpdated = () => { console.log(new Date()); }; studentInfo.profileUpdated();"
+        "3, 7, 2 (each on its own line)",
+        "4, 12, 5 (each on its own line)",
+        "4, 18, 5 (each on its own line)",
+        "4, 12, 5 printed on a single line"
       ],
       "correctAnswerIndex": 1,
-      "explanation": "Assigning an anonymous function that explicitly returns new Date() turns profileUpdated into a method on studentInfo, and adding parentheses () invokes that method.",
-      "sourceNote": "Source: Past Exam (Midterm Fall 2024, Q3B Part D)"
-    },
-    {
-      "scenario": "let numbers = [1, 2, 3];\nlet moreNumbers = [4, 5, 6];\nlet allNumbers = [...numbers, ...moreNumbers];\nlet value1 = \"5\";\nlet value2 = 5;\nlet result = (value1 == value2) ? \"number\" : \"digit\";",
-      "question": "What are the values of allNumbers and result after this code runs?",
-      "options": [
-        "allNumbers is [1, 2, 3, 4, 5, 6] and result is \"number\"",
-        "allNumbers is [[1, 2, 3], [4, 5, 6]] and result is \"digit\"",
-        "allNumbers is [1, 2, 3, 4, 5, 6] and result is \"digit\"",
-        "allNumbers is [[1, 2, 3], [4, 5, 6]] and result is \"number\""
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "The spread operator unpacks both arrays into one flat array [1, 2, 3, 4, 5, 6]. Loose equality == coerces \"5\" == 5 to true, so the ternary selects the first branch, \"number\".",
-      "sourceNote": "Source: Past Exam (Midterm Fall 2024, Q4A)"
-    },
-    {
-      "scenario": "let studentScores = { Ali: 95, Sara: 89, Omar: 91 };",
-      "question": "Which arrow function correctly logs each student name and corresponding score from studentScores?",
-      "options": [
-        "const printScores = (scores) => { for (let student of scores) { console.log(`Student: ${student}, Score: ${scores[student]}`); } };",
-        "const printScores = (scores) => { for (let student in scores) { console.log(`Student: ${student}, Score: ${scores.student}`); } };",
-        "const printScores = (scores) => { for (let student in scores) { console.log(`Student: ${student}, Score: ${scores[student]}`); } };",
-        "const printScores = (scores) => { for (let student in scores) { console.log(`Student: ${student}, Score: ${scores[\"student\"]}`); } };"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "for...in iterates over each property key (student) in the object, and unquoted bracket notation scores[student] dynamically looks up that key's value (whereas scores.student and scores[\"student\"] look for a literal key named 'student').",
-      "sourceNote": "Source: Past Exam (Midterm Fall 2024, Q4B)"
-    },
-    {
-      "question": "Which one of the following statements about JavaScript is FALSE?",
-      "options": [
-        "All JavaScript functions must include a return statement to be valid.",
-        "In JavaScript, variable and function identifiers are always case-sensitive.",
-        "The typeof operator always returns a string naming the operand's type.",
-        "Variables declared with let can be reassigned, whereas const bindings cannot."
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "A return statement is optional in JavaScript functions. Any function that runs without hitting a return statement is completely valid and automatically returns undefined.",
-      "sourceNote": "Source: Past Exam (Midterm Fall 2024, Q4)"
-    },
-    {
-      "scenario": "const weather = {\n  city: \"Jeddah\",\n  info: {\n    temperature: 34,\n    unit: \"C\"\n  }\n};",
-      "question": "Which single JavaScript statement logs both the city name and the temperature from the weather object?",
-      "options": [
-        "console.log(weather.city, weather.temperature);",
-        "console.log(weather.city, weather.info.temperature);",
-        "console.log(weather.info.city, weather.temperature);",
-        "console.log(weather[\"city\"][\"temperature\"]);"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "city sits directly on weather (weather.city), while temperature is nested inside weather.info (weather.info.temperature). Skipping info returns undefined, and indexing weather[\"city\"][\"temperature\"] tries to read a property on the string \"Jeddah\".",
-      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.A.2.3)"
-    },
-    {
-      "scenario": "const weather = {\n  city: \"Jeddah\",\n  info: {\n    temperature: 34,\n    unit: \"C\"\n  }\n};",
-      "question": "Using the weather object above, how do you add a new top-level property called humidity with the value 60?",
-      "options": [
-        "Run weather.info.humidity = 60; so humidity attaches directly to the top-level weather object.",
-        "Run weather.push({ humidity: 60 }); to append a new key-value pair onto the weather object.",
-        "It cannot be added because declaring weather with const freezes all properties with TypeError.",
-        "Run weather.humidity = 60; because const locks the variable binding, not object properties."
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Assigning weather.humidity = 60; adds the new top-level property directly to weather. Declaring an object with const only prevents reassigning the variable itself (weather = ...), not adding or changing its properties, and plain objects do not have a .push() method.",
-      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.A.2.4)"
+      "explanation": "nums.push(5) makes nums = [4, 7, 2, 5] (length 4). The loop adds only items >= 5 (7 + 5 = 12). The last element nums[3] is 5, and each console.log() prints on its own line: 4, then 12, then 5.",
+      "sourceNote": "Source: Revision Guide Output-Tracing Format (Line-by-Line Trace)"
     }
   ]
 }

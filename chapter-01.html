@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chapter 1: HTTP Methods, Status Codes, and Web Essentials | CPIT-405: Internet Applications</title>
+  <title>Chapter 1: HTTP Methods and Status Codes | CPIT-405: Internet Applications</title>
   <link rel="stylesheet" href="assets/styles.css" />
   <link rel="stylesheet" href="assets/topic-tabs.css" />
 </head>
@@ -26,8 +26,7 @@
     <aside class="toc-sidebar" aria-label="Chapter contents">
       <h2 class="toc-title">On This Page</h2>
       <ul class="toc-list">
-        <li><a href="#topic-1">1. The Internet vs. World Wide Web</a></li>
-        <li><a href="#topic-2">2. HTTP Methods &amp; Status Codes</a></li>
+        <li><a href="#topic-1">1. HTTP Methods &amp; Status Codes</a></li>
         <li><a href="#chapter-checkpoint">Chapter Checkpoint &amp; Mock Exam</a></li>
       </ul>
     </aside>
@@ -36,298 +35,186 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 1</span>
-          <span class="tag">~10 min read</span>
+          <span class="tag">~8 min read</span>
         </div>
-        <h1>HTTP Methods, Status Codes, and Web Essentials</h1>
-        <p class="chapter-overview">Distinguishing the global Internet infrastructure from the World Wide Web, using core HTTP methods (GET, POST, PUT, PATCH, DELETE) including GET vs. POST form limits, and recognizing key HTTP status codes (200, 201, 301, 302, 400, 401, 403, 404, 500).</p>
+        <h1>HTTP Methods and Status Codes</h1>
+        <p class="chapter-overview">Mastering the four core HTTP methods (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>), understanding <code>GET</code> vs. <code>POST</code> for submitting forms, and recognizing all eight Final Exam HTTP status codes (<code>200</code>, <code>201</code>, <code>301</code>, <code>400</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>500</code>).</p>
       </header>
 
       <div class="quick-review-banner" role="status">
-        Quick Review mode is on: long reading paragraphs are hidden so you can scan summaries, diagrams, Block C reference cards, and Exam Traps fast. Click "Full Study Mode" anytime to read everything.
+        Quick Review mode is on: long reading paragraphs are hidden so you can scan summaries, diagrams, quick-reference cards, and Exam Traps fast. Click "Full Study Mode" anytime to read everything.
       </div>
 
       <!-- ==================== TOPIC 1 ==================== -->
       <section id="topic-1" class="topic-section">
         <div class="topic-head">
-          <h2>1. The Internet vs. the World Wide Web</h2>
-          <span class="tag tag-tested">Frequently Tested</span>
+          <h2>1. HTTP Methods (GET, POST, PUT, DELETE) and Status Codes</h2>
+          <span class="tag tag-tested">Final Exam Focus</span>
         </div>
-        <p class="topic-summary">The Internet is the global network infrastructure that connects devices using TCP/IP, while the World Wide Web is an information system of hyperlinked documents accessed on top of it through web browsers and HTTP.</p>
+        <p class="topic-summary">Every browser load, HTML form submission, and JavaScript Fetch/AJAX call sends an HTTP method telling the server what action to run, and receives a three-digit HTTP status code reporting whether the request succeeded, redirected, or failed.</p>
 
         <div class="block-a-prose">
-          <h3>What Is the Internet?</h3>
-          <p>The <strong>Internet</strong> is a massive network of interconnected computer networks that allows devices worldwide to communicate and exchange data. Every device on this network follows a shared set of rules called the Transmission Control Protocol/Internet Protocol (TCP/IP) suite, which standardizes how messages travel across different networks.</p>
-          <p>Because the Internet is the underlying infrastructure for global communication, many different services run directly on top of it without needing a web browser. Examples include email, File Transfer Protocol (FTP, used to transfer files between computers), instant messaging, audio and video streaming services, and Domain Name System (DNS, the system that translates readable website names into numerical addresses) servers. For example: sending a course assignment file directly between two computers using an FTP client uses the Internet, even though no web page is opened.</p>
-
-          <h3>What Is the World Wide Web?</h3>
-          <p>The <strong>World Wide Web</strong> (WWW, or simply the Web) is an information system built on top of the Internet that lets users share documents and other web content using the Hypertext Transfer Protocol (HTTP, the communication rules browsers and servers use to request and deliver web pages). Rather than replacing the Internet, the Web makes information on the Internet open, visual, and easy to navigate.</p>
-          <p>The Web relies on three core traits: it uses web browsers to display pages, delivers content in multiple formats (text, images, and videos), and connects related documents through hyperlinks. For example: opening a news website, browsing an online shopping store, posting on social media platforms (such as Facebook, Reddit, or TikTok), using productivity tools (such as Google Docs, Sheets, and Slides), or studying on a learning platform all rely on the World Wide Web running over the Internet.</p>
-        </div>
-
-        <figure class="block-b-figure" data-fig-tabs>
-          <div class="block-b-head">
-            <h3 class="block-b-title">Internet Infrastructure vs. the World Wide Web</h3>
-            <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="infra-vs-web" data-variant="amber" data-note="The Internet is the global TCP/IP network foundation; the World Wide Web is one major information system running on top of it alongside Email, FTP, and DNS.">Internet vs. Web Layers</button>
-              <button type="button" class="fig-pill" data-target="web-vs-nonweb" data-variant="cobalt" data-note="Every Web request runs over the Internet, but many Internet services (Email, FTP, DNS) run without HTTP or a web browser.">Web vs. Non-Web Traffic</button>
-            </div>
-          </div>
-          <div class="block-b-canvas">
-            <svg viewBox="0 0 880 310" role="img" aria-label="Diagram comparing Internet infrastructure with the World Wide Web and contrasting web versus non-web services">
-              <rect x="0" y="0" width="880" height="310" rx="10" fill="var(--svg-bg)" />
-
-              <g data-fig-panel="infra-vs-web">
-                <rect x="30" y="26" width="450" height="156" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" stroke-dasharray="6 4" />
-                <text x="255" y="52" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">Other Internet Applications</text>
-
-                <rect x="48" y="70" width="126" height="40" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="111" y="95" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="600">Email</text>
-
-                <rect x="188" y="70" width="134" height="40" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="255" y="95" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="600">FTP (Files)</text>
-
-                <rect x="336" y="70" width="126" height="40" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="399" y="95" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="600">Messaging</text>
-
-                <rect x="48" y="124" width="206" height="40" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="151" y="149" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="600">Audio &amp; Video Streaming</text>
-
-                <rect x="268" y="124" width="194" height="40" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="365" y="149" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="600">DNS Servers</text>
-
-                <rect x="504" y="26" width="346" height="156" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="677" y="54" text-anchor="middle" fill="var(--amber)" font-size="16" font-weight="700">World Wide Web (WWW)</text>
-                <text x="677" y="76" text-anchor="middle" fill="var(--svg-muted)" font-size="12.5">Information system delivered via HTTP</text>
-
-                <rect x="520" y="94" width="100" height="32" rx="6" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.2" />
-                <text x="570" y="114" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="600">Browsers</text>
-
-                <rect x="628" y="94" width="98" height="32" rx="6" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.2" />
-                <text x="677" y="114" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="600">Hyperlinks</text>
-
-                <rect x="734" y="94" width="100" height="32" rx="6" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.2" />
-                <text x="784" y="114" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="600">Rich Media</text>
-
-                <text x="677" y="158" text-anchor="middle" fill="var(--svg-muted)" font-size="12.5">News, Shopping, Social Media, Productivity Apps</text>
-
-                <line x1="255" y1="182" x2="255" y2="212" stroke="var(--cobalt)" stroke-width="2" />
-                <polygon points="249,206 261,206 255,215" fill="var(--cobalt)" />
-                <line x1="677" y1="182" x2="677" y2="212" stroke="var(--amber)" stroke-width="2" />
-                <polygon points="671,206 683,206 677,215" fill="var(--amber)" />
-
-                <rect x="30" y="216" width="820" height="70" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="440" y="245" text-anchor="middle" fill="var(--cobalt)" font-size="16" font-weight="700">THE INTERNET (Global Network Infrastructure)</text>
-                <text x="440" y="269" text-anchor="middle" fill="var(--svg-muted)" font-size="13">Network of networks connecting devices globally with the TCP/IP protocol suite</text>
-              </g>
-
-              <g data-fig-panel="web-vs-nonweb" style="display:none">
-                <rect x="34" y="30" width="390" height="248" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="229" y="64" text-anchor="middle" fill="var(--amber)" font-size="16" font-weight="700">World Wide Web Traffic</text>
-                <text x="229" y="90" text-anchor="middle" fill="var(--svg-muted)" font-size="12.5">Runs over Internet + HTTP/HTTPS</text>
-                <rect x="64" y="110" width="330" height="44" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.4" />
-                <text x="229" y="137" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="600">Client: Web Browser (Chrome, Firefox)</text>
-                <rect x="64" y="166" width="330" height="44" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.4" />
-                <text x="229" y="193" text-anchor="middle" fill="var(--svg-text)" font-size="13">Content: Hyperlinked HTML, Images, Video</text>
-                <text x="229" y="246" text-anchor="middle" fill="var(--sage)" font-size="12.5" font-weight="700">Uses BOTH the Internet and the Web</text>
-
-                <rect x="456" y="30" width="390" height="248" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="651" y="64" text-anchor="middle" fill="var(--cobalt)" font-size="16" font-weight="700">Non-Web Internet Traffic</text>
-                <text x="651" y="90" text-anchor="middle" fill="var(--svg-muted)" font-size="12.5">Runs over Internet TCP/IP without HTTP</text>
-                <rect x="486" y="110" width="330" height="44" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.4" />
-                <text x="651" y="137" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="600">Clients: FTP Client, Mail App, DNS Resolver</text>
-                <rect x="486" y="166" width="330" height="44" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.4" />
-                <text x="651" y="193" text-anchor="middle" fill="var(--svg-text)" font-size="13">Content: Raw Files, Mail Messages, IP Lookups</text>
-                <text x="651" y="246" text-anchor="middle" fill="var(--cobalt)" font-size="12.5" font-weight="700">Uses the Internet ONLY (Not the Web)</text>
-              </g>
-            </svg>
-          </div>
-          <figcaption class="block-b-note">The Internet is the global TCP/IP network foundation; the World Wide Web is one major information system running on top of it alongside Email, FTP, and DNS.</figcaption>
-        </figure>
-
-        <div class="block-c">
-          <div class="block-c-label">Quick Reference</div>
-          <div class="block-c-versus">
-            <div class="versus-pair">
-              <div class="versus-card">
-                <h4>The Internet</h4>
-                <p>Global network of interconnected devices communicating through TCP/IP; the underlying infrastructure.</p>
-                <p><strong>Fresh Example:</strong> A weather station sending sensor logs overnight over FTP without using a web browser.</p>
-              </div>
-              <span class="versus-badge">VS</span>
-              <div class="versus-card">
-                <h4>The World Wide Web (WWW)</h4>
-                <p>Information system of hyperlinked documents accessed over the Internet via web browsers and HTTP.</p>
-                <p><strong>Fresh Example:</strong> Checking the daily forecast by clicking hyperlinks inside a weather website in Chrome.</p>
-              </div>
-            </div>
-            <div class="versus-pair">
-              <div class="versus-card">
-                <h4>Non-Web Internet Services</h4>
-                <p>Protocols such as Email, FTP, instant messaging, streaming, and DNS run directly on the TCP/IP network without web pages.</p>
-              </div>
-              <span class="versus-badge">VS</span>
-              <div class="versus-card">
-                <h4>Web Applications &amp; Pages</h4>
-                <p>News sites, e-commerce stores, social platforms, and cloud docs all deliver hyperlinked media through HTTP and browsers.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="exam-trap">
-          <div class="exam-trap-head">Exam Trap</div>
-          <h4>Treating "Internet" and "Web" as Synonyms</h4>
-          <p><strong>Trap:</strong> Writing that "the Web connects all computers globally" or assuming every Internet activity requires HTTP and a browser.</p>
-          <p><strong>Rule:</strong> The Internet is the road network (infrastructure using TCP/IP); the Web is one service traveling on those roads (hyperlinked documents over HTTP viewed in a browser). Email, FTP, and DNS use the Internet without being part of the Web.</p>
-        </div>
-
-        <div class="topic-check" data-correct="3" data-explanation="FTP transfers files directly over the Internet's TCP/IP infrastructure without relying on HTTP or web browsers, so it uses the Internet rather than the World Wide Web.">
-          <div class="quiz-eyebrow">Topic Knowledge Check</div>
-          <p class="quiz-question">A university's IT department runs a nightly backup script that transfers grade archives directly between two campus servers using File Transfer Protocol (FTP), with no web browser and no HTTP traffic involved. Which statement best describes this activity?</p>
-          <div class="quiz-options">
-            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>It uses the World Wide Web because any file transfer between remote servers counts as web traffic.</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>It uses both the Internet and the Web because FTP runs as an extension built on top of HTTP.</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>It bypasses the TCP/IP Internet completely and relies only on a local DNS directory lookup.</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>It uses the Internet's TCP/IP infrastructure directly without using the World Wide Web.</span></button>
-          </div>
-          <div class="quiz-feedback" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <!-- ==================== TOPIC 2 ==================== -->
-      <section id="topic-2" class="topic-section">
-        <div class="topic-head">
-          <h2>2. HTTP Methods and Status Codes</h2>
-          <span class="tag tag-tested">Frequently Tested</span>
-        </div>
-        <p class="topic-summary">HTTP methods tell the server whether to retrieve, create, update, or delete a resource, while three-digit status codes report whether the request succeeded, redirected, or failed on the client or server.</p>
-
-        <div class="block-a-prose">
-          <h3>HTTP Methods (GET, POST, PUT, PATCH, DELETE)</h3>
-          <p>An <strong>HTTP method</strong> is a verb placed in an HTTP request to tell the server what action to perform on a target resource. Both standard browser navigation and asynchronous JavaScript requests (AJAX and Fetch) rely on these core methods:</p>
+          <h3>The Four Core HTTP Methods (GET, POST, PUT, DELETE)</h3>
+          <p>When a browser or a JavaScript <code>fetch()</code> call talks to a web server, the very first word in the request is an <strong>HTTP method</strong> (also called an HTTP verb). That method tells the server whether the client wants to read data, create a new record, update an existing record, or remove a record.</p>
+          <p>These four methods map directly to the four everyday operations in web applications and AJAX APIs:</p>
           <ul>
-            <li><strong>GET:</strong> Retrieves data from a server resource. This is the default method a browser sends when loading a webpage (for example: <code>GET /posts/1</code>).</li>
-            <li><strong>POST:</strong> Creates a new resource by sending the new item's data inside the request body (for example: <code>POST /posts</code>). A successful creation typically returns status code <code>201 Created</code>.</li>
-            <li><strong>PUT:</strong> Updates or replaces an existing resource on the server by sending the updated record inside the request body. When an AJAX or Fetch request needs to update existing server data, <code>PUT</code> is the standard method used (for example: <code>PUT /posts/1</code>).</li>
-            <li><strong>PATCH:</strong> Updates an existing resource <strong>partially</strong> by sending only the modified fields in the request body (for example: <code>PATCH /posts/1</code>).</li>
-            <li><strong>DELETE:</strong> Removes the specified resource from the server (for example: <code>DELETE /posts/1</code>).</li>
+            <li><strong><code>GET</code> (Read / Fetch):</strong> Retrieves an existing webpage or data resource from the server without creating or modifying anything. Whenever you type a URL in your browser or load JSON with a basic <code>fetch()</code> call, the default method is <code>GET</code> (for example: <code>GET /courses/405</code>).</li>
+            <li><strong><code>POST</code> (Create / Submit):</strong> Sends new data inside the HTTP request body so the server can create a brand-new resource or process a submitted form (for example: <code>POST /orders</code>). When a <code>POST</code> request creates a new record, the server usually replies with status code <code>201 Created</code>.</li>
+            <li><strong><code>PUT</code> (Update / Replace):</strong> Updates or replaces an existing resource on the server by sending the revised data inside the request body. When an AJAX or Fetch request needs to update existing server data, <code>PUT</code> is the standard HTTP method used (for example: <code>PUT /students/12</code>).</li>
+            <li><strong><code>DELETE</code> (Remove):</strong> Permanently removes the targeted resource from the server (for example: <code>DELETE /students/12</code>).</li>
           </ul>
 
-          <div class="note-box">
-            <strong>Note: Slide Typo on HTTP Methods.</strong> In the course slide list of HTTP verbs, <code>PATCH</code> is printed as "PATH" by mistake. On the very next slide's table, it is correctly spelled <code>PATCH</code> (partial update). Always write <code>PATCH</code> on exams.
+          <div class="mini-table-wrap">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Action on Server</th>
+                  <th>Where Data Travels</th>
+                  <th>Typical Example &amp; Success Code</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>GET</code></td>
+                  <td>Read or fetch existing data</td>
+                  <td>URL path and query string</td>
+                  <td><code>GET /books/12</code> &rarr; <code>200 OK</code></td>
+                </tr>
+                <tr>
+                  <td><code>POST</code></td>
+                  <td>Create a new resource or submit a form</td>
+                  <td>HTTP request body</td>
+                  <td><code>POST /books</code> &rarr; <code>201 Created</code></td>
+                </tr>
+                <tr>
+                  <td><code>PUT</code></td>
+                  <td>Update or replace an existing resource via AJAX</td>
+                  <td>HTTP request body</td>
+                  <td><code>PUT /books/12</code> &rarr; <code>200 OK</code></td>
+                </tr>
+                <tr>
+                  <td><code>DELETE</code></td>
+                  <td>Remove an existing resource</td>
+                  <td>Target URL identifier</td>
+                  <td><code>DELETE /books/12</code> &rarr; <code>200 OK</code></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
-          <h3>GET vs. POST for Submitting Forms</h3>
-          <p>Submitting sensitive or large form data with HTTP <code>GET</code> is bad practice for two major reasons. First, <strong>Security</strong>: <code>GET</code> appends form values directly to the URL query string in plain text, exposing private data in the browser address bar and browsing history. Second, <strong>Size Limit</strong>: URLs have a strict maximum length, so <code>GET</code> cannot transmit large payloads.</p>
-          <p>HTTP <code>POST</code> places form data inside the HTTP request body instead of the URL, avoiding URL length limits and keeping values out of the address bar. For example: a login form or a long feedback form should always use <code>method="post"</code>. However, <code>POST</code> alone does <strong>not</strong> encrypt data; HTTPS is what encrypts traffic in transit.</p>
+          <h3>GET vs. POST for Submitting HTML Forms</h3>
+          <p>In HTML forms (which you will debug in Chapter 2), choosing between <code>GET</code> and <code>POST</code> matters for both privacy and reliability. Submitting sensitive inputs (like passwords) or large text fields with <code>GET</code> is bad practice for two reasons.</p>
+          <p>First, <strong>URL visibility</strong>: <code>GET</code> appends every form field directly onto the URL query string in plain text (such as <code>/login?user=sara&amp;pass=1234</code>), exposing private values in the browser address bar, bookmarks, and server logs. Second, <strong>URL size limits</strong>: browsers and servers cap URL lengths, so <code>GET</code> cannot carry long text or large payloads.</p>
+          <p>Switching a form to <code>POST</code> places all field values inside the HTTP request body instead of the URL, keeping them out of the address bar and avoiding strict URL length caps. Remember one important security boundary: <code>POST</code> hides values from the URL, but it does <strong>not</strong> encrypt network traffic on its own; <strong>HTTPS</strong> is what encrypts data in transit.</p>
 
-          <h3>HTTP Status Codes (200, 201, 301, 302, 400, 401, 403, 404, 500)</h3>
-          <p>An <strong>HTTP status code</strong> is a three-digit number returned by the server to report the outcome of a client's request. The first digit identifies the response class:</p>
+          <h3>The Eight Key HTTP Status Codes (200, 201, 301, 400, 401, 403, 404, 500)</h3>
+          <p>Every time a web server finishes handling a request, it sends back a three-digit <strong>HTTP status code</strong> so the browser or JavaScript code knows what happened. Reading the first digit immediately tells you the broad category: <code>2xx</code> means success, <code>3xx</code> means redirection, <code>4xx</code> means a client-side problem, and <code>5xx</code> means a server-side failure.</p>
+          <p>You should be able to recognize and explain every one of these eight codes on sight:</p>
           <ul>
-            <li><strong>1xx (Informational):</strong> The request was received and processing continues.</li>
-            <li><strong>2xx (Successful):</strong> The request was received, understood, and accepted. Key codes: <code>200 OK</code> (standard success for web pages and Fetch/AJAX calls), <code>201 Created</code> (the server created a new resource in the app or database, typically following a <code>POST</code> request), and <code>204 No Content</code> (succeeded with no body payload returned).</li>
-            <li><strong>3xx (Redirection):</strong> Further action is needed to complete the request. Key codes: <code>301 Moved Permanently</code> (for example: a resource permanently moved from <code>public/images</code> to <code>static/images</code>) and <code>302 Moved Temporarily</code> (a resource redirected to a temporary path while keeping the original URL).</li>
-            <li><strong>4xx (Client Error):</strong> The request has bad syntax or cannot be fulfilled due to a client-side issue. Key codes: <code>400 Bad Request</code> (missing required URL parameters, header, or malformed body), <code>401 Unauthorized</code> (authentication failure when accessing a resource that requires login), <code>403 Forbidden</code> (the server understood the request and knows who the user is, but refuses permission due to role rules such as not being an admin), and <code>404 Not Found</code> (the requested resource does not exist on the server).</li>
-            <li><strong>5xx (Server Error):</strong> The server failed to fulfill an apparently valid request. Key code: <code>500 Internal Server Error</code> (the server application crashed with an unexpected runtime error). Related codes include <code>502 Bad Gateway</code> (invalid upstream API response) and <code>503 Service Unavailable</code> (temporary overload or timeout).</li>
+            <li><strong><code>200 OK</code> (2xx Success):</strong> The standard success response. The server handled the request normally and returned the requested webpage or Fetch/AJAX data.</li>
+            <li><strong><code>201 Created</code> (2xx Success):</strong> The server successfully created a brand-new resource in the application or database. This code usually follows a <code>POST</code> request (for example: creating a new user account or order).</li>
+            <li><strong><code>301 Moved Permanently</code> (3xx Redirection):</strong> The requested resource has permanently moved to a new URL, so browsers, search engines, and bookmarks should switch to the new address for future requests.</li>
+            <li><strong><code>400 Bad Request</code> (4xx Client Error):</strong> The client sent a malformed request that the server cannot understand or process, such as broken JSON syntax, invalid formatting, or a missing required parameter.</li>
+            <li><strong><code>401 Unauthorized</code> (4xx Client Error):</strong> Authentication is missing or failed. The resource requires login, and the server does not yet recognize valid credentials from the client.</li>
+            <li><strong><code>403 Forbidden</code> (4xx Client Error):</strong> The server understood the request and knows who the logged-in user is, yet refuses access because that account lacks the required role or permission (for example: a regular student trying to open an admin-only panel).</li>
+            <li><strong><code>404 Not Found</code> (4xx Client Error):</strong> The server could not find any resource matching the requested URL path (for example: a misspelled endpoint or a deleted item ID).</li>
+            <li><strong><code>500 Internal Server Error</code> (5xx Server Error):</strong> The request itself looked fine, but the server application crashed or encountered an unexpected runtime error while trying to produce the response.</li>
+          </ul>
+
+          <h3>Three High-Yield Status Code Contrasts</h3>
+          <p>Many exam questions test whether you can separate pairs of closely related status codes without guessing:</p>
+          <ul>
+            <li><strong><code>200 OK</code> vs. <code>201 Created</code>:</strong> Both mean success, so check whether a <em>new</em> resource was created. Fetching data with <code>GET</code> or updating data with <code>PUT</code> typically returns <code>200 OK</code>, whereas creating a new item with <code>POST</code> typically returns <code>201 Created</code>.</li>
+            <li><strong><code>401 Unauthorized</code> vs. <code>403 Forbidden</code>:</strong> Think of <code>401</code> as <em>"Who are you? Please log in first"</em> (authentication problem), and <code>403</code> as <em>"I know who you are, and your role is not allowed here"</em> (permission/authorization problem).</li>
+            <li><strong><code>400 Bad Request</code> vs. <code>404 Not Found</code>:</strong> Use <code>400</code> when the endpoint exists but the client's request syntax or input payload is broken, and <code>404</code> when the requested URL or resource itself does not exist on the server.</li>
           </ul>
         </div>
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">HTTP Methods (CRUD) &amp; Status Code Classes</h3>
+            <h3 class="block-b-title">HTTP Methods (CRUD) &amp; Status Code Map</h3>
             <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="http-methods" data-variant="amber" data-note="GET reads data, POST creates a new resource (often returning 201), PUT/PATCH update existing data, and DELETE removes it.">HTTP Methods &amp; GET vs. POST</button>
-              <button type="button" class="fig-pill" data-target="status-classes" data-variant="cobalt" data-note="The first digit of an HTTP status code immediately tells you whether the response succeeded (2xx), redirected (3xx), or failed on the client (4xx) or server (5xx).">Status Code Classes</button>
+              <button type="button" class="fig-pill is-active" data-target="http-methods" data-variant="amber" data-note="GET reads data, POST creates a new resource (often returning 201), PUT updates existing data via AJAX, and DELETE removes a resource.">4 HTTP Methods &amp; GET vs. POST</button>
+              <button type="button" class="fig-pill" data-target="status-classes" data-variant="cobalt" data-note="The first digit identifies the response family: 2xx Success (200, 201), 3xx Redirect (301), 4xx Client Error (400, 401, 403, 404), and 5xx Server Error (500).">8 Exam Status Codes</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 310" role="img" aria-label="Diagram comparing HTTP methods GET, POST, PUT, PATCH, DELETE and grouping HTTP status codes by class">
+            <svg viewBox="0 0 880 310" role="img" aria-label="Diagram comparing the four core HTTP methods GET, POST, PUT, DELETE and grouping the eight exam HTTP status codes by class">
               <rect x="0" y="0" width="880" height="310" rx="10" fill="var(--svg-bg)" />
 
               <g data-fig-panel="http-methods">
-                <rect x="24" y="20" width="156" height="172" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.8" />
-                <text x="102" y="50" text-anchor="middle" fill="var(--cobalt)" font-size="16" font-weight="700">GET</text>
-                <text x="102" y="76" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Read / Load</text>
-                <text x="102" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Fetches page or</text>
-                <text x="102" y="118" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">API data</text>
-                <text x="102" y="152" text-anchor="middle" fill="var(--cobalt)" font-size="11.5" font-weight="700">Typical: 200 OK</text>
-                <text x="102" y="174" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Data in URL</text>
+                <rect x="26" y="20" width="194" height="172" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.8" />
+                <text x="123" y="50" text-anchor="middle" fill="var(--cobalt)" font-size="17" font-weight="700">GET</text>
+                <text x="123" y="76" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Read / Fetch</text>
+                <text x="123" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Loads a webpage or</text>
+                <text x="123" y="119" text-anchor="middle" fill="var(--svg-muted)" font-size="12">reads API records</text>
+                <text x="123" y="152" text-anchor="middle" fill="var(--cobalt)" font-size="12" font-weight="700">Typical: 200 OK</text>
+                <text x="123" y="174" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Data in URL query</text>
 
-                <rect x="193" y="20" width="156" height="172" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
-                <text x="271" y="50" text-anchor="middle" fill="var(--sage)" font-size="16" font-weight="700">POST</text>
-                <text x="271" y="76" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Create New</text>
-                <text x="271" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Submits form or</text>
-                <text x="271" y="118" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">adds new record</text>
-                <text x="271" y="152" text-anchor="middle" fill="var(--sage)" font-size="11.5" font-weight="700">Typical: 201 Created</text>
-                <text x="271" y="174" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Data in Body</text>
+                <rect x="238" y="20" width="194" height="172" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
+                <text x="335" y="50" text-anchor="middle" fill="var(--sage)" font-size="17" font-weight="700">POST</text>
+                <text x="335" y="76" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Create / Submit</text>
+                <text x="335" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Submits a form or</text>
+                <text x="335" y="119" text-anchor="middle" fill="var(--svg-muted)" font-size="12">adds a new record</text>
+                <text x="335" y="152" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">Typical: 201 Created</text>
+                <text x="335" y="174" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Data in request body</text>
 
-                <rect x="362" y="20" width="156" height="172" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.8" />
-                <text x="440" y="50" text-anchor="middle" fill="var(--amber)" font-size="16" font-weight="700">PUT</text>
-                <text x="440" y="76" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Full Update</text>
-                <text x="440" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Updates existing</text>
-                <text x="440" y="118" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">data via AJAX</text>
-                <text x="440" y="152" text-anchor="middle" fill="var(--amber)" font-size="11.5" font-weight="700">Typical: 200 OK</text>
-                <text x="440" y="174" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Full Body Payload</text>
+                <rect x="450" y="20" width="194" height="172" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.8" />
+                <text x="547" y="50" text-anchor="middle" fill="var(--amber)" font-size="17" font-weight="700">PUT</text>
+                <text x="547" y="76" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Update Existing</text>
+                <text x="547" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Replaces or updates</text>
+                <text x="547" y="119" text-anchor="middle" fill="var(--svg-muted)" font-size="12">existing data via AJAX</text>
+                <text x="547" y="152" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700">Typical: 200 OK</text>
+                <text x="547" y="174" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Updated data in body</text>
 
-                <rect x="531" y="20" width="156" height="172" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="609" y="50" text-anchor="middle" fill="var(--amber)" font-size="16" font-weight="700">PATCH</text>
-                <text x="609" y="76" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Partial Update</text>
-                <text x="609" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Sends only changed</text>
-                <text x="609" y="118" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">fields in body</text>
-                <text x="609" y="152" text-anchor="middle" fill="var(--amber)" font-size="11.5" font-weight="700">Typical: 200 OK</text>
-                <text x="609" y="174" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Partial Body</text>
+                <rect x="662" y="20" width="194" height="172" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.8" />
+                <text x="759" y="50" text-anchor="middle" fill="var(--coral)" font-size="17" font-weight="700">DELETE</text>
+                <text x="759" y="76" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Remove Item</text>
+                <text x="759" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Deletes the targeted</text>
+                <text x="759" y="119" text-anchor="middle" fill="var(--svg-muted)" font-size="12">resource on server</text>
+                <text x="759" y="152" text-anchor="middle" fill="var(--coral)" font-size="12" font-weight="700">Typical: 200 OK</text>
+                <text x="759" y="174" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Target resource URL</text>
 
-                <rect x="700" y="20" width="156" height="172" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.8" />
-                <text x="778" y="50" text-anchor="middle" fill="var(--coral)" font-size="16" font-weight="700">DELETE</text>
-                <text x="778" y="76" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Remove Item</text>
-                <text x="778" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Deletes specified</text>
-                <text x="778" y="118" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">server resource</text>
-                <text x="778" y="152" text-anchor="middle" fill="var(--coral)" font-size="11.5" font-weight="700">200 OK / 204</text>
-                <text x="778" y="174" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Target URL ID</text>
-
-                <rect x="24" y="212" width="832" height="78" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.6" />
-                <text x="440" y="240" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">GET vs. POST Form Security &amp; Size Rule</text>
-                <text x="440" y="264" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">GET exposes values in the URL and hits length limits. POST puts values in the body (pair with HTTPS for encryption).</text>
+                <rect x="26" y="212" width="830" height="78" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.6" />
+                <text x="441" y="240" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">GET vs. POST Form Privacy &amp; Size Rule</text>
+                <text x="441" y="264" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">GET exposes form values in the URL and hits length caps. POST sends values in the body (pair with HTTPS for encryption).</text>
               </g>
 
               <g data-fig-panel="status-classes" style="display:none">
-                <rect x="28" y="18" width="824" height="48" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <rect x="40" y="27" width="66" height="30" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" />
-                <text x="73" y="47" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="700">1xx</text>
-                <text x="126" y="47" fill="var(--svg-text)" font-size="14" font-weight="700">Informational</text>
-                <text x="310" y="47" fill="var(--svg-muted)" font-size="13">Request received; process is continuing</text>
+                <rect x="28" y="22" width="824" height="58" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
+                <rect x="42" y="35" width="70" height="32" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" />
+                <text x="77" y="56" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">2xx</text>
+                <text x="132" y="56" fill="var(--sage)" font-size="14.5" font-weight="700">Success</text>
+                <text x="275" y="47" fill="var(--svg-text)" font-size="13" font-weight="700">200 OK (standard page / AJAX success)</text>
+                <text x="275" y="67" fill="var(--svg-muted)" font-size="12.5">201 Created (new resource created, usually after POST)</text>
 
-                <rect x="28" y="74" width="824" height="48" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
-                <rect x="40" y="83" width="66" height="30" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" />
-                <text x="73" y="103" text-anchor="middle" fill="var(--sage)" font-size="13.5" font-weight="700">2xx</text>
-                <text x="126" y="103" fill="var(--sage)" font-size="14" font-weight="700">Successful</text>
-                <text x="310" y="103" fill="var(--svg-text)" font-size="13">200 OK (AJAX/Page)   |   201 Created (after POST)   |   204 No Content</text>
+                <rect x="28" y="92" width="824" height="52" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.8" />
+                <rect x="42" y="102" width="70" height="32" rx="6" fill="var(--svg-bg)" stroke="var(--cobalt)" />
+                <text x="77" y="123" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">3xx</text>
+                <text x="132" y="123" fill="var(--cobalt)" font-size="14.5" font-weight="700">Redirect</text>
+                <text x="275" y="123" fill="var(--svg-text)" font-size="13" font-weight="700">301 Moved Permanently (resource permanently relocated to a new URL)</text>
 
-                <rect x="28" y="130" width="824" height="48" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.8" />
-                <rect x="40" y="139" width="66" height="30" rx="6" fill="var(--svg-bg)" stroke="var(--cobalt)" />
-                <text x="73" y="159" text-anchor="middle" fill="var(--cobalt)" font-size="13.5" font-weight="700">3xx</text>
-                <text x="126" y="159" fill="var(--cobalt)" font-size="14" font-weight="700">Redirection</text>
-                <text x="310" y="159" fill="var(--svg-text)" font-size="13">301 Moved Permanently   |   302 Moved Temporarily</text>
+                <rect x="28" y="156" width="824" height="72" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.8" />
+                <rect x="42" y="176" width="70" height="32" rx="6" fill="var(--svg-bg)" stroke="var(--amber)" />
+                <text x="77" y="197" text-anchor="middle" fill="var(--amber)" font-size="14" font-weight="700">4xx</text>
+                <text x="132" y="197" fill="var(--amber)" font-size="14.5" font-weight="700">Client Error</text>
+                <text x="275" y="184" fill="var(--svg-text)" font-size="13" font-weight="700">400 Bad Request (malformed syntax)   |   404 Not Found (missing resource)</text>
+                <text x="275" y="210" fill="var(--svg-text)" font-size="13" font-weight="700">401 Unauthorized (login required)   |   403 Forbidden (logged in, no permission)</text>
 
-                <rect x="28" y="186" width="824" height="48" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.8" />
-                <rect x="40" y="195" width="66" height="30" rx="6" fill="var(--svg-bg)" stroke="var(--amber)" />
-                <text x="73" y="215" text-anchor="middle" fill="var(--amber)" font-size="13.5" font-weight="700">4xx</text>
-                <text x="126" y="215" fill="var(--amber)" font-size="14" font-weight="700">Client Error</text>
-                <text x="310" y="215" fill="var(--svg-text)" font-size="13">400 Bad Request | 401 Unauth | 403 Forbidden | 404 Not Found</text>
-
-                <rect x="28" y="242" width="824" height="48" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.8" />
-                <rect x="40" y="251" width="66" height="30" rx="6" fill="var(--svg-bg)" stroke="var(--coral)" />
-                <text x="73" y="271" text-anchor="middle" fill="var(--coral)" font-size="13.5" font-weight="700">5xx</text>
-                <text x="126" y="271" fill="var(--coral)" font-size="14" font-weight="700">Server Error</text>
-                <text x="310" y="271" fill="var(--svg-text)" font-size="13">500 Internal Server Error | 502 Bad Gateway | 503 Unavailable</text>
+                <rect x="28" y="240" width="824" height="52" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.8" />
+                <rect x="42" y="250" width="70" height="32" rx="6" fill="var(--svg-bg)" stroke="var(--coral)" />
+                <text x="77" y="271" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">5xx</text>
+                <text x="132" y="271" fill="var(--coral)" font-size="14.5" font-weight="700">Server Error</text>
+                <text x="275" y="271" fill="var(--svg-text)" font-size="13" font-weight="700">500 Internal Server Error (unexpected crash or runtime bug on the server)</text>
               </g>
             </svg>
           </div>
-          <figcaption class="block-b-note">GET reads data, POST creates a new resource (often returning 201), PUT/PATCH update existing data, and DELETE removes it.</figcaption>
+          <figcaption class="block-b-note">GET reads data, POST creates a new resource (often returning 201), PUT updates existing data via AJAX, and DELETE removes a resource.</figcaption>
         </figure>
 
         <div class="block-c">
-          <div class="block-c-label">Quick Reference: Side-by-Side Status Code &amp; Method Comparator</div>
+          <div class="block-c-label">Quick Reference: Side-by-Side HTTP Method &amp; Status Code Comparator</div>
           <div class="block-c-pin" data-pin-comparator>
             <div class="pin-bar">
               <div class="pin-select-group"><label>Compare A</label><select class="pin-select-a"></select></div>
@@ -339,114 +226,114 @@
             </div>
             <script type="application/json" class="pin-data">
               {
-                "fields": ["Class / Type", "Core Meaning", "Key Distinction", "Fresh Example (Library API)"],
+                "fields": ["Class / Category", "Core Meaning", "Key Distinction", "Fresh Example (Library API)"],
                 "items": [
+                  {
+                    "name": "GET Method",
+                    "values": {
+                      "Class / Category": "HTTP Method (Read)",
+                      "Core Meaning": "Retrieves a webpage or data resource from the server.",
+                      "Key Distinction": "Default browser method; appends parameters to the URL (avoid for passwords or large forms).",
+                      "Fresh Example (Library API)": "GET /catalog/books/12 fetches the title and shelf status of book 12."
+                    }
+                  },
+                  {
+                    "name": "POST Method",
+                    "values": {
+                      "Class / Category": "HTTP Method (Create)",
+                      "Core Meaning": "Sends new data in the HTTP request body to create a resource or submit a form.",
+                      "Key Distinction": "Avoids URL exposure and length caps; usually triggers 201 Created.",
+                      "Fresh Example (Library API)": "POST /reservations creates a brand-new book hold record in the database."
+                    }
+                  },
+                  {
+                    "name": "PUT Method",
+                    "values": {
+                      "Class / Category": "HTTP Method (Update)",
+                      "Core Meaning": "Updates or replaces an existing server resource using data in the request body.",
+                      "Key Distinction": "Standard AJAX/Fetch method for updating existing records rather than creating new ones.",
+                      "Fresh Example (Library API)": "PUT /catalog/books/12 updates the shelf location and copies count for book 12."
+                    }
+                  },
+                  {
+                    "name": "DELETE Method",
+                    "values": {
+                      "Class / Category": "HTTP Method (Remove)",
+                      "Core Meaning": "Removes a specific resource from the server.",
+                      "Key Distinction": "Targets the resource by URL ID and deletes it instead of reading or editing it.",
+                      "Fresh Example (Library API)": "DELETE /reservations/88 cancels and removes reservation 88."
+                    }
+                  },
                   {
                     "name": "200 OK",
                     "values": {
-                      "Class / Type": "2xx Successful",
+                      "Class / Category": "2xx Success",
                       "Core Meaning": "Standard successful response carrying the requested data.",
                       "Key Distinction": "Default success status for loading pages and successful Fetch/AJAX calls.",
-                      "Fresh Example (Library API)": "GET /catalog/books/12 returns the book title and availability."
+                      "Fresh Example (Library API)": "GET /catalog/books/12 succeeds and returns the book JSON object."
                     }
                   },
                   {
                     "name": "201 Created",
                     "values": {
-                      "Class / Type": "2xx Successful",
-                      "Core Meaning": "A new resource was successfully created in the app or database.",
-                      "Key Distinction": "More specific than 200; typically returned after a successful POST request.",
-                      "Fresh Example (Library API)": "POST /reservations creates a new hold record for a textbook."
+                      "Class / Category": "2xx Success",
+                      "Core Meaning": "The server successfully created a new resource in the app or database.",
+                      "Key Distinction": "More specific than 200 OK; usually follows a POST request.",
+                      "Fresh Example (Library API)": "POST /reservations inserts a new textbook hold and replies with 201."
                     }
                   },
                   {
                     "name": "301 Moved Permanently",
                     "values": {
-                      "Class / Type": "3xx Redirection",
+                      "Class / Category": "3xx Redirection",
                       "Core Meaning": "The resource has permanently relocated to a new URL.",
-                      "Key Distinction": "Clients and bookmarks should update to the new URL for future requests.",
-                      "Fresh Example (Library API)": "The catalog permanently relocated from /old-books to /catalog/books."
-                    }
-                  },
-                  {
-                    "name": "302 Moved Temporarily",
-                    "values": {
-                      "Class / Type": "3xx Redirection",
-                      "Core Meaning": "The resource is temporarily served at a different URL.",
-                      "Key Distinction": "Keep using the original URL later because the redirect is temporary.",
-                      "Fresh Example (Library API)": "Summer hours temporarily redirect /hours to /summer-hours."
+                      "Key Distinction": "Clients and bookmarks should update to the new URL for all future requests.",
+                      "Fresh Example (Library API)": "The catalog permanently moved from /old-books to /catalog/books."
                     }
                   },
                   {
                     "name": "400 Bad Request",
                     "values": {
-                      "Class / Type": "4xx Client Error",
+                      "Class / Category": "4xx Client Error",
                       "Core Meaning": "The server rejected the request due to malformed syntax or missing inputs.",
-                      "Key Distinction": "Problem is invalid request format, not authentication or missing URL.",
+                      "Key Distinction": "Endpoint exists, but the client's request format or payload is invalid.",
                       "Fresh Example (Library API)": "POST /reservations arrives with malformed JSON missing the book ID."
                     }
                   },
                   {
                     "name": "401 Unauthorized",
                     "values": {
-                      "Class / Type": "4xx Client Error",
-                      "Core Meaning": "Authentication failure: the client has not proven its identity.",
-                      "Key Distinction": "Fix by logging in or sending valid credentials.",
-                      "Fresh Example (Library API)": "A guest tries to view borrowed books without signing into a library account."
+                      "Class / Category": "4xx Client Error",
+                      "Core Meaning": "Authentication failed or login credentials are missing.",
+                      "Key Distinction": "Server does not know who the user is yet; fix by signing in.",
+                      "Fresh Example (Library API)": "A guest requests /my-loans without logging into a library account."
                     }
                   },
                   {
                     "name": "403 Forbidden",
                     "values": {
-                      "Class / Type": "4xx Client Error",
-                      "Core Meaning": "Server understood the request but refuses permission due to app rules.",
-                      "Key Distinction": "Identity is known, yet the account lacks privileges (e.g., not an admin).",
-                      "Fresh Example (Library API)": "A signed-in student tries to delete a catalog book reserved for librarians."
+                      "Class / Category": "4xx Client Error",
+                      "Core Meaning": "Server knows the user's identity but refuses permission to perform the action.",
+                      "Key Distinction": "Already logged in, yet the account lacks the required role (such as librarian).",
+                      "Fresh Example (Library API)": "A logged-in student tries to delete a book record reserved for librarians."
                     }
                   },
                   {
                     "name": "404 Not Found",
                     "values": {
-                      "Class / Type": "4xx Client Error",
-                      "Core Meaning": "The requested resource does not exist on the server.",
-                      "Key Distinction": "Problem is the missing URL/resource, not login or server crash.",
-                      "Fresh Example (Library API)": "GET /catalog/books/99999 asks for a book ID that was never added."
+                      "Class / Category": "4xx Client Error",
+                      "Core Meaning": "The requested URL or resource does not exist on the server.",
+                      "Key Distinction": "Problem is a missing path or ID, not malformed syntax or server crash.",
+                      "Fresh Example (Library API)": "GET /catalog/books/99999 asks for a book ID that does not exist."
                     }
                   },
                   {
                     "name": "500 Internal Server Error",
                     "values": {
-                      "Class / Type": "5xx Server Error",
-                      "Core Meaning": "The web application crashed due to an unexpected runtime error.",
-                      "Key Distinction": "Bug or crash inside the app server itself, not a client mistake.",
-                      "Fresh Example (Library API)": "A broken fine-calculation bug crashes the server during checkout."
-                    }
-                  },
-                  {
-                    "name": "PUT Method",
-                    "values": {
-                      "Class / Type": "HTTP Method (Full Update)",
-                      "Core Meaning": "Updates or replaces an existing resource completely with fields in the body.",
-                      "Key Distinction": "Standard AJAX method for updating existing server data.",
-                      "Fresh Example (Library API)": "PUT /books/12 sends title, author, year, and shelf together to update record 12."
-                    }
-                  },
-                  {
-                    "name": "PATCH Method",
-                    "values": {
-                      "Class / Type": "HTTP Method (Partial Update)",
-                      "Core Meaning": "Updates only specific fields of an existing resource.",
-                      "Key Distinction": "Leaves untouched fields unchanged; never spell it PATH.",
-                      "Fresh Example (Library API)": "PATCH /books/12 sends only the new shelf number without resending the whole book."
-                    }
-                  },
-                  {
-                    "name": "POST vs. GET",
-                    "values": {
-                      "Class / Type": "HTTP Methods (Create vs. Read)",
-                      "Core Meaning": "GET retrieves data via URL; POST sends data in the request body.",
-                      "Key Distinction": "Use POST for sensitive or large forms; pair with HTTPS for encryption.",
-                      "Fresh Example (Library API)": "GET searches /books?q=web; POST /reservations submits a hold form in the body."
+                      "Class / Category": "5xx Server Error",
+                      "Core Meaning": "The web server hit an unexpected runtime bug or crash.",
+                      "Key Distinction": "Failure happened inside the server code itself, not because of a bad client request.",
+                      "Fresh Example (Library API)": "A broken fine-calculation script crashes the server during checkout."
                     }
                   }
                 ]
@@ -457,26 +344,26 @@
 
         <div class="exam-trap">
           <div class="exam-trap-head">Exam Trap</div>
-          <h4>401 vs. 403 and 301 vs. 302</h4>
-          <p><strong>Trap:</strong> Picking 401 whenever access is denied, or mixing up which 3xx code is permanent versus temporary.</p>
-          <p><strong>Rule:</strong> <code>401</code> means "Who are you?" (authentication failed or login required). <code>403</code> means "I know who you are, and you are not allowed" (role/permission denied, such as not being an admin). For redirects, <code>301</code> is Permanent and <code>302</code> is Temporary.</p>
+          <h4>Confusing 401 vs. 403 and 200 vs. 201</h4>
+          <p><strong>Trap:</strong> Picking <code>401</code> whenever access is refused, or picking <code>200</code> when a question specifically asks which code confirms a brand-new resource was created.</p>
+          <p><strong>Rule:</strong> <code>401 Unauthorized</code> means login/authentication is missing or invalid ("Who are you?"), whereas <code>403 Forbidden</code> means the user is logged in but lacks permission ("Not allowed for your role"). Likewise, <code>200 OK</code> is general success, while <code>201 Created</code> specifically confirms a new resource was created (usually after <code>POST</code>).</p>
         </div>
 
         <div class="exam-trap">
           <div class="exam-trap-head">Exam Trap</div>
-          <h4>PUT vs. PATCH and POST vs. HTTPS Encryption</h4>
-          <p><strong>Trap:</strong> Thinking <code>POST</code> encrypts form data because values disappear from the URL, or treating <code>PUT</code> and <code>PATCH</code> as identical.</p>
-          <p><strong>Rule:</strong> <code>POST</code> moves form data into the request body (avoiding URL exposure and length limits), while <strong>HTTPS</strong> provides encryption. <code>PUT</code> replaces an existing resource; <code>PATCH</code> modifies only part of it.</p>
+          <h4>Assuming POST Encrypts Data Automatically</h4>
+          <p><strong>Trap:</strong> Writing that <code>POST</code> encrypts passwords simply because they disappear from the browser address bar.</p>
+          <p><strong>Rule:</strong> <code>POST</code> moves form values out of the URL into the HTTP request body (preventing URL exposure and length limits), while <strong>HTTPS</strong> is what encrypts the data while it travels over the network.</p>
         </div>
 
-        <div class="topic-check" data-correct="1" data-explanation="Because the nurse is already logged in (authenticated) but lacks director privileges to perform the deletion, the server refuses authorization with 403 Forbidden rather than 401 Unauthorized.">
+        <div class="topic-check" data-correct="1" data-explanation="Because the nurse is already logged in (authenticated) but lacks department director permissions to remove shifts, the server refuses the action with 403 Forbidden rather than 401 Unauthorized.">
           <div class="quiz-eyebrow">Topic Knowledge Check</div>
-          <p class="quiz-question">In a hospital scheduling web application, logged-in nurses can view clinic shifts, whereas only department directors can remove shifts. A logged-in nurse sends a <code>DELETE</code> request to <code>/shifts/42</code>, and the server rejects it because the nurse's account does not have director permissions. Which status code should the server return?</p>
+          <p class="quiz-question">In a hospital scheduling web application, signed-in nurses can view clinic shifts, whereas only department directors can remove shifts. A signed-in nurse sends a <code>DELETE</code> request to <code>/shifts/42</code>, and the server blocks the request because the account lacks director permissions. Which status code should the server return?</p>
           <div class="quiz-options">
-            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>400 Bad Request</code></span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>403 Forbidden</code></span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>401 Unauthorized</code></span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>404 Not Found</code></span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>400 Bad Request</code> because the request used malformed JSON syntax</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>403 Forbidden</code> because the logged-in user lacks permission</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>401 Unauthorized</code> because the user has not signed in yet</span></button>
+            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>404 Not Found</code> because shift 42 does not exist on the server</span></button>
           </div>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
@@ -499,96 +386,7 @@
 {
   "questions": [
     {
-      "question": "Which statement accurately describes the difference between the Internet and the World Wide Web?",
-      "options": [
-        "The Internet is a software application for viewing hyperlinked pages, while the Web is the physical network connecting global servers.",
-        "The Internet and the World Wide Web are interchangeable terms for the TCP/IP suite that carries email, FTP, and browser requests alike.",
-        "The Internet is the global TCP/IP network infrastructure, while the Web is an information system of hyperlinked documents over HTTP.",
-        "The Internet carries only browser-rendered web pages over HTTP, while the World Wide Web handles non-browser email, FTP, and DNS."
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "The Internet is the global interconnected network infrastructure using TCP/IP that allows devices to communicate worldwide; the World Wide Web is an information system built on top of the Internet that links documents via hyperlinks and serves them in browsers over HTTP.",
-      "sourceNote": "Source: Past Exam (Fall 2023 & Fall 2024 Midterms)"
-    },
-    {
-      "scenario": "A client sent a request to the server to fetch an image at https://example.com/profile.jpeg, and the web server returned status code 401.",
-      "question": "What does status code 401 mean in this situation?",
-      "options": [
-        "The server requires valid authentication credentials before allowing the client to access the image.",
-        "The client is already authenticated, but the account lacks role permissions to view the requested image.",
-        "The server could not find the requested profile image at that URL path because it was removed or renamed.",
-        "The server rejected the request because the client sent malformed HTTP headers or invalid URL syntax."
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "HTTP 401 Unauthorized indicates an authentication failure: the client tried to access a protected resource that requires valid login credentials. By contrast, 403 Forbidden means an authenticated user lacks permission, 404 means the resource is missing, and 400 indicates malformed request syntax.",
-      "sourceNote": "Source: Past Exam (Fall 2023 Midterm)"
-    },
-    {
-      "scenario": "A client sent a request to fetch https://example.com/info/about.html, and the web server returned status code 301.",
-      "question": "What is the server communicating to the client?",
-      "options": [
-        "The requested page has been moved temporarily to another URL, so the client should keep using the old address.",
-        "The requested page has not changed since the client's last visit, so the browser may reuse its cached copy.",
-        "The server could not fulfill the request because the client sent an unsupported HTTP header or malformed URL.",
-        "The requested page has been moved permanently to a new URL, and future requests should use the new address."
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "HTTP 301 Moved Permanently belongs to the 3xx Redirection class and tells the client that the resource has permanently relocated to a new URL, unlike 302 which signals a temporary redirect.",
-      "sourceNote": "Source: Past Exam (Fall 2023 Midterm)"
-    },
-    {
-      "question": "Which HTTP method is used when a client browser first loads a webpage?",
-      "options": [
-        "POST",
-        "GET",
-        "PUT",
-        "PATCH"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "HTTP GET is the standard method browsers send to retrieve a webpage or resource from a web server, whereas POST submits data, PUT replaces a resource, and PATCH updates part of a resource.",
-      "sourceNote": "Source: Past Exam (Fall 2023 Midterm)"
-    },
-    {
-      "scenario": "A client sent a request to fetch https://example.com/profile.jpeg, and the web server returned status code 500.",
-      "question": "What does status code 500 indicate?",
-      "options": [
-        "The web server hit an unexpected internal error or runtime crash while processing the request.",
-        "The web server received a corrupted response while calling an upstream third-party API service.",
-        "The web server is temporarily overloaded by heavy traffic and timed out before serving the file.",
-        "The client sent a valid login session but lacks the required permission to view the profile image."
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "HTTP 500 Internal Server Error indicates an unexpected error or runtime crash inside the web application itself. By contrast, 502 Bad Gateway points to a bad upstream API response, 503 Service Unavailable signals temporary overload, and 403 Forbidden indicates missing permissions.",
-      "sourceNote": "Source: Past Exam (Fall 2024 Midterm)"
-    },
-    {
-      "scenario": "A client sent a request to fetch https://example.com/info/about.html, and the web server returned status code 302.",
-      "question": "What does status code 302 mean?",
-      "options": [
-        "The requested resource was moved permanently to a new URL and the old link is retired.",
-        "The requested resource has not changed since the last fetch, so the cache stays valid.",
-        "The requested resource was moved temporarily to a different URL while keeping the original.",
-        "The upstream gateway returned an invalid redirect response while forwarding the request."
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "HTTP 302 Moved Temporarily tells the client that the resource is temporarily located at a different URL, unlike 301 which signals a permanent move.",
-      "sourceNote": "Source: Past Exam (Fall 2024 Midterm)"
-    },
-    {
-      "scenario": "A developer configures an account signup form containing a password and a long biography text area to submit using an HTTP GET request.",
-      "question": "Why is submitting this form with HTTP GET considered bad practice?",
-      "options": [
-        "GET cannot be encrypted by HTTPS, whereas switching to POST automatically encrypts every form field in transit.",
-        "GET sends form values inside the HTTP request body without headers, which prevents the server from parsing text.",
-        "GET creates a persistent server session for each field, which violates HTTP's stateless request-response design.",
-        "GET appends form values in plain text to the URL and browser history, and hits strict URL length limits."
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Submitting forms with GET exposes sensitive inputs in plain text inside the URL and browser history, and URLs have strict length limits that cannot safely carry large form payloads. POST moves values into the request body, while HTTPS provides transport encryption.",
-      "sourceNote": "Source: Past Exam (Fall 2023 Final)"
-    },
-    {
-      "question": "When an AJAX request is sent using Fetch, which HTTP status code indicates a standard successful response?",
+      "question": "When an AJAX request is sent using Fetch to retrieve data from an API, which HTTP status code indicates a standard successful response?",
       "options": [
         "301",
         "200",
@@ -596,8 +394,8 @@
         "500"
       ],
       "correctAnswerIndex": 1,
-      "explanation": "HTTP 200 OK indicates that the Fetch/AJAX request succeeded and the server returned the expected response. By contrast, 301 is a permanent redirect, 404 means the resource was not found, and 500 indicates an internal server error.",
-      "sourceNote": "Source: Past Final Exam (Section A.1 Q3)"
+      "explanation": "HTTP 200 OK indicates that the Fetch/AJAX request succeeded and the server returned the expected response. By contrast, 301 is a permanent redirect, 404 means the resource was not found, and 500 indicates a server crash.",
+      "sourceNote": "Source: Recent Final Exam (Section A.1 Q3)"
     },
     {
       "scenario": "A student profile page uses AJAX to save edited contact details for an existing user record stored on the server.",
@@ -605,23 +403,88 @@
       "options": [
         "POST, because it replaces an existing server record completely while keeping the same resource URL.",
         "GET, because it updates existing server records by attaching modified fields to the query string.",
-        "PUT, because it replaces or updates an existing resource on the server using the request body.",
+        "PUT, because it updates or replaces an existing resource on the server using the request body.",
         "DELETE, because updating a record requires removing the old entry before writing a new copy."
       ],
       "correctAnswerIndex": 2,
-      "explanation": "PUT is the standard HTTP method used with AJAX to update or replace an existing resource on the server (PATCH can also perform partial updates). By contrast, POST creates a new resource, GET retrieves data, and DELETE removes a resource.",
-      "sourceNote": "Source: Past Final Exam (Section A.2 Q1)"
+      "explanation": "PUT is the standard HTTP method used with AJAX to update or replace an existing resource on the server. By contrast, POST creates a new resource, GET reads data, and DELETE removes a resource.",
+      "sourceNote": "Source: Recent Final Exam (Section A.2 Q1)"
     },
     {
-      "question": "What does HTTP status code 201 mean, and which HTTP method usually triggers it?",
+      "scenario": "A guest who has not signed in tries to fetch https://campus.example/api/grades, and the server replies with 401. Later, a signed-in student tries to open https://campus.example/api/admin-panel, and the server replies with 403.",
+      "question": "What is the exact difference between status codes 401 and 403 here?",
       "options": [
-        "The server successfully created a new resource, and it usually follows a POST request.",
-        "The server updated an existing resource in place, and it usually follows a PUT request.",
-        "The server succeeded with an empty response body, and it usually follows a POST request.",
-        "The server returned an existing resource normally, and it usually follows a GET request."
+        "401 means authentication is missing or failed, while 403 means an authenticated user lacks permission.",
+        "401 means the resource URL does not exist, while 403 means the request body has malformed JSON syntax.",
+        "401 means an authenticated user lacks permission, while 403 means the client must log in with a password.",
+        "401 means the server crashed during login, while 403 means the endpoint moved permanently to a new URL."
       ],
       "correctAnswerIndex": 0,
-      "explanation": "HTTP 201 Created means the server successfully created a new resource in the application or database, and it usually follows a POST request. By contrast, 200 OK is the generic success code for GET or PUT, and 204 No Content signals success with an empty body.",
+      "explanation": "HTTP 401 Unauthorized signals an authentication failure (login is required or credentials are invalid). HTTP 403 Forbidden means the server already knows who the user is, yet refuses access because the account lacks permission for that resource.",
+      "sourceNote": "Source: Revision Guide Checklist (401 vs. 403)"
+    },
+    {
+      "scenario": "A client requests https://example.com/info/about.html, and the web server returns status code 301.",
+      "question": "What is the server communicating to the client?",
+      "options": [
+        "The requested page is temporarily offline, so the client should retry the same URL in a few minutes.",
+        "The requested page cannot be viewed until the client signs in with valid authentication credentials.",
+        "The server rejected the request because the client sent an unsupported header or malformed query.",
+        "The requested page has moved permanently to a new URL, so future requests should use the new address."
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "HTTP 301 Moved Permanently belongs to the 3xx Redirection class and tells the client that the resource has permanently relocated to a new URL.",
+      "sourceNote": "Source: Revision Guide Checklist (Status Code 301)"
+    },
+    {
+      "scenario": "A client sends a valid request to https://example.com/api/checkout, and the web server responds with status code 500.",
+      "question": "What does status code 500 indicate?",
+      "options": [
+        "The web server encountered an unexpected internal error or runtime crash while handling the request.",
+        "The client sent malformed JSON syntax or omitted a required field from the checkout request body.",
+        "The client is already signed in, but the user account lacks permission to access the checkout route.",
+        "The requested checkout endpoint does not exist anywhere on the server at that specific URL path."
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "HTTP 500 Internal Server Error belongs to the 5xx Server Error class and indicates an unexpected crash or runtime error inside the server application itself, rather than a client-side mistake.",
+      "sourceNote": "Source: Revision Guide Checklist (Status Code 500)"
+    },
+    {
+      "scenario": "Request 1 sends broken JSON syntax to an existing endpoint /api/orders. Request 2 calls /api/ordrs (a misspelled path that does not exist on the server).",
+      "question": "Which pair of HTTP status codes should the server return for Request 1 and Request 2?",
+      "options": [
+        "404 Not Found for Request 1, and 400 Bad Request for Request 2.",
+        "400 Bad Request for Request 1, and 404 Not Found for Request 2.",
+        "401 Unauthorized for Request 1, and 403 Forbidden for Request 2.",
+        "500 Server Error for Request 1, and 301 Redirect for Request 2."
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Request 1 reaches a real endpoint with malformed syntax, which returns 400 Bad Request. Request 2 targets a nonexistent URL path, which returns 404 Not Found.",
+      "sourceNote": "Source: Revision Guide Checklist (400 vs. 404)"
+    },
+    {
+      "scenario": "A web app has a registration form containing a password and a long bio, plus a separate 'Remove Saved Course' button that removes /enrollments/9 from the server via Fetch.",
+      "question": "Which combination of HTTP methods should be used for these two actions, and why?",
+      "options": [
+        "Use GET for the form to encrypt the password in the URL, and POST to remove /enrollments/9.",
+        "Use PUT for the form to create a new user in the URL, and GET to remove /enrollments/9.",
+        "Use GET for the form to avoid body size limits, and PUT to remove /enrollments/9 from storage.",
+        "Use POST for the form to send data in the body safely, and DELETE to remove /enrollments/9."
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Use POST for sensitive or large forms so values travel in the request body instead of the URL (avoiding URL exposure and length limits, paired with HTTPS for encryption), and use DELETE to remove a targeted resource from the server.",
+      "sourceNote": "Source: Revision Guide Checklist (GET vs. POST & DELETE)"
+    },
+    {
+      "question": "What does HTTP status code 201 mean, and which HTTP method usually causes it?",
+      "options": [
+        "The server updated an existing resource in place, and it usually follows a PUT request.",
+        "The server returned an existing resource normally, and it usually follows a GET request.",
+        "The server created a brand-new resource, and it usually follows a POST request.",
+        "The server removed a targeted resource permanently, and it usually follows a DELETE request."
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "HTTP 201 Created means the server successfully created a new resource in the application or database, and it usually follows a POST request. By contrast, GET, PUT, and DELETE normally return 200 OK.",
       "examQuestion": true,
       "examBadge": "Exam Question",
       "sourceNote": "Source: Official Final Exam Revision Guide (Practice Q1)"

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chapter 2: HTML Forms, Tables, Links, and Structure | CPIT-405: Internet Applications</title>
+  <title>Chapter 2: HTML Forms and Debugging Broken Forms | CPIT-405: Internet Applications</title>
   <link rel="stylesheet" href="assets/styles.css" />
   <link rel="stylesheet" href="assets/topic-tabs.css" />
 </head>
@@ -26,10 +26,7 @@
     <aside class="toc-sidebar" aria-label="Chapter contents">
       <h2 class="toc-title">On This Page</h2>
       <ul class="toc-list">
-        <li><a href="#topic-1">1. Elements, Skeleton &amp; Void Tags</a></li>
-        <li><a href="#topic-2">2. Hyperlinks &amp; Lists</a></li>
-        <li><a href="#topic-3">3. Tables: colspan &amp; rowspan</a></li>
-        <li><a href="#topic-4">4. Forms &amp; Debugging Broken Forms</a></li>
+        <li><a href="#topic-1">1. HTML Forms &amp; Debugging Broken Forms</a></li>
         <li><a href="#chapter-checkpoint">Chapter Checkpoint &amp; Mock Exam</a></li>
       </ul>
     </aside>
@@ -38,719 +35,77 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 2</span>
-          <span class="tag">~15 min read</span>
+          <span class="tag">~8 min read</span>
         </div>
-        <h1>HTML Forms, Tables, Links, and Structure</h1>
-        <p class="chapter-overview">Core HTML document skeleton and void elements, hyperlinks and lists, tables with colspan and rowspan, and Final Exam Focus coverage of HTML forms and fixing 4-error broken forms.</p>
+        <h1>HTML Forms and Debugging Broken Forms</h1>
+        <p class="chapter-overview">Final Exam Focus coverage of HTML forms: <code>action</code>, <code>method</code>, <code>name</code>, input <code>type</code>s, <code>&lt;label for&gt;</code> matched to <code>id</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>, submit controls, and diagnosing 4-error broken forms.</p>
       </header>
 
       <div class="quick-review-banner" role="status">
-        Quick Review mode is on: long reading paragraphs are hidden so you can scan summaries, diagrams, Block C reference cards, and Exam Traps fast. Click "Full Study Mode" anytime to read everything.
+        Quick Review mode is on: long reading paragraphs are hidden so you can scan summaries, diagrams, quick-reference cards, and Exam Traps fast. Click "Full Study Mode" anytime to read everything.
       </div>
 
       <!-- ==================== TOPIC 1 ==================== -->
       <section id="topic-1" class="topic-section">
         <div class="topic-head">
-          <h2>1. HTML Elements, Attributes, Document Skeleton, and Void Elements</h2>
-          <span class="tag tag-tested">Frequently Tested</span>
+          <h2>1. HTML Forms, Input Controls, and Fixing 4-Error Broken Forms</h2>
+          <span class="tag tag-tested">Final Exam Focus</span>
         </div>
-        <p class="topic-summary">HTML structures every webpage using nested elements, opening-tag attributes, a standard document skeleton starting with <code>&lt;!DOCTYPE html&gt;</code>, and self-contained void elements that never take a closing tag.</p>
+        <p class="topic-summary">HTML forms collect user input via <code>&lt;form&gt;</code>, wire clickable <code>&lt;label for&gt;</code> captions to matching <code>id</code> attributes, transmit values under each control's <code>name</code> attribute, and rely on accurate input types and submit controls to avoid silent bugs.</p>
 
         <div class="block-a-prose">
-          <h3>Elements, Tags, Attributes, and Comments</h3>
-          <p><strong>HTML (HyperText Markup Language)</strong> is a markup language that uses angle-bracket tags (<code>&lt; &gt;</code>) to describe the structure of a webpage, including its headings, paragraphs, links, lists, tables, and forms. A standard <strong>HTML element</strong> consists of three parts: an <strong>opening tag</strong> (such as <code>&lt;p&gt;</code>), the <strong>content</strong> inside it, and a matching <strong>closing tag</strong> with a forward slash (<code>&lt;/p&gt;</code>). A tag is just one marker, while the element is the complete unit from opening tag through closing tag.</p>
-
-          <p>An <strong>attribute</strong> sits inside the opening tag to supply extra information or settings for that element. Most attributes follow the <code>name="value"</code> format separated by spaces, while <strong>boolean attributes</strong> (such as <code>required</code> or <code>disabled</code>) turn a feature on simply by being present. For example: in <code>&lt;html lang="en"&gt;</code>, <code>lang</code> is the attribute name and <code>"en"</code> is its value. You can also leave notes for developers using <strong>HTML comments</strong> written as <code>&lt;!-- note text --&gt;</code>, which browsers ignore when displaying the page.</p>
-
-          <h3>The Document Skeleton and <code>&lt;!DOCTYPE html&gt;</code></h3>
-          <p>Every HTML page begins with the <code>&lt;!DOCTYPE html&gt;</code> declaration on line 1. This required preamble tells the browser which rendering rules to use so it stays out of legacy compatibility behavior. Browser layout engines support three rendering modes: <strong>quirks mode</strong> (emulates old Netscape Navigator 4 and Internet Explorer 5 quirks), <strong>limited-quirks mode</strong> (applies only a tiny set of legacy quirks), and <strong>no-quirks mode</strong> (also called standards mode, which follows modern HTML specifications). Including <code>&lt;!DOCTYPE html&gt;</code> ensures the browser uses <strong>no-quirks mode</strong>.</p>
-
-          <p>Inside the root <code>&lt;html lang="en"&gt;</code> element, every page splits into two main sections. The <code>&lt;head&gt;</code> element holds non-displayed metadata (data about the document): <code>&lt;meta charset="UTF-8"&gt;</code> sets character encoding, other <code>&lt;meta&gt;</code> tags set the viewport, description, and author, <code>&lt;title&gt;</code> sets the browser tab label, <code>&lt;link&gt;</code> attaches external files like stylesheets or favicons, and <code>&lt;script&gt;</code> embeds or links scripts. The <code>&lt;body&gt;</code> element holds all visible page content, and a document may have only <strong>one</strong> <code>&lt;body&gt;</code> element. Legacy visual attributes on <code>&lt;body&gt;</code> (such as <code>bgcolor</code>) should be avoided because appearance belongs in stylesheets.</p>
-
-          <div class="code-block">
-            <div class="code-block-head"><span>HTML</span><span>Portfolio Page Skeleton</span></div>
-            <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-  &lt;meta charset="UTF-8"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-  &lt;meta name="author" content="Layla Mansour"&gt;
-  &lt;meta name="description" content="Personal design portfolio."&gt;
-  &lt;title&gt;Layla Portfolio&lt;/title&gt;
-  &lt;link rel="icon" href="favicon.ico"&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;!-- Visible page content starts here --&gt;
-  &lt;h1&gt;Welcome to My Portfolio&lt;/h1&gt;
-  &lt;img src="banner.png" alt="Portfolio studio banner"&gt;
-  &lt;hr&gt;
-  &lt;p&gt;Explore selected web projects below.&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-          </div>
-
-          <h3>Void Elements</h3>
-          <p>A <strong>void element</strong> is a self-contained HTML element that cannot hold any child elements or inner text, so it has no closing tag. Void elements usually insert an inline image, a break, a form input, or document metadata. Common examples include <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;link&gt;</code>, and <code>&lt;meta&gt;</code>. For example: <code>&lt;img src="banner.png" alt="Studio banner"&gt;</code> and <code>&lt;hr&gt;</code> stand completely on their own.</p>
-
-          <div class="note-box">
-            <strong>Note: Void Element Closing Rule.</strong> Never write a separate closing tag such as <code>&lt;/img&gt;</code> or <code>&lt;/input&gt;</code> on a void element. Both plain <code>&lt;img src="banner.png" alt="Studio banner"&gt;</code> and a trailing slash <code>&lt;img src="banner.png" alt="Studio banner" /&gt;</code> are accepted, while <code>&lt;img ...&gt;&lt;/img&gt;</code> is invalid HTML.
-          </div>
-        </div>
-
-        <figure class="block-b-figure" data-fig-tabs>
-          <div class="block-b-head">
-            <h3 class="block-b-title">HTML Syntax Anatomy &amp; Document Skeleton</h3>
-            <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="t1-anatomy" data-variant="amber" data-note="An element wraps content between an opening tag (which holds attributes) and a matching closing tag.">Element &amp; Attribute Anatomy</button>
-              <button type="button" class="fig-pill" data-target="t1-skeleton" data-variant="cobalt" data-note="DOCTYPE activates no-quirks mode; head stores metadata and body holds visible content, including self-contained void tags.">Skeleton &amp; Void vs. Paired</button>
-            </div>
-          </div>
-          <div class="block-b-canvas">
-            <svg viewBox="0 0 880 285" role="img" aria-label="HTML element anatomy and document skeleton diagram">
-              <rect x="0" y="0" width="880" height="285" rx="10" fill="var(--svg-bg)" />
-
-              <g data-fig-panel="t1-anatomy">
-                <text x="440" y="32" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="700">Anatomy of a Standard HTML Element</text>
-
-                <!-- Code bar -->
-                <rect x="45" y="102" width="790" height="58" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="105" y="137" text-anchor="middle" fill="var(--amber)" font-size="16" font-weight="700" font-family="monospace">&lt;a</text>
-                <text x="235" y="137" text-anchor="middle" fill="var(--cobalt)" font-size="16" font-weight="700" font-family="monospace">href="guide.html"</text>
-                <text x="430" y="137" text-anchor="middle" fill="var(--sage)" font-size="16" font-weight="700" font-family="monospace">target="_blank"&gt;</text>
-                <text x="610" y="137" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="700" font-family="monospace">Course Guide</text>
-                <text x="752" y="137" text-anchor="middle" fill="var(--coral)" font-size="16" font-weight="700" font-family="monospace">&lt;/a&gt;</text>
-
-                <!-- Top callouts -->
-                <line x1="105" y1="76" x2="105" y2="100" stroke="var(--amber)" stroke-width="2" />
-                <rect x="35" y="48" width="140" height="28" rx="6" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="105" y="67" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700">Opening Tag Start</text>
-
-                <line x1="330" y1="76" x2="330" y2="100" stroke="var(--cobalt)" stroke-width="2" />
-                <rect x="210" y="48" width="240" height="28" rx="6" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="330" y="67" text-anchor="middle" fill="var(--cobalt)" font-size="12" font-weight="700">Attributes (name="value")</text>
-
-                <line x1="610" y1="76" x2="610" y2="100" stroke="var(--svg-muted)" stroke-width="2" />
-                <rect x="540" y="48" width="140" height="28" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="610" y="67" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">Element Content</text>
-
-                <line x1="752" y1="76" x2="752" y2="100" stroke="var(--coral)" stroke-width="2" />
-                <rect x="695" y="48" width="115" height="28" rx="6" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.5" />
-                <text x="752" y="67" text-anchor="middle" fill="var(--coral)" font-size="12" font-weight="700">Closing Tag</text>
-
-                <!-- Bottom bracket for full element -->
-                <path d="M 65 170 L 65 184 L 815 184 L 815 170" fill="none" stroke="var(--amber)" stroke-width="2" />
-                <rect x="330" y="172" width="220" height="24" rx="5" fill="var(--svg-bg)" />
-                <text x="440" y="189" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">Complete HTML Element</text>
-
-                <!-- Boolean attribute & comment pills -->
-                <rect x="45" y="212" width="380" height="50" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="235" y="233" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">Boolean Attribute (No Value Needed)</text>
-                <text x="235" y="252" text-anchor="middle" fill="var(--svg-muted)" font-size="12" font-family="monospace">&lt;input type="email" required&gt;</text>
-
-                <rect x="455" y="212" width="380" height="50" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="645" y="233" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">HTML Comment (Hidden From View)</text>
-                <text x="645" y="252" text-anchor="middle" fill="var(--svg-muted)" font-size="12" font-family="monospace">&lt;!-- Author note ignored by browser --&gt;</text>
-              </g>
-
-              <g data-fig-panel="t1-skeleton" style="display:none">
-                <!-- Left: Skeleton tree -->
-                <rect x="36" y="26" width="420" height="234" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.8" />
-                <text x="246" y="52" text-anchor="middle" fill="var(--cobalt)" font-size="15" font-weight="700">Document Skeleton</text>
-
-                <rect x="60" y="66" width="372" height="32" rx="6" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="74" y="87" fill="var(--amber)" font-size="13" font-weight="700" font-family="monospace">&lt;!DOCTYPE html&gt;</text>
-                <text x="216" y="87" fill="var(--svg-muted)" font-size="12">Activates no-quirks mode</text>
-
-                <rect x="60" y="108" width="372" height="136" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="74" y="128" fill="var(--svg-text)" font-size="13" font-weight="700" font-family="monospace">&lt;html lang="en"&gt;</text>
-
-                <rect x="82" y="138" width="330" height="44" rx="6" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.4" />
-                <text x="96" y="156" fill="var(--cobalt)" font-size="13" font-weight="700" font-family="monospace">&lt;head&gt;</text>
-                <text x="160" y="156" fill="var(--svg-muted)" font-size="12">Metadata (not shown in page body)</text>
-                <text x="96" y="174" fill="var(--svg-text)" font-size="11.5" font-family="monospace">&lt;meta&gt;, &lt;title&gt;, &lt;link&gt;, &lt;script&gt;</text>
-
-                <rect x="82" y="190" width="330" height="44" rx="6" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.4" />
-                <text x="96" y="208" fill="var(--sage)" font-size="13" font-weight="700" font-family="monospace">&lt;body&gt;</text>
-                <text x="160" y="208" fill="var(--svg-muted)" font-size="12">One per document (visible content)</text>
-                <text x="96" y="226" fill="var(--svg-text)" font-size="11.5" font-family="monospace">&lt;h1&gt;, &lt;p&gt;, &lt;a&gt;, &lt;img&gt;, &lt;table&gt;, &lt;form&gt;</text>
-
-                <!-- Right: Paired vs Void -->
-                <rect x="484" y="26" width="360" height="106" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
-                <text x="664" y="52" text-anchor="middle" fill="var(--sage)" font-size="15" font-weight="700">Paired Elements (Need Closing Tag)</text>
-                <text x="664" y="78" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">&lt;p&gt;Text content&lt;/p&gt;</text>
-                <text x="664" y="100" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">&lt;a href="..."&gt;Link&lt;/a&gt;</text>
-                <text x="664" y="121" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Can hold text or nested child elements</text>
-
-                <rect x="484" y="148" width="360" height="112" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.8" />
-                <text x="664" y="174" text-anchor="middle" fill="var(--coral)" font-size="15" font-weight="700">Void Elements (No Closing Tag)</text>
-                <text x="664" y="198" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-family="monospace">&lt;br&gt; &lt;hr&gt; &lt;img&gt; &lt;input&gt; &lt;meta&gt; &lt;link&gt;</text>
-                <text x="664" y="220" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">Valid: &lt;img src="a.png" alt="Logo"&gt;</text>
-                <text x="664" y="242" text-anchor="middle" fill="var(--coral)" font-size="12" font-weight="700">Invalid: &lt;img src="a.png"&gt;&lt;/img&gt;</text>
-              </g>
-            </svg>
-          </div>
-          <figcaption class="block-b-note">An element wraps content between an opening tag (which holds attributes) and a matching closing tag.</figcaption>
-        </figure>
-
-        <div class="block-c">
-          <div class="block-c-field">
-            <div class="field-card">
-              <div class="field-top"><h4>Standards Preamble</h4><span class="tag">Skeleton</span></div>
-              <pre class="field-code">&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-  &lt;head&gt;&lt;title&gt;Museum Exhibit&lt;/title&gt;&lt;/head&gt;
-  &lt;body&gt;&lt;h1&gt;Ancient Pottery&lt;/h1&gt;&lt;/body&gt;
-&lt;/html&gt;</pre>
-              <div class="field-note">Triggers no-quirks mode; only one <code>&lt;body&gt;</code> is allowed per page.</div>
-            </div>
-
-            <div class="field-card">
-              <div class="field-top"><h4>Head Metadata</h4><span class="tag">Non-Visible</span></div>
-              <pre class="field-code">&lt;meta charset="UTF-8"&gt;
-&lt;meta name="description" content="Gallery hours"&gt;
-&lt;link rel="stylesheet" href="gallery.css"&gt;</pre>
-              <div class="field-note">Lives inside <code>&lt;head&gt;</code>; configures encoding, search description, and external assets.</div>
-            </div>
-
-            <div class="field-card">
-              <div class="field-top"><h4>Void Elements</h4><span class="tag">No End Tag</span></div>
-              <pre class="field-code">&lt;img src="vase.jpg" alt="Clay vase"&gt;
-&lt;br&gt;
-&lt;hr&gt;
-&lt;input type="text" disabled&gt;</pre>
-              <div class="field-note">Self-contained tags (<code>br</code>, <code>hr</code>, <code>img</code>, <code>input</code>, <code>link</code>, <code>meta</code>) never take a separate closing tag.</div>
-            </div>
-
-            <div class="field-card">
-              <div class="field-top"><h4>Comments &amp; Booleans</h4><span class="tag">Syntax</span></div>
-              <pre class="field-code">&lt;!-- Exhibit closed on Mondays --&gt;
-&lt;input type="email" name="guest" required&gt;</pre>
-              <div class="field-note">Comments do not render on screen; boolean attributes like <code>required</code> need no <code>="value"</code>.</div>
-            </div>
-          </div>
-
-          <div class="exam-trap">
-            <div class="exam-trap-head">Exam Trap</div>
-            <h4>Closing Void Elements &amp; Mixing Up <code>&lt;title&gt;</code> vs. <code>&lt;h1&gt;</code></h4>
-            <p><strong>Trap:</strong> Writing <code>&lt;img src="pic.png"&gt;&lt;/img&gt;</code> or <code>&lt;input type="text"&gt;&lt;/input&gt;</code>, or placing <code>&lt;title&gt;</code> inside <code>&lt;body&gt;</code> expecting a visible heading.</p>
-            <p><strong>Rule:</strong> Void elements never take a separate closing tag. Put <code>&lt;title&gt;</code> inside <code>&lt;head&gt;</code> for the browser tab name, and put <code>&lt;h1&gt;</code> inside <code>&lt;body&gt;</code> for the visible page heading.</p>
-          </div>
-
-          <div class="topic-check" data-correct="0" data-explanation="Omitting &lt;!DOCTYPE html&gt; lets browsers fall back to quirks mode, and &lt;meta&gt; and &lt;img&gt; are void elements that must not have separate closing tags like &lt;/meta&gt; or &lt;/img&gt;.">
-            <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A student saves a weather forecast file starting directly with <code>&lt;html&gt;</code> (no doctype) and writes <code>&lt;meta charset="UTF-8"&gt;&lt;/meta&gt;</code> plus <code>&lt;img src="rain.png" alt="Rain"&gt;&lt;/img&gt;</code>. Which two issues exist in this file?</p>
-            <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Missing <code>&lt;!DOCTYPE html&gt;</code> risks quirks mode, and void elements must not have closing tags.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Missing <code>&lt;!DOCTYPE html&gt;</code> disables <code>&lt;head&gt;</code>, and void elements require a trailing slash.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>The <code>&lt;html&gt;</code> tag needs a <code>charset</code> attribute, and <code>&lt;img&gt;</code> cannot take <code>alt</code> text.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>The <code>&lt;meta&gt;</code> tag belongs in <code>&lt;body&gt;</code>, and <code>&lt;img&gt;</code> wraps caption text before <code>&lt;/img&gt;</code>.</span></button>
-            </div>
-            <div class="quiz-feedback" aria-live="polite"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== TOPIC 2 ==================== -->
-      <section id="topic-2" class="topic-section">
-        <div class="topic-head">
-          <h2>2. Hyperlinks and Lists</h2>
-          <span class="tag tag-tested">Frequently Tested</span>
-        </div>
-        <p class="topic-summary">Anchor tags connect pages via external URLs, same-page fragment IDs, email links, and clickable images, while unordered, ordered, nested, and description lists structure related items cleanly.</p>
-
-        <div class="block-a-prose">
-          <h3>Text Structure Essentials</h3>
-          <p>HTML provides six heading levels from <code>&lt;h1&gt;</code> (highest section level) down to <code>&lt;h6&gt;</code> (lowest), along with <code>&lt;p&gt;</code> for paragraphs, <code>&lt;strong&gt;</code> for strong importance, <code>&lt;em&gt;</code> for stress emphasis, and <code>&lt;sup&gt;</code> / <code>&lt;sub&gt;</code> for superscript and subscript notation (such as <code>2&lt;sup&gt;nd&lt;/sup&gt;</code> and <code>H&lt;sub&gt;2&lt;/sub&gt;O</code>).</p>
-
-          <h3>Hyperlinks (<code>&lt;a&gt;</code>): External, Internal, Email, and Clickable Images</h3>
-          <p>The anchor element <code>&lt;a&gt;</code> creates a clickable hyperlink using the <code>href</code> attribute to specify its destination URL. Adding <code>target="_blank"</code> opens the destination in a new browser tab. Anchor links are not limited to webpages: you can link to an email address with <code>mailto:</code>, a phone number with <code>tel:</code>, or a downloadable file such as <code>./guide.pdf</code>. Always include the protocol (such as <code>https://</code>) on external websites, otherwise the browser treats the value as a local relative file path.</p>
-
-          <p>An <strong>internal (same-page) fragment link</strong> jumps directly to another element on the same page, such as a table-of-contents link. This requires two matching steps: (1) add a unique <code>id="clinic-hours"</code> attribute to the target element, and (2) point the anchor's <code>href</code> to that ID prefixed with <code>#</code> (<code>&lt;a href="#clinic-hours"&gt;</code>). To make a <strong>clickable image link</strong>, place the void <code>&lt;img src="..." alt="..."&gt;</code> element directly inside the opening and closing <code>&lt;a&gt;</code> tags. For example: <code>&lt;a href="https://dentalclinic.example"&gt;&lt;img src="logo.png" alt="Clinic home"&gt;&lt;/a&gt;</code>.</p>
-
-          <h3>Lists: <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, Nested Lists, and <code>&lt;dl&gt;</code></h3>
-          <p>HTML offers three list types. An <strong>unordered list</strong> (<code>&lt;ul&gt;</code>) displays bulleted items, and an <strong>ordered list</strong> (<code>&lt;ol&gt;</code>) displays numbered items; each item inside either list is wrapped in <code>&lt;li&gt;</code>. When nesting a sub-list inside a parent list, place the inner <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code> directly inside its parent <code>&lt;li&gt;</code> element before the closing <code>&lt;/li&gt;</code>. A <strong>description list</strong> (<code>&lt;dl&gt;</code>) pairs terms wrapped in <code>&lt;dt&gt;</code> with their descriptions wrapped in <code>&lt;dd&gt;</code>.</p>
-
-          <div class="note-box">
-            <strong>Note: Description List Rendering.</strong> Although one course slide contains a copy-paste line describing <code>&lt;dl&gt;</code> as numbered, <code>&lt;dl&gt;</code> actually renders term (<code>&lt;dt&gt;</code>) and indented description (<code>&lt;dd&gt;</code>) pairs without numbers. Use <code>&lt;ol&gt;</code> whenever you want a numbered list.
-          </div>
-
-          <div class="code-block">
-            <div class="code-block-head"><span>HTML</span><span>Clickable Image, Fragment, Email, and Nested List</span></div>
-            <pre><code>&lt;!-- Clickable image link --&gt;
-&lt;a href="https://dentalclinic.example" target="_blank"&gt;
-  &lt;img src="clinic-badge.png" alt="Dental Clinic Portal" width="180"&gt;
-&lt;/a&gt;
-
-&lt;!-- Internal fragment jump and mailto link --&gt;
-&lt;a href="#clinic-hours"&gt;Jump to Hours&lt;/a&gt;
-&lt;a id="clinic-hours" href="mailto:care@clinic.example"&gt;Email Clinic&lt;/a&gt;
-
-&lt;!-- Nested ordered list inside parent &lt;li&gt; --&gt;
-&lt;ul&gt;
-  &lt;li&gt;Routine Checkup
-    &lt;ol&gt;
-      &lt;li&gt;Register at Desk A&lt;/li&gt;
-      &lt;li&gt;Complete X-ray scan&lt;/li&gt;
-    &lt;/ol&gt;
-  &lt;/li&gt;
-  &lt;li&gt;Teeth Cleaning&lt;/li&gt;
-&lt;/ul&gt;</code></pre>
-          </div>
-        </div>
-
-        <div class="live-preview-box" data-live-preview>
-          <div class="live-preview-bar">
-            <span class="live-preview-title">Live Output: Links, Nested List &amp; Description List</span>
-            <span class="tag">Rendered Preview</span>
-          </div>
-          <div class="live-preview-grid">
-            <pre class="live-preview-code"><code></code></pre>
-            <iframe class="live-preview-frame" title="Campus Dental Clinic HTML Preview"></iframe>
-          </div>
-          <template class="preview-src">
-<h2>Campus Dental Clinic</h2>
-<p><strong>Important:</strong> Bring your ID on your 2<sup>nd</sup> visit. Rinse with H<sub>2</sub>O after <em>every</em> meal.</p>
-<p>
-  <a href="#preview-clinic-hours">Jump to Hours</a> |
-  <a href="mailto:care@clinic.example">Email Desk</a> |
-  <a href="tel:+966125550199">Call Reception</a>
-</p>
-<ul>
-  <li>Routine Checkup
-    <ol>
-      <li>Register at Desk A</li>
-      <li>Complete X-ray scan</li>
-    </ol>
-  </li>
-  <li>Teeth Cleaning</li>
-</ul>
-<dl>
-  <dt>Fluoride</dt>
-  <dd>Mineral coating that strengthens enamel.</dd>
-</dl>
-<h3 id="preview-clinic-hours">Clinic Hours</h3>
-<p>Sunday to Thursday, 08:00 to 16:00.</p>
-          </template>
-        </div>
-
-        <figure class="block-b-figure" data-fig-tabs>
-          <div class="block-b-head">
-            <h3 class="block-b-title">Hyperlink Patterns &amp; List Nesting</h3>
-            <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="t2-links" data-variant="amber" data-note="Anchor links always use href; internal jumps match #id to an element's id attribute, and clickable images wrap <img> inside <a>.">4 Link Types &amp; #id Match</button>
-              <button type="button" class="fig-pill" data-target="t2-lists" data-variant="cobalt" data-note="Use ul for bullets, ol for numbered steps, dl for term/description pairs, and place nested sub-lists inside their parent <li>.">List Types &amp; Nesting</button>
-            </div>
-          </div>
-          <div class="block-b-canvas">
-            <svg viewBox="0 0 880 280" role="img" aria-label="HTML link patterns and nested list structure diagram">
-              <rect x="0" y="0" width="880" height="280" rx="10" fill="var(--svg-bg)" />
-
-              <g data-fig-panel="t2-links">
-                <!-- Card 1: External -->
-                <rect x="30" y="26" width="395" height="104" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.6" />
-                <text x="50" y="52" fill="var(--amber)" font-size="14" font-weight="700">1. External URL + New Tab</text>
-                <text x="50" y="78" fill="var(--svg-text)" font-size="12.5" font-family="monospace">&lt;a href="https://site.org" target="_blank"&gt;</text>
-                <text x="50" y="98" fill="var(--svg-text)" font-size="12.5" font-family="monospace">  Visit Site&lt;/a&gt;</text>
-                <text x="50" y="118" fill="var(--svg-muted)" font-size="11.5">Include https:// so it is not treated as a local file</text>
-
-                <!-- Card 2: Action Links -->
-                <rect x="455" y="26" width="395" height="104" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.6" />
-                <text x="475" y="52" fill="var(--cobalt)" font-size="14" font-weight="700">2. Email, Phone &amp; File Links</text>
-                <text x="475" y="78" fill="var(--svg-text)" font-size="12.5" font-family="monospace">&lt;a href="mailto:help@clinic.org"&gt;Email&lt;/a&gt;</text>
-                <text x="475" y="98" fill="var(--svg-text)" font-size="12.5" font-family="monospace">&lt;a href="tel:+966125550199"&gt;Call&lt;/a&gt;</text>
-                <text x="475" y="118" fill="var(--svg-muted)" font-size="11.5">Protocol scheme launches email or dialer app</text>
-
-                <!-- Card 3: Internal #id match -->
-                <rect x="30" y="150" width="395" height="106" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.6" />
-                <text x="50" y="176" fill="var(--sage)" font-size="14" font-weight="700">3. Internal Fragment Link (#id Match)</text>
-                <text x="50" y="202" fill="var(--svg-text)" font-size="12.5" font-family="monospace">&lt;a href="#clinic-hours"&gt;Hours&lt;/a&gt;</text>
-                <text x="50" y="242" fill="var(--svg-text)" font-size="12.5" font-family="monospace">&lt;h3 id="clinic-hours"&gt;Clinic Hours&lt;/h3&gt;</text>
-                <line x1="158" y1="208" x2="158" y2="225" stroke="var(--sage)" stroke-width="2" />
-                <polygon points="153,222 163,222 158,230" fill="var(--sage)" />
-                <text x="275" y="223" fill="var(--sage)" font-size="11.5" font-weight="700"># in href, no # in id</text>
-
-                <!-- Card 4: Clickable Image -->
-                <rect x="455" y="150" width="395" height="106" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.6" />
-                <text x="475" y="176" fill="var(--coral)" font-size="14" font-weight="700">4. Clickable Image Link</text>
-                <text x="475" y="202" fill="var(--svg-text)" font-size="12.5" font-family="monospace">&lt;a href="https://clinic.org"&gt;</text>
-                <text x="475" y="222" fill="var(--svg-text)" font-size="12.5" font-family="monospace">  &lt;img src="logo.png" alt="Clinic"&gt;</text>
-                <text x="475" y="242" fill="var(--svg-text)" font-size="12.5" font-family="monospace">&lt;/a&gt;</text>
-              </g>
-
-              <g data-fig-panel="t2-lists" style="display:none">
-                <!-- Left: Three List Types -->
-                <rect x="30" y="26" width="400" height="228" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.6" />
-                <text x="230" y="52" text-anchor="middle" fill="var(--cobalt)" font-size="15" font-weight="700">Three HTML List Elements</text>
-
-                <rect x="50" y="68" width="360" height="52" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.3" />
-                <text x="64" y="88" fill="var(--amber)" font-size="12.5" font-weight="700" font-family="monospace">&lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;</text>
-                <text x="64" y="108" fill="var(--svg-muted)" font-size="11.5">Unordered list: bulleted points</text>
-
-                <rect x="50" y="128" width="360" height="54" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.3" />
-                <text x="64" y="148" fill="var(--sage)" font-size="12.5" font-weight="700" font-family="monospace">&lt;ol&gt;&lt;li&gt;Step 1&lt;/li&gt;&lt;/ol&gt;</text>
-                <text x="64" y="168" fill="var(--svg-muted)" font-size="11.5">Ordered list: numbered sequence</text>
-
-                <rect x="50" y="190" width="360" height="50" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.3" />
-                <text x="64" y="210" fill="var(--cobalt)" font-size="12" font-weight="700" font-family="monospace">&lt;dl&gt;&lt;dt&gt;Term&lt;/dt&gt;&lt;dd&gt;Def&lt;/dd&gt;&lt;/dl&gt;</text>
-                <text x="64" y="229" fill="var(--svg-muted)" font-size="11.5">Description list: term and definition pairs</text>
-
-                <!-- Right: Proper vs Improper Nested List -->
-                <rect x="454" y="26" width="396" height="124" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.6" />
-                <text x="474" y="52" fill="var(--sage)" font-size="14" font-weight="700">Valid: Sub-List Inside Parent &lt;li&gt;</text>
-                <text x="474" y="76" fill="var(--svg-text)" font-size="12.5" font-family="monospace">&lt;ul&gt;</text>
-                <text x="474" y="95" fill="var(--svg-text)" font-size="12.5" font-family="monospace">  &lt;li&gt;Checkup</text>
-                <text x="474" y="114" fill="var(--sage)" font-size="12.5" font-family="monospace">    &lt;ol&gt;&lt;li&gt;Register&lt;/li&gt;&lt;/ol&gt;</text>
-                <text x="474" y="133" fill="var(--svg-text)" font-size="12.5" font-family="monospace">  &lt;/li&gt;&lt;/ul&gt;</text>
-
-                <rect x="454" y="164" width="396" height="90" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.6" />
-                <text x="474" y="190" fill="var(--coral)" font-size="14" font-weight="700">Invalid: Sub-List Outside &lt;li&gt;</text>
-                <text x="474" y="214" fill="var(--svg-text)" font-size="12.5" font-family="monospace">&lt;ul&gt;&lt;li&gt;Checkup&lt;/li&gt;</text>
-                <text x="474" y="236" fill="var(--coral)" font-size="12.5" font-family="monospace">  &lt;ol&gt;&lt;li&gt;Register&lt;/li&gt;&lt;/ol&gt;&lt;/ul&gt;</text>
-              </g>
-            </svg>
-          </div>
-          <figcaption class="block-b-note">Anchor links always use href; internal jumps match #id to an element's id attribute, and clickable images wrap &lt;img&gt; inside &lt;a&gt;.</figcaption>
-        </figure>
-
-        <div class="block-c">
-          <div class="block-c-table-wrap">
-            <table class="block-c-table">
-              <thead>
-                <tr>
-                  <th>Element / Pattern</th>
-                  <th>Key Attributes</th>
-                  <th>Closing Rule</th>
-                  <th>Fresh Example (Podcast Archive)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>&lt;a&gt;</code> (External &amp; Action)</td>
-                  <td><code>href</code>, <code>target="_blank"</code>, <code>mailto:</code></td>
-                  <td>Paired (<code>&lt;/a&gt;</code>)</td>
-                  <td><code>&lt;a href="mailto:host@pod.example"&gt;Email Host&lt;/a&gt;</code></td>
-                </tr>
-                <tr>
-                  <td>Internal Fragment Link</td>
-                  <td><code>href="#id"</code> matched to <code>id="..."</code></td>
-                  <td>Paired (<code>&lt;/a&gt;</code>)</td>
-                  <td><code>&lt;a href="#ep-notes"&gt;Show Notes&lt;/a&gt;</code></td>
-                </tr>
-                <tr>
-                  <td>Clickable Image</td>
-                  <td><code>&lt;img src alt&gt;</code> inside <code>&lt;a href&gt;</code></td>
-                  <td><code>&lt;a&gt;</code> paired; <code>&lt;img&gt;</code> void</td>
-                  <td><code>&lt;a href="https://pod.example"&gt;&lt;img src="cover.jpg" alt="Season 2"&gt;&lt;/a&gt;</code></td>
-                </tr>
-                <tr>
-                  <td><code>&lt;ul&gt;</code> / <code>&lt;ol&gt;</code></td>
-                  <td>Contains <code>&lt;li&gt;</code> items (nest inside <code>&lt;li&gt;</code>)</td>
-                  <td>Paired</td>
-                  <td><code>&lt;ol&gt;&lt;li&gt;Intro&lt;/li&gt;&lt;li&gt;Interview&lt;/li&gt;&lt;/ol&gt;</code></td>
-                </tr>
-                <tr>
-                  <td><code>&lt;dl&gt;</code></td>
-                  <td>Contains <code>&lt;dt&gt;</code> and <code>&lt;dd&gt;</code></td>
-                  <td>Paired</td>
-                  <td><code>&lt;dl&gt;&lt;dt&gt;RSS&lt;/dt&gt;&lt;dd&gt;Feed file&lt;/dd&gt;&lt;/dl&gt;</code></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="exam-trap">
-            <div class="exam-trap-head">Exam Trap</div>
-            <h4>Mixing Up <code>href</code> vs. <code>src</code>, Missing <code>https://</code>, and <code>#</code> on <code>id</code></h4>
-            <p><strong>Trap:</strong> Writing <code>&lt;img href="..."&gt;</code> or <code>&lt;a src="..."&gt;</code>, putting <code>id="#hours"</code> instead of <code>id="hours"</code>, or writing <code>&lt;a href="example.com"&gt;</code> without a protocol.</p>
-            <p><strong>Rule:</strong> <code>&lt;a&gt;</code> uses <code>href</code> while <code>&lt;img&gt;</code> uses <code>src</code> and <code>alt</code>. Internal links put <code>#</code> only inside <code>href="#hours"</code> (never in <code>id="hours"</code>). External links must start with <code>https://</code> or <code>http://</code>.</p>
-          </div>
-
-          <div class="topic-check" data-correct="3" data-explanation="An internal jump link uses href='#hours' matching id='hours' (with no # inside id), and a clickable image nests the void &lt;img src alt&gt; tag inside a paired &lt;a href&gt; tag.">
-            <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A botanical garden webpage needs a same-page link jumping to <code>&lt;h2 id="hours"&gt;Hours&lt;/h2&gt;</code> and a clickable ticket icon linking to <code>https://garden.example/tickets</code>. Which markup is valid for both?</p>
-            <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>&lt;a href="hours"&gt;Hours&lt;/a&gt;</code> and <code>&lt;img src="ticket.png" alt="Tickets" href="https://garden.example/tickets"&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>&lt;a id="#hours"&gt;Hours&lt;/a&gt;</code> and <code>&lt;a src="https://garden.example/tickets"&gt;&lt;img src="ticket.png" alt="Tickets"&gt;&lt;/a&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>&lt;a href="#hours"&gt;Hours&lt;/a&gt;</code> and <code>&lt;img src="ticket.png" alt="Tickets"&gt;&lt;a href="https://garden.example/tickets"&gt;&lt;/a&gt;&lt;/img&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>&lt;a href="#hours"&gt;Hours&lt;/a&gt;</code> and <code>&lt;a href="https://garden.example/tickets"&gt;&lt;img src="ticket.png" alt="Tickets"&gt;&lt;/a&gt;</code></span></button>
-            </div>
-            <div class="quiz-feedback" aria-live="polite"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== TOPIC 3 ==================== -->
-      <section id="topic-3" class="topic-section">
-        <div class="topic-head">
-          <h2>3. HTML Tables: <code>colspan</code> and <code>rowspan</code></h2>
-          <span class="tag tag-tested">Frequently Tested</span>
-        </div>
-        <p class="topic-summary">HTML tables organize rows and columns with <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, and <code>&lt;td&gt;</code>, while <code>colspan</code> and <code>rowspan</code> merge cells across columns or rows and reduce the number of cells written in covered slots.</p>
-
-        <div class="block-a-prose">
-          <h3>Core Table Structure</h3>
-          <p>The <code>&lt;table&gt;</code> element presents tabular data in rows and columns. An optional <code>&lt;caption&gt;</code> placed right after <code>&lt;table&gt;</code> provides the table's title. Inside the table, <code>&lt;thead&gt;</code> groups header rows and <code>&lt;tbody&gt;</code> groups body data rows.</p>
-
-          <p>Each horizontal row is defined by <code>&lt;tr&gt;</code> (table row). Inside a row, <code>&lt;th&gt;</code> defines a header cell (rendered bold and centered by default) and <code>&lt;td&gt;</code> defines a standard data cell. Every cell belongs inside a <code>&lt;tr&gt;</code>.</p>
-
-          <h3>Merging Cells with <code>colspan</code> and <code>rowspan</code></h3>
-          <p>Two attributes merge neighboring grid cells, and both go directly on <code>&lt;th&gt;</code> or <code>&lt;td&gt;</code> (never on <code>&lt;tr&gt;</code>): <code>colspan="N"</code> stretches a cell horizontally across <code>N</code> columns, and <code>rowspan="N"</code> stretches a cell vertically down across <code>N</code> rows.</p>
-
-          <p>To avoid crooked tables on exams, apply the <strong>logical column counting rule</strong>: every row in the table must account for the exact same total number of logical columns. When a cell in Row 1 uses <code>colspan="2"</code>, it consumes two columns in Row 1, so you write one fewer cell in that row. When a cell in Row 1 uses <code>rowspan="2"</code> (or <code>rowspan="3"</code>), it already occupies that column in the next 1 (or 2) rows below it, so you <strong>omit</strong> that <code>&lt;td&gt;</code> in those subsequent rows.</p>
-
-          <p>For example: in the 3-column regional train schedule below, the top header row uses <code>&lt;th rowspan="2"&gt;Line&lt;/th&gt;</code> (1 column, covering both header rows) plus <code>&lt;th colspan="2"&gt;Schedule&lt;/th&gt;</code> (2 columns), totaling 3 logical columns. Therefore, the second header row omits column 1 and writes only two headers: <code>&lt;th&gt;Departure&lt;/th&gt;</code> and <code>&lt;th&gt;Arrival&lt;/th&gt;</code>. In the body, <code>&lt;td rowspan="2"&gt;Express&lt;/td&gt;</code> covers column 1 for both Express trains, so the second Express row writes only two <code>&lt;td&gt;</code> cells (<code>10:30</code> and <code>12:00</code>).</p>
-        </div>
-
-        <div class="live-preview-box" data-live-preview>
-          <div class="live-preview-bar">
-            <span class="live-preview-title">Live Output: Regional Train Schedule Using <code>colspan</code> &amp; <code>rowspan</code></span>
-            <span class="tag">Rendered Preview</span>
-          </div>
-          <div class="live-preview-grid">
-            <pre class="live-preview-code"><code></code></pre>
-            <iframe class="live-preview-frame" title="Regional Train Schedule Table Preview"></iframe>
-          </div>
-          <template class="preview-src">
-<table border="1" cellpadding="6" cellspacing="0">
-  <caption>Regional Train Schedule</caption>
-  <thead>
-    <tr>
-      <th rowspan="2">Line</th>
-      <th colspan="2">Schedule</th>
-    </tr>
-    <tr>
-      <th>Departure</th>
-      <th>Arrival</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td rowspan="2">Express</td>
-      <td>08:00</td>
-      <td>09:30</td>
-    </tr>
-    <tr>
-      <td>10:30</td>
-      <td>12:00</td>
-    </tr>
-    <tr>
-      <td>Coastal</td>
-      <td>13:15</td>
-      <td>15:00</td>
-    </tr>
-  </tbody>
-</table>
-          </template>
-        </div>
-
-        <figure class="block-b-figure" data-fig-tabs>
-          <div class="block-b-head">
-            <h3 class="block-b-title">How <code>colspan</code> &amp; <code>rowspan</code> Occupy Grid Cells</h3>
-            <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="t3-colspan" data-variant="amber" data-note="colspan='2' merges two horizontal cells in the same <tr>, so Row 1 writes only 2 cells to fill a 3-column grid.">colspan (Horizontal Merge)</button>
-              <button type="button" class="fig-pill" data-target="t3-rowspan" data-variant="cobalt" data-note="rowspan='2' occupies Column 1 in both Row 1 and Row 2, so Row 2 must omit its first <td> cell.">rowspan (Vertical Merge)</button>
-            </div>
-          </div>
-          <div class="block-b-canvas">
-            <svg viewBox="0 0 880 265" role="img" aria-label="HTML table colspan and rowspan grid cell occupancy diagram">
-              <rect x="0" y="0" width="880" height="265" rx="10" fill="var(--svg-bg)" />
-
-              <g data-fig-panel="t3-colspan">
-                <text x="440" y="34" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="700">colspan="2" Merges Horizontally Across Columns</text>
-
-                <!-- Column labels -->
-                <text x="190" y="64" text-anchor="middle" fill="var(--svg-muted)" font-size="12" font-weight="700">Col 1</text>
-                <text x="380" y="64" text-anchor="middle" fill="var(--svg-muted)" font-size="12" font-weight="700">Col 2</text>
-                <text x="570" y="64" text-anchor="middle" fill="var(--svg-muted)" font-size="12" font-weight="700">Col 3</text>
-
-                <!-- Row 1 -->
-                <text x="54" y="114" fill="var(--svg-muted)" font-size="12" font-weight="700">Row 1</text>
-                <rect x="100" y="78" width="180" height="62" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.6" />
-                <text x="190" y="106" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Line</text>
-                <text x="190" y="126" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5" font-family="monospace">&lt;th&gt; (1 col)</text>
-
-                <rect x="290" y="78" width="370" height="62" rx="6" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2.2" />
-                <text x="475" y="105" text-anchor="middle" fill="var(--amber)" font-size="14" font-weight="700">Schedule (Merged Col 2 + Col 3)</text>
-                <text x="475" y="126" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-family="monospace">&lt;th colspan="2"&gt;Schedule&lt;/th&gt;</text>
-
-                <!-- Row 2 -->
-                <text x="54" y="190" fill="var(--svg-muted)" font-size="12" font-weight="700">Row 2</text>
-                <rect x="100" y="152" width="180" height="62" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.6" />
-                <text x="190" y="188" text-anchor="middle" fill="var(--svg-text)" font-size="13">Coastal</text>
-
-                <rect x="290" y="152" width="180" height="62" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.6" />
-                <text x="380" y="188" text-anchor="middle" fill="var(--svg-text)" font-size="13">13:15</text>
-
-                <rect x="480" y="152" width="180" height="62" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.6" />
-                <text x="570" y="188" text-anchor="middle" fill="var(--svg-text)" font-size="13">15:00</text>
-
-                <!-- Count badges -->
-                <rect x="688" y="88" width="160" height="42" rx="6" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="768" y="106" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700">Row 1 Count</text>
-                <text x="768" y="122" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">1 + 2 = 3 cols</text>
-
-                <rect x="688" y="162" width="160" height="42" rx="6" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="768" y="180" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">Row 2 Count</text>
-                <text x="768" y="196" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">1 + 1 + 1 = 3 cols</text>
-
-                <text x="440" y="244" text-anchor="middle" fill="var(--svg-muted)" font-size="12.5">Rule: Every &lt;tr&gt; must sum to the same total number of columns.</text>
-              </g>
-
-              <g data-fig-panel="t3-rowspan" style="display:none">
-                <text x="440" y="34" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="700">rowspan="2" Merges Vertically (Omit Covered Cell in Next Row)</text>
-
-                <!-- Column labels -->
-                <text x="190" y="64" text-anchor="middle" fill="var(--svg-muted)" font-size="12" font-weight="700">Col 1</text>
-                <text x="380" y="64" text-anchor="middle" fill="var(--svg-muted)" font-size="12" font-weight="700">Col 2</text>
-                <text x="570" y="64" text-anchor="middle" fill="var(--svg-muted)" font-size="12" font-weight="700">Col 3</text>
-
-                <!-- Row 1 & Row 2 spanned cell -->
-                <text x="54" y="114" fill="var(--svg-muted)" font-size="12" font-weight="700">Row 1</text>
-                <text x="54" y="190" fill="var(--svg-muted)" font-size="12" font-weight="700">Row 2</text>
-
-                <rect x="100" y="78" width="180" height="136" rx="6" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2.2" />
-                <text x="190" y="114" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">Express</text>
-                <text x="190" y="135" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-family="monospace">&lt;td rowspan="2"&gt;</text>
-
-                <!-- Dashed indicator inside bottom half of spanned cell -->
-                <rect x="114" y="156" width="152" height="46" rx="5" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.4" stroke-dasharray="5 4" />
-                <text x="190" y="176" text-anchor="middle" fill="var(--coral)" font-size="11.5" font-weight="700">Slot Occupied</text>
-                <text x="190" y="193" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Do NOT write &lt;td&gt; here</text>
-
-                <!-- Row 1 Col 2 & 3 -->
-                <rect x="290" y="78" width="180" height="62" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.6" />
-                <text x="380" y="114" text-anchor="middle" fill="var(--svg-text)" font-size="13">08:00</text>
-                <rect x="480" y="78" width="180" height="62" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.6" />
-                <text x="570" y="114" text-anchor="middle" fill="var(--svg-text)" font-size="13">09:30</text>
-
-                <!-- Row 2 Col 2 & 3 -->
-                <rect x="290" y="152" width="180" height="62" rx="6" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.6" />
-                <text x="380" y="188" text-anchor="middle" fill="var(--svg-text)" font-size="13">10:30</text>
-                <rect x="480" y="152" width="180" height="62" rx="6" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.6" />
-                <text x="570" y="188" text-anchor="middle" fill="var(--svg-text)" font-size="13">12:00</text>
-
-                <!-- Count badges -->
-                <rect x="688" y="88" width="164" height="42" rx="6" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="770" y="106" text-anchor="middle" fill="var(--cobalt)" font-size="12" font-weight="700">Row 1 Writes</text>
-                <text x="770" y="122" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">3 &lt;td&gt; cells</text>
-
-                <rect x="688" y="162" width="164" height="42" rx="6" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="770" y="180" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">Row 2 Writes</text>
-                <text x="770" y="196" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">2 &lt;td&gt; cells only</text>
-
-                <text x="440" y="244" text-anchor="middle" fill="var(--svg-muted)" font-size="12.5">Rule: Adding a 3rd &lt;td&gt; in Row 2 pushes data into an extra 4th column.</text>
-              </g>
-            </svg>
-          </div>
-          <figcaption class="block-b-note">colspan='2' merges two horizontal cells in the same &lt;tr&gt;, so Row 1 writes only 2 cells to fill a 3-column grid.</figcaption>
-        </figure>
-
-        <div class="block-c">
-          <div class="block-c-versus">
-            <div class="versus-pair">
-              <div class="versus-card">
-                <h4><code>colspan</code></h4>
-                <p>Merges a cell horizontally across columns within the same <code>&lt;tr&gt;</code>. Fresh example (Cargo Manifest): <code>&lt;th colspan="2"&gt;Weight &amp; Volume&lt;/th&gt;</code> spans two measurement columns.</p>
-              </div>
-              <span class="versus-badge">VS</span>
-              <div class="versus-card">
-                <h4><code>rowspan</code></h4>
-                <p>Merges a cell vertically downward across multiple <code>&lt;tr&gt;</code> rows. Fresh example (Cargo Manifest): <code>&lt;td rowspan="3"&gt;Perishable&lt;/td&gt;</code> spans three crate rows, omitting column 1 in the next two rows.</p>
-              </div>
-            </div>
-
-            <div class="versus-pair">
-              <div class="versus-card">
-                <h4><code>&lt;th&gt;</code> (Table Header Cell)</h4>
-                <p>Marks a column or row heading inside <code>&lt;tr&gt;</code>; browsers render it bold and centered by default. Fresh example: <code>&lt;th&gt;Flight ID&lt;/th&gt;</code>.</p>
-              </div>
-              <span class="versus-badge">VS</span>
-              <div class="versus-card">
-                <h4><code>&lt;td&gt;</code> (Table Data Cell)</h4>
-                <p>Marks a regular data value inside <code>&lt;tr&gt;</code>; browsers render it normal weight and left-aligned. Fresh example: <code>&lt;td&gt;SV-412&lt;/td&gt;</code>.</p>
-              </div>
-            </div>
-
-            <div class="versus-pair">
-              <div class="versus-card">
-                <h4><code>&lt;caption&gt;</code></h4>
-                <p>Provides the single title label for the entire <code>&lt;table&gt;</code> (placed first inside <code>&lt;table&gt;</code>). Fresh example: <code>&lt;caption&gt;Cargo Flight Manifest&lt;/caption&gt;</code>.</p>
-              </div>
-              <span class="versus-badge">VS</span>
-              <div class="versus-card">
-                <h4><code>&lt;thead&gt;</code></h4>
-                <p>Groups one or more header <code>&lt;tr&gt;</code> rows separately from <code>&lt;tbody&gt;</code> data rows. Fresh example: wrapping the manifest's column heading rows.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="exam-trap">
-            <div class="exam-trap-head">Exam Trap</div>
-            <h4>Extra Cells Under <code>rowspan</code> &amp; Putting Spans on <code>&lt;tr&gt;</code></h4>
-            <p><strong>Trap:</strong> Writing a blank <code>&lt;td&gt;&lt;/td&gt;</code> in Row 2 underneath a <code>rowspan="2"</code> cell, or writing <code>&lt;tr colspan="2"&gt;</code>.</p>
-            <p><strong>Rule:</strong> Always place <code>colspan</code> and <code>rowspan</code> on <code>&lt;th&gt;</code> or <code>&lt;td&gt;</code> (never on <code>&lt;tr&gt;</code>). Never write a placeholder <code>&lt;td&gt;</code> for a slot already covered by <code>rowspan</code> from an earlier row; omit that cell completely.</p>
-          </div>
-
-          <div class="topic-check" data-correct="1" data-explanation="A 4-column table whose first row has &lt;th&gt;Region&lt;/th&gt; (1 column) plus &lt;th colspan='3'&gt;Quarterly Sales&lt;/th&gt; (3 columns) totals 4 logical columns cleanly, and colspan belongs on &lt;th&gt; or &lt;td&gt; rather than &lt;tr&gt;.">
-            <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">You are building a 4-column quarterly sales table with columns <code>Region</code>, <code>Q1</code>, <code>Q2</code>, and <code>Q3</code>. You want the top header row to show <code>Region</code> over Column 1 and a single merged heading <code>Quarterly Sales</code> spanning Columns 2 through 4. Which header row markup is valid and aligns to all 4 columns?</p>
-            <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>&lt;tr colspan="3"&gt;&lt;th&gt;Region&lt;/th&gt;&lt;th&gt;Quarterly Sales&lt;/th&gt;&lt;/tr&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>&lt;tr&gt;&lt;th&gt;Region&lt;/th&gt;&lt;th colspan="3"&gt;Quarterly Sales&lt;/th&gt;&lt;/tr&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>&lt;tr&gt;&lt;th&gt;Region&lt;/th&gt;&lt;th colspan="3"&gt;Quarterly Sales&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>&lt;tr&gt;&lt;th&gt;Region&lt;/th&gt;&lt;th rowspan="3"&gt;Quarterly Sales&lt;/th&gt;&lt;/tr&gt;</code></span></button>
-            </div>
-            <div class="quiz-feedback" aria-live="polite"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== TOPIC 4 ==================== -->
-      <section id="topic-4" class="topic-section">
-        <div class="topic-head">
-          <h2>4. HTML Forms, Controls, and Debugging Broken Forms</h2>
-          <span class="tag tag-tested">Frequently Tested</span>
-        </div>
-        <p class="topic-summary">Forms collect user input via <code>&lt;form&gt;</code>, pair clickable <code>&lt;label for&gt;</code> with matching <code>id</code>, send values using <code>name</code>, and rely on exact input types and group names to prevent exam-style bugs.</p>
-
-        <div class="block-a-prose">
-          <h3>The <code>&lt;form&gt;</code> Element, <code>action</code>, and <code>method</code></h3>
-          <p>The <code>&lt;form&gt;</code> element collects input from a user and sends it to a server endpoint. Its <code>action</code> attribute specifies the destination URL that receives the submitted data, and its <code>method</code> attribute chooses the HTTP method from Chapter 1: <code>method="get"</code> appends form pairs into the visible URL query string, while <code>method="post"</code> sends them inside the HTTP request body (required for sensitive data such as passwords or larger submissions). If you omit <code>method</code>, browsers default to <code>GET</code>.</p>
-
-          <h3>Accessible Labels (<code>for</code>/<code>id</code>) vs. Submission Keys (<code>name</code>)</h3>
-          <p>Every interactive control needs two separate links that exams frequently test together. First, <code>&lt;label for="attendee-email"&gt;</code> connects a readable caption to the control whose <code>id</code> is <code>"attendee-email"</code>, so clicking the label focuses the input and screen readers announce it. Second, the <code>name</code> attribute defines the key sent to the server (such as PHP's <code>$_POST</code> or <code>$_GET</code>) when the form submits (for example: <code>email=sara%40workshop.org</code>). Any control with an <code>id</code> but no <code>name</code> (including <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, or <code>&lt;textarea&gt;</code>) can be focused by its label, yet PHP receives nothing for it.</p>
-
-          <h3>HTML Input Types and Other Form Controls</h3>
-          <p>The void <code>&lt;input&gt;</code> element changes behavior through its <code>type</code> attribute. Key types include <code>text</code> (single-line text), <code>password</code> (masks characters on screen only, never encrypts data on its own), <code>email</code>, <code>number</code>, <code>tel</code> (telephone numbers), <code>url</code>, <code>date</code>, <code>file</code>, <code>hidden</code>, <code>checkbox</code> (allows multiple independent selections), <code>radio</code> (forces a single selection among options that share the exact same <code>name</code> attribute), <code>submit</code> (submits the form), <code>reset</code> (clears fields without submitting), and <code>button</code> (plain clickable button that does not submit a form by itself).</p>
-
-          <p>Three additional paired controls complete most forms: <code>&lt;select&gt;</code> with nested <code>&lt;option value="..."&gt;</code> tags builds a dropdown menu, <code>&lt;textarea id="note" name="note"&gt;&lt;/textarea&gt;</code> creates a multi-line text box (do not forget its <code>name</code> attribute!), and <code>&lt;button type="submit"&gt;</code> submits a form just like <code>&lt;input type="submit"&gt;</code>. Helpful attributes include <code>placeholder</code> (faint hint text inside an empty field), <code>required</code> (blocks submission until filled), and <code>disabled</code> (grays out a control so the user cannot interact with it and excludes it from submission).</p>
+          <h3>The <code>&lt;form&gt;</code> Element: <code>action</code> and <code>method</code></h3>
+          <p>The <code>&lt;form&gt;</code> element collects user input and sends it to a server endpoint. Two attributes on the opening <code>&lt;form&gt;</code> tag control where and how that data travels:</p>
+          <ul>
+            <li><strong><code>action</code>:</strong> Sets the destination URL on the server that will receive and process the form submission (for example: <code>action="/login"</code> or <code>action="/join"</code>).</li>
+            <li><strong><code>method</code>:</strong> Sets the HTTP method used to send the data. Using <code>method="post"</code> places form values inside the HTTP request body, which is required for passwords, signups, and larger inputs. Using <code>method="get"</code> appends values onto the visible URL query string.</li>
+          </ul>
+          <p>Watch out for the default-method trap: if you forget to write <code>method="post"</code> on <code>&lt;form&gt;</code>, the browser silently defaults to <code>GET</code>, exposing form values in the URL and causing PHP scripts reading <code>$_POST</code> to receive nothing.</p>
+
+          <h3>Accessible Labels (<code>for</code> / <code>id</code>) vs. Submission Keys (<code>name</code>)</h3>
+          <p>Every interactive form control relies on two completely separate attributes that exams frequently test together. First, <code>&lt;label for="attendee-email"&gt;</code> connects a readable text caption to the control whose <code>id</code> is <code>"attendee-email"</code>. When those two strings match exactly, clicking the label moves cursor focus directly into the box and helps screen readers announce the field.</p>
+          <p>Second, the <code>name</code> attribute defines the exact key name sent to the server when the form submits (for example: <code>email=sara%40workshop.org</code>, which PHP reads as <code>$_POST["email"]</code>). If an <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, or <code>&lt;textarea&gt;</code> has an <code>id</code> but is missing a <code>name</code> attribute, clicking its label still works in the browser, yet the browser drops the field during submission and PHP receives nothing for it.</p>
+
+          <h3>HTML Input Types and Form Controls</h3>
+          <p>The void <code>&lt;input&gt;</code> element (no closing <code>&lt;/input&gt;</code> tag!) changes behavior through its <code>type</code> attribute:</p>
+          <ul>
+            <li><strong>Text and specialized entry types:</strong> <code>type="text"</code> (plain single-line text), <code>type="password"</code> (masks typed characters on screen with dots, though HTTPS is still needed for encryption), <code>type="email"</code> (checks email format), <code>type="number"</code> (numeric entry), and <code>type="tel"</code> (telephone number).</li>
+            <li><strong>Choice controls:</strong> <code>type="radio"</code> allows only one choice at a time, <em>provided</em> every radio button in the group shares the exact same <code>name</code> attribute. <code>type="checkbox"</code> lets users toggle zero, one, or multiple independent options.</li>
+            <li><strong>Action buttons:</strong> <code>type="submit"</code> (or <code>&lt;button type="submit"&gt;</code>) actually submits the form to <code>action</code>. By contrast, <code>type="button"</code> does nothing on its own without JavaScript, and <code>type="reset"</code> wipes all typed fields back to their defaults without submitting.</li>
+          </ul>
+
+          <p>Two paired controls round out most exam forms. A dropdown menu uses <code>&lt;select name="role"&gt;</code> wrapping one or more <code>&lt;option value="..."&gt;</code> items. A multi-line message box uses <code>&lt;textarea id="note" name="note"&gt;&lt;/textarea&gt;</code>, and forgetting <code>name</code> on a <code>&lt;textarea&gt;</code> is a classic exam trap.</p>
+          <p>Finally, three helper attributes polish form behavior: <code>placeholder</code> displays faint hint text inside an empty field, <code>required</code> stops submission until the user fills the field, and <code>disabled</code> locks a control so users cannot click or edit it and omits it from submission.</p>
 
           <h3>Exam Debugging Walkthrough: Spotting 4-Error Broken Forms</h3>
-          <p>The Final Exam asks you to diagnose and fix 4 functional errors in a broken HTML form. Always scan every broken form with this 6-point checklist:</p>
+          <p>Section C of the Final Exam gives you a broken HTML form and asks you to find and fix 4 functional errors. Always scan every form top to bottom with this 6-point checklist:</p>
           <ol>
-            <li><strong>Missing <code>action</code>:</strong> Check that <code>&lt;form&gt;</code> specifies the target endpoint (such as <code>action="/login"</code> or <code>action="/join"</code>).</li>
-            <li><strong>Missing or wrong <code>method</code>:</strong> Forgetting <code>method="post"</code> defaults to <code>GET</code>, exposing sensitive data in the URL.</li>
-            <li><strong>Missing <code>name</code>:</strong> Every submitted <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, and <code>&lt;textarea&gt;</code> needs a <code>name</code> attribute or PHP receives nothing.</li>
-            <li><strong>Mismatched <code>for</code>/<code>id</code>:</strong> <code>&lt;label for="..."&gt;</code> must match the target control's <code>id="..."</code> exactly.</li>
-            <li><strong>Unmasked password:</strong> Password fields must use <code>type="password"</code> instead of <code>type="text"</code>.</li>
-            <li><strong>Non-submitting button or ungrouped radios:</strong> Use <code>type="submit"</code> instead of <code>type="button"</code> or <code>type="reset"</code>, keep radio groups on one shared <code>name</code>, and never add closing tags to void inputs.</li>
+            <li><strong>Missing <code>action</code>:</strong> Verify that <code>&lt;form&gt;</code> includes the required target URL (such as <code>action="/login"</code> or <code>action="/join"</code>).</li>
+            <li><strong>Missing or wrong <code>method</code>:</strong> Verify <code>method="post"</code> when the prompt asks for a POST request (omitting <code>method</code> defaults to <code>GET</code>).</li>
+            <li><strong>Missing <code>name</code>:</strong> Check every single <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, and <code>&lt;textarea&gt;</code>. Any field without <code>name</code> will not be sent to PHP.</li>
+            <li><strong>Mismatched <code>for</code> / <code>id</code>:</strong> Check every <code>&lt;label for="..."&gt;</code> against its input's <code>id="..."</code> character by character (for example: <code>for="mail"</code> does NOT match <code>id="email"</code>).</li>
+            <li><strong>Wrong <code>type</code> on passwords or specialized inputs:</strong> Password fields must use <code>type="password"</code> (never <code>type="text"</code>), emails use <code>type="email"</code>, and phone fields use <code>type="tel"</code>.</li>
+            <li><strong>Broken submit button or radio group:</strong> Make sure the submit control uses <code>type="submit"</code> (not <code>type="button"</code> or <code>type="reset"</code>), radio buttons share one <code>name</code>, and void <code>&lt;input&gt;</code> tags have no closing <code>&lt;/input&gt;</code>.</li>
           </ol>
-          <p>For example: compare this broken Tech Workshop form with its fixed version below to see all six defects repaired cleanly.</p>
+          <p>For example: compare this broken workshop registration form with its repaired version below to see all six bugs fixed cleanly.</p>
 
           <div class="code-block">
             <div class="code-block-head"><span>HTML</span><span>Broken Form (6 Exam Bugs)</span></div>
-            <pre><code>&lt;form action="/register"&gt; &lt;!-- Bug 1: defaults to GET --&gt;
-  &lt;label for="mail"&gt;Email:&lt;/label&gt; &lt;!-- Bug 2: for="mail" != id="email" --&gt;
-  &lt;input id="email" name="email" type="email" required&gt;&lt;/input&gt; &lt;!-- Bug 6: stray &lt;/input&gt; --&gt;
+            <pre><code>&lt;form action="/register"&gt; &lt;!-- Bug 1: missing method="post" (defaults to GET) --&gt;
+  &lt;label for="mail"&gt;Email:&lt;/label&gt; &lt;!-- Bug 2: for="mail" does not match id="email" --&gt;
+  &lt;input id="email" name="email" type="email" required&gt;
 
   &lt;label for="pass"&gt;Password:&lt;/label&gt;
-  &lt;input id="pass" name="pass" type="text" required&gt; &lt;!-- Bug 3: not masked --&gt;
+  &lt;input id="pass" name="pass" type="text" required&gt; &lt;!-- Bug 3: unmasked password --&gt;
 
-  &lt;!-- Bug 4: mismatched names allow both radio buttons to be selected --&gt;
+  &lt;label for="bio"&gt;Short Note:&lt;/label&gt;
+  &lt;textarea id="bio"&gt;&lt;/textarea&gt; &lt;!-- Bug 4: missing name="bio" --&gt;
+
+  &lt;!-- Bug 5: different names allow both radio buttons to stay checked --&gt;
   &lt;input type="radio" id="t1" name="track1" value="web"&gt;&lt;label for="t1"&gt;Web&lt;/label&gt;
   &lt;input type="radio" id="t2" name="track2" value="cloud"&gt;&lt;label for="t2"&gt;Cloud&lt;/label&gt;
 
-  &lt;input type="button" value="Register"&gt; &lt;!-- Bug 5: does not submit form --&gt;
+  &lt;button type="button"&gt;Register&lt;/button&gt; &lt;!-- Bug 6: type="button" never submits --&gt;
 &lt;/form&gt;</code></pre>
           </div>
 
@@ -763,10 +118,13 @@
   &lt;label for="pass"&gt;Password:&lt;/label&gt;
   &lt;input id="pass" name="pass" type="password" required&gt;
 
+  &lt;label for="bio"&gt;Short Note:&lt;/label&gt;
+  &lt;textarea id="bio" name="bio"&gt;&lt;/textarea&gt;
+
   &lt;input type="radio" id="t1" name="track" value="web" required&gt;&lt;label for="t1"&gt;Web&lt;/label&gt;
   &lt;input type="radio" id="t2" name="track" value="cloud"&gt;&lt;label for="t2"&gt;Cloud&lt;/label&gt;
 
-  &lt;input type="submit" value="Register"&gt;
+  &lt;button type="submit"&gt;Register&lt;/button&gt;
 &lt;/form&gt;</code></pre>
           </div>
         </div>
@@ -783,8 +141,12 @@
           <template class="preview-src">
 <form action="https://example.org/register" method="post">
   <p>
-    <label for="preview-ws-name">Full Name:</label>
-    <input id="preview-ws-name" name="fullname" type="text" placeholder="Nora Ali" required />
+    <label for="preview-ws-email">Email:</label>
+    <input id="preview-ws-email" name="email" type="email" placeholder="nora@campus.edu" required />
+  </p>
+  <p>
+    <label for="preview-ws-pass">Password:</label>
+    <input id="preview-ws-pass" name="pass" type="password" placeholder="Hidden dots" required />
   </p>
   <p>
     <label for="preview-ws-phone">Phone:</label>
@@ -806,7 +168,11 @@
     </select>
   </p>
   <p>
-    <input type="submit" value="Register" />
+    <label for="preview-ws-note">Note:</label>
+    <textarea id="preview-ws-note" name="note" rows="2" cols="24"></textarea>
+  </p>
+  <p>
+    <button type="submit">Register</button>
     <input type="reset" value="Clear" />
   </p>
 </form>
@@ -817,58 +183,51 @@
           <div class="block-b-head">
             <h3 class="block-b-title">Form Wiring: <code>for</code>/<code>id</code> vs. <code>name</code> &amp; Radio Groups</h3>
             <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="t4-wiring" data-variant="amber" data-note="for and id wire the clickable label inside the browser, while name sets the key sent to the server on submission.">Label for/id vs. Submitted name</button>
-              <button type="button" class="fig-pill" data-target="t4-radio" data-variant="cobalt" data-note="Radio buttons enforce a single choice only when every option in the group shares the exact same name attribute.">Radio Single-Select vs. Broken</button>
+              <button type="button" class="fig-pill is-active" data-target="t1-wiring" data-variant="amber" data-note="for and id wire the clickable label inside the browser, while name sets the key sent to PHP or the server on submission.">Label for/id vs. Submitted name</button>
+              <button type="button" class="fig-pill" data-target="t1-radio" data-variant="cobalt" data-note="Radio buttons enforce a single choice only when every option in the group shares the exact same name attribute.">Radio Single-Select vs. Broken</button>
             </div>
           </div>
           <div class="block-b-canvas">
             <svg viewBox="0 0 880 270" role="img" aria-label="HTML form label id name wiring and radio group behavior diagram">
               <rect x="0" y="0" width="880" height="270" rx="10" fill="var(--svg-bg)" />
 
-              <g data-fig-panel="t4-wiring">
+              <g data-fig-panel="t1-wiring">
                 <text x="440" y="34" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="700">Two Different Jobs: for/id (Browser UI) vs. name (Server Data)</text>
 
-                <!-- Label Box -->
                 <rect x="34" y="72" width="230" height="84" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.8" />
                 <text x="149" y="98" text-anchor="middle" fill="var(--amber)" font-size="13.5" font-weight="700">Clickable Label</text>
                 <text x="149" y="122" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-family="monospace">&lt;label for="phone-in"&gt;</text>
                 <text x="149" y="142" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Phone Number:&lt;/label&gt;</text>
 
-                <!-- Arrow 1 -->
                 <line x1="264" y1="114" x2="322" y2="114" stroke="var(--amber)" stroke-width="2.2" />
                 <polygon points="319,108 331,114 319,120" fill="var(--amber)" />
                 <rect x="268" y="84" width="54" height="20" rx="4" fill="var(--svg-bg)" />
                 <text x="295" y="98" text-anchor="middle" fill="var(--amber)" font-size="11" font-weight="700">focuses</text>
 
-                <!-- Input Box -->
                 <rect x="334" y="62" width="256" height="106" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.8" />
                 <text x="462" y="88" text-anchor="middle" fill="var(--cobalt)" font-size="13.5" font-weight="700">Input Control</text>
                 <text x="462" y="112" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-family="monospace">&lt;input type="tel"</text>
                 <text x="462" y="132" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700" font-family="monospace">  id="phone-in"</text>
                 <text x="462" y="152" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700" font-family="monospace">  name="phone"&gt;</text>
 
-                <!-- Arrow 2 -->
                 <line x1="590" y1="114" x2="648" y2="114" stroke="var(--sage)" stroke-width="2.2" />
                 <polygon points="645,108 657,114 645,120" fill="var(--sage)" />
                 <rect x="594" y="84" width="54" height="20" rx="4" fill="var(--svg-bg)" />
                 <text x="621" y="98" text-anchor="middle" fill="var(--sage)" font-size="11" font-weight="700">submits</text>
 
-                <!-- Payload Box -->
                 <rect x="660" y="72" width="186" height="84" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
                 <text x="753" y="98" text-anchor="middle" fill="var(--sage)" font-size="13.5" font-weight="700">Sent to Server</text>
-                <text x="753" y="124" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-family="monospace">phone=0550102200</text>
+                <text x="753" y="124" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-family="monospace">$_POST["phone"]</text>
                 <text x="753" y="144" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Uses name, NOT id</text>
 
-                <!-- Bottom rule summary -->
                 <rect x="34" y="192" width="812" height="52" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.4" />
                 <text x="440" y="214" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">Common Bug: Having id="phone-in" Without a name Attribute</text>
                 <text x="440" y="234" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Clicking the label still focuses the box, but the browser drops the field completely when submitting the form.</text>
               </g>
 
-              <g data-fig-panel="t4-radio" style="display:none">
+              <g data-fig-panel="t1-radio" style="display:none">
                 <text x="440" y="34" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="700">How the name Attribute Controls Radio Button Groups</text>
 
-                <!-- Broken Left -->
                 <rect x="36" y="56" width="388" height="186" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.8" />
                 <text x="230" y="84" text-anchor="middle" fill="var(--coral)" font-size="14.5" font-weight="700">Broken: Missing or Different name</text>
 
@@ -884,7 +243,6 @@
                 <text x="230" y="202" text-anchor="middle" fill="var(--coral)" font-size="12" font-weight="700">Result: BOTH stay selected at once!</text>
                 <text x="230" y="219" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Browser treats them as unrelated groups</text>
 
-                <!-- Fixed Right -->
                 <rect x="456" y="56" width="388" height="186" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
                 <text x="650" y="84" text-anchor="middle" fill="var(--sage)" font-size="14.5" font-weight="700">Fixed: Identical Shared name="track"</text>
 
@@ -901,10 +259,11 @@
               </g>
             </svg>
           </div>
-          <figcaption class="block-b-note">for and id wire the clickable label inside the browser, while name sets the key sent to the server on submission.</figcaption>
+          <figcaption class="block-b-note">for and id wire the clickable label inside the browser, while name sets the key sent to PHP or the server on submission.</figcaption>
         </figure>
 
         <div class="block-c">
+          <div class="block-c-label">Quick Reference: 6-Point Form Control &amp; Debugging Comparator</div>
           <div class="block-c-pin" data-pin-comparator>
             <div class="pin-bar">
               <div class="pin-select-group"><label>Compare A</label><select class="pin-select-a"></select></div>
@@ -922,9 +281,36 @@
                     "name": "id vs. name",
                     "values": {
                       "Primary Job": "id targets one element inside the page; name labels the field for form submission.",
-                      "Key Attribute Rule": "id must be unique and matches <label for>; name can be shared by radio/checkbox groups.",
-                      "Submission Effect": "Only fields with a name attribute are sent to the server.",
+                      "Key Attribute Rule": "id must be unique and matches <label for>; name is required on every submitted field.",
+                      "Submission Effect": "Only controls with a name attribute arrive in PHP $_POST or $_GET.",
                       "Fresh Example (Hotel Booking)": "id='guest-id' links the Room Guest label, while name='guestName' sends the typed name."
+                    }
+                  },
+                  {
+                    "name": "method='post' vs. Default GET",
+                    "values": {
+                      "Primary Job": "method sets whether form fields travel in the request body (POST) or URL (GET).",
+                      "Key Attribute Rule": "Always write method='post' explicitly; omitting method silently defaults to GET.",
+                      "Submission Effect": "GET exposes values in the URL and never populates PHP $_POST.",
+                      "Fresh Example (Hotel Booking)": "Use <form action='/book' method='post'> so guest contact details stay out of the URL."
+                    }
+                  },
+                  {
+                    "name": "type='submit' vs. button / reset",
+                    "values": {
+                      "Primary Job": "submit sends the form to action; button is inert without JS; reset clears fields.",
+                      "Key Attribute Rule": "Use <input type='submit' value='Book'> or <button type='submit'>Book</button>.",
+                      "Submission Effect": "Only submit triggers browser validation and sends the HTTP request.",
+                      "Fresh Example (Hotel Booking)": "Change <button type='button'>Confirm</button> to type='submit' so booking sends."
+                    }
+                  },
+                  {
+                    "name": "type='password' vs. type='text'",
+                    "values": {
+                      "Primary Job": "password hides typed characters with dots; text shows characters openly.",
+                      "Key Attribute Rule": "Always pair password fields with method='post' over HTTPS.",
+                      "Submission Effect": "Both transmit the typed string; password masking is visual only.",
+                      "Fresh Example (Hotel Booking)": "Use type='password' for the loyalty PIN and type='text' for the guest name."
                     }
                   },
                   {
@@ -933,43 +319,16 @@
                       "Primary Job": "radio allows one choice from a group; checkbox allows zero, one, or many choices.",
                       "Key Attribute Rule": "Radio buttons must share the exact same name; checkboxes toggle independently.",
                       "Submission Effect": "Only checked options send their name=value pairs.",
-                      "Fresh Example (Hotel Booking)": "radio picks Single vs. Suite bed type; checkboxes pick Breakfast and Airport Shuttle."
-                    }
-                  },
-                  {
-                    "name": "type='submit' vs. type='button'",
-                    "values": {
-                      "Primary Job": "submit sends the form to action; button is an inert clickable button until scripted.",
-                      "Key Attribute Rule": "Set value='Book Room' to control the visible button text on <input>.",
-                      "Submission Effect": "submit triggers browser validation and HTTP request; button does not submit.",
-                      "Fresh Example (Hotel Booking)": "Use type='submit' on 'Confirm Booking' so the reservation actually sends."
-                    }
-                  },
-                  {
-                    "name": "type='password' vs. type='text'",
-                    "values": {
-                      "Primary Job": "password hides typed characters with dots; text shows characters openly.",
-                      "Key Attribute Rule": "Always pair password fields with method='post' over HTTPS.",
-                      "Submission Effect": "Both transmit plain text inside the HTTP request; password masking is visual only.",
-                      "Fresh Example (Hotel Booking)": "Use type='password' for the loyalty account PIN and type='text' for guest name."
+                      "Fresh Example (Hotel Booking)": "radio picks Single vs. Suite bed type; checkboxes pick Breakfast and Shuttle."
                     }
                   },
                   {
                     "name": "<select> vs. <textarea>",
                     "values": {
-                      "Primary Job": "<select> offers fixed choices in a dropdown; <textarea> accepts multi-line free text.",
-                      "Key Attribute Rule": "<select> wraps <option value='...'> items; <textarea> is a paired tag with rows/cols.",
-                      "Submission Effect": "Both submit their selected option or typed text under their name attribute.",
-                      "Fresh Example (Hotel Booking)": "<select> picks number of nights; <textarea> captures special arrival notes."
-                    }
-                  },
-                  {
-                    "name": "required vs. disabled",
-                    "values": {
-                      "Primary Job": "required forces a non-empty input before submit; disabled locks out user interaction.",
-                      "Key Attribute Rule": "Both are boolean attributes written without a value inside the opening tag.",
-                      "Submission Effect": "required blocks empty submission; disabled controls are omitted from submission.",
-                      "Fresh Example (Hotel Booking)": "Mark check-in date required; mark 'Apply Promo' disabled when no code is active."
+                      "Primary Job": "<select> offers fixed dropdown choices; <textarea> accepts multi-line free text.",
+                      "Key Attribute Rule": "<select> wraps <option value='...'> items; <textarea> is paired and still needs name.",
+                      "Submission Effect": "Both submit their chosen option or text under their name attribute.",
+                      "Fresh Example (Hotel Booking)": "<select name='nights'> picks stay length; <textarea name='note'> sends arrival notes."
                     }
                   }
                 ]
@@ -980,13 +339,13 @@
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
             <h4>Six Silent Form Bugs Tested on the Final Exam</h4>
-            <p><strong>Trap:</strong> Forgetting <code>action</code> or <code>method="post"</code> (defaults to GET), omitting <code>name</code> on an <code>&lt;input&gt;</code> or <code>&lt;textarea&gt;</code> (so PHP receives nothing), mismatching <code>&lt;label for&gt;</code> with <code>id</code>, leaving passwords as <code>type="text"</code>, or using <code>type="button"</code> / <code>type="reset"</code> instead of <code>type="submit"</code>.</p>
-            <p><strong>Rule:</strong> Check every broken form top to bottom: (1) <code>action</code> and <code>method="post"</code> on <code>&lt;form&gt;</code>, (2) matching <code>for</code>/<code>id</code> on every label pair, (3) <code>name</code> on every submitted field (including <code>&lt;textarea&gt;</code>), (4) <code>type="password"</code> for passwords, (5) shared <code>name</code> on radio groups, and (6) <code>type="submit"</code> on the submit button.</p>
+            <p><strong>Trap:</strong> Forgetting <code>action</code> or <code>method="post"</code> (defaults to GET), omitting <code>name</code> on an <code>&lt;input&gt;</code> or <code>&lt;textarea&gt;</code> (so PHP gets nothing), mismatching <code>&lt;label for&gt;</code> with <code>id</code>, leaving passwords as <code>type="text"</code>, or using <code>type="button"</code> or <code>type="reset"</code> instead of <code>type="submit"</code>.</p>
+            <p><strong>Rule:</strong> Check every broken form top to bottom: (1) <code>action</code> and <code>method="post"</code> on <code>&lt;form&gt;</code>, (2) exact matching <code>for</code>/<code>id</code> on every label pair, (3) <code>name</code> on every submitted field including <code>&lt;textarea&gt;</code>, (4) <code>type="password"</code> for passwords, (5) shared <code>name</code> on radio groups, and (6) <code>type="submit"</code> on the submit button.</p>
           </div>
 
-          <div class="topic-check" data-correct="2" data-explanation="An input without a name attribute is omitted from normal form submission even when it has an id, and type='button' does not submit a form unless changed to type='submit' (or &lt;button type='submit'&gt;).">
+          <div class="topic-check" data-correct="2" data-explanation="An input without a name attribute is omitted from form submission even when it has an id, and type='button' never submits a form unless changed to type='submit' (or <button type='submit'>).">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A checkout discount form has <code>&lt;form action="/apply-coupon" method="post"&gt;&lt;label for="code"&gt;Coupon:&lt;/label&gt;&lt;input type="text" id="code"&gt;&lt;input type="button" value="Apply"&gt;&lt;/form&gt;</code>. Clicking the label focuses the box, yet clicking Apply never sends the coupon code to the server. Which fix resolves both problems?</p>
+            <p class="quiz-question">A checkout discount form has <code>&lt;form action="/apply-coupon" method="post"&gt;&lt;label for="code"&gt;Coupon:&lt;/label&gt;&lt;input type="text" id="code"&gt;&lt;input type="button" value="Apply"&gt;&lt;/form&gt;</code>. Clicking the label focuses the input box, yet clicking Apply never sends the coupon code to the server. Which fix resolves both problems?</p>
             <div class="quiz-options">
               <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Change <code>method="post"</code> to <code>method="get"</code> and add <code>required</code> to the text input.</span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Replace <code>id="code"</code> with <code>value="code"</code> and change the button to <code>type="reset"</code>.</span></button>
@@ -1015,71 +374,87 @@
           {
             "questions": [
               {
-                "question": "Which HTML snippet creates a clickable image that navigates to the Google homepage?",
+                "scenario": "A login form must send a POST request to /login, hide password characters, and include a submit button that actually submits:\n<form method=\"get\">\n  <label for=\"username\">Username</label><br>\n  <input type=\"text\" id=\"username\" name=\"username\"><br><br>\n  <label for=\"password\">Password</label><br>\n  <input type=\"text\" id=\"password\" name=\"password\"><br><br>\n  <input type=\"checkbox\" id=\"keepLogin\" name=\"keepLogin\" value=\"yes\">\n  <label for=\"keepLogin\">Keep me logged in</label><br><br>\n  <select id=\"role\" name=\"role\">\n    <option value=\"admin\">Admin</option>\n    <option value=\"student\">Student</option>\n    <option value=\"teacher\">Teacher</option>\n  </select><br><br>\n  <button type=\"button\">Login</button>\n</form>",
+                "question": "Which set of 4 functional fixes repairs this HTML form so it meets every requirement?",
                 "options": [
-                  "<a href=\"https://google.com\"><img src=\"logo.png\" alt=\"Google\"></a>",
-                  "<img src=\"logo.png\" href=\"https://google.com\" alt=\"Google\">",
-                  "<img src=\"logo.png\" alt=\"Google\"><a href=\"https://google.com\"></a></img>",
-                  "<a src=\"https://google.com\"><img href=\"logo.png\" alt=\"Google\"></a>"
-                ],
-                "correctAnswerIndex": 0,
-                "explanation": "A clickable image wraps the void <img> element (using src and alt) inside an anchor <a> element (using href with the full https:// URL).",
-                "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q2E)"
-              },
-              {
-                "scenario": "On a company support page, clicking 'Contact Us' at the top should jump down to the 'Email Us' link, and clicking 'Email Us' should open the visitor's default email app addressed to help@campus.example.",
-                "question": "Which pair of HTML anchor tags accomplishes both behaviors?",
-                "options": [
-                  "<a href=\"emailus\">Contact Us</a> and <a name=\"#emailus\" href=\"help@campus.example\">Email Us</a>",
-                  "<a href=\"#emailus\">Contact Us</a> and <a id=\"#emailus\" href=\"email:help@campus.example\">Email Us</a>",
-                  "<a href=\"#emailus\">Contact Us</a> and <a id=\"emailus\" href=\"mailto:help@campus.example\">Email Us</a>",
-                  "<a id=\"emailus\">Contact Us</a> and <a href=\"#emailus\" mailto=\"help@campus.example\">Email Us</a>"
-                ],
-                "correctAnswerIndex": 2,
-                "explanation": "An internal fragment link uses href=\"#emailus\" (with #) pointing to a matching id=\"emailus\" (without #), and an email link uses the mailto: scheme inside href.",
-                "sourceNote": "Source: Past Exam (Fall 2024 Midterm Q4C)"
-              },
-              {
-                "scenario": "A 4-column basketball standings table lists Conference, Team, City, and State. The first data row begins with <td rowspan=\"3\">East</td> followed by 3 cells for the first East team.",
-                "question": "How should the next two <tr> rows for the remaining two East teams be written?",
-                "options": [
-                  "Write 4 <td> cells per row, repeating <td rowspan=\"3\">East</td> in Column 1 each time.",
-                  "Write only 3 <td> cells per row (Team, City, State), omitting the spanned Conference cell.",
-                  "Write 4 <td> cells per row, leaving an empty <td></td> cell in Column 1 of both rows.",
-                  "Move rowspan=\"3\" onto the <tr> opening tag instead and write 3 <td> cells in each row."
+                  "Add action=\"/login\" on <form>, switch to method=\"post\", set password to type=\"password\", and remove value=\"yes\" from checkbox.",
+                  "Add action=\"/login\" on <form>, switch to method=\"post\", set password to type=\"password\", and change <button> to type=\"submit\".",
+                  "Add action=\"/login\" on <form>, change label for=\"password\" to name=\"password\", set type=\"password\", and use type=\"submit\".",
+                  "Add action=\"/login\" on <form>, switch to method=\"post\", convert <select> into radio inputs, and change <button> to type=\"submit\"."
                 ],
                 "correctAnswerIndex": 1,
-                "explanation": "Because <td rowspan=\"3\">East</td> occupies Column 1 across 3 rows, the next two rows must omit that first cell and supply only the remaining 3 cells so columns stay aligned.",
-                "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q2C)"
+                "explanation": "The 4 functional bugs are: (1) missing action=\"/login\" on <form>, (2) method=\"get\" instead of method=\"post\", (3) password input using type=\"text\" instead of type=\"password\", and (4) <button type=\"button\"> instead of <button type=\"submit\">. The labels, checkbox, and select dropdown are already valid.",
+                "sourceNote": "Source: Recent Final Exam (Section C.1)"
               },
               {
-                "scenario": "A player statistics table needs a 2-row header: 'Player' spans both header rows vertically in Column 1, while 'Statistics' spans Columns 2 and 3 horizontally above 'Points' and 'Rebounds'.",
-                "question": "Which header markup builds this exact layout?",
+                "scenario": "This signup form must send data to /join with POST, focus the email input when its label is clicked, hide password characters, and submit the note:\n<form method=\"post\">\n  <label for=\"mail\">Email</label>\n  <input type=\"email\" id=\"email\" name=\"email\"><br>\n  <label for=\"pass\">Password</label>\n  <input type=\"text\" id=\"pass\" name=\"pass\"><br>\n  <label for=\"note\">Note</label>\n  <textarea id=\"note\"></textarea><br>\n  <input type=\"submit\" value=\"Join\">\n</form>",
+                "question": "Which set of 4 fixes resolves every functional defect in this form?",
                 "options": [
-                  "<tr><th colspan=\"2\">Player</th><th rowspan=\"2\">Statistics</th></tr><tr><th>Points</th><th>Rebounds</th></tr>",
-                  "<tr><th rowspan=\"2\">Player</th><th colspan=\"2\">Statistics</th></tr><tr><th></th><th>Points</th><th>Rebounds</th></tr>",
-                  "<tr rowspan=\"2\"><th>Player</th><th colspan=\"2\">Statistics</th></tr><tr><th>Points</th><th>Rebounds</th></tr>",
-                  "<tr><th rowspan=\"2\">Player</th><th colspan=\"2\">Statistics</th></tr><tr><th>Points</th><th>Rebounds</th></tr>"
-                ],
-                "correctAnswerIndex": 3,
-                "explanation": "Row 1 uses rowspan=\"2\" on Player (vertical span) and colspan=\"2\" on Statistics (horizontal span). Row 2 omits Column 1 and places Points and Rebounds under Statistics.",
-                "sourceNote": "Source: Past Exam (Fall 2024 Midterm Q3A)"
-              },
-              {
-                "scenario": "An event signup form must collect a user's Name, Email address, and City from a dropdown menu, then send the values when the user clicks 'Sign up'.",
-                "question": "Which combination of form controls is valid and ensures every field submits its value?",
-                "options": [
-                  "<input type=\"text\" name=\"name\">, <input type=\"email\" name=\"email\">, <select name=\"city\"> with <option> tags, and <input type=\"submit\" value=\"Sign up\">",
-                  "<input type=\"text\" id=\"name\">, <input type=\"mail\" id=\"email\">, <dropdown id=\"city\"> with <option> tags, and <input type=\"button\" value=\"Sign up\">",
-                  "<input type=\"name\" name=\"user\">, <input type=\"email\" name=\"email\">, <select id=\"city\"> with <option> tags, and <input type=\"reset\" value=\"Sign up\">",
-                  "<textarea name=\"name\"></textarea>, <input type=\"text\" id=\"email\">, <select name=\"city\"> with <item> tags, and <input type=\"button\" value=\"Sign up\">"
+                  "Add action=\"/join\" on <form>, change first label to for=\"email\", set password to type=\"password\", and add name=\"note\" on <textarea>.",
+                  "Add action=\"/join\" on <form>, change first label to for=\"email\", set password to type=\"password\", and change submit to type=\"button\".",
+                  "Add action=\"/join\" on <form>, change method=\"post\" to method=\"get\", set password to type=\"password\", and add name=\"note\" on <textarea>.",
+                  "Add name=\"join\" on <form>, change first label to for=\"email\", set password to type=\"password\", and add name=\"note\" on <textarea>."
                 ],
                 "correctAnswerIndex": 0,
-                "explanation": "Use type=\"text\" for Name, type=\"email\" for Email, <select> with <option> children for a dropdown, name attributes on every submitted control, and type=\"submit\" (or <button type=\"submit\">) to submit.",
-                "sourceNote": "Source: Past Exam (Fall 2023 Midterm Q2B)"
+                "explanation": "The 4 defects are: (1) missing action=\"/join\" on <form>, (2) first <label for=\"mail\"> mismatches id=\"email\" (change to for=\"email\"), (3) password input uses type=\"text\" instead of type=\"password\", and (4) <textarea> lacks name=\"note\" so the note would not be submitted.",
+                "examQuestion": true,
+                "examBadge": "Exam Question",
+                "sourceNote": "Source: Official Final Exam Revision Guide (Practice Q9)"
               },
               {
-                "scenario": "On a user profile form, clicking both radio buttons ('Male' and 'Female') leaves both selected at the same time. In addition, the submit button must be temporarily locked out so visitors cannot click or submit it until verification finishes.",
+                "scenario": "A feedback form has <form action=\"/feedback.php\" method=\"post\"><label for=\"comment\">Comment:</label><textarea id=\"comment\"></textarea><button type=\"submit\">Send</button></form>.",
+                "question": "What happens when the user types a message and clicks Send, and why?",
+                "options": [
+                  "PHP receives the message in $_POST[\"comment\"] automatically because id=\"comment\" acts as the fallback submission key.",
+                  "The browser refuses to submit the form and shows a validation error because <textarea> lacks a required attribute.",
+                  "Clicking the Comment label fails to focus the box because <textarea> requires a name attribute before labels can bind.",
+                  "PHP receives nothing for the comment because the <textarea> has an id attribute but is missing a name attribute."
+                ],
+                "correctAnswerIndex": 3,
+                "explanation": "The browser only includes controls that have a name attribute in the submitted form payload. Having id=\"comment\" makes the clickable <label for=\"comment\"> work inside the page, but without name=\"comment\", PHP $_POST receives nothing for that field.",
+                "sourceNote": "Source: Revision Guide Common Mistakes (Missing name)"
+              },
+              {
+                "scenario": "A developer writes <form action=\"/save-profile.php\"> with text and password inputs (all having valid name attributes) and <button type=\"submit\">Save</button>, but forgets the method attribute.",
+                "question": "What happens when the user submits this form?",
+                "options": [
+                  "The browser blocks form submission completely and displays an invalid-method warning until method=\"post\" is added.",
+                  "The browser defaults to HTTP POST automatically whenever a form contains an <input type=\"password\"> control.",
+                  "The browser defaults to HTTP GET, appending the form values to the URL instead of sending them in a POST body.",
+                  "The browser sends the form values inside an HTTP PUT request body so the existing profile can be updated."
+                ],
+                "correctAnswerIndex": 2,
+                "explanation": "When the method attribute is omitted from <form>, HTML always defaults to GET. That appends the form data (including password fields!) onto the URL query string and leaves PHP's $_POST empty.",
+                "sourceNote": "Source: Revision Guide Common Mistakes (Missing method)"
+              },
+              {
+                "scenario": "A registration form has two buttons at the bottom: <button type=\"button\">Submit Form</button> and <input type=\"reset\" value=\"Send Now\">.",
+                "question": "Why will neither button submit the form to the server, and how should a working submit control be written?",
+                "options": [
+                  "type=\"button\" is inert without JS and type=\"reset\" only clears fields; use type=\"submit\" to submit the form.",
+                  "type=\"button\" submits via GET and type=\"reset\" submits via PUT; add method=\"post\" directly on the button tag.",
+                  "Both buttons need a matching <label for> tag before the browser allows either button to send form data.",
+                  "Only <input type=\"submit\"> can submit HTML forms; the <button> element cannot submit a form even with type=\"submit\"."
+                ],
+                "correctAnswerIndex": 0,
+                "explanation": "Both type=\"button\" (does nothing on its own) and type=\"reset\" (only resets field values) fail to submit a form. Replace the control with <button type=\"submit\"> or <input type=\"submit\" value=\"...\"> to submit the form.",
+                "sourceNote": "Source: Revision Guide Common Mistakes (Submit Button Trap)"
+              },
+              {
+                "scenario": "A customer callback form needs a clickable 'Phone number:' label that focuses a telephone input field and sends the typed number to PHP as $_POST[\"phone\"].",
+                "question": "Which HTML snippet wires both label focus and server submission accurately?",
+                "options": [
+                  "<label name=\"phone\">Phone number:</label><input id=\"phone\" name=\"phone\" type=\"number\">",
+                  "<label id=\"phone\">Phone number:</label><input for=\"phone\" name=\"phone\" type=\"tel\">",
+                  "<label for=\"phone\">Phone number:</label><input id=\"phone\" name=\"phone\" type=\"tel\">",
+                  "<label for=\"phone\">Phone number:</label><input id=\"tel\" name=\"phone\" type=\"phone\">"
+                ],
+                "correctAnswerIndex": 2,
+                "explanation": "Match <label for=\"phone\"> to <input id=\"phone\"> so clicking the label focuses the input, include name=\"phone\" so PHP receives $_POST[\"phone\"], and use type=\"tel\" for telephone fields.",
+                "sourceNote": "Source: Revision Guide Checklist (Label for/id, name & type)"
+              },
+              {
+                "scenario": "On a user profile form, clicking both radio buttons ('Male' and 'Female') leaves both selected at the same time. In addition, the submit button must be locked so users cannot click it until verification finishes.",
                 "question": "Which two HTML fixes solve both requirements?",
                 "options": [
                   "Give both radio inputs unique name attributes and add the required attribute to the submit button.",
@@ -1088,62 +463,21 @@
                   "Change both radio inputs to type=\"checkbox\" and add the readonly attribute to the submit button."
                 ],
                 "correctAnswerIndex": 1,
-                "explanation": "Radio buttons form a mutually exclusive single-selection group only when they share the same name attribute, and the boolean disabled attribute disables the submit button.",
-                "sourceNote": "Source: Past Exam (Fall 2024 Midterm Q2E)"
+                "explanation": "Radio buttons enforce single-choice selection only when they share the exact same name attribute, and adding the boolean disabled attribute locks out the submit button.",
+                "sourceNote": "Source: HTML Forms Focus (Radio Groups & disabled)"
               },
               {
-                "scenario": "A customer callback form needs a clickable 'Phone number:' label that moves focus straight into a telephone input field.",
-                "question": "Which HTML snippet correctly wires the label and input?",
+                "scenario": "A course inquiry form must collect a student's Email address, select a Topic from a dropdown (Admissions or Advising), capture a multi-line Question, and submit all three fields via POST to /inquire.",
+                "question": "Which complete HTML form markup ensures every field validates and submits properly?",
                 "options": [
-                  "<label name=\"phone\">Phone number:</label><input id=\"phone\" name=\"phone\" type=\"number\">",
-                  "<label id=\"phone\">Phone number:</label><input for=\"phone\" name=\"phone\" type=\"tel\">",
-                  "<label for=\"phone\">Phone number:</label><input id=\"phone\" name=\"phone\" type=\"tel\">",
-                  "<label for=\"phone\">Phone number:</label><input id=\"tel\" name=\"phone\" type=\"phone\">"
-                ],
-                "correctAnswerIndex": 2,
-                "explanation": "The label's for attribute must match the input's id attribute (for=\"phone\" with id=\"phone\"), and telephone fields use type=\"tel\".",
-                "sourceNote": "Source: Past Exam (Fall 2023 Final Q3.2.1)"
-              },
-              {
-                "scenario": "A support contact form must ask visitors for a Phone Number input, a Preferred Contact Time dropdown menu with options Morning, Afternoon, and Evening, and a Submit button.",
-                "question": "Which HTML form markup builds all three controls properly?",
-                "options": [
-                  "<form method=\"post\"><label name=\"phone\">Phone Number:</label><input type=\"phone\" id=\"phone\" name=\"phone\" required><label name=\"time\">Preferred Contact Time:</label><dropdown id=\"time\" name=\"time\"><choice value=\"morning\">Morning</choice><choice value=\"afternoon\">Afternoon</choice><choice value=\"evening\">Evening</choice></dropdown><input type=\"button\" value=\"Submit\"></form>",
-                  "<form method=\"send\"><label for=\"phone\">Phone Number:</label><input type=\"tel\" id=\"phone\" required><label for=\"time\">Preferred Contact Time:</label><select id=\"time\"><option value=\"morning\">Morning</option><option value=\"afternoon\">Afternoon</option><option value=\"evening\">Evening</option></select><input type=\"reset\" value=\"Submit\"></form>",
-                  "<form method=\"post\"><label for=\"phone\">Phone Number:</label><textarea id=\"phone\" name=\"phone\" required></textarea><label for=\"time\">Preferred Contact Time:</label><ul id=\"time\" name=\"time\"><li value=\"morning\">Morning</li><li value=\"afternoon\">Afternoon</li><li value=\"evening\">Evening</li></ul><input type=\"submit\" value=\"Submit\"></form>",
-                  "<form method=\"post\"><label for=\"phone\">Phone Number:</label><input type=\"tel\" id=\"phone\" name=\"phone\" required><label for=\"time\">Preferred Contact Time:</label><select id=\"time\" name=\"time\"><option value=\"morning\">Morning</option><option value=\"afternoon\">Afternoon</option><option value=\"evening\">Evening</option></select><input type=\"submit\" value=\"Submit\"></form>"
+                  "<form action=\"/inquire\" method=\"post\"><input type=\"mail\" id=\"em\"><select id=\"top\"><option>Admissions</option><option>Advising</option></select><textarea id=\"q\"></textarea><input type=\"button\" value=\"Send\"></form>",
+                  "<form action=\"/inquire\" method=\"get\"><input type=\"email\" name=\"em\"><dropdown name=\"top\"><option>Admissions</option><option>Advising</option></dropdown><textarea name=\"q\"></textarea><input type=\"reset\" value=\"Send\"></form>",
+                  "<form href=\"/inquire\" method=\"post\"><input type=\"email\" name=\"em\"><select name=\"top\"><item>Admissions</item><item>Advising</item></select><textarea id=\"q\"></textarea><button type=\"submit\">Send</button></form>",
+                  "<form action=\"/inquire\" method=\"post\"><input type=\"email\" name=\"em\"><select name=\"top\"><option>Admissions</option><option>Advising</option></select><textarea name=\"q\"></textarea><button type=\"submit\">Send</button></form>"
                 ],
                 "correctAnswerIndex": 3,
-                "explanation": "Use type=\"tel\" with matching label for/id and a name attribute for the phone number, <select> containing <option> elements for the contact-time dropdown, and type=\"submit\" (with valid method=\"post\") to submit the form.",
-                "sourceNote": "Source: Past Exam (Fall 2024 Midterm Q2B)"
-              },
-              {
-                "scenario": "A login form must send a POST request to /login, hide password characters, and include a submit button that actually submits:\n<form method=\"get\">\n  <label for=\"username\">Username</label><br>\n  <input type=\"text\" id=\"username\" name=\"username\"><br><br>\n  <label for=\"password\">Password</label><br>\n  <input type=\"text\" id=\"password\" name=\"password\"><br><br>\n  <input type=\"checkbox\" id=\"keepLogin\" name=\"keepLogin\" value=\"yes\">\n  <label for=\"keepLogin\">Keep me logged in</label><br><br>\n  <select id=\"role\" name=\"role\">\n    <option value=\"admin\">Admin</option>\n    <option value=\"student\">Student</option>\n    <option value=\"teacher\">Teacher</option>\n  </select><br><br>\n  <button type=\"button\">Login</button>\n</form>",
-                "question": "Which set of 4 functional fixes repairs this HTML form so it meets every requirement?",
-                "options": [
-                  "Add action=\"/login\" to <form>, change method=\"get\" to method=\"post\", change password input to type=\"password\", and remove value=\"yes\" from checkbox.",
-                  "Add action=\"/login\" to <form>, change method=\"get\" to method=\"post\", change password input to type=\"password\", and change <button> to type=\"submit\".",
-                  "Add action=\"/login\" to <form>, change label for=\"password\" to name=\"password\", change password to type=\"password\", and set <button type=\"submit\">.",
-                  "Add action=\"/login\" to <form>, change method=\"get\" to method=\"post\", change <select> to type=\"radio\" inputs, and change <button> to type=\"submit\"."
-                ],
-                "correctAnswerIndex": 1,
-                "explanation": "The 4 functional bugs are: (1) missing action=\"/login\" on <form>, (2) method=\"get\" instead of method=\"post\", (3) password input using type=\"text\" instead of type=\"password\", and (4) <button type=\"button\"> instead of <button type=\"submit\">. The labels, checkbox, and select dropdown are already valid.",
-                "sourceNote": "Source: Past Final Exam (Section C.1)"
-              },
-              {
-                "scenario": "This signup form must send data to /join with POST, focus the email input when its label is clicked, hide password characters, and submit the note:\n<form method=\"post\">\n  <label for=\"mail\">Email</label>\n  <input type=\"email\" id=\"email\" name=\"email\"><br>\n  <label for=\"pass\">Password</label>\n  <input type=\"text\" id=\"pass\" name=\"pass\"><br>\n  <label for=\"note\">Note</label>\n  <textarea id=\"note\"></textarea><br>\n  <input type=\"submit\" value=\"Join\">\n</form>",
-                "question": "Which set of 4 fixes resolves every functional defect in this form?",
-                "options": [
-                  "Add action=\"/join\" on <form>, change first label to for=\"email\", change password input to type=\"password\", and add name=\"note\" on <textarea>.",
-                  "Add action=\"/join\" on <form>, change first label to for=\"email\", change password input to type=\"password\", and change submit to type=\"button\".",
-                  "Add action=\"/join\" on <form>, change method=\"post\" to method=\"get\", change password input to type=\"password\", and add name=\"note\" on <textarea>.",
-                  "Add name=\"join\" on <form>, change first label to for=\"email\", change password input to type=\"password\", and add name=\"note\" on <textarea>."
-                ],
-                "correctAnswerIndex": 0,
-                "explanation": "The 4 defects are: (1) missing action=\"/join\" on <form>, (2) first <label for=\"mail\"> mismatches id=\"email\" (change to for=\"email\"), (3) password input uses type=\"text\" instead of type=\"password\", and (4) <textarea> lacks name=\"note\" so the note would not be sent to the server.",
-                "examQuestion": true,
-                "examBadge": "Exam Question",
-                "sourceNote": "Source: Official Final Exam Revision Guide (Practice Q9)"
+                "explanation": "Use action=\"/inquire\" with method=\"post\", type=\"email\" with a name attribute, <select name=\"top\"> containing <option> elements, <textarea name=\"q\"> with a name attribute, and a type=\"submit\" button.",
+                "sourceNote": "Source: HTML Forms Focus (Complete Form Controls)"
               }
             ]
           }

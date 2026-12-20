@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chapter 5: Browser JavaScript: DOM Manipulation, Events, and Cookies | CPIT-405: Internet Applications</title>
+  <title>Chapter 5: Browser JavaScript: DOM Manipulation and Events | CPIT-405: Internet Applications</title>
   <link rel="stylesheet" href="assets/styles.css" />
   <link rel="stylesheet" href="assets/topic-tabs.css" />
 </head>
@@ -30,7 +30,6 @@
         <li><a href="#topic-2">2. Selecting DOM Elements (Single vs. List Selectors)</a></li>
         <li><a href="#topic-3">3. Modifying Styles, Classes, Attributes, Content, and Nodes</a></li>
         <li><a href="#topic-4">4. Events and addEventListener (Mouse, Keyboard, Form, and Load)</a></li>
-        <li><a href="#topic-5">5. Browser Cookies (document.cookie)</a></li>
         <li><a href="#chapter-checkpoint">Chapter Checkpoint &amp; Mock Exam</a></li>
       </ul>
     </aside>
@@ -39,10 +38,10 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 5</span>
-          <span class="tag">20 min read</span>
+          <span class="tag">~16 min read</span>
         </div>
-        <h1>Browser JavaScript: DOM Manipulation, Events, and Cookies</h1>
-        <p class="chapter-overview">Master high-weight Final Exam browser JavaScript: sketch DOM trees, contrast single-element and list selectors, modify <code>textContent</code>, <code>innerHTML</code>, <code>value</code>, <code>style</code>, <code>classList</code>, and <code>src</code>, create and remove nodes, handle mouse, keyboard, form, and load events with <code>addEventListener</code>, and manage cookies with <code>document.cookie</code>.</p>
+        <h1>Browser JavaScript: DOM Manipulation and Events</h1>
+        <p class="chapter-overview">Master high-weight Final Exam browser JavaScript: sketch DOM trees, contrast single-element and list selectors, modify <code>textContent</code>, <code>innerHTML</code>, <code>value</code>, <code>style</code>, <code>classList</code>, and <code>src</code>, create and remove nodes, and handle mouse, keyboard, form, focus, and load events with <code>addEventListener</code>.</p>
       </header>
 
       <div class="quick-review-banner" role="status">
@@ -875,158 +874,7 @@ document.getElementById("old-notice").remove();</pre>
         </div>
       </section>
 
-      <!-- ==================== TOPIC 5 ==================== -->
-      <section id="topic-5" class="topic-section">
-        <div class="topic-head">
-          <h2>5. Browser Cookies (<code>document.cookie</code>)</h2>
-          <span class="tag tag-tested">Frequently Tested</span>
-        </div>
-        <p class="topic-summary">Cookies store small key=value pieces of data locally in the browser for user preferences and tracking, written via <code>document.cookie</code> with <code>expires</code> (<code>toUTCString()</code>) and <code>path=/</code> and read back with <code>.split(";")</code>.</p>
-
-        <div class="block-a-prose">
-          <p><strong>Cookies</strong> save small key=value pieces of data locally in a user's browser, primarily to store user preferences (such as theme or language), track user activities, and gather analytics. Browsers isolate cookies per website origin (protocol, domain, and port), and because JavaScript cookies have no built-in encryption, send sensitive sites over HTTPS.</p>
-
-          <p>To create or update a cookie in JavaScript, assign a key=value string to <code>document.cookie</code>; assigning a new key appends it alongside existing cookies without erasing them. For a persistent cookie, include <code>expires=</code> formatted with <code>date.toUTCString()</code> and <code>path=/</code> so the cookie applies across the site root (omitting <code>expires</code> or <code>max-age</code> creates a session cookie that clears when the browser closes, and setting <code>expires</code> to a past date deletes it).</p>
-
-          <p>Reading <code>document.cookie</code> returns all cookies for the current site as one semicolon-separated string, such as <code>"fontSize=large; region=jeddah; readerId=r804"</code>. To extract a cookie's value, split the string by <code>";"</code> into key=value pairs, then split the target pair by <code>"="</code> and take index <code>[1]</code>. For example, here is how a News Reader page writes and reads cookies:</p>
-
-          <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>Writing and Parsing Cookies with document.cookie</span></div>
-            <pre><code>// 1. Write a persistent cookie lasting 7 days across the site root
-const date = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
-document.cookie = "reader=Tariq; expires=" + date.toUTCString() + "; path=/";
-
-// 2. Read cookies back from the semicolon-separated string
-// Example document.cookie -&gt; "fontSize=large; region=jeddah; reader=Tariq"
-let pairs = document.cookie.split(";");
-let fontSize = pairs[0].split("=")[1];   // "large"
-let region   = pairs[1].split("=")[1];   // "jeddah"
-let reader   = pairs[2].split("=")[1];   // "Tariq"</code></pre>
-          </div>
-        </div>
-
-        <figure class="block-b-figure" data-fig-tabs>
-          <div class="block-b-head">
-            <h3 class="block-b-title">Parsing and Writing <code>document.cookie</code></h3>
-            <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="cookie-parse" data-variant="cobalt" data-note="document.cookie returns one semicolon-separated string: split(';') yields key=value pairs, and split('=')[1] extracts each value.">Parsing document.cookie with split(";") and split("=")</button>
-              <button type="button" class="fig-pill" data-target="cookie-write" data-variant="amber" data-note="Format persistent cookies as key=value; expires=date.toUTCString(); path=/; assigning a new key appends instead of wiping previous cookies.">Writing a Persistent Cookie (expires + toUTCString + path)</button>
-            </div>
-          </div>
-          <div class="block-b-canvas">
-            <svg viewBox="0 0 880 280" role="img" aria-label="Parsing document.cookie string and writing persistent cookie syntax diagram">
-              <rect x="0" y="0" width="880" height="280" rx="10" fill="var(--svg-bg)" />
-
-              <g data-fig-panel="cookie-parse">
-                <rect x="65" y="20" width="750" height="54" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="440" y="42" text-anchor="middle" fill="var(--cobalt)" font-size="12" font-weight="700">Step 1: Raw document.cookie String</text>
-                <text x="440" y="62" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">"fontSize=large; region=jeddah; reader=Tariq"</text>
-
-                <line x1="440" y1="74" x2="440" y2="108" stroke="var(--amber)" stroke-width="2" />
-                <text x="454" y="96" fill="var(--amber)" font-size="12" font-weight="700">.split(";")</text>
-
-                <rect x="45" y="108" width="240" height="46" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="165" y="128" text-anchor="middle" fill="var(--svg-muted)" font-size="11">pairs[0]</text>
-                <text x="165" y="145" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">"fontSize=large"</text>
-
-                <rect x="320" y="108" width="240" height="46" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="440" y="128" text-anchor="middle" fill="var(--svg-muted)" font-size="11">pairs[1]</text>
-                <text x="440" y="145" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">" region=jeddah"</text>
-
-                <rect x="595" y="108" width="240" height="46" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="715" y="128" text-anchor="middle" fill="var(--svg-muted)" font-size="11">pairs[2]</text>
-                <text x="715" y="145" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">" reader=Tariq"</text>
-
-                <line x1="165" y1="154" x2="165" y2="206" stroke="var(--sage)" stroke-width="2" />
-                <line x1="440" y1="154" x2="440" y2="206" stroke="var(--sage)" stroke-width="2" />
-                <line x1="715" y1="154" x2="715" y2="206" stroke="var(--sage)" stroke-width="2" />
-                <rect x="220" y="170" width="440" height="24" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.2" />
-                <text x="440" y="186" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">Step 2: .split("=")[1] grabs value (index [0] is the key)</text>
-
-                <rect x="75" y="206" width="180" height="48" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="165" y="235" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">"large"</text>
-
-                <rect x="350" y="206" width="180" height="48" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="440" y="235" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">"jeddah"</text>
-
-                <rect x="625" y="206" width="180" height="48" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="715" y="235" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">"Tariq"</text>
-              </g>
-
-              <g data-fig-panel="cookie-write" style="display:none">
-                <rect x="35" y="26" width="810" height="64" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="440" y="50" text-anchor="middle" fill="var(--cobalt)" font-size="12" font-weight="700">Persistent Cookie Assignment Syntax</text>
-                <text x="440" y="74" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="700">document.cookie = "reader=Tariq; expires=" + date.toUTCString() + "; path=/";</text>
-
-                <rect x="35" y="114" width="256" height="138" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="163" y="144" text-anchor="middle" fill="var(--amber)" font-size="14" font-weight="700">1. key=value</text>
-                <text x="163" y="176" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">"reader=Tariq"</text>
-                <text x="163" y="206" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Uses = (not colon :)</text>
-                <text x="163" y="228" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Appends without erasing</text>
-
-                <rect x="312" y="114" width="256" height="138" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="440" y="144" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">2. expires=UTC</text>
-                <text x="440" y="176" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">date.toUTCString()</text>
-                <text x="440" y="206" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Omit for session cookie</text>
-                <text x="440" y="228" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Past date deletes cookie</text>
-
-                <rect x="589" y="114" width="256" height="138" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="717" y="144" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">3. path=/</text>
-                <text x="717" y="176" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">; path=/</text>
-                <text x="717" y="206" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Available across entire</text>
-                <text x="717" y="228" text-anchor="middle" fill="var(--svg-muted)" font-size="12">site root on same origin</text>
-              </g>
-            </svg>
-          </div>
-          <figcaption class="block-b-note">document.cookie returns one semicolon-separated string: split(";") yields key=value pairs, and split("=")[1] extracts each value.</figcaption>
-        </figure>
-
-        <div class="block-c">
-          <div class="block-c-bento">
-            <div class="bento-card">
-              <h4>Purpose &amp; Scope</h4>
-              <p>Stores small user preferences and tracking data locally in the browser, isolated by origin and unencrypted by JS.</p>
-              <div class="bento-foot">Example: saving a visitor's preferred theme or language across visits.</div>
-            </div>
-            <div class="bento-card">
-              <h4>Write Persistent Cookie</h4>
-              <p>Assign <code>key=value</code> plus <code>expires=</code> with <code>date.toUTCString()</code> and <code>path=/</code>.</p>
-              <div class="bento-foot"><code>document.cookie = "deck=bio; expires=" + exp.toUTCString() + "; path=/";</code></div>
-            </div>
-            <div class="bento-card">
-              <h4>Append, Not Overwrite</h4>
-              <p>Assigning a new key to <code>document.cookie</code> adds it alongside existing keys instead of wiping earlier cookies.</p>
-              <div class="bento-foot">Setting <code>theme=dark</code> keeps an earlier <code>lang=en</code> cookie intact.</div>
-            </div>
-            <div class="bento-card">
-              <h4>Parse with <code>.split()</code></h4>
-              <p><code>document.cookie</code> returns all pairs in one string separated by <code>;</code>. Split by <code>";"</code> first, then <code>"="</code> and read <code>[1]</code>.</p>
-              <div class="bento-foot"><code>document.cookie.split(";")[0].split("=")[1]</code> extracts the first value.</div>
-            </div>
-          </div>
-
-          <div class="exam-trap">
-            <div class="exam-trap-head">Exam Trap</div>
-            <h4>Forgetting <code>.toUTCString()</code> or Indexing <code>[0]</code> Instead of <code>[1]</code></h4>
-            <p><strong>Trap:</strong> On a Music Equalizer Preset page, students often assume a second <code>document.cookie = ...</code> wipes previous cookies, forget <code>.toUTCString()</code> on <code>expires</code>, or read <code>.split("=")[0]</code> (which returns the key name instead of the value).</p>
-            <p><strong>Rule:</strong> Use <code>key=value; expires=</code> + <code>date.toUTCString()</code> + <code>; path=/</code> when writing, and chain <code>.split(";")</code> then <code>.split("=")[1]</code> when reading a value back.</p>
-          </div>
-
-          <div class="topic-check" data-correct="2" data-explanation="Splitting document.cookie by ';' gives ['theme=dark', ' currency=SAR']. Taking index [1] selects ' currency=SAR', and splitting by '=' with index [1] extracts the value 'SAR' (index [0] would return the key ' currency').">
-            <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A Hotel Booking Site currently holds <code>document.cookie === "theme=dark; currency=SAR"</code>. Which expression extracts the value <code>"SAR"</code>?</p>
-            <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>document.cookie.split(";")[1].split("=")[0]</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>document.cookie.split("=")[1].split(";")[1]</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>document.cookie.split(";")[1].split("=")[1]</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>document.cookie.split(";")[0].split("=")[1]</code></span></button>
-            </div>
-            <div class="quiz-feedback" aria-live="polite"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== CHAPTER CHECKPOINT ==================== -->
+      <!-- ==================== CHAPTER CHECKPOINT (14 QUESTIONS) ==================== -->
       <section id="chapter-checkpoint" class="checkpoint">
         <div class="checkpoint-head">
           <div>
@@ -1043,80 +891,6 @@ let reader   = pairs[2].split("=")[1];   // "Tariq"</code></pre>
 {
   "questions": [
     {
-      "scenario": "<body>\n  <div id=\"demo\">Demo</div>\n  <script>\n    var a = document.getElementById(\"demo\");\n    alert(a.innerText());\n  <\/script>\n</body>",
-      "question": "What happens when the browser executes this script?",
-      "options": [
-        "An alert dialog displays the text \"Demo\" extracted from the div element.",
-        "An alert dialog displays undefined because #demo has not finished loading yet.",
-        "It throws a TypeError because innerText is a property, not a method.",
-        "An alert dialog displays an empty string because innerText takes no arguments."
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "innerText is a DOM element property, not a function. Calling a.innerText() with parentheses throws TypeError: a.innerText is not a function; reading the text requires a.innerText without parentheses.",
-      "sourceNote": "Source: Past Exam (Fall 2023 Midterm, Q1.10)"
-    },
-    {
-      "question": "Which set of triggers correctly matches onmousedown, onmouseover, and onmouseout in that exact order?",
-      "options": [
-        "Mouse button is pressed inside an element; pointer moves onto an element; pointer leaves an element or its children.",
-        "Pointer moves onto an element; mouse button is pressed inside an element; pointer leaves an element or its children.",
-        "Mouse button is released inside an element; pointer moves onto an element; mouse button is pressed in an element.",
-        "Mouse button is clicked and released on an element; pointer leaves an element; pointer moves onto an element."
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "onmousedown fires when the mouse button is pressed inside an element, onmouseover fires when the pointer moves onto an element, and onmouseout fires when the pointer is no longer inside an element or its children.",
-      "sourceNote": "Source: Past Exam (Fall 2023 Midterm, Q3B)"
-    },
-    {
-      "question": "Which pairing accurately describes when onkeydown, onkeyup, and onchange fire?",
-      "options": [
-        "onkeydown: a key is released; onkeyup: a key is pressed down; onchange: the mouse pointer enters a form input.",
-        "onkeydown: an input value is modified; onkeyup: a key is pressed down; onchange: a pressed key is released.",
-        "onkeydown: a form is submitted by Enter; onkeyup: a key is held down continuously; onchange: a button is clicked.",
-        "onkeydown: a key is pressed down; onkeyup: a key is released; onchange: the value of an element is changed."
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "onkeydown fires when a key is pressed down, onkeyup fires when the key is released, and onchange fires when the value of an element (typically a form input or select dropdown) changes.",
-      "sourceNote": "Source: Past Exam (Fall 2023 Midterm, Q3B)"
-    },
-    {
-      "scenario": "<input id=\"base-input\" type=\"number\">\n<input id=\"height-input\" type=\"number\">\n<button id=\"calculate-button\">Calculate</button>\n<div id=\"result-div\"></div>",
-      "question": "Which JavaScript snippet computes the triangle area (base * height) / 2, displays it in #result-div, and runs only when #calculate-button is clicked?",
-      "options": [
-        "function calculateTriangleArea() { const base = document.getElementById(\"base-input\").innerText; const height = document.getElementById(\"height-input\").innerText; document.getElementById(\"result-div\").value = (base * height) / 2; } document.getElementById(\"calculate-button\").addEventListener(\"click\", calculateTriangleArea);",
-        "function calculateTriangleArea() { const base = document.getElementById(\"base-input\").value; const height = document.getElementById(\"height-input\").value; document.getElementById(\"result-div\").innerText = (base * height) / 2; } document.getElementById(\"calculate-button\").addEventListener(\"click\", calculateTriangleArea);",
-        "function calculateTriangleArea() { const base = document.getElementById(\"base-input\").value; const height = document.getElementById(\"height-input\").value; document.getElementById(\"result-div\").innerText = (base * height) / 2; } document.getElementById(\"calculate-button\").addEventListener(\"click\", calculateTriangleArea());",
-        "function calculateTriangleArea() { const base = document.getElementById(\"base-input\").value; const height = document.getElementById(\"height-input\").value; document.getElementById(\"result-div\").innerText((base * height) / 2); } document.getElementById(\"calculate-button\").addEventListener(\"onclick\", calculateTriangleArea);"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Form inputs expose their typed contents through .value, the output div displays text through the .innerText property, and addEventListener(\"click\", calculateTriangleArea) passes the function name without parentheses so it executes only on click.",
-      "sourceNote": "Source: Past Exam (Fall 2023 Midterm, Q4A)"
-    },
-    {
-      "question": "What is the primary purpose of using JavaScript events in a web application?",
-      "options": [
-        "Handling and responding to user interactions and performing input validation.",
-        "Persisting key-value user preferences locally across browser sessions by origin.",
-        "Defining the static tree hierarchy of HTML elements before any scripts execute.",
-        "Declaring reusable CSS cascade rules and layout dimensions for page containers."
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "JavaScript events exist to detect and respond to user interactions (clicks, keystrokes, pointer movement, form changes) and perform client-side input validation.",
-      "sourceNote": "Source: Past Exam (Fall 2023 Final, Q1.1B)"
-    },
-    {
-      "question": "What is the primary purpose of cookies in client-side web development?",
-      "options": [
-        "Attaching mouse and keyboard event handlers dynamically to HTML form controls.",
-        "Traversing parent, child, and sibling nodes inside the browser's live DOM tree.",
-        "Storing small user preferences and tracking user activities in the browser.",
-        "Encrypting all form inputs with built-in cryptography before sending requests."
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Cookies are a client-side browser storage mechanism used to save small pieces of data such as user preferences, tracking identifiers, and analytics data.",
-      "sourceNote": "Source: Past Exam (Fall 2023 Final, Q1.1G)"
-    },
-    {
       "scenario": "<body>\n  <div>\n    <ul>\n      <li>Item 1</li>\n      <li>Item 2</li>\n    </ul>\n  </div>\n</body>",
       "question": "Which DOM tree hierarchy correctly represents both the element nodes and the #text nodes for this HTML?",
       "options": [
@@ -1127,71 +901,7 @@ let reader   = pairs[2].split("=")[1];   // "Tariq"</code></pre>
       ],
       "correctAnswerIndex": 3,
       "explanation": "Each nested tag creates a child element node (body -> div -> ul -> two sibling li nodes), and the text inside each <li> forms its own leaf #text node underneath that li.",
-      "sourceNote": "Source: Past Exam (Fall 2023 Final, Q2.1)"
-    },
-    {
-      "question": "Which set of DOM calls correctly selects an element by ID \"foo\", elements by class \"bar\", elements by tag name \"foo\", and the first element child of #bar?",
-      "options": [
-        "document.getElementById(\"foo\"), document.getElementByClassName(\"bar\"), document.getElementByTagName(\"foo\"), document.getElementById(\"bar\").children[0]",
-        "document.getElementById(\"foo\"), document.getElementsByClassName(\"bar\"), document.getElementsByTagName(\"foo\"), document.getElementById(\"bar\").children[0]",
-        "document.getElementsById(\"foo\"), document.getElementsByClass(\"bar\"), document.getElementsByTag(\"foo\"), document.getElementById(\"bar\").childNodes[0]",
-        "document.querySelector(\"foo\"), document.querySelectorAll(\"bar\"), document.getElementsByName(\"foo\"), document.getElementById(\"bar\").parentElement[0]"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "ID selection is singular (getElementById), class and tag selection are plural (getElementsByClassName and getElementsByTagName), and .children[0] returns the first child HTML element of #bar.",
-      "sourceNote": "Source: Past Exam (Fall 2023 Final, Q2.2)"
-    },
-    {
-      "scenario": "<div>\n  <p><span>Polo Shirt</span><span>$20.00</span></p>\n</div>",
-      "question": "Without changing the HTML, which JavaScript expression extracts \"$20.00\" from the second <span>?",
-      "options": [
-        "document.getElementsByTagName(\"span\")[1].innerText",
-        "document.getElementsByTagName(\"span\")[0].innerText",
-        "document.querySelector(\"p > span\").innerText",
-        "document.getElementsByTagName(\"span\").innerText[1]"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "getElementsByTagName(\"span\") returns a 0-indexed collection of both <span> elements, so [1].innerText reads \"$20.00\". Equivalent valid solutions are document.querySelector(\"p > span:nth-child(2)\").innerText and document.querySelectorAll(\"p > span\")[1].innerText.",
-      "sourceNote": "Source: Past Exam (Fall 2023 Final, Q2.3)"
-    },
-    {
-      "scenario": "<form>\n  <input id=\"email\" type=\"email\" placeholder=\"you@example.com\">\n  <button id=\"btn\" type=\"button\">Subscribe</button>\n</form>",
-      "question": "Which handler listens for clicks on #btn, reads the address entered in #email, and logs it to the browser console?",
-      "options": [
-        "document.getElementById(\"email\").addEventListener(\"click\", function() { var email = document.getElementById(\"btn\").innerText; console.log(email); });",
-        "document.getElementById(\"btn\").addEventListener(\"onclick\", function() { var email = document.getElementById(\"email\").innerHTML; console.log(email); });",
-        "document.getElementById(\"btn\").addEventListener(\"click\", function() { var email = document.getElementById(\"email\").value; console.log(email); });",
-        "document.getElementById(\"btn\").addEventListener(\"change\", function() { var email = document.getElementById(\"email\").textContent; console.log(email); });"
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "Attach the \"click\" listener to #btn (without the \"on\" prefix), read the typed address from #email using .value (not innerHTML or innerText), and print it with console.log(email).",
-      "sourceNote": "Source: Past Exam (Fall 2023 Final, Q3.1)"
-    },
-    {
-      "scenario": "<label for=\"phone\">Phone number:</label>\n<input id=\"phone\" type=\"tel\">",
-      "question": "Which JavaScript snippet turns the border of #phone blue each time a user releases a key inside that field?",
-      "options": [
-        "document.getElementById(\"phone\").addEventListener(\"keydown\", function() { this.style.border-color = \"blue\"; });",
-        "document.getElementById(\"phone\").addEventListener(\"onkeyup\", function() { this.style.borderColor = \"blue\"; });",
-        "document.getElementById(\"phone\").addEventListener(\"keyup\", function() { this.style.backgroundColor = \"blue\"; });",
-        "document.getElementById(\"phone\").addEventListener(\"keyup\", function() { this.style.border = \"1px solid blue\"; });"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Releasing a key fires the \"keyup\" event (no \"on\" prefix in addEventListener). Inside the handler, this refers to #phone, so this.style.border = \"1px solid blue\" (or this.style.borderColor = \"blue\") turns the border blue.",
-      "sourceNote": "Source: Past Exam (Fall 2023 Final, Q3.2.2)"
-    },
-    {
-      "scenario": "const date = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);",
-      "question": "Assuming no other cookies exist on this origin, which pair of statements stores name=Ali with that expiration across the site root and reads \"Ali\" back into a variable?",
-      "options": [
-        "document.cookie = \"name=Ali; expires=\" + date.toUTCString() + \"; path=/\"; followed by let name = document.cookie.split(\";\")[0].split(\"=\")[0];",
-        "document.cookie = \"name=Ali; expires=\" + date.toUTCString() + \"; path=/\"; followed by let name = document.cookie.split(\";\")[0].split(\"=\")[1];",
-        "document.cookie = \"name:Ali; expires=\" + date.toLocaleString() + \"; path=/\"; followed by let name = document.cookie.split(\";\")[0].split(\":\")[1];",
-        "document.cookie = \"name=Ali; max-age=\" + date.toUTCString() + \"; path=/\"; followed by let name = document.cookie.split(\"=\")[0].split(\";\")[1];"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Cookies use key=value syntax with expires= formatted via date.toUTCString() and path=/. Splitting document.cookie by \";\" grabs the first pair (\"name=Ali\"), and .split(\"=\")[1] extracts the value \"Ali\" (index [0] would return the key \"name\").",
-      "sourceNote": "Source: Past Exam (Fall 2023 Final, Q3.3)"
+      "sourceNote": "Source: Focus Review (DOM Tree & #text Nodes)"
     },
     {
       "question": "What does the DOM (Document Object Model) mainly represent in a web browser?",
@@ -1206,41 +916,55 @@ let reader   = pairs[2].split("=")[1];   // "Tariq"</code></pre>
       "sourceNote": "Source: Past Exam (Final Recent Edition, Q.B.1.1)"
     },
     {
-      "question": "Which DOM method attaches an event handler to an element, and which event names fire on a button click versus a form submission?",
-      "options": [
-        "addEventListener(), with \"click\" for a button click and \"submit\" for form submission",
-        "dispatchEvent(), with \"onclick\" for a button click and \"change\" for form submission",
-        "setAttribute(), with \"click\" for a button click and \"load\" for form submission",
-        "addEventListener(), with \"mousedown\" for a button click and \"input\" for form submission"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "element.addEventListener(eventName, handler) attaches listeners dynamically using bare event names: \"click\" fires when a button is clicked and \"submit\" fires when a form is submitted.",
-      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.B.1.2, Q.B.1.3 & Q.B.2.2)"
-    },
-    {
       "question": "Which pair of JavaScript document methods returns a single element from the DOM (or null if not found)?",
       "options": [
         "document.getElementById() and document.querySelectorAll()",
         "document.getElementById() and document.querySelector()",
         "document.getElementsByTagName() and document.querySelector()",
-        "document.getElementsByClassName() and document.getElementsByName()"
+        "document.getElementsByClassName() and document.querySelector()"
       ],
       "correctAnswerIndex": 1,
-      "explanation": "document.getElementById() and document.querySelector() both return a single Element (or null). By contrast, querySelectorAll(), getElementsByTagName(), getElementsByClassName(), and getElementsByName() return lists/collections.",
+      "explanation": "document.getElementById() and document.querySelector() both return a single Element (or null). By contrast, querySelectorAll(), getElementsByTagName(), and getElementsByClassName() return lists/collections.",
       "sourceNote": "Source: Past Exam (Final Recent Edition, Q.B.2.1)"
+    },
+    {
+      "scenario": "<p class=\"alert\">Low battery</p>\n<p class=\"alert\">Offline</p>\n<script>\n  document.querySelectorAll(\".alert\").style.color = \"red\";\n<\/script>",
+      "question": "Why does this script fail, and how do you fix it so every .alert paragraph turns red?",
+      "options": [
+        "querySelectorAll returns a NodeList with no .style property; iterate with forEach() to style each item.",
+        "querySelectorAll accepts bare class names without a dot; remove the dot so .style.color applies cleanly.",
+        "querySelectorAll returns only the first matching element; switch to getElementsByTagName to style both.",
+        "The style property requires fontColor instead of color; replace .style.color with .style.fontColor."
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "querySelectorAll() returns a NodeList (a list of elements), not a single element, so setting .style directly on the list fails. Loop with .forEach(el => { el.style.color = \"red\"; }) or a for loop to update each element.",
+      "sourceNote": "Source: Revision Guide Common Mistake (querySelectorAll List vs. Element)"
     },
     {
       "scenario": "const paragraphs = document.____(1)____(\"p\");\nArray.from(paragraphs).forEach(para => {\n  para.____(2)____ = \"Updated\";\n});",
       "question": "Which pair fills blanks (1) and (2) to select all <p> elements and update every paragraph's text to \"Updated\"?",
       "options": [
-        "getElementById and textContent",
-        "getElementsByTagName and value",
-        "querySelector and textContent",
+        "getElementByTagName and textContent",
+        "getElementsByTagName and innerValue",
+        "querySelector(\"p\") and textContent",
         "getElementsByTagName and textContent"
       ],
       "correctAnswerIndex": 3,
-      "explanation": "getElementsByTagName(\"p\") (or querySelectorAll(\"p\")) selects all <p> elements, Array.from() converts the collection for forEach(), and para.textContent (not .value, which is for inputs) updates each paragraph's text.",
+      "explanation": "getElementsByTagName(\"p\") (plural Elements) selects all <p> elements, Array.from() converts the HTMLCollection for forEach(), and para.textContent updates each paragraph's plain text.",
       "sourceNote": "Source: Past Exam (Final Recent Edition, Q.B.3.1)"
+    },
+    {
+      "scenario": "<input id=\"noteInput\" type=\"text\" value=\"Final\">\n<div id=\"statusBox\" class=\"card\"></div>",
+      "question": "Which snippet reads the typed text from #noteInput, displays it as plain text in #statusBox without parsing HTML tags, and toggles the \"active\" class?",
+      "options": [
+        "const txt = noteInput.textContent; statusBox.value = txt; statusBox.classList.toggle(\"active\");",
+        "const txt = noteInput.value; statusBox.innerHTML = txt; statusBox.classList.toggle(\"active\");",
+        "const txt = noteInput.value; statusBox.textContent = txt; statusBox.classList.toggle(\"active\");",
+        "const txt = noteInput.value; statusBox.textContent = txt; statusBox.classList.add(\"active\");"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Form inputs store typed text in .value (not .textContent), regular elements like <div> show safe plain text via .textContent (whereas .innerHTML parses HTML tags), and classList.toggle(\"active\") switches the class on or off.",
+      "sourceNote": "Source: Revision Guide Checklist (value, textContent, innerHTML, classList)"
     },
     {
       "scenario": "const img = document.createElement(\"img\");\n// Line 1: set image source to \"image.jpg\"\n// Line 2: append img to the page body",
@@ -1256,17 +980,19 @@ let reader   = pairs[2].split("=")[1];   // "Tariq"</code></pre>
       "sourceNote": "Source: Past Exam (Final Recent Edition, Q.B.3.2)"
     },
     {
-      "scenario": "<button id=\"saveBtn\">Save</button>",
-      "question": "Without modifying the HTML, which JavaScript snippet attaches a click listener to #saveBtn so its button text changes to \"Done\" when clicked?",
+      "scenario": "document.____(1)____(\"logo\").____(2)____ = \"new.png\";",
+      "question": "Which pair fills blanks (1) and (2) to update the image with ID \"logo\" so it displays \"new.png\"?",
       "options": [
-        "document.getElementById(\"saveBtn\").addEventListener(\"click\", function () { this.textContent = \"Done\"; });",
-        "document.getElementById(\"saveBtn\").addEventListener(\"click\", function () { this.value = \"Done\"; });",
-        "document.getElementById(\"saveBtn\").addEventListener(\"onclick\", function () { this.textContent = \"Done\"; });",
-        "document.querySelector(\"saveBtn\").addEventListener(\"click\", function () { this.textContent = \"Done\"; });"
+        "getElementById and src",
+        "querySelector and src",
+        "getElementsById and src",
+        "getElementById and href"
       ],
       "correctAnswerIndex": 0,
-      "explanation": "getElementById(\"saveBtn\") selects the button (querySelector would need \"#saveBtn\"), addEventListener uses \"click\" without \"on\", and this.textContent = \"Done\" updates the button's visible label.",
-      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.B.4.2)"
+      "explanation": "getElementById(\"logo\") takes a bare ID without \"#\" (querySelector would require \"#logo\", and getElementsById is a typo with an extra 's'), and .src updates an image's file path (not .href).",
+      "sourceNote": "Source: Official Final Revision Guide (Practice Question #2)",
+      "examQuestion": true,
+      "examBadge": "Exam Question"
     },
     {
       "scenario": "const paras = document.____(1)____(\"p\");\nfor (let i = 0; i < paras.____(2)____; i++) {\n  paras[i].style.____(3)____ = \"bold\";\n}\ndocument.getElementById(\"logo\").____(4)____ = \"new.png\";\nconst list = document.getElementById(\"list\");\nlist.____(5)____(list.firstElementChild);",
@@ -1284,31 +1010,53 @@ let reader   = pairs[2].split("=")[1];   // "Tariq"</code></pre>
       "examBadge": "Exam Question"
     },
     {
+      "question": "Which DOM method attaches an event handler to an element, and which event names fire on a button click versus a form submission?",
+      "options": [
+        "addEventListener(), with \"click\" for a button click and \"submit\" for form submission",
+        "dispatchEvent(), with \"onclick\" for a button click and \"change\" for form submission",
+        "setAttribute(), with \"click\" for a button click and \"load\" for form submission",
+        "addEventListener(), with \"mousedown\" for a button click and \"input\" for form submission"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "element.addEventListener(eventName, handler) attaches listeners dynamically using bare event names: \"click\" fires when a button is clicked and \"submit\" fires when a form is submitted.",
+      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.B.1.2, Q.B.1.3 & Q.B.2.2)"
+    },
+    {
+      "question": "Which four bare event names match these form actions in exact order: (1) every character typed into a search box, (2) a dropdown choice is committed, (3) an input loses focus, and (4) a form is submitted?",
+      "options": [
+        "change, input, focus, submit",
+        "input, change, blur, submit",
+        "keyup, select, blur, click",
+        "input, blur, change, submit"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "input fires live on every character change, change fires when a field or dropdown value is committed, blur fires when a field loses focus, and submit fires when a <form> is submitted.",
+      "sourceNote": "Source: Revision Guide Checklist (Form Events: input, change, blur, submit)"
+    },
+    {
+      "scenario": "<button id=\"saveBtn\">Save</button>",
+      "question": "Without modifying the HTML, which JavaScript snippet attaches a click listener to #saveBtn so its button text changes to \"Done\" when clicked?",
+      "options": [
+        "document.getElementById(\"saveBtn\").addEventListener(\"click\", function () { this.value = \"Done\"; });",
+        "document.getElementById(\"saveBtn\").addEventListener(\"onclick\", function () { this.textContent = \"Done\"; });",
+        "document.querySelector(\"saveBtn\").addEventListener(\"click\", function () { this.textContent = \"Done\"; });",
+        "document.getElementById(\"saveBtn\").addEventListener(\"click\", function () { this.textContent = \"Done\"; });"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "getElementById(\"saveBtn\") selects the button (querySelector would need \"#saveBtn\"), addEventListener uses \"click\" without \"on\", and this.textContent = \"Done\" updates the button's visible label.",
+      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.B.4.2)"
+    },
+    {
       "question": "Which five JavaScript event names match these situations in exact order: (1) an element is double-clicked, (2) the pointer leaves an element, (3) a key is released, (4) the page finishes loading, and (5) a field receives focus?",
       "options": [
         "doubleclick, mouseout, keyup, load, focus",
         "dblclick, mouseout, keyup, load, focus",
         "dblclick, mouseleave, keydown, onload, focus",
-        "dblclick, blur, keyup, load, select"
+        "dblclick, mouseexit, keyup, load, select"
       ],
       "correctAnswerIndex": 1,
       "explanation": "The exact bare DOM event names are dblclick (not doubleclick), mouseout, keyup (release, not keydown), load (no \"on\" prefix), and focus.",
       "sourceNote": "Source: Official Final Revision Guide (Code Skeleton #5)",
-      "examQuestion": true,
-      "examBadge": "Exam Question"
-    },
-    {
-      "scenario": "document.____(1)____(\"logo\").____(2)____ = \"new.png\";",
-      "question": "Which pair fills blanks (1) and (2) to update the image with ID \"logo\" so it displays \"new.png\"?",
-      "options": [
-        "querySelector and src",
-        "getElementsById and src",
-        "getElementById and href",
-        "getElementById and src"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "getElementById(\"logo\") takes a bare ID without \"#\" (querySelector would require \"#logo\", and getElementsById is a typo with an extra 's'), and .src updates an image's file path (not .href).",
-      "sourceNote": "Source: Official Final Revision Guide (Practice Question #2)",
       "examQuestion": true,
       "examBadge": "Exam Question"
     },

@@ -9,8 +9,8 @@
       "number": "1",
       "file": "chapter-01.html",
       "examMarks": "~9.5 marks block (HTTP + Ch 6)",
-      "title": "HTTP Methods, Status Codes, and Web Essentials",
-      "summary": "Internet vs World Wide Web, HTTP methods (GET, POST, PUT, DELETE), GET vs POST form limits, and HTTP status codes (200, 201, 301, 302, 400, 401, 403, 404, 500). Part of the ~9.5-mark (32%) AJAX, fetch, JSON, and HTTP block.",
+      "title": "HTTP Methods and Status Codes",
+      "summary": "HTTP methods (GET, POST, PUT, DELETE), GET vs POST form limits, and the 8 exam status codes (200, 201, 301, 400, 401, 403, 404, 500). Part of the ~9.5-mark (32%) AJAX, fetch, JSON, and HTTP block.",
       "sources": [
         {
           "extract": "_extracted/github1_cpit405__web-slides__slides_md.txt",
@@ -77,8 +77,8 @@
       "number": "2",
       "file": "chapter-02.html",
       "examMarks": "~2 of 3 marks (10% with Ch 3)",
-      "title": "HTML Forms, Tables, Links, and Structure",
-      "summary": "HTML document skeleton and void elements, hyperlinks and lists, tables with colspan and rowspan, and Focus coverage of HTML forms and fixing 4-error broken forms. Part of the 3-mark (10%) HTML Forms and CSS block.",
+      "title": "HTML Forms and Debugging Broken Forms",
+      "summary": "Form attributes (action, method), label for matching input id, required name attributes so PHP receives data, input types (password, email, tel, radio, checkbox, submit vs button/reset), select, textarea, and fixing 4-error forms.",
       "sources": [
         {
           "extract": "_extracted/github2_cpit405__html-slides__slides_md.txt",
@@ -160,8 +160,8 @@
       "number": "3",
       "file": "chapter-03.html",
       "examMarks": "~1 of 3 marks (10% with Ch 2)",
-      "title": "CSS Selectors, States, Box Model, and Specificity",
-      "summary": "Applying CSS, selectors and combinators, Focus coverage of :hover and :focus states plus font-size, color, background-color, and borders, Box Model shorthand, CSS units (rem vs em), and specificity. Layouts (float, Flexbox, Grid) are excluded from the exam.",
+      "title": "CSS Selectors, :hover & :focus, Font Size, and Borders",
+      "summary": "Writing CSS rules inside <style>: element, ID, class, grouping, compound, and combinator selectors; :hover, :focus, and child pseudo-classes; and focus properties (font-size, color, background-color, border).",
       "sources": [
         {
           "extract": "_extracted/github3_cpit405__css-slides__slides_md.txt",
@@ -239,8 +239,8 @@
       "number": "4",
       "file": "chapter-04.html",
       "examMarks": "~8 marks block (JS + Ch 5 DOM)",
-      "title": "JavaScript Fundamentals: Variables, Objects, Arrays, Loops, and Functions",
-      "summary": "Core JavaScript review for code-output tracing: script placement, var vs let vs const, types and coercion, == vs ===, objects and nested properties, arrays (push, pop, join, length), loops, spread/rest, and functions.",
+      "title": "JavaScript Tracing: Variables, Objects, Arrays, Loops, and Functions",
+      "summary": "Everything needed to read and trace JS code output line by line: let, const, and var scoping, coercion and == vs ===, nested and dynamic object properties, arrays (push, pop, join, length), loops, and arrow functions.",
       "sources": [
         {
           "extract": "_extracted/github4_cpit405__js-slides__slides_md.txt",
@@ -318,8 +318,8 @@
       "number": "5",
       "file": "chapter-05.html",
       "examMarks": "~8 marks (27% with Ch 4 JS)",
-      "title": "Browser JavaScript: DOM Manipulation, Events, and Cookies",
-      "summary": "High-weight Final Exam Focus (~8 marks, 27%): DOM tree, selecting single vs multiple elements, changing textContent, innerHTML, value, style, classList, and src, creating and removing nodes, addEventListener events (click, dblclick, input, change, submit, blur, focus, keyup, mouseout, load), and JS cookies.",
+      "title": "Browser JavaScript: DOM Manipulation and Events",
+      "summary": "High-weight Final Exam Focus: DOM tree, selecting single vs list elements (getElementById, querySelector, querySelectorAll, getElementsByTagName), changing textContent, innerHTML, value, style, classList, and src, creating and removing nodes, and addEventListener events.",
       "sources": [
         {
           "extract": "_extracted/github4_cpit405__js-slides__slides_md.txt",
@@ -547,7 +547,7 @@
       "file": "chapter-10.html",
       "examMarks": "~2.5 marks (8% + MCQs/short Qs)",
       "title": "PDO and MySQL: Prepared Statements and CRUD Queries",
-      "summary": "Focused Final Exam coverage (~2.5 marks, 8% + prepared statements in MCQs/short answers): connecting with new PDO() and exception error mode, prepared statements with :named placeholders (bindParam, execute, PDO::PARAM_INT/STR), SELECT/INSERT/UPDATE/DELETE with fetch, fetchAll, and rowCount, SQL injection defense, plus MySQLi prepared INSERT for past-exam coverage.",
+      "summary": "100% Pure PDO Focus: connecting with new PDO() and exception error mode, prepared statements with :named placeholders (bindParam, execute, PARAM_INT/STR), SELECT, INSERT, UPDATE, and DELETE with fetch, fetchAll, and rowCount, and SQL injection defense.",
       "sources": [
         {
           "extract": "_extracted/github6_cpit405__php-slides__slides_md.txt",
