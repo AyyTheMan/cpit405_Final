@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chapter 1: The Internet, Web Protocols, and Architecture | CPIT-405: Internet Applications</title>
+  <title>Chapter 1: HTTP Methods, Status Codes, and Web Essentials | CPIT-405: Internet Applications</title>
   <link rel="stylesheet" href="assets/styles.css" />
   <link rel="stylesheet" href="assets/topic-tabs.css" />
 </head>
@@ -26,11 +26,8 @@
     <aside class="toc-sidebar" aria-label="Chapter contents">
       <h2 class="toc-title">On This Page</h2>
       <ul class="toc-list">
-        <li><a href="#topic-1">1. The Internet, the Web, and History</a></li>
-        <li><a href="#topic-2">2. Network Models and HTTP Foundations</a></li>
-        <li><a href="#topic-3">3. URLs, Methods, Headers, and Status Codes</a></li>
-        <li><a href="#topic-4">4. How a Web Page Loads End-to-End</a></li>
-        <li><a href="#topic-5">5. Static vs. Dynamic Sites and Architecture</a></li>
+        <li><a href="#topic-1">1. The Internet vs. World Wide Web</a></li>
+        <li><a href="#topic-2">2. HTTP Methods &amp; Status Codes</a></li>
         <li><a href="#chapter-checkpoint">Chapter Checkpoint &amp; Mock Exam</a></li>
       </ul>
     </aside>
@@ -39,10 +36,10 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 1</span>
-          <span class="tag">~22 min read</span>
+          <span class="tag">~10 min read</span>
         </div>
-        <h1>The Internet, Web Protocols, and Architecture</h1>
-        <p class="chapter-overview">How the global Internet infrastructure supports the World Wide Web, how browsers and servers communicate over network layers and HTTP, what happens step by step when a secure page loads, and how modern web applications are structured.</p>
+        <h1>HTTP Methods, Status Codes, and Web Essentials</h1>
+        <p class="chapter-overview">Distinguishing the global Internet infrastructure from the World Wide Web, using core HTTP methods (GET, POST, PUT, PATCH, DELETE) including GET vs. POST form limits, and recognizing key HTTP status codes (200, 201, 301, 302, 400, 401, 403, 404, 500).</p>
       </header>
 
       <div class="quick-review-banner" role="status">
@@ -52,7 +49,7 @@
       <!-- ==================== TOPIC 1 ==================== -->
       <section id="topic-1" class="topic-section">
         <div class="topic-head">
-          <h2>1. The Internet, the World Wide Web, and Their History</h2>
+          <h2>1. The Internet vs. the World Wide Web</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
         <p class="topic-summary">The Internet is the global network infrastructure that connects devices using TCP/IP, while the World Wide Web is an information system of hyperlinked documents accessed on top of it through web browsers and HTTP.</p>
@@ -65,32 +62,18 @@
           <h3>What Is the World Wide Web?</h3>
           <p>The <strong>World Wide Web</strong> (WWW, or simply the Web) is an information system built on top of the Internet that lets users share documents and other web content using the Hypertext Transfer Protocol (HTTP, the communication rules browsers and servers use to request and deliver web pages). Rather than replacing the Internet, the Web makes information on the Internet open, visual, and easy to navigate.</p>
           <p>The Web relies on three core traits: it uses web browsers to display pages, delivers content in multiple formats (text, images, and videos), and connects related documents through hyperlinks. For example: opening a news website, browsing an online shopping store, posting on social media platforms (such as Facebook, Reddit, or TikTok), using productivity tools (such as Google Docs, Sheets, and Slides), or studying on a learning platform all rely on the World Wide Web running over the Internet.</p>
-
-          <h3>How the Internet and the Web Evolved</h3>
-          <p>In the 1960s, computers were enormous machines that required physical access in the same room to run tasks. During the Cold War, the U.S. Department of Defense funded networking research in response to the Soviet Union's advanced projects, leading to the breakthroughs below:</p>
-          <ol>
-            <li><strong>1962:</strong> J.C.R. Licklider (Joseph Licklider), a psychologist and computer scientist, first proposed the concept of a network of interconnected computers for communication during the Cold War.</li>
-            <li><strong>1969:</strong> The U.S. Department of Defense launched the <strong>ARPANET</strong> (Advanced Research Projects Agency Network), the early network that eventually evolved into the modern Internet.</li>
-            <li><strong>1974:</strong> The term "Internet" was first used to describe a global network of networks.</li>
-            <li><strong>Late 1970s:</strong> Engineers developed <strong>TCP/IP</strong> (Transfer Control Protocol/Internetwork Protocol), enabling different kinds of computers on separate networks to communicate with one another.</li>
-            <li><strong>January 1, 1983:</strong> ARPANET officially adopted TCP/IP as its standard protocol. This date is widely recognized as the official birthday of the Internet.</li>
-            <li><strong>1989:</strong> Tim Berners-Lee invented the <strong>World Wide Web</strong> as a system of interlinked hypertext documents.</li>
-            <li><strong>1993:</strong> <strong>Mosaic</strong>, the first web browser, was released, making the Internet far more accessible to the general public.</li>
-            <li><strong>Late 1990s and early 2000s:</strong> The dot-com boom sparked rapid growth and commercialization across the Internet.</li>
-            <li><strong>Mid-2000s to today:</strong> The rise of social media transformed how people communicate, turning the Internet into an everyday tool for communication, commerce, and entertainment.</li>
-          </ol>
         </div>
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">Internet Infrastructure vs. the Web and Key Historical Milestones</h3>
+            <h3 class="block-b-title">Internet Infrastructure vs. the World Wide Web</h3>
             <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="infra-vs-web" data-variant="amber" data-note="The Internet is the global TCP/IP network foundation; the World Wide Web is one major information system running on top of it alongside Email, FTP, and DNS.">Internet vs. Web</button>
-              <button type="button" class="fig-pill" data-target="timeline" data-variant="cobalt" data-note="The Internet began with ARPANET (1969) and adopted TCP/IP on Jan 1, 1983; the World Wide Web arrived later in 1989 with Tim Berners-Lee.">History Timeline</button>
+              <button type="button" class="fig-pill is-active" data-target="infra-vs-web" data-variant="amber" data-note="The Internet is the global TCP/IP network foundation; the World Wide Web is one major information system running on top of it alongside Email, FTP, and DNS.">Internet vs. Web Layers</button>
+              <button type="button" class="fig-pill" data-target="web-vs-nonweb" data-variant="cobalt" data-note="Every Web request runs over the Internet, but many Internet services (Email, FTP, DNS) run without HTTP or a web browser.">Web vs. Non-Web Traffic</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 310" role="img" aria-label="Diagram comparing Internet infrastructure with the World Wide Web and showing historical milestones">
+            <svg viewBox="0 0 880 310" role="img" aria-label="Diagram comparing Internet infrastructure with the World Wide Web and contrasting web versus non-web services">
               <rect x="0" y="0" width="880" height="310" rx="10" fill="var(--svg-bg)" />
 
               <g data-fig-panel="infra-vs-web">
@@ -137,62 +120,24 @@
                 <text x="440" y="269" text-anchor="middle" fill="var(--svg-muted)" font-size="13">Network of networks connecting devices globally with the TCP/IP protocol suite</text>
               </g>
 
-              <g data-fig-panel="timeline" style="display:none">
-                <text x="42" y="34" fill="var(--cobalt)" font-size="13.5" font-weight="700">Internet Infrastructure Era (1962 to 1983)</text>
-                <line x1="76" y1="84" x2="804" y2="84" stroke="var(--cobalt)" stroke-width="3" />
+              <g data-fig-panel="web-vs-nonweb" style="display:none">
+                <rect x="34" y="30" width="390" height="248" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="229" y="64" text-anchor="middle" fill="var(--amber)" font-size="16" font-weight="700">World Wide Web Traffic</text>
+                <text x="229" y="90" text-anchor="middle" fill="var(--svg-muted)" font-size="12.5">Runs over Internet + HTTP/HTTPS</text>
+                <rect x="64" y="110" width="330" height="44" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.4" />
+                <text x="229" y="137" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="600">Client: Web Browser (Chrome, Firefox)</text>
+                <rect x="64" y="166" width="330" height="44" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.4" />
+                <text x="229" y="193" text-anchor="middle" fill="var(--svg-text)" font-size="13">Content: Hyperlinked HTML, Images, Video</text>
+                <text x="229" y="246" text-anchor="middle" fill="var(--sage)" font-size="12.5" font-weight="700">Uses BOTH the Internet and the Web</text>
 
-                <circle cx="96" cy="84" r="8" fill="var(--cobalt)" />
-                <text x="96" y="64" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">1962</text>
-                <text x="96" y="112" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Licklider proposes</text>
-                <text x="96" y="128" text-anchor="middle" fill="var(--svg-muted)" font-size="12">connected network</text>
-
-                <circle cx="268" cy="84" r="8" fill="var(--cobalt)" />
-                <text x="268" y="64" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">1969</text>
-                <text x="268" y="112" text-anchor="middle" fill="var(--svg-muted)" font-size="12">ARPANET launched</text>
-                <text x="268" y="128" text-anchor="middle" fill="var(--svg-muted)" font-size="12">by U.S. DoD</text>
-
-                <circle cx="440" cy="84" r="8" fill="var(--cobalt)" />
-                <text x="440" y="64" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">1974</text>
-                <text x="440" y="112" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Term "Internet"</text>
-                <text x="440" y="128" text-anchor="middle" fill="var(--svg-muted)" font-size="12">first used</text>
-
-                <circle cx="612" cy="84" r="8" fill="var(--cobalt)" />
-                <text x="612" y="64" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Late 1970s</text>
-                <text x="612" y="112" text-anchor="middle" fill="var(--svg-muted)" font-size="12">TCP/IP protocol</text>
-                <text x="612" y="128" text-anchor="middle" fill="var(--svg-muted)" font-size="12">developed</text>
-
-                <circle cx="784" cy="84" r="9" fill="var(--amber)" />
-                <text x="784" y="64" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">Jan 1, 1983</text>
-                <text x="784" y="112" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="600">Official birthday</text>
-                <text x="784" y="128" text-anchor="middle" fill="var(--svg-muted)" font-size="12">TCP/IP on ARPANET</text>
-
-                <text x="42" y="176" fill="var(--amber)" font-size="13.5" font-weight="700">World Wide Web Era (1989 to Today)</text>
-                <line x1="76" y1="226" x2="804" y2="226" stroke="var(--amber)" stroke-width="3" />
-
-                <circle cx="96" cy="226" r="9" fill="var(--amber)" />
-                <text x="96" y="206" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">1989</text>
-                <text x="96" y="254" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="600">Tim Berners-Lee</text>
-                <text x="96" y="270" text-anchor="middle" fill="var(--svg-muted)" font-size="12">invents the Web</text>
-
-                <circle cx="268" cy="226" r="8" fill="var(--amber)" />
-                <text x="268" y="206" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">1993</text>
-                <text x="268" y="254" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Mosaic: first</text>
-                <text x="268" y="270" text-anchor="middle" fill="var(--svg-muted)" font-size="12">web browser</text>
-
-                <circle cx="440" cy="226" r="8" fill="var(--amber)" />
-                <text x="440" y="206" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">1990s-2000s</text>
-                <text x="440" y="254" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Dot-com boom</text>
-                <text x="440" y="270" text-anchor="middle" fill="var(--svg-muted)" font-size="12">commercialization</text>
-
-                <circle cx="612" cy="226" r="8" fill="var(--amber)" />
-                <text x="612" y="206" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Mid-2000s</text>
-                <text x="612" y="254" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Social media</text>
-                <text x="612" y="270" text-anchor="middle" fill="var(--svg-muted)" font-size="12">changes usage</text>
-
-                <circle cx="784" cy="226" r="8" fill="var(--sage)" />
-                <text x="784" y="206" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">Today</text>
-                <text x="784" y="254" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Everyday life,</text>
-                <text x="784" y="270" text-anchor="middle" fill="var(--svg-muted)" font-size="12">commerce &amp; media</text>
+                <rect x="456" y="30" width="390" height="248" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="651" y="64" text-anchor="middle" fill="var(--cobalt)" font-size="16" font-weight="700">Non-Web Internet Traffic</text>
+                <text x="651" y="90" text-anchor="middle" fill="var(--svg-muted)" font-size="12.5">Runs over Internet TCP/IP without HTTP</text>
+                <rect x="486" y="110" width="330" height="44" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.4" />
+                <text x="651" y="137" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="600">Clients: FTP Client, Mail App, DNS Resolver</text>
+                <rect x="486" y="166" width="330" height="44" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.4" />
+                <text x="651" y="193" text-anchor="middle" fill="var(--svg-text)" font-size="13">Content: Raw Files, Mail Messages, IP Lookups</text>
+                <text x="651" y="246" text-anchor="middle" fill="var(--cobalt)" font-size="12.5" font-weight="700">Uses the Internet ONLY (Not the Web)</text>
               </g>
             </svg>
           </div>
@@ -217,13 +162,13 @@
             </div>
             <div class="versus-pair">
               <div class="versus-card">
-                <h4>TCP/IP Adoption (Jan 1, 1983)</h4>
-                <p>Official birthday of the Internet, when ARPANET standardized on TCP/IP so different computer networks could interoperate.</p>
+                <h4>Non-Web Internet Services</h4>
+                <p>Protocols such as Email, FTP, instant messaging, streaming, and DNS run directly on the TCP/IP network without web pages.</p>
               </div>
               <span class="versus-badge">VS</span>
               <div class="versus-card">
-                <h4>WWW &amp; Mosaic (1989 / 1993)</h4>
-                <p>Tim Berners-Lee invented the Web in 1989, and Mosaic (1993) became the first web browser that opened the Web to the public.</p>
+                <h4>Web Applications &amp; Pages</h4>
+                <p>News sites, e-commerce stores, social platforms, and cloud docs all deliver hyperlinked media through HTTP and browsers.</p>
               </div>
             </div>
           </div>
@@ -252,309 +197,20 @@
       <!-- ==================== TOPIC 2 ==================== -->
       <section id="topic-2" class="topic-section">
         <div class="topic-head">
-          <h2>2. Network Models and HTTP Foundations</h2>
+          <h2>2. HTTP Methods and Status Codes</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">Network communication is explained by the theoretical 7-layer OSI model and implemented in practice by the 4-layer TCP/IP suite, while stateless HTTP has evolved from HTTP/1.1 to HTTP/2 and HTTP/3 for faster, more secure delivery.</p>
+        <p class="topic-summary">HTTP methods tell the server whether to retrieve, create, update, or delete a resource, while three-digit status codes report whether the request succeeded, redirected, or failed on the client or server.</p>
 
         <div class="block-a-prose">
-          <h3>Protocols of the Web</h3>
-          <p>A <strong>protocol</strong> is a standardized set of rules that dictates how browsers and servers talk to each other so data can transfer reliably and web pages can render correctly. Understanding web protocols helps developers build efficient, secure, and usable web applications.</p>
-
-          <h3>The OSI Model vs. the TCP/IP Suite</h3>
-          <p>To organize how network communication works from physical signals up to user-facing apps, networking uses two closely related models. The <strong>Open Systems Interconnection (OSI) model</strong> is a theoretical, conceptual 7-layer reference model. It is valuable for teaching and understanding networking principles, although it is not directly implemented as-is in real-world networks.</p>
-          <p>The <strong>TCP/IP suite</strong> is a concrete 4-layer implementation of key concepts from the OSI model. Unlike the conceptual OSI model, TCP/IP is protocol-specific, defines exact protocols for each layer, and serves as the dominant suite powering real Internet communication such as web browsing, email, and online gaming.</p>
-
-          <div class="mini-table-wrap">
-            <table class="mini-table">
-              <thead>
-                <tr>
-                  <th>OSI Layer (7-Layer Reference)</th>
-                  <th>OSI Role &amp; Slide Protocols</th>
-                  <th>TCP/IP Layer (4-Layer Concrete)</th>
-                  <th>TCP/IP Slide Protocols</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>7. Application</td>
-                  <td>Top-level APIs and app functions (FTP, HTTP, SMTP)</td>
-                  <td rowspan="3"><strong>Application Layer</strong><br />Direct services to users (Telnet remote login, FTP file transfer, SMTP mail delivery)</td>
-                  <td rowspan="3">FTP, HTTP, SMTP</td>
-                </tr>
-                <tr>
-                  <td>6. Presentation</td>
-                  <td>Encryption/decryption, encoding, string representation (AFP, MIME)</td>
-                </tr>
-                <tr>
-                  <td>5. Session</td>
-                  <td>Build and control sessions (X.225, SCP)</td>
-                </tr>
-                <tr>
-                  <td>4. Transport</td>
-                  <td>End-to-end connections, reliability, flow control (TCP, UDP)</td>
-                  <td><strong>Transport Layer</strong><br />Reliable end-to-end communication and data transfer</td>
-                  <td>TCP, UDP</td>
-                </tr>
-                <tr>
-                  <td>3. Network</td>
-                  <td>Connection model, host addressing, message forwarding (IPv4/IPv6, RIP, QoS)</td>
-                  <td><strong>Internet Layer</strong><br />Addressing and routing sent data to its destination</td>
-                  <td>IP, ARP, ICMP</td>
-                </tr>
-                <tr>
-                  <td>2. Data Link</td>
-                  <td>Physical addressing, logical link control for error and flow control (ARP, PPP)</td>
-                  <td rowspan="2"><strong>Link Layer</strong><br />Interface to networking hardware such as Ethernet or gateways</td>
-                  <td rowspan="2">Ethernet, PPP</td>
-                </tr>
-                <tr>
-                  <td>1. Physical</td>
-                  <td>Physical networking used to send and receive signals (USB, Bluetooth)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="note-box">
-            <strong>Note: Course Slide Protocol Placement.</strong> In the course slides, Address Resolution Protocol (ARP) appears in Layer 2 (Data Link) of the OSI table and in the Internet Layer of the TCP/IP table (alongside IP and Internet Control Message Protocol, ICMP). In the same TCP/IP table, Simple Mail Transfer Protocol (SMTP) belongs to the Application Layer and User Datagram Protocol (UDP) belongs to the Transport Layer.
-          </div>
-
-          <h3>HTTP and Statelessness</h3>
-          <p>The <strong>Hypertext Transfer Protocol (HTTP)</strong> is the foundation of communication between web browsers and web servers on the World Wide Web. When a browser needs a page or resource, it sends an <strong>HTTP request</strong> to the server.</p>
-          <p>HTTP is a <strong>stateless protocol</strong>, which means every HTTP request runs completely independently of any earlier request, and the server does not store information about the client between separate requests. For example: if you open a campus bookstore site and click from the home page to a textbook details page, the web server handles the second request as a brand-new interaction without automatically remembering your first click unless extra information (such as a cookie) is sent along.</p>
-          <p>A typical HTTP request contains 5 main components:</p>
-          <ol>
-            <li><strong>HTTP version type</strong> (such as HTTP/1.1, HTTP/2, or HTTP/3).</li>
-            <li><strong>URL</strong> (the target resource address).</li>
-            <li><strong>HTTP method</strong> (the requested action verb).</li>
-            <li><strong>HTTP request headers</strong> (metadata providing context and instructions).</li>
-            <li><strong>Optional HTTP body</strong> (payload data sent to the server when needed).</li>
-          </ol>
-
-          <h3>Evolution of HTTP Versions</h3>
-          <p>Over time, HTTP has been upgraded to handle modern, media-rich websites faster and more securely:</p>
+          <h3>HTTP Methods (GET, POST, PUT, PATCH, DELETE)</h3>
+          <p>An <strong>HTTP method</strong> is a verb placed in an HTTP request to tell the server what action to perform on a target resource. Both standard browser navigation and asynchronous JavaScript requests (AJAX and Fetch) rely on these core methods:</p>
           <ul>
-            <li><strong>HTTP/1.1:</strong> Relies on a single TCP connection per request, leading to sequential (one-after-another) communication. It uses plain text and has limited multiplexing, meaning it cannot efficiently handle many concurrent requests on one connection.</li>
-            <li><strong>HTTP/2 (2015):</strong> Introduced to solve HTTP/1.1's bottlenecks. It extends persistent connections by <strong>multiplexing</strong> many concurrent requests and responses over a single TCP/IP connection, switches from plain text to an efficient <strong>binary format</strong>, and adds <strong>header compression</strong> to reduce the amount of transmitted data.</li>
-            <li><strong>HTTP/3 (2022):</strong> Implemented as a standard across all major web browsers. Instead of TCP, HTTP/3 runs on <strong>QUIC</strong>, a multiplexed transport protocol built on top of <strong>UDP</strong> (User Datagram Protocol). It improves security with built-in encryption and solves performance drops when a smartphone switches from one network to another (for example: walking out of home Wi-Fi onto mobile data while browsing a bookstore).</li>
-          </ul>
-        </div>
-
-        <figure class="block-b-figure" data-fig-tabs>
-          <div class="block-b-head">
-            <h3 class="block-b-title">OSI-to-TCP/IP Layer Mapping &amp; HTTP Version Pipelines</h3>
-            <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="osi-tcp" data-variant="cobalt" data-note="OSI splits networking into 7 conceptual layers; TCP/IP condenses them into 4 concrete layers with specific Internet protocols.">OSI vs. TCP/IP</button>
-              <button type="button" class="fig-pill" data-target="http-versions" data-variant="amber" data-note="HTTP progressed from sequential plain-text HTTP/1.1 to multiplexed binary HTTP/2 (2015) and QUIC-over-UDP HTTP/3 (2022).">HTTP/1.1 vs. 2 vs. 3</button>
-            </div>
-          </div>
-          <div class="block-b-canvas">
-            <svg viewBox="0 0 880 350" role="img" aria-label="Diagram mapping OSI layers to TCP/IP layers and comparing HTTP/1.1, HTTP/2, and HTTP/3">
-              <rect x="0" y="0" width="880" height="350" rx="10" fill="var(--svg-bg)" />
-
-              <g data-fig-panel="osi-tcp">
-                <text x="216" y="30" text-anchor="middle" fill="var(--svg-text)" font-size="15" font-weight="700">OSI Model (7 Theoretical Layers)</text>
-                <text x="664" y="30" text-anchor="middle" fill="var(--svg-text)" font-size="15" font-weight="700">TCP/IP Suite (4 Concrete Layers)</text>
-
-                <rect x="36" y="46" width="360" height="35" rx="6" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="52" y="68" fill="var(--amber)" font-size="13" font-weight="700">7. Application</text>
-                <text x="380" y="68" text-anchor="end" fill="var(--svg-muted)" font-size="12">FTP, HTTP, SMTP</text>
-
-                <rect x="36" y="87" width="360" height="35" rx="6" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="52" y="109" fill="var(--amber)" font-size="13" font-weight="700">6. Presentation</text>
-                <text x="380" y="109" text-anchor="end" fill="var(--svg-muted)" font-size="12">AFP, MIME (Enc/Dec)</text>
-
-                <rect x="36" y="128" width="360" height="35" rx="6" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="52" y="150" fill="var(--amber)" font-size="13" font-weight="700">5. Session</text>
-                <text x="380" y="150" text-anchor="end" fill="var(--svg-muted)" font-size="12">X.225, SCP</text>
-
-                <rect x="36" y="171" width="360" height="35" rx="6" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="52" y="193" fill="var(--cobalt)" font-size="13" font-weight="700">4. Transport</text>
-                <text x="380" y="193" text-anchor="end" fill="var(--svg-muted)" font-size="12">TCP, UDP</text>
-
-                <rect x="36" y="214" width="360" height="35" rx="6" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="52" y="236" fill="var(--sage)" font-size="13" font-weight="700">3. Network</text>
-                <text x="380" y="236" text-anchor="end" fill="var(--svg-muted)" font-size="12">IPv4/v6, RIP, QoS</text>
-
-                <rect x="36" y="257" width="360" height="35" rx="6" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.5" />
-                <text x="52" y="279" fill="var(--coral)" font-size="13" font-weight="700">2. Data Link</text>
-                <text x="380" y="279" text-anchor="end" fill="var(--svg-muted)" font-size="12">ARP, PPP</text>
-
-                <rect x="36" y="298" width="360" height="35" rx="6" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.5" />
-                <text x="52" y="320" fill="var(--coral)" font-size="13" font-weight="700">1. Physical</text>
-                <text x="380" y="320" text-anchor="end" fill="var(--svg-muted)" font-size="12">USB, Bluetooth</text>
-
-                <line x1="396" y1="63" x2="484" y2="104" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 3" />
-                <line x1="396" y1="104" x2="484" y2="104" stroke="var(--amber)" stroke-width="1.5" />
-                <line x1="396" y1="145" x2="484" y2="104" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 3" />
-                <line x1="396" y1="188" x2="484" y2="188" stroke="var(--cobalt)" stroke-width="1.8" />
-                <line x1="396" y1="231" x2="484" y2="231" stroke="var(--sage)" stroke-width="1.8" />
-                <line x1="396" y1="274" x2="484" y2="295" stroke="var(--coral)" stroke-width="1.5" stroke-dasharray="4 3" />
-                <line x1="396" y1="315" x2="484" y2="295" stroke="var(--coral)" stroke-width="1.5" stroke-dasharray="4 3" />
-
-                <rect x="484" y="46" width="360" height="117" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="664" y="84" text-anchor="middle" fill="var(--amber)" font-size="15" font-weight="700">Application Layer</text>
-                <text x="664" y="108" text-anchor="middle" fill="var(--svg-muted)" font-size="12.5">Direct user services (Telnet, FTP, SMTP)</text>
-                <text x="664" y="132" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="600">Protocols: FTP, HTTP, SMTP</text>
-
-                <rect x="484" y="171" width="360" height="35" rx="6" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="502" y="193" fill="var(--cobalt)" font-size="13.5" font-weight="700">Transport Layer</text>
-                <text x="828" y="193" text-anchor="end" fill="var(--svg-text)" font-size="12.5" font-weight="600">TCP, UDP</text>
-
-                <rect x="484" y="214" width="360" height="35" rx="6" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="502" y="236" fill="var(--sage)" font-size="13.5" font-weight="700">Internet Layer</text>
-                <text x="828" y="236" text-anchor="end" fill="var(--svg-text)" font-size="12.5" font-weight="600">IP, ARP, ICMP</text>
-
-                <rect x="484" y="257" width="360" height="76" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
-                <text x="664" y="288" text-anchor="middle" fill="var(--coral)" font-size="15" font-weight="700">Link Layer</text>
-                <text x="664" y="312" text-anchor="middle" fill="var(--svg-muted)" font-size="12.5">Hardware interface: Ethernet, PPP</text>
-              </g>
-
-              <g data-fig-panel="http-versions" style="display:none">
-                <rect x="30" y="28" width="256" height="294" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.8" />
-                <text x="158" y="60" text-anchor="middle" fill="var(--svg-text)" font-size="17" font-weight="700">HTTP/1.1</text>
-                <text x="158" y="82" text-anchor="middle" fill="var(--svg-muted)" font-size="12.5">Sequential over TCP</text>
-
-                <rect x="48" y="102" width="66" height="28" rx="5" fill="var(--svg-bg)" stroke="var(--svg-border)" />
-                <text x="81" y="120" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">Req 1</text>
-                <rect x="125" y="102" width="66" height="28" rx="5" fill="var(--svg-bg)" stroke="var(--svg-border)" />
-                <text x="158" y="120" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">Req 2</text>
-                <rect x="202" y="102" width="66" height="28" rx="5" fill="var(--svg-bg)" stroke="var(--svg-border)" />
-                <text x="235" y="120" text-anchor="middle" fill="var(--svg-text)" font-size="11.5">Req 3</text>
-                <text x="158" y="150" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Queued one after another</text>
-
-                <line x1="48" y1="168" x2="268" y2="168" stroke="var(--svg-border)" />
-                <text x="50" y="196" fill="var(--svg-text)" font-size="12.5">1 TCP conn per request</text>
-                <text x="50" y="224" fill="var(--svg-text)" font-size="12.5">Plain text format</text>
-                <text x="50" y="252" fill="var(--svg-text)" font-size="12.5">Limited multiplexing</text>
-                <text x="50" y="280" fill="var(--svg-muted)" font-size="12.5">Uncompressed headers</text>
-
-                <rect x="312" y="28" width="256" height="294" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="440" y="60" text-anchor="middle" fill="var(--cobalt)" font-size="17" font-weight="700">HTTP/2 (2015)</text>
-                <text x="440" y="82" text-anchor="middle" fill="var(--svg-muted)" font-size="12.5">Multiplexed Binary TCP</text>
-
-                <rect x="332" y="96" width="216" height="20" rx="4" fill="var(--svg-bg)" stroke="var(--cobalt)" />
-                <text x="440" y="110" text-anchor="middle" fill="var(--svg-text)" font-size="11">Stream 1 (Binary Frames)</text>
-                <rect x="332" y="120" width="216" height="20" rx="4" fill="var(--svg-bg)" stroke="var(--cobalt)" />
-                <text x="440" y="134" text-anchor="middle" fill="var(--svg-text)" font-size="11">Stream 2 (Concurrent)</text>
-                <text x="440" y="156" text-anchor="middle" fill="var(--cobalt)" font-size="11.5">Shared single TCP/IP pipe</text>
-
-                <line x1="330" y1="168" x2="550" y2="168" stroke="var(--svg-border)" />
-                <text x="332" y="196" fill="var(--svg-text)" font-size="12.5">Concurrent multiplexing</text>
-                <text x="332" y="224" fill="var(--svg-text)" font-size="12.5">Efficient binary format</text>
-                <text x="332" y="252" fill="var(--svg-text)" font-size="12.5">Header compression</text>
-                <text x="332" y="280" fill="var(--svg-muted)" font-size="12.5">1 persistent TCP/IP conn</text>
-
-                <rect x="594" y="28" width="256" height="294" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="722" y="60" text-anchor="middle" fill="var(--amber)" font-size="17" font-weight="700">HTTP/3 (2022)</text>
-                <text x="722" y="82" text-anchor="middle" fill="var(--svg-muted)" font-size="12.5">QUIC over UDP</text>
-
-                <rect x="614" y="96" width="98" height="26" rx="5" fill="var(--svg-bg)" stroke="var(--sage)" />
-                <text x="663" y="113" text-anchor="middle" fill="var(--sage)" font-size="11.5" font-weight="600">Wi-Fi</text>
-                <rect x="732" y="96" width="98" height="26" rx="5" fill="var(--svg-bg)" stroke="var(--amber)" />
-                <text x="781" y="113" text-anchor="middle" fill="var(--amber)" font-size="11.5" font-weight="600">Mobile 5G</text>
-                <rect x="614" y="130" width="216" height="24" rx="5" fill="var(--svg-bg)" stroke="var(--amber)" />
-                <text x="722" y="146" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-weight="600">Encrypted QUIC / UDP</text>
-
-                <line x1="612" y1="168" x2="832" y2="168" stroke="var(--svg-border)" />
-                <text x="614" y="196" fill="var(--svg-text)" font-size="12.5">Uses QUIC over UDP</text>
-                <text x="614" y="224" fill="var(--svg-text)" font-size="12.5">Built-in encryption</text>
-                <text x="614" y="252" fill="var(--svg-text)" font-size="12.5">Smooth network switching</text>
-                <text x="614" y="280" fill="var(--svg-muted)" font-size="12.5">Standard in major browsers</text>
-              </g>
-            </svg>
-          </div>
-          <figcaption class="block-b-note">OSI splits networking into 7 conceptual layers; TCP/IP condenses them into 4 concrete layers with specific Internet protocols.</figcaption>
-        </figure>
-
-        <div class="block-c">
-          <div class="block-c-label">Quick Reference: HTTP Versions Compared</div>
-          <div class="block-c-table-wrap">
-            <table class="block-c-table">
-              <thead>
-                <tr>
-                  <th>Version</th>
-                  <th>Transport</th>
-                  <th>Key Features</th>
-                  <th>Fresh Example</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>HTTP/1.1</strong></td>
-                  <td>TCP (1 connection per request)</td>
-                  <td>Sequential communication, plain text format, limited multiplexing</td>
-                  <td>Loading a photo gallery one thumbnail after another in plain text.</td>
-                </tr>
-                <tr>
-                  <td><strong>HTTP/2 (2015)</strong></td>
-                  <td>Single persistent TCP/IP connection</td>
-                  <td>Multiplexing many concurrent requests/responses, binary format, header compression</td>
-                  <td>Fetching 20 dashboard icons simultaneously over one connection with smaller headers.</td>
-                </tr>
-                <tr>
-                  <td><strong>HTTP/3 (2022)</strong></td>
-                  <td>QUIC over UDP</td>
-                  <td>Multiplexed UDP transport, built-in encryption, smooth mobile network switching</td>
-                  <td>Keeping a navigation map fast when a phone switches from office Wi-Fi to cellular data.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="exam-trap">
-          <div class="exam-trap-head">Exam Trap</div>
-          <h4>OSI vs. TCP/IP Implementation &amp; HTTP/3 Transport</h4>
-          <p><strong>Trap:</strong> Calling the OSI model the concrete protocol suite implemented on the real Internet, or assuming HTTP/3 still uses TCP like HTTP/1.1 and HTTP/2.</p>
-          <p><strong>Rule:</strong> OSI (7 layers) is theoretical and conceptual; TCP/IP (4 layers) is the concrete, dominant Internet suite. HTTP/1.1 and HTTP/2 run over TCP, whereas HTTP/3 switches to QUIC over UDP.</p>
-        </div>
-
-        <div class="topic-check" data-correct="0" data-explanation="HTTP/3 (2022) uses QUIC over UDP with built-in encryption and specifically addresses performance problems when a smartphone switches from one network to another.">
-          <div class="quiz-eyebrow">Topic Knowledge Check</div>
-          <p class="quiz-question">A commuter is checking live train arrivals in a mobile web browser while walking from a station's Wi-Fi onto cellular data. Which protocol upgrade was specifically designed to keep performance smooth during this type of network switch?</p>
-          <div class="quiz-options">
-            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>HTTP/3 running on QUIC over UDP with built-in encryption</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>HTTP/2 using binary multiplexing on one TCP connection</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>HTTP/1.1 using persistent keep-alive streams over TCP</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>HTTPS over HTTP/1.1 with TLS caching on TCP port 443</span></button>
-          </div>
-          <div class="quiz-feedback" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <!-- ==================== TOPIC 3 ==================== -->
-      <section id="topic-3" class="topic-section">
-        <div class="topic-head">
-          <h2>3. URLs, URIs, HTTP Methods, Headers, Body, and Status Codes</h2>
-          <span class="tag tag-tested">Frequently Tested</span>
-        </div>
-        <p class="topic-summary">Every HTTP exchange uses a URL to locate a resource, a method to state the action, headers and an optional body to carry metadata and payload, and a three-digit status code to report the server's result.</p>
-
-        <div class="block-a-prose">
-          <h3>URI vs. URL and the 6 URL Components</h3>
-          <p>A <strong>Uniform Resource Identifier (URI)</strong> is a broad identifier used to name any resource, whether or not it tells you where to download it. For example: <code>mailto:example@example.com</code> is a URI because it identifies an email address as a resource, even though it does not give a web server location on the Internet.</p>
-          <p>A <strong>Uniform Resource Locator (URL)</strong> is a specific kind of URI that acts as an address specifying both the location of a resource on the Internet and the protocol used to access it. For example: <code>https://www.google.com</code> is a URL (and also a URI) because it pinpoints Google's site using the HTTPS protocol.</p>
-          <p>A full URL is built from 6 distinct components:</p>
-          <ol>
-            <li><strong>Protocol (Scheme):</strong> Defines how the browser communicates with the server. Examples include <code>http</code>, <code>https</code>, <code>ftp</code>, and <code>file</code>.</li>
-            <li><strong>Domain Name:</strong> The human-readable host name of the server. For example: <code>example.com</code> or <code>www.google.com</code>.</li>
-            <li><strong>Port:</strong> The numerical doorway on the server that accepts the connection. Default ports are <code>80</code> for HTTP and <code>443</code> for HTTPS, as in <code>https://google.com:443</code>.</li>
-            <li><strong>Path:</strong> The exact location of the requested resource on the server. For example: <code>/favicon.ico</code> in <code>https://www.google.com/favicon.ico</code>.</li>
-            <li><strong>Query String:</strong> Begins with <code>?</code> and carries extra key-value data sent to the server. For example: <code>?q=cat</code> in <code>https://www.google.com/search?q=cat</code>.</li>
-            <li><strong>Fragment:</strong> Begins with <code>#</code> and jumps to a specific HTML element ID inside the page. For example: <code>#History</code> in <code>https://en.wikipedia.org/wiki/World_Wide_Web#History</code>.</li>
-          </ol>
-
-          <h3>HTTP Methods</h3>
-          <p>An <strong>HTTP method</strong> is a verb placed in an HTTP request to tell the server what action to perform on the target URL. Developers commonly test these methods against RESTful Application Programming Interfaces (APIs, web services that expose resources over HTTP) such as the JSONPlaceholder test API using tools like Postman.</p>
-          <ul>
-            <li><strong>GET:</strong> Retrieves data from a resource (for example: <code>GET https://jsonplaceholder.typicode.com/posts/1</code>).</li>
-            <li><strong>POST:</strong> Creates a new resource, sending the new item's data inside the request body (for example: <code>POST https://jsonplaceholder.typicode.com/posts</code>).</li>
-            <li><strong>PUT:</strong> Updates an existing resource <strong>completely</strong> by sending the full updated resource fields in the body (for example: <code>PUT https://jsonplaceholder.typicode.com/posts/1</code>).</li>
-            <li><strong>PATCH:</strong> Updates an existing resource <strong>partially</strong> by sending only the modified fields in the body (for example: <code>PATCH https://jsonplaceholder.typicode.com/posts/1</code>).</li>
-            <li><strong>DELETE:</strong> Removes the specified resource (for example: <code>DELETE https://jsonplaceholder.typicode.com/posts/1</code>).</li>
-            <li><strong>HEAD and OPTIONS:</strong> Additional standard HTTP verbs included in the protocol's method list.</li>
+            <li><strong>GET:</strong> Retrieves data from a server resource. This is the default method a browser sends when loading a webpage (for example: <code>GET /posts/1</code>).</li>
+            <li><strong>POST:</strong> Creates a new resource by sending the new item's data inside the request body (for example: <code>POST /posts</code>). A successful creation typically returns status code <code>201 Created</code>.</li>
+            <li><strong>PUT:</strong> Updates or replaces an existing resource on the server by sending the updated record inside the request body. When an AJAX or Fetch request needs to update existing server data, <code>PUT</code> is the standard method used (for example: <code>PUT /posts/1</code>).</li>
+            <li><strong>PATCH:</strong> Updates an existing resource <strong>partially</strong> by sending only the modified fields in the request body (for example: <code>PATCH /posts/1</code>).</li>
+            <li><strong>DELETE:</strong> Removes the specified resource from the server (for example: <code>DELETE /posts/1</code>).</li>
           </ul>
 
           <div class="note-box">
@@ -563,93 +219,75 @@
 
           <h3>GET vs. POST for Submitting Forms</h3>
           <p>Submitting sensitive or large form data with HTTP <code>GET</code> is bad practice for two major reasons. First, <strong>Security</strong>: <code>GET</code> appends form values directly to the URL query string in plain text, exposing private data in the browser address bar and browsing history. Second, <strong>Size Limit</strong>: URLs have a strict maximum length, so <code>GET</code> cannot transmit large payloads.</p>
-          <p>HTTP <code>POST</code> places form data inside the HTTP request body instead of the URL, avoiding URL length limits and keeping values out of the address bar. However, <code>POST</code> alone does <strong>not</strong> encrypt data; HTTPS is what encrypts traffic in transit.</p>
+          <p>HTTP <code>POST</code> places form data inside the HTTP request body instead of the URL, avoiding URL length limits and keeping values out of the address bar. For example: a login form or a long feedback form should always use <code>method="post"</code>. However, <code>POST</code> alone does <strong>not</strong> encrypt data; HTTPS is what encrypts traffic in transit.</p>
 
-          <h3>HTTP Headers and HTTP Body</h3>
-          <p><strong>HTTP request headers</strong> are extra metadata lines sent by the client (such as a browser), and <strong>HTTP response headers</strong> are extra metadata lines sent by the server. Headers provide context and instructions so both sides interpret the message properly. Four common headers appear on the slides:</p>
-          <ul>
-            <li><code>Authorization</code>: Carries credentials to authenticate the client with the server.</li>
-            <li><code>Content-Type</code>: Specifies the media format of the data inside the body (for example: <code>application/json</code> or <code>image/jpeg</code>).</li>
-            <li><code>User-Agent</code>: Identifies the requesting browser's application type and operating system.</li>
-            <li><code>Cookie</code>: Sends stored HTTP cookies back to the server that the server previously issued using the <code>Set-Cookie</code> response header.</li>
-          </ul>
-          <p>The <strong>HTTP body</strong> holds the actual payload data being sent or received. For example: in a request, the body may carry login form data; in a response, the body may carry the requested page's HTML. Body data can be plain text, JSON, XML, or binary data like an image. Not every HTTP request includes a body, and the <code>Content-Type</code> header tells the receiver how to read it.</p>
-
-          <h3>HTTP Status Codes</h3>
+          <h3>HTTP Status Codes (200, 201, 301, 302, 400, 401, 403, 404, 500)</h3>
           <p>An <strong>HTTP status code</strong> is a three-digit number returned by the server to report the outcome of a client's request. The first digit identifies the response class:</p>
           <ul>
             <li><strong>1xx (Informational):</strong> The request was received and processing continues.</li>
-            <li><strong>2xx (Successful):</strong> The request was received, understood, and accepted. Key codes: <code>200 OK</code> (generic success), <code>201 Created</code> (a new item was created in the app or database), and <code>204 No Content</code> (succeeded, with no body payload returned).</li>
-            <li><strong>3xx (Redirection):</strong> Further action is needed to complete the request. Key codes: <code>301 Moved Permanently</code> (for example: a resource permanently moved from <code>public/images</code> to <code>static/images</code>) and <code>302 Moved Temporarily</code> (a resource redirected to a temporary path).</li>
-            <li><strong>4xx (Client Error):</strong> The request has bad syntax or cannot be fulfilled due to a client-side issue. Key codes: <code>400 Bad Request</code> (missing required URL parameters, header, or body), <code>401 Unauthorized</code> (authentication failure when accessing a resource that requires login), <code>403 Forbidden</code> (the server understood the request, but refuses to authorize it due to application rules such as not being an admin), and <code>404 Not Found</code> (the requested resource does not exist on the server).</li>
-            <li><strong>5xx (Server Error):</strong> The server failed to fulfill an apparently valid request. Key codes: <code>500 Internal Server Error</code> (the application crashes with a runtime error), <code>502 Bad Gateway</code> (the web application calls a third-party API that is down or returns an invalid response), and <code>503 Service Unavailable</code> (the server is temporarily overloaded by heavy traffic or an internal server times out).</li>
+            <li><strong>2xx (Successful):</strong> The request was received, understood, and accepted. Key codes: <code>200 OK</code> (standard success for web pages and Fetch/AJAX calls), <code>201 Created</code> (the server created a new resource in the app or database, typically following a <code>POST</code> request), and <code>204 No Content</code> (succeeded with no body payload returned).</li>
+            <li><strong>3xx (Redirection):</strong> Further action is needed to complete the request. Key codes: <code>301 Moved Permanently</code> (for example: a resource permanently moved from <code>public/images</code> to <code>static/images</code>) and <code>302 Moved Temporarily</code> (a resource redirected to a temporary path while keeping the original URL).</li>
+            <li><strong>4xx (Client Error):</strong> The request has bad syntax or cannot be fulfilled due to a client-side issue. Key codes: <code>400 Bad Request</code> (missing required URL parameters, header, or malformed body), <code>401 Unauthorized</code> (authentication failure when accessing a resource that requires login), <code>403 Forbidden</code> (the server understood the request and knows who the user is, but refuses permission due to role rules such as not being an admin), and <code>404 Not Found</code> (the requested resource does not exist on the server).</li>
+            <li><strong>5xx (Server Error):</strong> The server failed to fulfill an apparently valid request. Key code: <code>500 Internal Server Error</code> (the server application crashed with an unexpected runtime error). Related codes include <code>502 Bad Gateway</code> (invalid upstream API response) and <code>503 Service Unavailable</code> (temporary overload or timeout).</li>
           </ul>
         </div>
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">URL Component Breakdown &amp; HTTP Status Code Classes</h3>
+            <h3 class="block-b-title">HTTP Methods (CRUD) &amp; Status Code Classes</h3>
             <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="url-anatomy" data-variant="amber" data-note="Every URL combines up to 6 parts: protocol, domain name, port, path, query string (?), and fragment (#).">6 URL Components</button>
+              <button type="button" class="fig-pill is-active" data-target="http-methods" data-variant="amber" data-note="GET reads data, POST creates a new resource (often returning 201), PUT/PATCH update existing data, and DELETE removes it.">HTTP Methods &amp; GET vs. POST</button>
               <button type="button" class="fig-pill" data-target="status-classes" data-variant="cobalt" data-note="The first digit of an HTTP status code immediately tells you whether the response succeeded (2xx), redirected (3xx), or failed on the client (4xx) or server (5xx).">Status Code Classes</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 310" role="img" aria-label="Diagram breaking down the 6 parts of a URL and grouping HTTP status codes by class">
+            <svg viewBox="0 0 880 310" role="img" aria-label="Diagram comparing HTTP methods GET, POST, PUT, PATCH, DELETE and grouping HTTP status codes by class">
               <rect x="0" y="0" width="880" height="310" rx="10" fill="var(--svg-bg)" />
 
-              <g data-fig-panel="url-anatomy">
-                <rect x="24" y="22" width="186" height="58" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="117" y="46" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">1. Protocol</text>
-                <text x="117" y="66" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">http, https, ftp, file</text>
+              <g data-fig-panel="http-methods">
+                <rect x="24" y="20" width="156" height="172" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.8" />
+                <text x="102" y="50" text-anchor="middle" fill="var(--cobalt)" font-size="16" font-weight="700">GET</text>
+                <text x="102" y="76" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Read / Load</text>
+                <text x="102" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Fetches page or</text>
+                <text x="102" y="118" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">API data</text>
+                <text x="102" y="152" text-anchor="middle" fill="var(--cobalt)" font-size="11.5" font-weight="700">Typical: 200 OK</text>
+                <text x="102" y="174" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Data in URL</text>
 
-                <rect x="234" y="22" width="194" height="58" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="331" y="46" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">3. Port</text>
-                <text x="331" y="66" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Default: 80 HTTP / 443 HTTPS</text>
+                <rect x="193" y="20" width="156" height="172" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
+                <text x="271" y="50" text-anchor="middle" fill="var(--sage)" font-size="16" font-weight="700">POST</text>
+                <text x="271" y="76" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Create New</text>
+                <text x="271" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Submits form or</text>
+                <text x="271" y="118" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">adds new record</text>
+                <text x="271" y="152" text-anchor="middle" fill="var(--sage)" font-size="11.5" font-weight="700">Typical: 201 Created</text>
+                <text x="271" y="174" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Data in Body</text>
 
-                <rect x="492" y="22" width="238" height="58" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="611" y="46" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">5. Query String (?)</text>
-                <text x="611" y="66" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Extra data sent to server</text>
+                <rect x="362" y="20" width="156" height="172" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.8" />
+                <text x="440" y="50" text-anchor="middle" fill="var(--amber)" font-size="16" font-weight="700">PUT</text>
+                <text x="440" y="76" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Full Update</text>
+                <text x="440" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Updates existing</text>
+                <text x="440" y="118" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">data via AJAX</text>
+                <text x="440" y="152" text-anchor="middle" fill="var(--amber)" font-size="11.5" font-weight="700">Typical: 200 OK</text>
+                <text x="440" y="174" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Full Body Payload</text>
 
-                <line x1="78" y1="80" x2="78" y2="122" stroke="var(--amber)" stroke-width="1.8" />
-                <line x1="322" y1="80" x2="322" y2="122" stroke="var(--sage)" stroke-width="1.8" />
-                <line x1="611" y1="80" x2="611" y2="122" stroke="var(--amber)" stroke-width="1.8" />
+                <rect x="531" y="20" width="156" height="172" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="609" y="50" text-anchor="middle" fill="var(--amber)" font-size="16" font-weight="700">PATCH</text>
+                <text x="609" y="76" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Partial Update</text>
+                <text x="609" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Sends only changed</text>
+                <text x="609" y="118" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">fields in body</text>
+                <text x="609" y="152" text-anchor="middle" fill="var(--amber)" font-size="11.5" font-weight="700">Typical: 200 OK</text>
+                <text x="609" y="174" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Partial Body</text>
 
-                <rect x="24" y="122" width="832" height="54" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
+                <rect x="700" y="20" width="156" height="172" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.8" />
+                <text x="778" y="50" text-anchor="middle" fill="var(--coral)" font-size="16" font-weight="700">DELETE</text>
+                <text x="778" y="76" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Remove Item</text>
+                <text x="778" y="102" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Deletes specified</text>
+                <text x="778" y="118" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">server resource</text>
+                <text x="778" y="152" text-anchor="middle" fill="var(--coral)" font-size="11.5" font-weight="700">200 OK / 204</text>
+                <text x="778" y="174" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Target URL ID</text>
 
-                <rect x="34" y="131" width="88" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.8" />
-                <text x="78" y="154" text-anchor="middle" fill="var(--amber)" font-size="13.5" font-weight="700">https://</text>
-
-                <rect x="128" y="131" width="156" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.8" />
-                <text x="206" y="154" text-anchor="middle" fill="var(--cobalt)" font-size="13.5" font-weight="700">api.campus.edu</text>
-
-                <rect x="290" y="131" width="64" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.8" />
-                <text x="322" y="154" text-anchor="middle" fill="var(--sage)" font-size="13.5" font-weight="700">:443</text>
-
-                <rect x="360" y="131" width="178" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.8" />
-                <text x="449" y="154" text-anchor="middle" fill="var(--coral)" font-size="13.5" font-weight="700">/courses/cpit405</text>
-
-                <rect x="544" y="131" width="134" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.8" />
-                <text x="611" y="154" text-anchor="middle" fill="var(--amber)" font-size="13.5" font-weight="700">?term=fall</text>
-
-                <rect x="684" y="131" width="162" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.8" />
-                <text x="765" y="154" text-anchor="middle" fill="var(--cobalt)" font-size="13.5" font-weight="700">#syllabus</text>
-
-                <line x1="206" y1="176" x2="206" y2="220" stroke="var(--cobalt)" stroke-width="1.8" />
-                <line x1="449" y1="176" x2="449" y2="220" stroke="var(--coral)" stroke-width="1.8" />
-                <line x1="765" y1="176" x2="765" y2="220" stroke="var(--cobalt)" stroke-width="1.8" />
-
-                <rect x="76" y="220" width="248" height="58" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="200" y="244" text-anchor="middle" fill="var(--cobalt)" font-size="13" font-weight="700">2. Domain Name</text>
-                <text x="200" y="264" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Human-readable server address</text>
-
-                <rect x="346" y="220" width="212" height="58" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.5" />
-                <text x="452" y="244" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">4. Path</text>
-                <text x="452" y="264" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Resource location on server</text>
-
-                <rect x="580" y="220" width="276" height="58" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="718" y="244" text-anchor="middle" fill="var(--cobalt)" font-size="13" font-weight="700">6. Fragment (#)</text>
-                <text x="718" y="264" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Specific HTML element ID in page</text>
+                <rect x="24" y="212" width="832" height="78" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.6" />
+                <text x="440" y="240" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">GET vs. POST Form Security &amp; Size Rule</text>
+                <text x="440" y="264" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">GET exposes values in the URL and hits length limits. POST puts values in the body (pair with HTTPS for encryption).</text>
               </g>
 
               <g data-fig-panel="status-classes" style="display:none">
@@ -663,7 +301,7 @@
                 <rect x="40" y="83" width="66" height="30" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" />
                 <text x="73" y="103" text-anchor="middle" fill="var(--sage)" font-size="13.5" font-weight="700">2xx</text>
                 <text x="126" y="103" fill="var(--sage)" font-size="14" font-weight="700">Successful</text>
-                <text x="310" y="103" fill="var(--svg-text)" font-size="13">200 OK   |   201 Created   |   204 No Content</text>
+                <text x="310" y="103" fill="var(--svg-text)" font-size="13">200 OK (AJAX/Page)   |   201 Created (after POST)   |   204 No Content</text>
 
                 <rect x="28" y="130" width="824" height="48" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.8" />
                 <rect x="40" y="139" width="66" height="30" rx="6" fill="var(--svg-bg)" stroke="var(--cobalt)" />
@@ -681,11 +319,11 @@
                 <rect x="40" y="251" width="66" height="30" rx="6" fill="var(--svg-bg)" stroke="var(--coral)" />
                 <text x="73" y="271" text-anchor="middle" fill="var(--coral)" font-size="13.5" font-weight="700">5xx</text>
                 <text x="126" y="271" fill="var(--coral)" font-size="14" font-weight="700">Server Error</text>
-                <text x="310" y="271" fill="var(--svg-text)" font-size="13">500 Internal Error | 502 Bad Gateway | 503 Unavailable</text>
+                <text x="310" y="271" fill="var(--svg-text)" font-size="13">500 Internal Server Error | 502 Bad Gateway | 503 Unavailable</text>
               </g>
             </svg>
           </div>
-          <figcaption class="block-b-note">Every URL combines up to 6 parts: protocol, domain name, port, path, query string (?), and fragment (#).</figcaption>
+          <figcaption class="block-b-note">GET reads data, POST creates a new resource (often returning 201), PUT/PATCH update existing data, and DELETE removes it.</figcaption>
         </figure>
 
         <div class="block-c">
@@ -704,21 +342,21 @@
                 "fields": ["Class / Type", "Core Meaning", "Key Distinction", "Fresh Example (Library API)"],
                 "items": [
                   {
-                    "name": "401 Unauthorized",
+                    "name": "200 OK",
                     "values": {
-                      "Class / Type": "4xx Client Error",
-                      "Core Meaning": "Authentication failure: the client has not proven its identity.",
-                      "Key Distinction": "Fix by logging in or sending valid Authorization credentials.",
-                      "Fresh Example (Library API)": "A guest tries to view borrowed books without signing into a library account."
+                      "Class / Type": "2xx Successful",
+                      "Core Meaning": "Standard successful response carrying the requested data.",
+                      "Key Distinction": "Default success status for loading pages and successful Fetch/AJAX calls.",
+                      "Fresh Example (Library API)": "GET /catalog/books/12 returns the book title and availability."
                     }
                   },
                   {
-                    "name": "403 Forbidden",
+                    "name": "201 Created",
                     "values": {
-                      "Class / Type": "4xx Client Error",
-                      "Core Meaning": "Server understood the request but refuses permission due to app rules.",
-                      "Key Distinction": "Identity is known, yet the account lacks privileges (e.g., not an admin).",
-                      "Fresh Example (Library API)": "A signed-in student tries to delete a catalog book reserved for librarians."
+                      "Class / Type": "2xx Successful",
+                      "Core Meaning": "A new resource was successfully created in the app or database.",
+                      "Key Distinction": "More specific than 200; typically returned after a successful POST request.",
+                      "Fresh Example (Library API)": "POST /reservations creates a new hold record for a textbook."
                     }
                   },
                   {
@@ -740,21 +378,30 @@
                     }
                   },
                   {
-                    "name": "200 OK",
+                    "name": "400 Bad Request",
                     "values": {
-                      "Class / Type": "2xx Successful",
-                      "Core Meaning": "Generic successful response carrying the requested data.",
-                      "Key Distinction": "Standard success for retrieving or updating existing resources.",
-                      "Fresh Example (Library API)": "GET /catalog/books/12 returns the book title and availability."
+                      "Class / Type": "4xx Client Error",
+                      "Core Meaning": "The server rejected the request due to malformed syntax or missing inputs.",
+                      "Key Distinction": "Problem is invalid request format, not authentication or missing URL.",
+                      "Fresh Example (Library API)": "POST /reservations arrives with malformed JSON missing the book ID."
                     }
                   },
                   {
-                    "name": "201 Created",
+                    "name": "401 Unauthorized",
                     "values": {
-                      "Class / Type": "2xx Successful",
-                      "Core Meaning": "A new resource was successfully created in the app or database.",
-                      "Key Distinction": "More specific than 200; typically returned after a successful POST.",
-                      "Fresh Example (Library API)": "POST /reservations creates a new hold record for a textbook."
+                      "Class / Type": "4xx Client Error",
+                      "Core Meaning": "Authentication failure: the client has not proven its identity.",
+                      "Key Distinction": "Fix by logging in or sending valid credentials.",
+                      "Fresh Example (Library API)": "A guest tries to view borrowed books without signing into a library account."
+                    }
+                  },
+                  {
+                    "name": "403 Forbidden",
+                    "values": {
+                      "Class / Type": "4xx Client Error",
+                      "Core Meaning": "Server understood the request but refuses permission due to app rules.",
+                      "Key Distinction": "Identity is known, yet the account lacks privileges (e.g., not an admin).",
+                      "Fresh Example (Library API)": "A signed-in student tries to delete a catalog book reserved for librarians."
                     }
                   },
                   {
@@ -771,35 +418,17 @@
                     "values": {
                       "Class / Type": "5xx Server Error",
                       "Core Meaning": "The web application crashed due to an unexpected runtime error.",
-                      "Key Distinction": "Bug or crash inside the app server itself, not a third-party API.",
+                      "Key Distinction": "Bug or crash inside the app server itself, not a client mistake.",
                       "Fresh Example (Library API)": "A broken fine-calculation bug crashes the server during checkout."
-                    }
-                  },
-                  {
-                    "name": "502 Bad Gateway",
-                    "values": {
-                      "Class / Type": "5xx Server Error",
-                      "Core Meaning": "The server received an invalid response from an upstream third-party API.",
-                      "Key Distinction": "Caused when your server calls an external service that is down or broken.",
-                      "Fresh Example (Library API)": "The library app calls an external ISBN lookup API that returns corrupted data."
-                    }
-                  },
-                  {
-                    "name": "503 Service Unavailable",
-                    "values": {
-                      "Class / Type": "5xx Server Error",
-                      "Core Meaning": "Server is temporarily unable to handle requests due to overload or timeout.",
-                      "Key Distinction": "Temporary capacity or timeout issue, often during heavy traffic.",
-                      "Fresh Example (Library API)": "Exam-week traffic overwhelms the portal and requests time out."
                     }
                   },
                   {
                     "name": "PUT Method",
                     "values": {
                       "Class / Type": "HTTP Method (Full Update)",
-                      "Core Meaning": "Replaces an existing resource completely with all fields in the body.",
-                      "Key Distinction": "Sends the entire updated record rather than just one changed field.",
-                      "Fresh Example (Library API)": "PUT /books/12 sends title, author, year, and shelf together to replace record 12."
+                      "Core Meaning": "Updates or replaces an existing resource completely with fields in the body.",
+                      "Key Distinction": "Standard AJAX method for updating existing server data.",
+                      "Fresh Example (Library API)": "PUT /books/12 sends title, author, year, and shelf together to update record 12."
                     }
                   },
                   {
@@ -809,6 +438,15 @@
                       "Core Meaning": "Updates only specific fields of an existing resource.",
                       "Key Distinction": "Leaves untouched fields unchanged; never spell it PATH.",
                       "Fresh Example (Library API)": "PATCH /books/12 sends only the new shelf number without resending the whole book."
+                    }
+                  },
+                  {
+                    "name": "POST vs. GET",
+                    "values": {
+                      "Class / Type": "HTTP Methods (Create vs. Read)",
+                      "Core Meaning": "GET retrieves data via URL; POST sends data in the request body.",
+                      "Key Distinction": "Use POST for sensitive or large forms; pair with HTTPS for encryption.",
+                      "Fresh Example (Library API)": "GET searches /books?q=web; POST /reservations submits a hold form in the body."
                     }
                   }
                 ]
@@ -828,7 +466,7 @@
           <div class="exam-trap-head">Exam Trap</div>
           <h4>PUT vs. PATCH and POST vs. HTTPS Encryption</h4>
           <p><strong>Trap:</strong> Thinking <code>POST</code> encrypts form data because values disappear from the URL, or treating <code>PUT</code> and <code>PATCH</code> as identical.</p>
-          <p><strong>Rule:</strong> <code>POST</code> moves form data into the request body (avoiding URL exposure and length limits), while <strong>HTTPS</strong> provides encryption. <code>PUT</code> replaces a whole resource; <code>PATCH</code> modifies only part of it.</p>
+          <p><strong>Rule:</strong> <code>POST</code> moves form data into the request body (avoiding URL exposure and length limits), while <strong>HTTPS</strong> provides encryption. <code>PUT</code> replaces an existing resource; <code>PATCH</code> modifies only part of it.</p>
         </div>
 
         <div class="topic-check" data-correct="1" data-explanation="Because the nurse is already logged in (authenticated) but lacks director privileges to perform the deletion, the server refuses authorization with 403 Forbidden rather than 401 Unauthorized.">
@@ -839,436 +477,6 @@
             <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>403 Forbidden</code></span></button>
             <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>401 Unauthorized</code></span></button>
             <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>404 Not Found</code></span></button>
-          </div>
-          <div class="quiz-feedback" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <!-- ==================== TOPIC 4 ==================== -->
-      <section id="topic-4" class="topic-section">
-        <div class="topic-head">
-          <h2>4. How a Web Page Loads End-to-End</h2>
-          <span class="tag tag-tested">Frequently Tested</span>
-        </div>
-        <p class="topic-summary">Loading a secure webpage follows a strict seven-step chain: URL entry, DNS lookup, TCP three-way handshake, TLS encryption handshake, HTTP GET request, HTTP response and rendering, and connection reuse.</p>
-
-        <div class="block-a-prose">
-          <h3>Following One Request From Address Bar to Screen</h3>
-          <p>Typing a website address and seeing a working page feels instant, yet several protocols cooperate behind the scenes in a fixed order. To trace every step clearly, follow Hind's shoe-shopping journey as she visits <code>https://amazon.com</code>:</p>
-          <ol>
-            <li><strong>URL Entry:</strong> Hind opens her web browser (for example: Chrome) and types the human-readable URL <code>https://amazon.com</code> into the address bar.</li>
-            <li><strong>DNS Lookup (UDP Port 53):</strong> Computers route traffic using numerical Internet Protocol (IP) addresses rather than words. Behind the scenes, the browser sends a <strong>Domain Name System (DNS)</strong> query, typically over User Datagram Protocol (UDP) on port <code>53</code>, to a DNS server. Acting like a phone book for websites, the DNS server translates <code>amazon.com</code> into the numerical IP address of Amazon's web server so the browser knows where to send its request.</li>
-            <li><strong>TCP Three-Way Handshake (Port 443):</strong> Next, the browser opens a <strong>Transmission Control Protocol (TCP)</strong> connection to that IP address on port <code>443</code> (the default port for HTTPS). TCP guarantees reliable delivery by breaking data into packets and reassembling them in order at the destination. To establish this link with Amazon's <strong>web server</strong> (the system software running on the physical server to deliver web content), the browser and server perform a <strong>three-way handshake</strong>: <code>SYN</code> (client requests connection), <code>SYN-ACK</code> (server acknowledges and agrees), and <code>ACK</code> (client confirms).</li>
-            <li><strong>HTTPS / TLS Handshake:</strong> Because the address uses <code>https</code> (HTTP over <strong>Transport Layer Security, TLS</strong>), the browser and server must establish an encrypted session before sending web pages:
-              <ul>
-                <li>The browser initiates the TLS handshake with a request to the server.</li>
-                <li>The server replies with its protocol version, session ID, and a digital certificate containing the server's <strong>public key</strong>.</li>
-                <li>The browser verifies that digital certificate with a trusted <strong>Certificate Authority (CA)</strong> to confirm the website is authentic.</li>
-                <li>Once verified, the browser generates a random <strong>session key</strong>, encrypts it using the server's <strong>public key</strong> from the certificate, and sends it to the server.</li>
-                <li>The server uses its secret <strong>private key</strong> to decrypt the session key.</li>
-                <li>Both browser and server now hold the exact same <strong>shared symmetric encryption key</strong>, which they use to encrypt and decrypt all data exchanged during the session.</li>
-              </ul>
-            </li>
-            <li><strong>HTTP Request:</strong> Inside the encrypted tunnel, the browser sends an HTTP <code>GET</code> request asking for the homepage at the URL. The request includes the HTTP method and request headers (such as <code>User-Agent</code>) describing the browser to the server.</li>
-            <li><strong>HTTP Response and Browser Rendering:</strong> The web server processes the request and replies with an HTTP status code, response headers, and a payload body containing the page's HTML (structure), CSS (styling), and JavaScript (interactivity). The browser renders those files into the interactive shoe-store page on screen.</li>
-            <li><strong>Subsequent HTTP Requests and Connection Reuse:</strong> As Hind clicks shoe listings and filters, her browser sends additional HTTP requests and receives fresh payloads. To avoid repeating the delay of new TCP and TLS handshakes on every click, the browser keeps the TCP/TLS connection open. If either the browser or the server sits idle for a set timeout period, either side may close the connection to save resources.</li>
-          </ol>
-        </div>
-
-        <figure class="block-b-figure" data-fig-tabs>
-          <div class="block-b-head">
-            <h3 class="block-b-title">End-to-End Secure Page Load: Hind Visits https://amazon.com</h3>
-            <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="phase-connect" data-variant="cobalt" data-note="Steps 1 to 3: DNS translates amazon.com to an IP over UDP port 53, then TCP connects on port 443 using SYN, SYN-ACK, and ACK.">1. URL, DNS &amp; TCP</button>
-              <button type="button" class="fig-pill" data-target="phase-tls" data-variant="amber" data-note="Step 4 (TLS Handshake): The browser checks the server certificate with a CA, encrypts a new session key with the server's public key, and both sides share a symmetric key.">2. TLS Handshake</button>
-              <button type="button" class="fig-pill" data-target="phase-http" data-variant="sage" data-note="Steps 5 to 7: The browser sends HTTP GET, renders the HTML/CSS/JS response, and reuses the open TCP/TLS connection until an idle timeout.">3. HTTP &amp; Reuse</button>
-            </div>
-          </div>
-          <div class="block-b-canvas">
-            <svg viewBox="0 0 880 320" role="img" aria-label="Sequence diagram showing DNS lookup, TCP three-way handshake, TLS handshake, HTTP request/response, and connection reuse">
-              <defs>
-                <marker id="arr-cobalt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--cobalt)" />
-                </marker>
-                <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)" />
-                </marker>
-                <marker id="arr-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--sage)" />
-                </marker>
-              </defs>
-
-              <rect x="0" y="0" width="880" height="320" rx="10" fill="var(--svg-bg)" />
-
-              <g data-fig-panel="phase-connect">
-                <rect x="36" y="18" width="180" height="40" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.8" />
-                <text x="126" y="43" text-anchor="middle" fill="var(--amber)" font-size="13.5" font-weight="700">Hind's Browser</text>
-
-                <rect x="350" y="18" width="180" height="40" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.8" />
-                <text x="440" y="43" text-anchor="middle" fill="var(--cobalt)" font-size="13.5" font-weight="700">DNS Server</text>
-
-                <rect x="664" y="18" width="180" height="40" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
-                <text x="754" y="43" text-anchor="middle" fill="var(--sage)" font-size="13.5" font-weight="700">Amazon Server</text>
-
-                <line x1="126" y1="58" x2="126" y2="300" stroke="var(--svg-border)" stroke-dasharray="5 4" stroke-width="1.5" />
-                <line x1="440" y1="58" x2="440" y2="184" stroke="var(--svg-border)" stroke-dasharray="5 4" stroke-width="1.5" />
-                <line x1="754" y1="58" x2="754" y2="300" stroke="var(--svg-border)" stroke-dasharray="5 4" stroke-width="1.5" />
-
-                <rect x="26" y="72" width="200" height="30" rx="6" fill="var(--svg-card)" stroke="var(--amber)" />
-                <text x="126" y="92" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="600">1. Enter https://amazon.com</text>
-
-                <line x1="132" y1="132" x2="432" y2="132" stroke="var(--cobalt)" stroke-width="2" marker-end="url(#arr-cobalt)" />
-                <text x="282" y="124" text-anchor="middle" fill="var(--cobalt)" font-size="12.5" font-weight="600">2a. DNS Query (UDP Port 53)</text>
-
-                <line x1="432" y1="168" x2="132" y2="168" stroke="var(--cobalt)" stroke-width="2" marker-end="url(#arr-cobalt)" />
-                <text x="282" y="160" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">2b. Returns Numerical IP Address</text>
-
-                <line x1="132" y1="210" x2="746" y2="210" stroke="var(--sage)" stroke-width="2" marker-end="url(#arr-sage)" />
-                <text x="440" y="202" text-anchor="middle" fill="var(--sage)" font-size="12.5" font-weight="600">3a. TCP SYN (Connect to IP on Port 443)</text>
-
-                <line x1="746" y1="246" x2="132" y2="246" stroke="var(--sage)" stroke-width="2" marker-end="url(#arr-sage)" />
-                <text x="440" y="238" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">3b. TCP SYN-ACK</text>
-
-                <line x1="132" y1="282" x2="746" y2="282" stroke="var(--sage)" stroke-width="2" marker-end="url(#arr-sage)" />
-                <text x="440" y="274" text-anchor="middle" fill="var(--sage)" font-size="12.5" font-weight="600">3c. TCP ACK (Reliable TCP Connection Open)</text>
-              </g>
-
-              <g data-fig-panel="phase-tls" style="display:none">
-                <rect x="36" y="18" width="180" height="40" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.8" />
-                <text x="126" y="43" text-anchor="middle" fill="var(--amber)" font-size="13.5" font-weight="700">Hind's Browser</text>
-
-                <rect x="342" y="18" width="196" height="40" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.8" />
-                <text x="440" y="43" text-anchor="middle" fill="var(--cobalt)" font-size="13.5" font-weight="700">Certificate Authority</text>
-
-                <rect x="664" y="18" width="180" height="40" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
-                <text x="754" y="43" text-anchor="middle" fill="var(--sage)" font-size="13.5" font-weight="700">Amazon Server</text>
-
-                <line x1="126" y1="58" x2="126" y2="300" stroke="var(--svg-border)" stroke-dasharray="5 4" stroke-width="1.5" />
-                <line x1="440" y1="58" x2="440" y2="180" stroke="var(--svg-border)" stroke-dasharray="5 4" stroke-width="1.5" />
-                <line x1="754" y1="58" x2="754" y2="300" stroke="var(--svg-border)" stroke-dasharray="5 4" stroke-width="1.5" />
-
-                <line x1="132" y1="88" x2="746" y2="88" stroke="var(--amber)" stroke-width="2" marker-end="url(#arr-amber)" />
-                <rect x="344" y="65" width="192" height="20" rx="4" fill="var(--svg-bg)" />
-                <text x="440" y="80" text-anchor="middle" fill="var(--amber)" font-size="12.5" font-weight="600">4a. Initiate TLS Handshake</text>
-
-                <line x1="746" y1="124" x2="132" y2="124" stroke="var(--sage)" stroke-width="2" marker-end="url(#arr-sage)" />
-                <rect x="236" y="101" width="408" height="20" rx="4" fill="var(--svg-bg)" />
-                <text x="440" y="116" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">4b. Protocol Version + Session ID + Certificate (Public Key)</text>
-
-                <line x1="132" y1="164" x2="432" y2="164" stroke="var(--cobalt)" stroke-width="2" marker-start="url(#arr-cobalt)" marker-end="url(#arr-cobalt)" />
-                <text x="282" y="156" text-anchor="middle" fill="var(--cobalt)" font-size="12.5" font-weight="600">4c. Verify Certificate with CA</text>
-
-                <line x1="132" y1="204" x2="746" y2="204" stroke="var(--amber)" stroke-width="2" marker-end="url(#arr-amber)" />
-                <text x="440" y="196" text-anchor="middle" fill="var(--amber)" font-size="12.5" font-weight="600">4d. Send Session Key (Encrypted with Server Public Key)</text>
-
-                <rect x="640" y="220" width="220" height="30" rx="6" fill="var(--svg-card)" stroke="var(--sage)" />
-                <text x="750" y="240" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="600">4e. Decrypt with Private Key</text>
-
-                <rect x="148" y="266" width="584" height="34" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="440" y="288" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">Shared Symmetric Session Key Ready (HTTPS Tunnel Active)</text>
-              </g>
-
-              <g data-fig-panel="phase-http" style="display:none">
-                <rect x="60" y="18" width="220" height="40" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.8" />
-                <text x="170" y="43" text-anchor="middle" fill="var(--amber)" font-size="13.5" font-weight="700">Hind's Browser (Client)</text>
-
-                <rect x="600" y="18" width="220" height="40" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
-                <text x="710" y="43" text-anchor="middle" fill="var(--sage)" font-size="13.5" font-weight="700">Amazon Web Server</text>
-
-                <line x1="170" y1="58" x2="170" y2="270" stroke="var(--svg-border)" stroke-dasharray="5 4" stroke-width="1.5" />
-                <line x1="710" y1="58" x2="710" y2="270" stroke="var(--svg-border)" stroke-dasharray="5 4" stroke-width="1.5" />
-
-                <line x1="176" y1="96" x2="702" y2="96" stroke="var(--amber)" stroke-width="2" marker-end="url(#arr-amber)" />
-                <text x="440" y="88" text-anchor="middle" fill="var(--amber)" font-size="12.5" font-weight="600">5. Encrypted HTTP GET / (with User-Agent header)</text>
-
-                <line x1="702" y1="142" x2="176" y2="142" stroke="var(--sage)" stroke-width="2" marker-end="url(#arr-sage)" />
-                <text x="440" y="134" text-anchor="middle" fill="var(--sage)" font-size="12.5" font-weight="600">6. HTTP Response: Status + Headers + HTML, CSS, JS</text>
-
-                <rect x="50" y="164" width="240" height="48" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="170" y="185" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-weight="700">Browser Renders Page</text>
-                <text x="170" y="203" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Hind clicks links &amp; shops</text>
-
-                <line x1="176" y1="242" x2="702" y2="242" stroke="var(--cobalt)" stroke-width="2" marker-start="url(#arr-cobalt)" marker-end="url(#arr-cobalt)" />
-                <text x="440" y="234" text-anchor="middle" fill="var(--cobalt)" font-size="12.5" font-weight="600">7. Subsequent Requests Reuse Open TCP/TLS Connection</text>
-
-                <rect x="190" y="274" width="500" height="30" rx="15" fill="var(--svg-card)" stroke="var(--svg-border)" />
-                <text x="440" y="294" text-anchor="middle" fill="var(--svg-muted)" font-size="12">After an idle timeout, either side closes TCP/TLS to save resources</text>
-              </g>
-            </svg>
-          </div>
-          <figcaption class="block-b-note">Steps 1 to 3: DNS translates amazon.com to an IP over UDP port 53, then TCP connects on port 443 using SYN, SYN-ACK, and ACK.</figcaption>
-        </figure>
-
-        <div class="block-c">
-          <div class="block-c-label">Quick Reference: Ordered Page-Loading Track (Fresh Example: https://library.example.edu)</div>
-          <div class="block-c-track">
-            <div class="track-card">
-              <span class="track-step">Step 1</span>
-              <h4>Enter URL</h4>
-              <p>A student types <code>https://library.example.edu</code> in Firefox to check study-room availability.</p>
-            </div>
-            <div class="track-card">
-              <span class="track-step">Step 2</span>
-              <h4>DNS Lookup</h4>
-              <p>Browser queries a DNS server (UDP port <code>53</code>) to turn <code>library.example.edu</code> into an IP address.</p>
-            </div>
-            <div class="track-card">
-              <span class="track-step">Step 3</span>
-              <h4>TCP Handshake</h4>
-              <p>Browser and library server exchange <code>SYN</code>, <code>SYN-ACK</code>, and <code>ACK</code> on port <code>443</code>.</p>
-            </div>
-            <div class="track-card">
-              <span class="track-step">Step 4</span>
-              <h4>TLS Handshake</h4>
-              <p>Browser verifies the certificate with a CA, encrypts a session key with the public key, and both share a symmetric key.</p>
-            </div>
-            <div class="track-card">
-              <span class="track-step">Step 5</span>
-              <h4>HTTP GET Request</h4>
-              <p>Browser sends an encrypted HTTP <code>GET</code> request with headers (such as <code>User-Agent</code>) for the rooms page.</p>
-            </div>
-            <div class="track-card">
-              <span class="track-step">Step 6</span>
-              <h4>Response &amp; Render</h4>
-              <p>Server returns status, headers, and HTML/CSS/JS; Firefox renders the live booking calendar.</p>
-            </div>
-            <div class="track-card track-alt">
-              <span class="track-step">Step 7 (Reuse)</span>
-              <h4>Persistent Connection</h4>
-              <p>Clicking room filters reuses the open TCP/TLS connection until an idle timeout closes it.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="exam-trap">
-          <div class="exam-trap-head">Exam Trap</div>
-          <h4>Swapping TCP and TLS Order or Misstating Key Roles</h4>
-          <p><strong>Trap:</strong> Placing the TLS handshake before the TCP three-way handshake, or claiming the server's public key encrypts every webpage packet directly.</p>
-          <p><strong>Rule:</strong> Always follow <code>URL -&gt; DNS (UDP 53) -&gt; TCP (443) -&gt; TLS -&gt; HTTP</code>. During TLS, the server's public key only encrypts the newly generated session key; after the server decrypts it with its private key, both sides use that shared symmetric session key for the rest of the session.</p>
-        </div>
-
-        <div class="topic-check" data-correct="2" data-explanation="Immediately after the TCP three-way handshake completes on port 443 for an HTTPS site, the browser and server perform the TLS handshake to verify the server certificate with a CA and establish a shared symmetric session key before sending the HTTP GET request.">
-          <div class="quiz-eyebrow">Topic Knowledge Check</div>
-          <p class="quiz-question">A traveler enters <code>https://flights.airline.example</code> into a browser. The browser has just resolved the domain name via DNS and finished the TCP <code>SYN</code>, <code>SYN-ACK</code>, and <code>ACK</code> exchange on port <code>443</code>. What happens immediately next?</p>
-          <div class="quiz-options">
-            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>The browser immediately sends an HTTP GET request for the landing page before any encryption keys are negotiated.</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>The browser requests the server's private key from a Certificate Authority so it can decrypt the incoming HTML file.</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>The browser and server run a TLS handshake to verify the server certificate and agree on a symmetric session key.</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>The server immediately starts streaming the HTML, CSS, and JavaScript files to the browser without an HTTP request.</span></button>
-          </div>
-          <div class="quiz-feedback" aria-live="polite"></div>
-        </div>
-      </section>
-
-      <!-- ==================== TOPIC 5 ==================== -->
-      <section id="topic-5" class="topic-section">
-        <div class="topic-head">
-          <h2>5. Static vs. Dynamic Websites, Three-Tier Architecture, Technologies, and Roles</h2>
-          <span class="tag tag-tested">Frequently Tested</span>
-        </div>
-        <p class="topic-summary">Websites are either static (serving identical stored files) or dynamic (generating real-time content on the server), and modern web apps organize their code across three tiers supported by core web technologies, developer tools, and specialized roles.</p>
-
-        <div class="block-a-prose">
-          <h3>Static vs. Dynamic Websites</h3>
-          <p>A <strong>static website</strong> delivers the exact same content to every visitor, just as the files are stored on the server, without running server-side processing to generate HTML. Static sites are typically built using HTML, CSS, and JavaScript, require fewer server resources, are faster and cheaper to host, and work best for content that rarely changes. For example: the course website <code>https://cpit405.gitlab.io</code> is a static website.</p>
-
-          <div class="note-box">
-            <strong>Note: Client-Side JavaScript on Static Sites.</strong> A static website can still include JavaScript that runs inside the user's browser for interactive buttons or visual features. "Static" refers to the absence of server-side processing generating custom pages per request.
-          </div>
-
-          <p>A <strong>dynamic website</strong> generates web content in real time based on factors such as user input, time, or location. Dynamic sites rely on server-side programming languages (such as PHP, Java, Node.js, or Python) to produce tailored HTML. While they enable rich personalization, they are more complex to build and manage and require more server resources. For example: a news website that updates breaking stories continuously and customizes sections for signed-in readers is dynamic.</p>
-
-          <h3>Web Application Architecture and Three-Tier Architecture</h3>
-          <p><strong>Web Application Architecture</strong> describes how web applications, databases, and middleware systems (such as API servers) interact as an organized whole. It divides a web system into three main parts: the <strong>Client-side (Frontend)</strong> built with HTML, CSS, and JavaScript for a responsive user interface; the <strong>Server-side (Backend)</strong> built with languages like Python, Java, or PHP to process requests and interact with storage; and the <strong>Database/Datastore</strong> for persistent storage, using either an <strong>SQL</strong> (Structured Query Language, relational) database like MySQL or PostgreSQL, or a <strong>NoSQL</strong> (non-relational) database like MongoDB or Firebase.</p>
-          <p>The most common pattern for organizing these pieces is the <strong>three-tier architecture</strong>. Consider a student registering for a class on a university enrollment portal across all 3 tiers:</p>
-          <ol>
-            <li><strong>Presentation Tier (Frontend):</strong> The user-facing layer visible in the browser, built with HTML, CSS, and JavaScript. For example: the registration screen where the student selects a course and clicks Submit.</li>
-            <li><strong>Application Tier (Backend):</strong> The middle layer that executes the application's business logic using server-side languages such as PHP, Java, Node.js, or Python. For example: checking whether the student met prerequisites and whether seats remain open.</li>
-            <li><strong>Data Tier:</strong> The storage layer that saves and retrieves persistent data using a database management system (such as MySQL, PostgreSQL, or MongoDB) via <strong>CRUD</strong> operations (<strong>Create</strong>, <strong>Read</strong>, <strong>Update</strong>, and <strong>Delete</strong>). For example: reading available seats and creating a new enrollment record in the database.</li>
-          </ol>
-
-          <h3>Core Web Technologies, Tools, and Developer Roles</h3>
-          <p>Five foundational web technologies work together across these tiers:</p>
-          <ul>
-            <li><strong>HTML (HyperText Markup Language):</strong> The markup language that defines a webpage's structure.</li>
-            <li><strong>CSS (Cascading Style Sheets):</strong> The stylesheet language that controls visual styling and appearance.</li>
-            <li><strong>JavaScript:</strong> A high-level, interpreted programming language that adds an interactive web experience.</li>
-            <li><strong>HTTP / HTTPS:</strong> The protocol over which data travels between your browser and the web server.</li>
-            <li><strong>JSON / XML (JavaScript Object Notation and eXtensible Markup Language):</strong> Data formats used to exchange data between client and server, with <strong>JSON</strong> serving as the modern de facto data exchange format for the Web.</li>
-          </ul>
-          <p>Developers rely on five categories of everyday tools to build and launch web apps:</p>
-          <ul>
-            <li><strong>Text Editor / IDE (Integrated Development Environment):</strong> Tools like Visual Studio Code (VS Code) for writing and editing source code.</li>
-            <li><strong>Version Control Systems:</strong> Tools like Git for tracking changes in source code over time.</li>
-            <li><strong>Web Browser DevTools:</strong> Built-in tools such as Chrome DevTools and Firefox DevTools to inspect loaded HTML, CSS, and JavaScript and measure performance.</li>
-            <li><strong>Web Servers:</strong> Local development servers like VS Code Live Server, and production servers like Apache and Nginx.</li>
-            <li><strong>Deployment Platforms:</strong> GitHub Pages for hosting static websites, and cloud platforms such as Amazon Web Services (AWS), Google Cloud, Microsoft Azure, or Heroku for deploying dynamic web applications.</li>
-          </ul>
-          <p>Finally, web development teams divide responsibilities across three roles: <strong>Frontend Development</strong> focuses on building the user interface with HTML, CSS, and JavaScript; <strong>Backend Development</strong> handles server-side programming and database management; and <strong>Full Stack Development</strong> combines both frontend and backend skills.</p>
-        </div>
-
-        <figure class="block-b-figure" data-fig-tabs>
-          <div class="block-b-head">
-            <h3 class="block-b-title">Three-Tier Architecture, Roles &amp; Static vs. Dynamic Hosting</h3>
-            <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="three-tier" data-variant="amber" data-note="Three-tier architecture separates the Presentation (Frontend), Application (Backend), and Data (CRUD Database) layers, mapping cleanly to developer roles.">Three-Tier &amp; Roles</button>
-              <button type="button" class="fig-pill" data-target="static-dynamic" data-variant="sage" data-note="Static hosts (like GitHub Pages) serve identical stored files, while dynamic cloud platforms (AWS, GCP, Azure, Heroku) run server logic and databases.">Static vs. Dynamic</button>
-            </div>
-          </div>
-          <div class="block-b-canvas">
-            <svg viewBox="0 0 880 320" role="img" aria-label="Diagram of three-tier web application architecture with developer roles and static versus dynamic delivery">
-              <defs>
-                <marker id="arr-t-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)" />
-                </marker>
-                <marker id="arr-t-cobalt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--cobalt)" />
-                </marker>
-                <marker id="arr-t-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--sage)" />
-                </marker>
-              </defs>
-
-              <rect x="0" y="0" width="880" height="320" rx="10" fill="var(--svg-bg)" />
-
-              <g data-fig-panel="three-tier">
-                <rect x="28" y="28" width="224" height="176" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="140" y="54" text-anchor="middle" fill="var(--amber)" font-size="11.5" font-weight="700">TIER 1: FRONTEND</text>
-                <text x="140" y="78" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="700">Presentation Tier</text>
-                <text x="140" y="106" text-anchor="middle" fill="var(--svg-muted)" font-size="12.5">User-visible interface</text>
-                <text x="140" y="132" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">HTML (structure)</text>
-                <text x="140" y="154" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">CSS (styling)</text>
-                <text x="140" y="176" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">JavaScript (interactivity)</text>
-
-                <line x1="258" y1="116" x2="322" y2="116" stroke="var(--amber)" stroke-width="2" marker-start="url(#arr-t-amber)" marker-end="url(#arr-t-amber)" />
-                <text x="290" y="100" text-anchor="middle" fill="var(--amber)" font-size="11" font-weight="700">HTTP/S</text>
-                <text x="290" y="138" text-anchor="middle" fill="var(--svg-muted)" font-size="11">JSON/XML</text>
-
-                <rect x="328" y="28" width="224" height="176" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="440" y="54" text-anchor="middle" fill="var(--cobalt)" font-size="11.5" font-weight="700">TIER 2: BACKEND</text>
-                <text x="440" y="78" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="700">Application Tier</text>
-                <text x="440" y="106" text-anchor="middle" fill="var(--svg-muted)" font-size="12.5">Business logic &amp; requests</text>
-                <text x="440" y="132" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">PHP, Java</text>
-                <text x="440" y="154" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">Node.js, Python</text>
-                <text x="440" y="176" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Servers: Apache, Nginx</text>
-
-                <line x1="558" y1="116" x2="622" y2="116" stroke="var(--cobalt)" stroke-width="2" marker-start="url(#arr-t-cobalt)" marker-end="url(#arr-t-cobalt)" />
-                <text x="590" y="100" text-anchor="middle" fill="var(--cobalt)" font-size="11" font-weight="700">CRUD</text>
-                <text x="590" y="138" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Queries</text>
-
-                <rect x="628" y="28" width="224" height="176" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="740" y="54" text-anchor="middle" fill="var(--sage)" font-size="11.5" font-weight="700">TIER 3: DATASTORE</text>
-                <text x="740" y="78" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="700">Data Tier</text>
-                <text x="740" y="106" text-anchor="middle" fill="var(--svg-muted)" font-size="12.5">Create, Read, Update, Delete</text>
-                <text x="740" y="132" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">SQL: MySQL, PostgreSQL</text>
-                <text x="740" y="154" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">NoSQL: MongoDB, Firebase</text>
-                <text x="740" y="176" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Persistent storage</text>
-
-                <rect x="28" y="226" width="224" height="30" rx="6" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="140" y="246" text-anchor="middle" fill="var(--amber)" font-size="12.5" font-weight="700">Frontend Developer</text>
-
-                <rect x="328" y="226" width="524" height="30" rx="6" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="590" y="246" text-anchor="middle" fill="var(--cobalt)" font-size="12.5" font-weight="700">Backend Developer (Server Logic + Database)</text>
-
-                <rect x="28" y="268" width="824" height="30" rx="6" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="440" y="288" text-anchor="middle" fill="var(--sage)" font-size="12.5" font-weight="700">Full Stack Developer (Combines Both Frontend and Backend Skills)</text>
-              </g>
-
-              <g data-fig-panel="static-dynamic" style="display:none">
-                <rect x="28" y="24" width="824" height="126" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
-                <text x="50" y="50" fill="var(--sage)" font-size="14" font-weight="700">Static Website (Faster, Cheaper, Unchanging Content)</text>
-
-                <rect x="50" y="68" width="180" height="62" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" />
-                <text x="140" y="94" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Web Browser</text>
-                <text x="140" y="114" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Requests stored page</text>
-
-                <line x1="236" y1="99" x2="294" y2="99" stroke="var(--sage)" stroke-width="2" marker-end="url(#arr-t-sage)" />
-
-                <rect x="302" y="68" width="240" height="62" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" />
-                <text x="422" y="94" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">Static Host (e.g., GitHub Pages)</text>
-                <text x="422" y="114" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">No server-side page generation</text>
-
-                <line x1="548" y1="99" x2="606" y2="99" stroke="var(--sage)" stroke-width="2" marker-end="url(#arr-t-sage)" />
-
-                <rect x="614" y="68" width="216" height="62" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" />
-                <text x="722" y="94" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Identical Stored Files</text>
-                <text x="722" y="114" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">HTML, CSS, client-side JS</text>
-
-                <rect x="28" y="170" width="824" height="126" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.8" />
-                <text x="50" y="196" fill="var(--amber)" font-size="14" font-weight="700">Dynamic Website (Real-Time Personalization, Higher Server Cost)</text>
-
-                <rect x="50" y="214" width="180" height="62" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" />
-                <text x="140" y="240" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Web Browser</text>
-                <text x="140" y="260" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Sends user input / login</text>
-
-                <line x1="236" y1="245" x2="294" y2="245" stroke="var(--amber)" stroke-width="2" marker-end="url(#arr-t-amber)" />
-
-                <rect x="302" y="214" width="240" height="62" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" />
-                <text x="422" y="240" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">Backend + DB (AWS/GCP/Azure)</text>
-                <text x="422" y="260" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Runs PHP, Java, Node.js, Python</text>
-
-                <line x1="548" y1="245" x2="606" y2="245" stroke="var(--amber)" stroke-width="2" marker-end="url(#arr-t-amber)" />
-
-                <rect x="614" y="214" width="216" height="62" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" />
-                <text x="722" y="240" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Generated HTML</text>
-                <text x="722" y="260" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Tailored per user/time/location</text>
-              </g>
-            </svg>
-          </div>
-          <figcaption class="block-b-note">Three-tier architecture separates the Presentation (Frontend), Application (Backend), and Data (CRUD Database) layers, mapping cleanly to developer roles.</figcaption>
-        </figure>
-
-        <div class="block-c">
-          <div class="block-c-label">Quick Reference: Architecture, Site Types &amp; Roles</div>
-          <div class="block-c-bento">
-            <div class="bento-card">
-              <h4>Static Website</h4>
-              <p>Serves identical stored HTML, CSS, and client-side JavaScript files with no server-side page generation; fast and inexpensive to host.</p>
-              <div class="bento-foot"><strong>Fresh Example:</strong> A neighborhood bakery's fixed menu and hours hosted on GitHub Pages.</div>
-            </div>
-            <div class="bento-card">
-              <h4>Dynamic Website</h4>
-              <p>Generates personalized HTML in real time from user input, time, or location using server-side code and databases.</p>
-              <div class="bento-foot"><strong>Fresh Example:</strong> An online banking portal showing your live balance and recent transactions.</div>
-            </div>
-            <div class="bento-card">
-              <h4>Presentation Tier &amp; Frontend</h4>
-              <p>The visible user interface layer built by Frontend Developers with HTML (structure), CSS (styling), and JavaScript (interactivity).</p>
-              <div class="bento-foot"><strong>Fresh Example:</strong> Building the interactive money-transfer form and account summary screen.</div>
-            </div>
-            <div class="bento-card">
-              <h4>Application Tier &amp; Backend</h4>
-              <p>The middle business-logic layer built by Backend Developers using PHP, Java, Node.js, or Python on servers like Apache or Nginx.</p>
-              <div class="bento-foot"><strong>Fresh Example:</strong> Checking whether an account has enough funds before approving a transfer.</div>
-            </div>
-            <div class="bento-card">
-              <h4>Data Tier &amp; CRUD</h4>
-              <p>Persistent storage layer interacting with SQL (MySQL, PostgreSQL) or NoSQL (MongoDB, Firebase) databases via Create, Read, Update, and Delete.</p>
-              <div class="bento-foot"><strong>Fresh Example:</strong> Updating a customer's account balance row inside PostgreSQL.</div>
-            </div>
-            <div class="bento-card">
-              <h4>Full Stack Role &amp; Web Tools</h4>
-              <p>Combines frontend and backend skills using VS Code, Git, Browser DevTools, Live Server, JSON/XML, and cloud hosts (AWS, Google Cloud, Azure, Heroku).</p>
-              <div class="bento-foot"><strong>Fresh Example:</strong> One developer building both a clinic's booking page and its backend database API.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="exam-trap">
-          <div class="exam-trap-head">Exam Trap</div>
-          <h4>Assuming Client-Side JavaScript Makes a Website "Dynamic"</h4>
-          <p><strong>Trap:</strong> Classifying a website as dynamic solely because it contains JavaScript buttons or animations, or picking GitHub Pages to run a server-side database app.</p>
-          <p><strong>Rule:</strong> Static sites can still include client-side JavaScript; a site is <strong>dynamic</strong> only when server-side code generates or personalizes content. GitHub Pages hosts static sites, whereas AWS, Google Cloud, Azure, and Heroku deploy dynamic apps.</p>
-        </div>
-
-        <div class="topic-check" data-correct="0" data-explanation="Writing server-side business logic in Python belongs to the Application Tier, running CRUD queries against PostgreSQL interacts with the Data Tier, and handling server programming plus database management without UI work defines a Backend Developer.">
-          <div class="quiz-eyebrow">Topic Knowledge Check</div>
-          <p class="quiz-question">A software engineer writes server-side Python rules that calculate parcel shipping fees by destination city and runs CRUD queries against a PostgreSQL database, without writing any HTML or CSS. Which tiers and developer role match this work?</p>
-          <div class="quiz-options">
-            <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Application Tier and Data Tier; Backend Developer</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Presentation Tier and Data Tier; Frontend Developer</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Application Tier and Data Tier; Full Stack Developer</span></button>
-            <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Presentation Tier and Application Tier; Backend Developer</span></button>
           </div>
           <div class="quiz-feedback" aria-live="polite"></div>
         </div>
@@ -1296,7 +504,7 @@
         "The Internet is a software application for viewing hyperlinked pages, while the Web is the physical network connecting global servers.",
         "The Internet and the World Wide Web are interchangeable terms for the TCP/IP suite that carries email, FTP, and browser requests alike.",
         "The Internet is the global TCP/IP network infrastructure, while the Web is an information system of hyperlinked documents over HTTP.",
-        "The Internet was invented in 1989 by Tim Berners-Lee for hypertext, while the World Wide Web began in 1969 as the U.S. DoD ARPANET."
+        "The Internet carries only browser-rendered web pages over HTTP, while the World Wide Web handles non-browser email, FTP, and DNS."
       ],
       "correctAnswerIndex": 2,
       "explanation": "The Internet is the global interconnected network infrastructure using TCP/IP that allows devices to communicate worldwide; the World Wide Web is an information system built on top of the Internet that links documents via hyperlinks and serves them in browsers over HTTP.",
@@ -1380,28 +588,43 @@
       "sourceNote": "Source: Past Exam (Fall 2023 Final)"
     },
     {
-      "scenario": "Inspect the two identifiers below: (1) https://portal.uni.edu:443/courses/schedule?dept=cs#exams and (2) mailto:registrar@uni.edu.",
-      "question": "Which statement correctly classifies these strings and their parts?",
+      "question": "When an AJAX request is sent using Fetch, which HTTP status code indicates a standard successful response?",
       "options": [
-        "?dept=cs is the fragment and #exams is the query string in (1), while both (1) and (2) qualify as web URLs.",
-        "?dept=cs is the query string and #exams is the fragment in (1), while (2) is a URI without a web server location.",
-        "443 is the default HTTP port and /courses/schedule is the domain in (1), while (2) is a URL for a mail server.",
-        "?dept=cs is the path and #exams is the query parameter in (1), while (2) is neither a URI nor a valid scheme."
+        "301",
+        "200",
+        "404",
+        "500"
       ],
       "correctAnswerIndex": 1,
-      "explanation": "In a URL, ? starts the query string (?dept=cs) and # starts the fragment (#exams). mailto:registrar@uni.edu is a URI (Uniform Resource Identifier) because it identifies an email resource without giving a web server location."
+      "explanation": "HTTP 200 OK indicates that the Fetch/AJAX request succeeded and the server returned the expected response. By contrast, 301 is a permanent redirect, 404 means the resource was not found, and 500 indicates an internal server error.",
+      "sourceNote": "Source: Past Final Exam (Section A.1 Q3)"
     },
     {
-      "scenario": "A customer opens a browser and visits https://tickets.cinema.example to reserve a movie seat. The site verifies seat availability and stores the confirmed reservation in a database.",
-      "question": "Which network sequence runs before the browser receives the page, and which tier of the three-tier architecture enforces the seat-reservation business rules?",
+      "scenario": "A student profile page uses AJAX to save edited contact details for an existing user record stored on the server.",
+      "question": "Which HTTP method is typically used to update existing data on the server, and why?",
       "options": [
-        "TLS handshake (port 443) -> DNS lookup (UDP port 53) -> TCP three-way handshake -> HTTP GET; enforced by the Presentation Tier.",
-        "DNS lookup (UDP port 53) -> HTTP GET (port 443) -> TCP three-way handshake -> TLS handshake; enforced by the Application Tier.",
-        "DNS lookup (UDP port 53) -> TCP three-way handshake (port 443) -> TLS handshake -> HTTP GET; enforced by the Application Tier.",
-        "TCP three-way handshake (port 80) -> DNS lookup (UDP port 53) -> TLS handshake -> HTTP POST; enforced by the Data Tier."
+        "POST, because it replaces an existing server record completely while keeping the same resource URL.",
+        "GET, because it updates existing server records by attaching modified fields to the query string.",
+        "PUT, because it replaces or updates an existing resource on the server using the request body.",
+        "DELETE, because updating a record requires removing the old entry before writing a new copy."
       ],
       "correctAnswerIndex": 2,
-      "explanation": "An HTTPS page load always runs DNS lookup (UDP port 53), then TCP three-way handshake (port 443), then the TLS handshake, and finally the encrypted HTTP GET request. In three-tier architecture, the Application Tier (backend) handles the business logic."
+      "explanation": "PUT is the standard HTTP method used with AJAX to update or replace an existing resource on the server (PATCH can also perform partial updates). By contrast, POST creates a new resource, GET retrieves data, and DELETE removes a resource.",
+      "sourceNote": "Source: Past Final Exam (Section A.2 Q1)"
+    },
+    {
+      "question": "What does HTTP status code 201 mean, and which HTTP method usually triggers it?",
+      "options": [
+        "The server successfully created a new resource, and it usually follows a POST request.",
+        "The server updated an existing resource in place, and it usually follows a PUT request.",
+        "The server succeeded with an empty response body, and it usually follows a POST request.",
+        "The server returned an existing resource normally, and it usually follows a GET request."
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "HTTP 201 Created means the server successfully created a new resource in the application or database, and it usually follows a POST request. By contrast, 200 OK is the generic success code for GET or PUT, and 204 No Content signals success with an empty body.",
+      "examQuestion": true,
+      "examBadge": "Exam Question",
+      "sourceNote": "Source: Official Final Exam Revision Guide (Practice Q1)"
     }
   ]
 }

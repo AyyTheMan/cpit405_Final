@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chapter 3: CSS Selectors, Cascade, Box Model, and Units | CPIT-405: Internet Applications</title>
+  <title>Chapter 3: CSS Selectors, States, Box Model, and Specificity | CPIT-405: Internet Applications</title>
   <link rel="stylesheet" href="assets/styles.css" />
   <link rel="stylesheet" href="assets/topic-tabs.css" />
 </head>
@@ -28,7 +28,7 @@
       <ul class="toc-list">
         <li><a href="#topic-1">1. Rule Structure &amp; Applying CSS</a></li>
         <li><a href="#topic-2">2. Core, Attribute &amp; Combinator Selectors</a></li>
-        <li><a href="#topic-3">3. Pseudo-Classes &amp; Pseudo-Elements</a></li>
+        <li><a href="#topic-3">3. Pseudo-Classes (:hover, :focus, Child)</a></li>
         <li><a href="#topic-4">4. Properties, Box Model &amp; Units</a></li>
         <li><a href="#topic-5">5. Cascade, Specificity &amp; !important</a></li>
         <li><a href="#chapter-checkpoint">Chapter Checkpoint &amp; Mock Exam</a></li>
@@ -39,10 +39,10 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 3</span>
-          <span class="tag">25 min read</span>
+          <span class="tag">~22 min read</span>
         </div>
-        <h1>CSS Selectors, Cascade, Box Model, and Units</h1>
-        <p class="chapter-overview">Master how Cascading Style Sheets (CSS) attach to HTML documents, target elements with attribute selectors, combinators, pseudo-classes, and pseudo-elements, control box spacing and relative units, and resolve style conflicts through the cascade, specificity, and <code>!important</code>.</p>
+        <h1>CSS Selectors, States, Box Model, and Specificity</h1>
+        <p class="chapter-overview">Applying Cascading Style Sheets (CSS) to HTML, targeting elements with selectors and combinators, Final Exam Focus coverage of <code>:hover</code> and <code>:focus</code> states plus <code>font-size</code>, <code>color</code>, <code>background-color</code>, and borders, Box Model shorthand, relative units (<code>rem</code> vs. <code>em</code>), and cascade specificity with <code>!important</code>.</p>
       </header>
 
       <div class="quick-review-banner" role="status">
@@ -552,22 +552,38 @@ footer {
       <!-- ==================== TOPIC 3 ==================== -->
       <section id="topic-3" class="topic-section">
         <div class="topic-head">
-          <h2>3. Pseudo-Classes and Pseudo-Elements</h2>
+          <h2>3. Pseudo-Classes (<code>:hover</code>, <code>:focus</code>, <code>:visited</code>, and Child Selectors)</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">Pseudo-classes (single colon) target elements by interactive state or sibling position, whereas pseudo-elements (double colon) style a specific part of an element or insert generated content.</p>
+        <p class="topic-summary">Pseudo-classes use a single colon to target elements by interactive state (especially <code>:hover</code> and <code>:focus</code>), form state, or 1-based sibling position without adding extra HTML classes.</p>
 
         <div class="block-a-prose">
-          <p>A <strong>CSS pseudo-class</strong> is a keyword added after a selector with a single colon (<code>selector:pseudo-class</code>) to match an element in a special state or at a specific position among its siblings. The course slides highlight five interactive and form-state pseudo-classes:</p>
+          <p>A <strong>CSS pseudo-class</strong> is a keyword added after a selector with a single colon (<code>selector:pseudo-class</code>) to match an element in a special interactive state or at a specific position among its siblings. The Final Exam spotlights interactive and form-state pseudo-classes, especially <code>:hover</code> and <code>:focus</code>:</p>
           <ol>
-            <li><code>:visited</code> matches anchor links that the user has previously visited.</li>
-            <li><code>:hover</code> matches an element while the user moves the mouse pointer over it.</li>
-            <li><code>:focus</code> matches an element (such as a form input) that currently has focus after being clicked or reached with the keyboard <code>Tab</code> key.</li>
+            <li><code>:hover</code> matches an element while the user moves the mouse pointer over it (for example: highlighting navigation items, buttons, or table rows).</li>
+            <li><code>:focus</code> matches an interactive element (such as a form <code>&lt;input&gt;</code>) that currently has focus after being clicked or reached with the keyboard <code>Tab</code> key.</li>
+            <li><code>:visited</code> matches anchor links whose URL the user has previously visited.</li>
             <li><code>:required</code> matches form elements carrying the HTML <code>required</code> attribute.</li>
             <li><code>:optional</code> matches form elements that do not carry the <code>required</code> attribute.</li>
           </ol>
 
-          <p>For example: on a Student Study Portal, <code>a:visited { color: purple; }</code> marks already-read guides, <code>a:hover { color: red; }</code> highlights a link on pointer hover, and <code>input:focus { border-color: blue; }</code> outlines whichever text field the student is currently typing in.</p>
+          <p>For example: on a login form styled inside a <code>&lt;style&gt;</code> block, writing <code>label { color: blue; }</code> turns every label blue, while <code>input:focus { background-color: yellow; }</code> highlights whichever input box the user is currently typing in. Likewise, <code>a:visited { color: purple; }</code> marks already-read guides and <code>a:hover { color: red; }</code> highlights links on pointer hover.</p>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>CSS</span><span>Styling Form Labels and Focused Inputs (:focus and :hover)</span></div>
+            <pre><code>label {
+  color: blue;
+}
+
+input:focus {
+  background-color: yellow;
+  border: 2px solid navy;
+}
+
+a:hover {
+  color: red;
+}</code></pre>
+          </div>
 
           <p>Three structural pseudo-classes match siblings by 1-based position within the same parent: <code>:first-child</code>, <code>:last-child</code>, and <code>:nth-child(n)</code> (including <code>even</code> and <code>odd</code>). They count <em>all</em> sibling elements of that parent, regardless of tag type.</p>
 
@@ -583,21 +599,6 @@ footer {
             <li><strong>Horizontal hover navigation bar:</strong> <code>nav ul li { display: inline; padding: 8px 14px; }</code> places items in one row, and <code>nav ul li:hover { background-color: grey; }</code> shades hovered items.</li>
             <li><strong>Bordered striped tables:</strong> <code>table { border-collapse: collapse; }</code> and <code>th, td { border: 1px solid black; }</code> draw crisp single borders, while <code>tbody tr:nth-child(even)</code> and <code>tr:hover</code> add zebra striping and row hover highlights.</li>
           </ol>
-
-          <p>A <strong>CSS pseudo-element</strong> uses a double colon (<code>selector::pseudo-element</code>) to style part of an element or insert generated content:</p>
-          <ol>
-            <li><code>::first-line</code> styles the first rendered line of a block element (adjusting automatically with width and font size).</li>
-            <li><code>::before</code> inserts a virtual first child inside the element via the <code>content</code> property.</li>
-            <li><code>::after</code> inserts a virtual last child at the end of the element via <code>content</code>.</li>
-            <li><code>::selection</code> styles text highlighted by the user.</li>
-          </ol>
-
-          <div class="code-block">
-            <div class="code-block-head"><span>CSS</span><span>Pseudo-Elements on an Academic Journal Abstract</span></div>
-            <pre><code>article p::first-line { font-weight: bold; }
-a[target="_blank"]::after { content: " [external]"; color: teal; }
-p::selection { background-color: gold; color: black; }</code></pre>
-          </div>
         </div>
 
         <div class="live-preview-box" data-live-preview>
@@ -644,14 +645,14 @@ p::selection { background-color: gold; color: black; }</code></pre>
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">Structural Pseudo-Classes vs. Pseudo-Elements</h3>
+            <h3 class="block-b-title">Child Pseudo-Classes &amp; Interactive States (<code>:hover</code>, <code>:focus</code>)</h3>
             <div class="fig-controls">
               <button type="button" class="fig-pill is-active" data-target="child-list" data-variant="sage" data-note="Child pseudo-classes use 1-based numbering across all siblings sharing the same parent element.">Child Pseudo-Classes on a List</button>
-              <button type="button" class="fig-pill" data-target="pseudo-vs" data-variant="amber" data-note="Pseudo-classes (:) match an entire element by state or position; pseudo-elements (::) style part of an element or insert content.">Pseudo-Class (:) vs. Pseudo-Element (::)</button>
+              <button type="button" class="fig-pill" data-target="interactive-states" data-variant="amber" data-note=":hover responds to the mouse pointer, :focus highlights the active form input, and :visited styles links already opened.">Interactive States (:hover &amp; :focus)</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 280" role="img" aria-label="Diagram comparing child pseudo-classes and pseudo-elements">
+            <svg viewBox="0 0 880 280" role="img" aria-label="Diagram showing child pseudo-classes on a list and interactive hover, focus, and visited pseudo-classes">
               <rect x="0" y="0" width="880" height="280" rx="10" fill="var(--svg-bg)" />
 
               <g data-fig-panel="child-list">
@@ -694,26 +695,26 @@ p::selection { background-color: gold; color: black; }</code></pre>
                 <text x="440" y="238" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Matches #1, #3, and #6 with zero extra classes or IDs in the HTML</text>
               </g>
 
-              <g data-fig-panel="pseudo-vs" style="display:none">
-                <!-- Left Panel: Pseudo-Class -->
+              <g data-fig-panel="interactive-states" style="display:none">
+                <!-- Left Panel: Pointer & Link States -->
                 <rect x="34" y="30" width="390" height="220" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="229" y="62" text-anchor="middle" fill="var(--cobalt)" font-size="16" font-weight="700">Pseudo-Class (Single Colon :)</text>
-                <text x="229" y="88" text-anchor="middle" fill="var(--svg-muted)" font-size="13">Selects an ENTIRE element by state or index</text>
+                <text x="229" y="62" text-anchor="middle" fill="var(--cobalt)" font-size="16" font-weight="700">Pointer &amp; Link States</text>
+                <text x="229" y="88" text-anchor="middle" fill="var(--svg-muted)" font-size="13">Single colon (:) after selector</text>
                 <rect x="64" y="108" width="330" height="48" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
                 <text x="229" y="137" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-family="monospace">a:hover { color: red; }</text>
-                <text x="229" y="186" text-anchor="middle" fill="var(--svg-text)" font-size="13">States: :visited, :hover, :focus</text>
-                <text x="229" y="208" text-anchor="middle" fill="var(--svg-text)" font-size="13">Forms: :required, :optional</text>
-                <text x="229" y="230" text-anchor="middle" fill="var(--svg-text)" font-size="13">Tree: :first-child, :last-child, :nth-child()</text>
+                <text x="229" y="186" text-anchor="middle" fill="var(--svg-text)" font-size="13">:hover triggers on mouse pointer over</text>
+                <text x="229" y="212" text-anchor="middle" fill="var(--svg-text)" font-size="13">:visited matches previously opened links</text>
+                <text x="229" y="234" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Works on nav items, table rows, and links</text>
 
-                <!-- Right Panel: Pseudo-Element -->
+                <!-- Right Panel: Form Focus & Validity States -->
                 <rect x="456" y="30" width="390" height="220" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="651" y="62" text-anchor="middle" fill="var(--amber)" font-size="16" font-weight="700">Pseudo-Element (Double Colon ::)</text>
-                <text x="651" y="88" text-anchor="middle" fill="var(--svg-muted)" font-size="13">Styles a SUB-PART or inserts virtual content</text>
-                <rect x="486" y="108" width="330" height="48" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="651" y="137" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-family="monospace">a::after { content: " -&gt;"; }</text>
-                <text x="651" y="186" text-anchor="middle" fill="var(--svg-text)" font-size="13">Text parts: ::first-line, ::selection</text>
-                <text x="651" y="208" text-anchor="middle" fill="var(--svg-text)" font-size="13">Generated: ::before, ::after (with content)</text>
-                <text x="651" y="230" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Same low specificity weight as an element tag</text>
+                <text x="651" y="62" text-anchor="middle" fill="var(--amber)" font-size="16" font-weight="700">Form Focus &amp; Input States</text>
+                <text x="651" y="88" text-anchor="middle" fill="var(--svg-muted)" font-size="13">Highlights active typing or required fields</text>
+                <rect x="480" y="108" width="342" height="48" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="651" y="137" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-family="monospace">input:focus { background-color: yellow; }</text>
+                <text x="651" y="186" text-anchor="middle" fill="var(--svg-text)" font-size="13">:focus triggers on click or keyboard Tab</text>
+                <text x="651" y="212" text-anchor="middle" fill="var(--svg-text)" font-size="13">:required and :optional match HTML rules</text>
+                <text x="651" y="234" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Use background-color (not color) for box fill</text>
               </g>
             </svg>
           </div>
@@ -724,40 +725,36 @@ p::selection { background-color: gold; color: black; }</code></pre>
           <div class="block-c-table-wrap">
             <table class="block-c-table">
               <thead>
-                <tr><th>Syntax</th><th>Type</th><th>When It Matches</th><th>Music Festival Site Example</th></tr>
+                <tr><th>Syntax</th><th>Category</th><th>When It Matches</th><th>Music Festival Site Example</th></tr>
               </thead>
               <tbody>
-                <tr><td><code>:visited</code></td><td>Pseudo-class</td><td>Link already opened by the user</td><td><code>a:visited { color: slategray; }</code></td></tr>
-                <tr><td><code>:hover</code></td><td>Pseudo-class</td><td>Mouse pointer rests over element</td><td><code>.stage-btn:hover { background-color: gold; }</code></td></tr>
-                <tr><td><code>:focus</code></td><td>Pseudo-class</td><td>Input clicked or reached via Tab</td><td><code>input:focus { border-color: navy; }</code></td></tr>
-                <tr><td><code>:required</code></td><td>Pseudo-class</td><td>Form control has <code>required</code> attribute</td><td><code>input:required { border-left: 3px solid red; }</code></td></tr>
-                <tr><td><code>:optional</code></td><td>Pseudo-class</td><td>Form control lacks <code>required</code></td><td><code>input:optional { background-color: ivory; }</code></td></tr>
-                <tr><td><code>:first-child</code></td><td>Pseudo-class</td><td>First sibling inside its parent</td><td><code>li:first-child { font-weight: bold; }</code></td></tr>
-                <tr><td><code>:last-child</code></td><td>Pseudo-class</td><td>Last sibling inside its parent</td><td><code>li:last-child { border-bottom: none; }</code></td></tr>
-                <tr><td><code>:nth-child(n)</code></td><td>Pseudo-class</td><td>1-based index, <code>even</code>, or <code>odd</code> sibling</td><td><code>tbody tr:nth-child(even) { background: #eee; }</code></td></tr>
-                <tr><td><code>::first-line</code></td><td>Pseudo-element</td><td>First wrapped line of a block element</td><td><code>p::first-line { color: darkblue; }</code></td></tr>
-                <tr><td><code>::before</code></td><td>Pseudo-element</td><td>Generated content before inner content</td><td><code>.soldout::before { content: "[FULL] "; }</code></td></tr>
-                <tr><td><code>::after</code></td><td>Pseudo-element</td><td>Generated content after inner content</td><td><code>.pdf::after { content: " (PDF)"; }</code></td></tr>
-                <tr><td><code>::selection</code></td><td>Pseudo-element</td><td>Text highlighted by the user</td><td><code>::selection { background: yellow; }</code></td></tr>
+                <tr><td><code>:hover</code></td><td>Interactive State</td><td>Mouse pointer rests over element</td><td><code>.stage-btn:hover { background-color: gold; }</code></td></tr>
+                <tr><td><code>:focus</code></td><td>Interactive State</td><td>Input clicked or reached via Tab</td><td><code>input:focus { background-color: yellow; }</code></td></tr>
+                <tr><td><code>:visited</code></td><td>Link State</td><td>Link already opened by the user</td><td><code>a:visited { color: slategray; }</code></td></tr>
+                <tr><td><code>:required</code></td><td>Form State</td><td>Form control has <code>required</code> attribute</td><td><code>input:required { border-left: 3px solid red; }</code></td></tr>
+                <tr><td><code>:optional</code></td><td>Form State</td><td>Form control lacks <code>required</code></td><td><code>input:optional { background-color: ivory; }</code></td></tr>
+                <tr><td><code>:first-child</code></td><td>Structural Position</td><td>First sibling inside its parent</td><td><code>li:first-child { font-weight: bold; }</code></td></tr>
+                <tr><td><code>:last-child</code></td><td>Structural Position</td><td>Last sibling inside its parent</td><td><code>li:last-child { border-bottom: none; }</code></td></tr>
+                <tr><td><code>:nth-child(n)</code></td><td>Structural Position</td><td>1-based index, <code>even</code>, or <code>odd</code> sibling</td><td><code>tbody tr:nth-child(even) { background: #eee; }</code></td></tr>
               </tbody>
             </table>
           </div>
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4><code>p:first-child</code> Failing When Another Tag Comes First, and Single vs. Double Colons</h4>
-            <p><strong>Trap:</strong> Assuming <code>p:first-child</code> matches the first <code>&lt;p&gt;</code> inside an <code>&lt;article&gt;</code> that begins with an <code>&lt;h1&gt;</code>, or writing <code>:after</code> / <code>::hover</code> with the wrong colon count.</p>
-            <p><strong>Rule:</strong> <code>p:first-child</code> matches ONLY if the element is both a <code>&lt;p&gt;</code> AND the very first child of its parent; if <code>&lt;h1&gt;</code> is child #1, then <code>p:first-child</code> matches nothing at all. Use one colon (<code>:</code>) for pseudo-classes (state/position) and two colons (<code>::</code>) for pseudo-elements (parts/generated content).</p>
+            <h4><code>p:first-child</code> Failing When Another Tag Comes First, and Mixing <code>:hover</code> vs. <code>:focus</code></h4>
+            <p><strong>Trap:</strong> Assuming <code>p:first-child</code> matches the first <code>&lt;p&gt;</code> inside an <code>&lt;article&gt;</code> that begins with an <code>&lt;h1&gt;</code>, or writing <code>input:hover</code> when the prompt asks to highlight a focused input.</p>
+            <p><strong>Rule:</strong> <code>p:first-child</code> matches ONLY if the element is both a <code>&lt;p&gt;</code> AND the very first child of its parent; if <code>&lt;h1&gt;</code> is child #1, then <code>p:first-child</code> matches nothing. Use <code>:hover</code> for mouse-over and <code>:focus</code> for clicked or tabbed form inputs.</p>
           </div>
 
-          <div class="topic-check" data-correct="0" data-explanation="Pseudo-classes use one colon (:required and :focus match a mandatory input that the user clicked or tabbed into), while pseudo-elements use two colons (::first-line styles the first wrapped visual line and ::selection styles highlighted text).">
+          <div class="topic-check" data-correct="0" data-explanation=":focus matches a form input when clicked or tabbed into, :hover matches an element when the mouse pointer moves over it, and tbody tr:nth-child(even) targets every even row inside the table body.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">On a scholarship application page, you want three CSS effects: (1) highlight a mandatory text field when a user clicks or tabs into it, (2) bold only the first wrapped line of an instructions paragraph, and (3) give user-highlighted paragraph text a soft yellow background. Which three selectors match those effects?</p>
+            <p class="quiz-question">On a scholarship application page, you want three CSS effects: (1) highlight a text input when a user clicks or tabs into it, (2) shade navigation links on mouse pointer hover, and (3) stripe every even row in the awards table body. Which three selectors match those effects?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>input:required:focus</code>, <code>p::first-line</code>, and <code>p::selection</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>input:required:active</code>, <code>p:first-child</code>, and <code>p::after</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>input::required:focus</code>, <code>p::first-line</code>, and <code>p:selected</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>input:required:hover</code>, <code>p::first-letter</code>, and <code>p::before</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>input:focus</code>, <code>nav a:hover</code>, and <code>tbody tr:nth-child(even)</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>input:hover</code>, <code>nav a:visited</code>, and <code>tbody tr:nth-child(odd)</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>input:active</code>, <code>nav a:focus</code>, and <code>tbody td:nth-child(even)</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>input:required</code>, <code>nav a:hover</code>, and <code>tbody tr:last-child</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -773,7 +770,7 @@ p::selection { background-color: gold; color: black; }</code></pre>
         <p class="topic-summary">Every HTML element renders as a four-layer rectangular box whose spacing follows clockwise Top-Right-Bottom-Left shorthand and scales with absolute or relative CSS units.</p>
 
         <div class="block-a-prose">
-          <p>Before measuring boxes, review the core CSS properties covered in the course slides and how each property changes an element's appearance:</p>
+          <p>Before measuring boxes, review the core CSS properties covered in the Final Exam, spotlighting <code>font-size</code>, <code>color</code>, <code>background-color</code>, and <code>border</code>:</p>
 
           <div class="mini-table-wrap">
             <table class="mini-table">
@@ -1017,12 +1014,12 @@ p::selection { background-color: gold; color: black; }</code></pre>
 
           <p>Without <code>!important</code>, <strong>inline styles</strong> outrank both external and internal stylesheets. Between external and internal stylesheets, whichever appears <strong>last</strong> inside <code>&lt;head&gt;</code> wins equal-specificity ties. <strong>Browser default styles</strong> rank lowest.</p>
 
-          <p><strong>Specificity</strong> scores selectors left-to-right using the tuple <code>(ID, Class/Attribute/Pseudo-class, Element/Pseudo-element)</code>:</p>
+          <p><strong>Specificity</strong> scores selectors left-to-right using the tuple <code>(ID, Class/Attribute/Pseudo-class, Element)</code>:</p>
           <ol>
             <li><strong>Inline style</strong> (<code>style="..."</code>): beats every normal stylesheet selector.</li>
             <li><strong>ID column:</strong> Each <code>#id</code> adds <code>(1, 0, 0)</code>.</li>
             <li><strong>Class column:</strong> Each <code>.class</code>, <code>[attr]</code>, or <code>:pseudo-class</code> adds <code>(0, 1, 0)</code>.</li>
-            <li><strong>Element column:</strong> Each tag (<code>p</code>, <code>h1</code>) or <code>::pseudo-element</code> adds <code>(0, 0, 1)</code>.</li>
+            <li><strong>Element column:</strong> Each tag (<code>p</code>, <code>h1</code>, <code>label</code>) adds <code>(0, 0, 1)</code>.</li>
           </ol>
 
           <p>Universal <code>*</code> and combinators (space, <code>&gt;</code>, <code>+</code>, <code>~</code>) add <code>(0, 0, 0)</code>. One ID beats any number of classes, and one class beats any number of tags. For example: on <code>&lt;p id="content" class="article"&gt;</code>, <code>#content { color: blue; }</code> <code>(1,0,0)</code> beats <code>.article { color: green; }</code> <code>(0,1,0)</code> and <code>p { color: red; }</code> <code>(0,0,1)</code>, so the text renders <strong>blue</strong>.</p>
@@ -1074,7 +1071,7 @@ h1.title {
           <div class="block-b-head">
             <h3 class="block-b-title">Specificity Scoring and Conflict Resolution</h3>
             <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="spec-ladder" data-variant="coral" data-note="Compare tuples from left to right: Inline beats ID, ID beats Class/Attr/Pseudo-class, and Class beats Element/Pseudo-element.">Specificity Ladder &amp; Tuple Scoring</button>
+              <button type="button" class="fig-pill is-active" data-target="spec-ladder" data-variant="coral" data-note="Compare tuples from left to right: Inline beats ID, ID beats Class/Attr/Pseudo-class, and Class beats Element tags.">Specificity Ladder &amp; Tuple Scoring</button>
               <button type="button" class="fig-pill" data-target="conflict-trace" data-variant="sage" data-note="Resolve conflicts per property: !important wins color, while non-conflicting properties like background-color merge from other matching rules.">Conflict Resolution Walkthrough</button>
             </div>
           </div>
@@ -1083,7 +1080,7 @@ h1.title {
               <rect x="0" y="0" width="880" height="300" rx="10" fill="var(--svg-bg)" />
 
               <g data-fig-panel="spec-ladder">
-                <text x="440" y="34" text-anchor="middle" fill="var(--svg-text)" font-size="15" font-weight="700">Tuple Format: ( ID , Class / Attr / Pseudo-class , Element / Pseudo-element )</text>
+                <text x="440" y="34" text-anchor="middle" fill="var(--svg-text)" font-size="15" font-weight="700">Tuple Format: ( ID , Class / Attr / Pseudo-class , Element )</text>
 
                 <!-- 5 ranked bars -->
                 <rect x="38" y="54" width="804" height="40" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
@@ -1107,8 +1104,8 @@ h1.title {
                 <text x="822" y="223" text-anchor="end" fill="var(--sage)" font-size="13" font-weight="700">( 0 , 3 , 1 )</text>
 
                 <rect x="38" y="246" width="804" height="40" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="60" y="271" fill="var(--svg-muted)" font-size="14" font-weight="700">5. Element / ::pseudo / *</text>
-                <text x="340" y="271" fill="var(--svg-text)" font-size="13" font-family="monospace">p::after  vs  *</text>
+                <text x="60" y="271" fill="var(--svg-muted)" font-size="14" font-weight="700">5. Element / *</text>
+                <text x="340" y="271" fill="var(--svg-text)" font-size="13" font-family="monospace">ul li  vs  *</text>
                 <text x="822" y="271" text-anchor="end" fill="var(--svg-muted)" font-size="13" font-weight="700">( 0 , 0 , 2 ) vs ( 0 , 0 , 0 )</text>
               </g>
 
@@ -1141,7 +1138,7 @@ h1.title {
               </g>
             </svg>
           </div>
-          <figcaption class="block-b-note">Compare tuples from left to right: Inline beats ID, ID beats Class/Attr/Pseudo-class, and Class beats Element/Pseudo-element.</figcaption>
+          <figcaption class="block-b-note">Compare tuples from left to right: Inline beats ID, ID beats Class/Attr/Pseudo-class, and Class beats Element tags.</figcaption>
         </figure>
 
         <div class="block-c">
@@ -1167,7 +1164,7 @@ h1.title {
               <p>Adds 1 to the second column <code>(0, 1, 0)</code>; ties break by whichever rule appears last in the document or <code>&lt;head&gt;</code>.</p>
             </div>
             <div class="spectrum-item">
-              <div class="spectrum-top"><h4>5. Element or Pseudo-Element (<code>p</code>, <code>::before</code>)</h4><span class="spectrum-rank">Low</span></div>
+              <div class="spectrum-top"><h4>5. Element Tag (<code>p</code>, <code>h1</code>, <code>label</code>)</h4><span class="spectrum-rank">Low</span></div>
               <div class="spectrum-bar-bg"><div class="spectrum-bar-fill" style="width:32%"></div></div>
               <p>Adds 1 to the third column <code>(0, 0, 1)</code>; universal selector <code>*</code> and combinators add <code>(0, 0, 0)</code>.</p>
             </div>
@@ -1342,19 +1339,6 @@ h1.title {
                 "sourceNote": "Source: Past Exam (Fall 2024 Midterm Q3A)"
               },
               {
-                "scenario": "Four links appear on a campus portal: (A) <a class=\"doc-box\" href=\"https://uni.edu/manual.pdf\">, (B) <a class=\"box info\" href=\"http://uni.edu/notes.html\">, (C) <a class=\"inbox\" href=\"https://uni.edu/syllabus.pdf\">, and (D) <a class=\"card-box\" href=\"files/guide.pdf\">.",
-                "question": "Which statement accurately describes the matches for a[href^=\"https\"][href$=\".pdf\"] and a[class~=\"box\"]?",
-                "options": [
-                  "a[href^=\"https\"][href$=\".pdf\"] matches A, C, and D; a[class~=\"box\"] matches all four links.",
-                  "a[href^=\"https\"][href$=\".pdf\"] matches A and C only; a[class~=\"box\"] matches A, B, and D.",
-                  "a[href^=\"https\"][href$=\".pdf\"] matches A and D only; a[class~=\"box\"] matches B and C.",
-                  "a[href^=\"https\"][href$=\".pdf\"] matches A and C only; a[class~=\"box\"] matches B only."
-                ],
-                "correctAnswerIndex": 3,
-                "explanation": "^= checks the start (\"https\") and $= checks the end (\".pdf\"), which both hold only for links A and C. Meanwhile, ~= matches only a whole space-separated word, so \"box\" matches class=\"box info\" (B) and ignores doc-box, inbox, and card-box.",
-                "sourceNote": "Source: Course CSS Slides (Attribute Selectors) & Quiz 2 Prep"
-              },
-              {
                 "scenario": "Consider this HTML structure: <div><h2>News</h2><p>P1</p><span>Break</span><p>P2</p><section><p>P3</p></section></div>.",
                 "question": "Which paragraphs match div > p, h2 + p, and h2 ~ p?",
                 "options": [
@@ -1392,6 +1376,19 @@ h1.title {
                 "correctAnswerIndex": 0,
                 "explanation": "!important on h1 overrides the inline style, ID, and class rules for color alone (green text). For background-color, #banner (1,0,0) has higher specificity than .highlight (0,1,0), so the background is silver.",
                 "sourceNote": "Source: Course CSS Slides (Specificity & !important) & Quiz 2 Prep"
+              },
+              {
+                "scenario": "You are writing internal CSS inside a <style> block for a login form. Every <label> element must have blue text, and every <input> element must display a yellow background whenever it is focused.",
+                "question": "Which pair of CSS rules inside <style> applies both styles accurately?",
+                "options": [
+                  "label { color: blue; } input:hover { background-color: yellow; }",
+                  ".label { color: blue; } input:focus { background-color: yellow; }",
+                  "label { background-color: blue; } input:focus { color: yellow; }",
+                  "label { color: blue; } input:focus { background-color: yellow; }"
+                ],
+                "correctAnswerIndex": 3,
+                "explanation": "Use the element selector label (not class selector .label) with color: blue; for text color, and pair the input element selector with the :focus pseudo-class (not :hover) and background-color: yellow; for the focused input fill.",
+                "sourceNote": "Source: Past Final Exam (Section C.1 CSS)"
               }
             ]
           }

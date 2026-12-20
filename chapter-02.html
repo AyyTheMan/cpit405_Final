@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chapter 2: HTML Structure, Links, Tables, and Forms | CPIT-405: Internet Applications</title>
+  <title>Chapter 2: HTML Forms, Tables, Links, and Structure | CPIT-405: Internet Applications</title>
   <link rel="stylesheet" href="assets/styles.css" />
   <link rel="stylesheet" href="assets/topic-tabs.css" />
 </head>
@@ -27,10 +27,9 @@
       <h2 class="toc-title">On This Page</h2>
       <ul class="toc-list">
         <li><a href="#topic-1">1. Elements, Skeleton &amp; Void Tags</a></li>
-        <li><a href="#topic-2">2. Text, Links, Lists &amp; Media</a></li>
+        <li><a href="#topic-2">2. Hyperlinks &amp; Lists</a></li>
         <li><a href="#topic-3">3. Tables: colspan &amp; rowspan</a></li>
         <li><a href="#topic-4">4. Forms &amp; Debugging Broken Forms</a></li>
-        <li><a href="#topic-5">5. Block, Inline &amp; Semantic Tags</a></li>
         <li><a href="#chapter-checkpoint">Chapter Checkpoint &amp; Mock Exam</a></li>
       </ul>
     </aside>
@@ -39,10 +38,10 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 2</span>
-          <span class="tag">~18 min read</span>
+          <span class="tag">~15 min read</span>
         </div>
-        <h1>HTML Structure, Links, Tables, and Forms</h1>
-        <p class="chapter-overview">Core HTML syntax, document skeleton, void elements, links, lists, multimedia, tables with colspan and rowspan, accessible forms, debugging broken forms, and block vs. inline semantic layout.</p>
+        <h1>HTML Forms, Tables, Links, and Structure</h1>
+        <p class="chapter-overview">Core HTML document skeleton and void elements, hyperlinks and lists, tables with colspan and rowspan, and Final Exam Focus coverage of HTML forms and fixing 4-error broken forms.</p>
       </header>
 
       <div class="quick-review-banner" role="status">
@@ -91,7 +90,7 @@
           </div>
 
           <h3>Void Elements</h3>
-          <p>A <strong>void element</strong> is a self-contained HTML element that cannot hold any child elements or inner text, so it has no closing tag. Void elements usually insert an inline resource, a break, or document metadata. Examples include <code>&lt;area&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;col&gt;</code>, <code>&lt;embed&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;link&gt;</code>, <code>&lt;meta&gt;</code>, and <code>&lt;source&gt;</code> (used inside media elements). For example: <code>&lt;img src="banner.png" alt="Studio banner"&gt;</code> and <code>&lt;hr&gt;</code> stand completely on their own.</p>
+          <p>A <strong>void element</strong> is a self-contained HTML element that cannot hold any child elements or inner text, so it has no closing tag. Void elements usually insert an inline image, a break, a form input, or document metadata. Common examples include <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;link&gt;</code>, and <code>&lt;meta&gt;</code>. For example: <code>&lt;img src="banner.png" alt="Studio banner"&gt;</code> and <code>&lt;hr&gt;</code> stand completely on their own.</p>
 
           <div class="note-box">
             <strong>Note: Void Element Closing Rule.</strong> Never write a separate closing tag such as <code>&lt;/img&gt;</code> or <code>&lt;/input&gt;</code> on a void element. Both plain <code>&lt;img src="banner.png" alt="Studio banner"&gt;</code> and a trailing slash <code>&lt;img src="banner.png" alt="Studio banner" /&gt;</code> are accepted, while <code>&lt;img ...&gt;&lt;/img&gt;</code> is invalid HTML.
@@ -179,7 +178,7 @@
                 <rect x="484" y="26" width="360" height="106" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
                 <text x="664" y="52" text-anchor="middle" fill="var(--sage)" font-size="15" font-weight="700">Paired Elements (Need Closing Tag)</text>
                 <text x="664" y="78" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">&lt;p&gt;Text content&lt;/p&gt;</text>
-                <text x="664" y="100" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">&lt;iframe src="..."&gt;&lt;/iframe&gt;</text>
+                <text x="664" y="100" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">&lt;a href="..."&gt;Link&lt;/a&gt;</text>
                 <text x="664" y="121" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Can hold text or nested child elements</text>
 
                 <rect x="484" y="148" width="360" height="112" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.8" />
@@ -219,7 +218,7 @@
 &lt;br&gt;
 &lt;hr&gt;
 &lt;input type="text" disabled&gt;</pre>
-              <div class="field-note">Self-contained tags (<code>area</code>, <code>br</code>, <code>col</code>, <code>embed</code>, <code>hr</code>, <code>img</code>, <code>input</code>, <code>link</code>, <code>meta</code>, <code>source</code>).</div>
+              <div class="field-note">Self-contained tags (<code>br</code>, <code>hr</code>, <code>img</code>, <code>input</code>, <code>link</code>, <code>meta</code>) never take a separate closing tag.</div>
             </div>
 
             <div class="field-card">
@@ -254,21 +253,19 @@
       <!-- ==================== TOPIC 2 ==================== -->
       <section id="topic-2" class="topic-section">
         <div class="topic-head">
-          <h2>2. Text, Links, Lists, and Media Embedding</h2>
+          <h2>2. Hyperlinks and Lists</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">Text tags organize meaning, anchor tags link to external URLs, same-page IDs, emails, phones, and clickable images, lists structure related items, and multimedia tags embed images, audio, video, and nested webpages.</p>
+        <p class="topic-summary">Anchor tags connect pages via external URLs, same-page fragment IDs, email links, and clickable images, while unordered, ordered, nested, and description lists structure related items cleanly.</p>
 
         <div class="block-a-prose">
-          <h3>Text Content and Whitespace-Preserving Elements</h3>
-          <p>HTML provides six heading levels from <code>&lt;h1&gt;</code> (highest section level) down to <code>&lt;h6&gt;</code> (lowest). Choose heading levels by document outline structure rather than font size, and wrap normal text blocks in <code>&lt;p&gt;</code>. For formulas and notations, <code>&lt;sup&gt;</code> raises text as superscript (such as <code>2&lt;sup&gt;nd&lt;/sup&gt;</code>) and <code>&lt;sub&gt;</code> lowers text as subscript (such as <code>H&lt;sub&gt;2&lt;/sub&gt;O</code>).</p>
+          <h3>Text Structure Essentials</h3>
+          <p>HTML provides six heading levels from <code>&lt;h1&gt;</code> (highest section level) down to <code>&lt;h6&gt;</code> (lowest), along with <code>&lt;p&gt;</code> for paragraphs, <code>&lt;strong&gt;</code> for strong importance, <code>&lt;em&gt;</code> for stress emphasis, and <code>&lt;sup&gt;</code> / <code>&lt;sub&gt;</code> for superscript and subscript notation (such as <code>2&lt;sup&gt;nd&lt;/sup&gt;</code> and <code>H&lt;sub&gt;2&lt;/sub&gt;O</code>).</p>
 
-          <p>Use <code>&lt;strong&gt;</code> for text with strong importance (typically bold) and <code>&lt;em&gt;</code> for stress emphasis (typically italic). Both carry meaning for assistive tools: screen readers pronounce words inside <code>&lt;strong&gt;</code> and <code>&lt;em&gt;</code> with added verbal stress, so they should convey importance rather than decorative styling. When displaying technical text, <code>&lt;code&gt;</code> marks code snippets, <code>&lt;pre&gt;</code> displays preformatted text with its original spacing and line breaks intact, and <code>&lt;samp&gt;</code> displays sample program output.</p>
-
-          <h3>Hyperlinks (<code>&lt;a&gt;</code>): External, Internal, Action, and Clickable Images</h3>
+          <h3>Hyperlinks (<code>&lt;a&gt;</code>): External, Internal, Email, and Clickable Images</h3>
           <p>The anchor element <code>&lt;a&gt;</code> creates a clickable hyperlink using the <code>href</code> attribute to specify its destination URL. Adding <code>target="_blank"</code> opens the destination in a new browser tab. Anchor links are not limited to webpages: you can link to an email address with <code>mailto:</code>, a phone number with <code>tel:</code>, or a downloadable file such as <code>./guide.pdf</code>. Always include the protocol (such as <code>https://</code>) on external websites, otherwise the browser treats the value as a local relative file path.</p>
 
-          <p>An <strong>internal (same-page) fragment link</strong> jumps directly to another element on the same page, such as a table-of-contents link. This requires two matching steps: (1) add a unique <code>id="clinic-hours"</code> attribute to the target element, and (2) point the anchor's <code>href</code> to that ID prefixed with <code>#</code> (<code>&lt;a href="#clinic-hours"&gt;</code>). To make a <strong>clickable image link</strong>, place an <code>&lt;img&gt;</code> element directly inside the opening and closing <code>&lt;a&gt;</code> tags. For example: <code>&lt;a href="https://dentalclinic.example"&gt;&lt;img src="logo.png" alt="Clinic home"&gt;&lt;/a&gt;</code>.</p>
+          <p>An <strong>internal (same-page) fragment link</strong> jumps directly to another element on the same page, such as a table-of-contents link. This requires two matching steps: (1) add a unique <code>id="clinic-hours"</code> attribute to the target element, and (2) point the anchor's <code>href</code> to that ID prefixed with <code>#</code> (<code>&lt;a href="#clinic-hours"&gt;</code>). To make a <strong>clickable image link</strong>, place the void <code>&lt;img src="..." alt="..."&gt;</code> element directly inside the opening and closing <code>&lt;a&gt;</code> tags. For example: <code>&lt;a href="https://dentalclinic.example"&gt;&lt;img src="logo.png" alt="Clinic home"&gt;&lt;/a&gt;</code>.</p>
 
           <h3>Lists: <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, Nested Lists, and <code>&lt;dl&gt;</code></h3>
           <p>HTML offers three list types. An <strong>unordered list</strong> (<code>&lt;ul&gt;</code>) displays bulleted items, and an <strong>ordered list</strong> (<code>&lt;ol&gt;</code>) displays numbered items; each item inside either list is wrapped in <code>&lt;li&gt;</code>. When nesting a sub-list inside a parent list, place the inner <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code> directly inside its parent <code>&lt;li&gt;</code> element before the closing <code>&lt;/li&gt;</code>. A <strong>description list</strong> (<code>&lt;dl&gt;</code>) pairs terms wrapped in <code>&lt;dt&gt;</code> with their descriptions wrapped in <code>&lt;dd&gt;</code>.</p>
@@ -277,35 +274,33 @@
             <strong>Note: Description List Rendering.</strong> Although one course slide contains a copy-paste line describing <code>&lt;dl&gt;</code> as numbered, <code>&lt;dl&gt;</code> actually renders term (<code>&lt;dt&gt;</code>) and indented description (<code>&lt;dd&gt;</code>) pairs without numbers. Use <code>&lt;ol&gt;</code> whenever you want a numbered list.
           </div>
 
-          <h3>Media Elements and <code>&lt;iframe&gt;</code></h3>
-          <p>Images use the void element <code>&lt;img&gt;</code> with <code>src</code> (image URL), <code>alt</code> (fallback text for screen readers or broken images), and optional <code>width</code>. Video and audio use paired tags with the boolean <code>controls</code> attribute so the user sees play and volume buttons, nested void <code>&lt;source src="..." type="..."&gt;</code> tags, and fallback text inside the element if the browser cannot play the format. The <code>&lt;iframe&gt;</code> element embeds another HTML document inside the current page using <code>src</code> (never <code>href</code>) and always requires a closing <code>&lt;/iframe&gt;</code> tag.</p>
-
           <div class="code-block">
-            <div class="code-block-head"><span>HTML</span><span>Clinic Media &amp; Iframe Examples</span></div>
+            <div class="code-block-head"><span>HTML</span><span>Clickable Image, Fragment, Email, and Nested List</span></div>
             <pre><code>&lt;!-- Clickable image link --&gt;
 &lt;a href="https://dentalclinic.example" target="_blank"&gt;
   &lt;img src="clinic-badge.png" alt="Dental Clinic Portal" width="180"&gt;
 &lt;/a&gt;
 
-&lt;!-- Video and Audio with fallback text --&gt;
-&lt;video controls width="320"&gt;
-  &lt;source src="brushing-guide.mp4" type="video/mp4"&gt;
-  Your browser does not support embedded video.
-&lt;/video&gt;
+&lt;!-- Internal fragment jump and mailto link --&gt;
+&lt;a href="#clinic-hours"&gt;Jump to Hours&lt;/a&gt;
+&lt;a id="clinic-hours" href="mailto:care@clinic.example"&gt;Email Clinic&lt;/a&gt;
 
-&lt;audio controls&gt;
-  &lt;source src="clinic-welcome.mp3" type="audio/mpeg"&gt;
-  Your browser does not support embedded audio.
-&lt;/audio&gt;
-
-&lt;!-- Embedded webpage using src (paired tag) --&gt;
-&lt;iframe src="https://dentalclinic.example/map" width="480" height="240"&gt;&lt;/iframe&gt;</code></pre>
+&lt;!-- Nested ordered list inside parent &lt;li&gt; --&gt;
+&lt;ul&gt;
+  &lt;li&gt;Routine Checkup
+    &lt;ol&gt;
+      &lt;li&gt;Register at Desk A&lt;/li&gt;
+      &lt;li&gt;Complete X-ray scan&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Teeth Cleaning&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
           </div>
         </div>
 
         <div class="live-preview-box" data-live-preview>
           <div class="live-preview-bar">
-            <span class="live-preview-title">Live Output: Text, Links, Nested List &amp; Description List</span>
+            <span class="live-preview-title">Live Output: Links, Nested List &amp; Description List</span>
             <span class="tag">Rendered Preview</span>
           </div>
           <div class="live-preview-grid">
@@ -340,14 +335,14 @@
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">Hyperlink Patterns, Media &amp; List Nesting</h3>
+            <h3 class="block-b-title">Hyperlink Patterns &amp; List Nesting</h3>
             <div class="fig-controls">
               <button type="button" class="fig-pill is-active" data-target="t2-links" data-variant="amber" data-note="Anchor links always use href; internal jumps match #id to an element's id attribute, and clickable images wrap <img> inside <a>.">4 Link Types &amp; #id Match</button>
-              <button type="button" class="fig-pill" data-target="t2-media" data-variant="cobalt" data-note="Media elements use src (not href), and a nested sub-list must sit inside its parent <li> element.">Media &amp; Nested List Structure</button>
+              <button type="button" class="fig-pill" data-target="t2-lists" data-variant="cobalt" data-note="Use ul for bullets, ol for numbered steps, dl for term/description pairs, and place nested sub-lists inside their parent <li>.">List Types &amp; Nesting</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 280" role="img" aria-label="HTML link patterns, media tags, and nested list structure diagram">
+            <svg viewBox="0 0 880 280" role="img" aria-label="HTML link patterns and nested list structure diagram">
               <rect x="0" y="0" width="880" height="280" rx="10" fill="var(--svg-bg)" />
 
               <g data-fig-panel="t2-links">
@@ -382,22 +377,22 @@
                 <text x="475" y="242" fill="var(--svg-text)" font-size="12.5" font-family="monospace">&lt;/a&gt;</text>
               </g>
 
-              <g data-fig-panel="t2-media" style="display:none">
-                <!-- Left: Media & Iframe -->
+              <g data-fig-panel="t2-lists" style="display:none">
+                <!-- Left: Three List Types -->
                 <rect x="30" y="26" width="400" height="228" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.6" />
-                <text x="230" y="52" text-anchor="middle" fill="var(--cobalt)" font-size="15" font-weight="700">Media &amp; Embedded Document Rules</text>
+                <text x="230" y="52" text-anchor="middle" fill="var(--cobalt)" font-size="15" font-weight="700">Three HTML List Elements</text>
 
                 <rect x="50" y="68" width="360" height="52" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.3" />
-                <text x="64" y="88" fill="var(--amber)" font-size="12.5" font-weight="700" font-family="monospace">&lt;img src="pic.jpg" alt="Desc"&gt;</text>
-                <text x="64" y="108" fill="var(--svg-muted)" font-size="11.5">Void tag; uses src + alt; no &lt;/img&gt;</text>
+                <text x="64" y="88" fill="var(--amber)" font-size="12.5" font-weight="700" font-family="monospace">&lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;</text>
+                <text x="64" y="108" fill="var(--svg-muted)" font-size="11.5">Unordered list: bulleted points</text>
 
                 <rect x="50" y="128" width="360" height="54" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.3" />
-                <text x="64" y="148" fill="var(--sage)" font-size="11.5" font-weight="700" font-family="monospace">&lt;video controls&gt;&lt;source src="..."&gt;...&lt;/video&gt;</text>
-                <text x="64" y="168" fill="var(--svg-muted)" font-size="11.5">Paired tag (same pattern for &lt;audio controls&gt;)</text>
+                <text x="64" y="148" fill="var(--sage)" font-size="12.5" font-weight="700" font-family="monospace">&lt;ol&gt;&lt;li&gt;Step 1&lt;/li&gt;&lt;/ol&gt;</text>
+                <text x="64" y="168" fill="var(--svg-muted)" font-size="11.5">Ordered list: numbered sequence</text>
 
                 <rect x="50" y="190" width="360" height="50" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.3" />
-                <text x="64" y="210" fill="var(--coral)" font-size="12.5" font-weight="700" font-family="monospace">&lt;iframe src="https://..."&gt;&lt;/iframe&gt;</text>
-                <text x="64" y="229" fill="var(--svg-muted)" font-size="11.5">Paired tag; uses src (never href)</text>
+                <text x="64" y="210" fill="var(--cobalt)" font-size="12" font-weight="700" font-family="monospace">&lt;dl&gt;&lt;dt&gt;Term&lt;/dt&gt;&lt;dd&gt;Def&lt;/dd&gt;&lt;/dl&gt;</text>
+                <text x="64" y="229" fill="var(--svg-muted)" font-size="11.5">Description list: term and definition pairs</text>
 
                 <!-- Right: Proper vs Improper Nested List -->
                 <rect x="454" y="26" width="396" height="124" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.6" />
@@ -422,7 +417,7 @@
             <table class="block-c-table">
               <thead>
                 <tr>
-                  <th>Element</th>
+                  <th>Element / Pattern</th>
                   <th>Key Attributes</th>
                   <th>Closing Rule</th>
                   <th>Fresh Example (Podcast Archive)</th>
@@ -430,14 +425,26 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><code>&lt;a&gt;</code></td>
-                  <td><code>href</code>, <code>target="_blank"</code></td>
+                  <td><code>&lt;a&gt;</code> (External &amp; Action)</td>
+                  <td><code>href</code>, <code>target="_blank"</code>, <code>mailto:</code></td>
+                  <td>Paired (<code>&lt;/a&gt;</code>)</td>
+                  <td><code>&lt;a href="mailto:host@pod.example"&gt;Email Host&lt;/a&gt;</code></td>
+                </tr>
+                <tr>
+                  <td>Internal Fragment Link</td>
+                  <td><code>href="#id"</code> matched to <code>id="..."</code></td>
                   <td>Paired (<code>&lt;/a&gt;</code>)</td>
                   <td><code>&lt;a href="#ep-notes"&gt;Show Notes&lt;/a&gt;</code></td>
                 </tr>
                 <tr>
+                  <td>Clickable Image</td>
+                  <td><code>&lt;img src alt&gt;</code> inside <code>&lt;a href&gt;</code></td>
+                  <td><code>&lt;a&gt;</code> paired; <code>&lt;img&gt;</code> void</td>
+                  <td><code>&lt;a href="https://pod.example"&gt;&lt;img src="cover.jpg" alt="Season 2"&gt;&lt;/a&gt;</code></td>
+                </tr>
+                <tr>
                   <td><code>&lt;ul&gt;</code> / <code>&lt;ol&gt;</code></td>
-                  <td>Contains <code>&lt;li&gt;</code> items</td>
+                  <td>Contains <code>&lt;li&gt;</code> items (nest inside <code>&lt;li&gt;</code>)</td>
                   <td>Paired</td>
                   <td><code>&lt;ol&gt;&lt;li&gt;Intro&lt;/li&gt;&lt;li&gt;Interview&lt;/li&gt;&lt;/ol&gt;</code></td>
                 </tr>
@@ -447,43 +454,25 @@
                   <td>Paired</td>
                   <td><code>&lt;dl&gt;&lt;dt&gt;RSS&lt;/dt&gt;&lt;dd&gt;Feed file&lt;/dd&gt;&lt;/dl&gt;</code></td>
                 </tr>
-                <tr>
-                  <td><code>&lt;img&gt;</code></td>
-                  <td><code>src</code>, <code>alt</code>, <code>width</code></td>
-                  <td>Void (no <code>&lt;/img&gt;</code>)</td>
-                  <td><code>&lt;img src="cover.jpg" alt="Season 2 cover"&gt;</code></td>
-                </tr>
-                <tr>
-                  <td><code>&lt;audio&gt;</code> / <code>&lt;video&gt;</code></td>
-                  <td><code>controls</code> + child <code>&lt;source src type&gt;</code></td>
-                  <td>Paired (<code>&lt;source&gt;</code> is void)</td>
-                  <td><code>&lt;audio controls&gt;&lt;source src="ep4.mp3" type="audio/mpeg"&gt;&lt;/audio&gt;</code></td>
-                </tr>
-                <tr>
-                  <td><code>&lt;iframe&gt;</code></td>
-                  <td><code>src</code>, <code>width</code>, <code>height</code></td>
-                  <td>Paired (<code>&lt;/iframe&gt;</code>)</td>
-                  <td><code>&lt;iframe src="https://podcast.example/player"&gt;&lt;/iframe&gt;</code></td>
-                </tr>
               </tbody>
             </table>
           </div>
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Mixing Up <code>href</code> vs. <code>src</code> and Missing <code>https://</code></h4>
-            <p><strong>Trap:</strong> Writing <code>&lt;iframe href="..."&gt;</code> or <code>&lt;img href="..."&gt;</code>, or writing <code>&lt;a href="example.com"&gt;</code> without a protocol.</p>
-            <p><strong>Rule:</strong> <code>&lt;a&gt;</code> and <code>&lt;link&gt;</code> use <code>href</code>, while embedded resources (<code>&lt;img&gt;</code>, <code>&lt;source&gt;</code>, <code>&lt;iframe&gt;</code>) use <code>src</code>. External links must start with <code>https://</code> or <code>http://</code>, otherwise the browser searches for a local file named <code>example.com</code>.</p>
+            <h4>Mixing Up <code>href</code> vs. <code>src</code>, Missing <code>https://</code>, and <code>#</code> on <code>id</code></h4>
+            <p><strong>Trap:</strong> Writing <code>&lt;img href="..."&gt;</code> or <code>&lt;a src="..."&gt;</code>, putting <code>id="#hours"</code> instead of <code>id="hours"</code>, or writing <code>&lt;a href="example.com"&gt;</code> without a protocol.</p>
+            <p><strong>Rule:</strong> <code>&lt;a&gt;</code> uses <code>href</code> while <code>&lt;img&gt;</code> uses <code>src</code> and <code>alt</code>. Internal links put <code>#</code> only inside <code>href="#hours"</code> (never in <code>id="hours"</code>). External links must start with <code>https://</code> or <code>http://</code>.</p>
           </div>
 
-          <div class="topic-check" data-correct="3" data-explanation="An iframe embeds an external page with src (not href) and requires a closing &lt;/iframe&gt; tag, while a clickable image nests &lt;img src alt&gt; inside &lt;a href&gt;.">
+          <div class="topic-check" data-correct="3" data-explanation="An internal jump link uses href='#hours' matching id='hours' (with no # inside id), and a clickable image nests the void &lt;img src alt&gt; tag inside a paired &lt;a href&gt; tag.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A botanical garden webpage needs to embed an interactive trail map from <code>https://garden.example/map</code> and turn a ticket icon into a link to <code>https://garden.example/tickets</code>. Which markup is valid for both?</p>
+            <p class="quiz-question">A botanical garden webpage needs a same-page link jumping to <code>&lt;h2 id="hours"&gt;Hours&lt;/h2&gt;</code> and a clickable ticket icon linking to <code>https://garden.example/tickets</code>. Which markup is valid for both?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>&lt;iframe href="https://garden.example/map"&gt;&lt;/iframe&gt;</code> and <code>&lt;img src="ticket.png" alt="Tickets" href="https://garden.example/tickets"&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>&lt;iframe src="https://garden.example/map"&gt;</code> and <code>&lt;a src="https://garden.example/tickets"&gt;&lt;img src="ticket.png" alt="Tickets"&gt;&lt;/a&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>&lt;iframe src="https://garden.example/map"&gt;&lt;/iframe&gt;</code> and <code>&lt;img src="ticket.png" alt="Tickets"&gt;&lt;a href="https://garden.example/tickets"&gt;&lt;/a&gt;&lt;/img&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>&lt;iframe src="https://garden.example/map"&gt;&lt;/iframe&gt;</code> and <code>&lt;a href="https://garden.example/tickets"&gt;&lt;img src="ticket.png" alt="Tickets"&gt;&lt;/a&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>&lt;a href="hours"&gt;Hours&lt;/a&gt;</code> and <code>&lt;img src="ticket.png" alt="Tickets" href="https://garden.example/tickets"&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>&lt;a id="#hours"&gt;Hours&lt;/a&gt;</code> and <code>&lt;a src="https://garden.example/tickets"&gt;&lt;img src="ticket.png" alt="Tickets"&gt;&lt;/a&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>&lt;a href="#hours"&gt;Hours&lt;/a&gt;</code> and <code>&lt;img src="ticket.png" alt="Tickets"&gt;&lt;a href="https://garden.example/tickets"&gt;&lt;/a&gt;&lt;/img&gt;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>&lt;a href="#hours"&gt;Hours&lt;/a&gt;</code> and <code>&lt;a href="https://garden.example/tickets"&gt;&lt;img src="ticket.png" alt="Tickets"&gt;&lt;/a&gt;</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -729,15 +718,24 @@
           <p>The <code>&lt;form&gt;</code> element collects input from a user and sends it to a server endpoint. Its <code>action</code> attribute specifies the destination URL that receives the submitted data, and its <code>method</code> attribute chooses the HTTP method from Chapter 1: <code>method="get"</code> appends form pairs into the visible URL query string, while <code>method="post"</code> sends them inside the HTTP request body (required for sensitive data such as passwords or larger submissions). If you omit <code>method</code>, browsers default to <code>GET</code>.</p>
 
           <h3>Accessible Labels (<code>for</code>/<code>id</code>) vs. Submission Keys (<code>name</code>)</h3>
-          <p>Every interactive control needs two separate links that exams frequently test together. First, <code>&lt;label for="attendee-email"&gt;</code> connects a readable caption to the control whose <code>id</code> is <code>"attendee-email"</code>, so clicking the label focuses the input and screen readers announce it. Second, the <code>name</code> attribute defines the key sent to the server when the form submits (for example, <code>email=sara%40workshop.org</code>). An input with an <code>id</code> but no <code>name</code> can be focused by its label, yet its value will not be submitted with the form.</p>
+          <p>Every interactive control needs two separate links that exams frequently test together. First, <code>&lt;label for="attendee-email"&gt;</code> connects a readable caption to the control whose <code>id</code> is <code>"attendee-email"</code>, so clicking the label focuses the input and screen readers announce it. Second, the <code>name</code> attribute defines the key sent to the server (such as PHP's <code>$_POST</code> or <code>$_GET</code>) when the form submits (for example: <code>email=sara%40workshop.org</code>). Any control with an <code>id</code> but no <code>name</code> (including <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, or <code>&lt;textarea&gt;</code>) can be focused by its label, yet PHP receives nothing for it.</p>
 
           <h3>HTML Input Types and Other Form Controls</h3>
-          <p>The void <code>&lt;input&gt;</code> element changes behavior through its <code>type</code> attribute. The course covers these input types: <code>text</code> (single-line text), <code>password</code> (masks characters on screen only, never encrypts data on its own), <code>email</code>, <code>number</code>, <code>tel</code> (telephone numbers), <code>url</code>, <code>date</code>, <code>time</code>, <code>datetime-local</code>, <code>month</code>, <code>week</code>, <code>range</code> (slider), <code>color</code> (color picker), <code>file</code> (file upload), <code>hidden</code> (invisible data sent with the form), <code>checkbox</code> (allows multiple independent selections), <code>radio</code> (forces a single selection among options that share the exact same <code>name</code> attribute), <code>submit</code> (submits the form), <code>reset</code> (clears fields), and <code>button</code> (plain clickable button that does not submit a form by itself).</p>
+          <p>The void <code>&lt;input&gt;</code> element changes behavior through its <code>type</code> attribute. Key types include <code>text</code> (single-line text), <code>password</code> (masks characters on screen only, never encrypts data on its own), <code>email</code>, <code>number</code>, <code>tel</code> (telephone numbers), <code>url</code>, <code>date</code>, <code>file</code>, <code>hidden</code>, <code>checkbox</code> (allows multiple independent selections), <code>radio</code> (forces a single selection among options that share the exact same <code>name</code> attribute), <code>submit</code> (submits the form), <code>reset</code> (clears fields without submitting), and <code>button</code> (plain clickable button that does not submit a form by itself).</p>
 
-          <p>Three additional paired controls complete most forms: <code>&lt;select&gt;</code> with nested <code>&lt;option value="..."&gt;</code> tags builds a dropdown menu, <code>&lt;textarea&gt;</code> creates a multi-line text box, and <code>&lt;button type="submit"&gt;</code> submits a form just like <code>&lt;input type="submit"&gt;</code>. Helpful attributes include <code>placeholder</code> (faint hint text inside an empty field), <code>required</code> (blocks submission until filled), and <code>disabled</code> (grays out a control so the user cannot interact with it and excludes it from submission).</p>
+          <p>Three additional paired controls complete most forms: <code>&lt;select&gt;</code> with nested <code>&lt;option value="..."&gt;</code> tags builds a dropdown menu, <code>&lt;textarea id="note" name="note"&gt;&lt;/textarea&gt;</code> creates a multi-line text box (do not forget its <code>name</code> attribute!), and <code>&lt;button type="submit"&gt;</code> submits a form just like <code>&lt;input type="submit"&gt;</code>. Helpful attributes include <code>placeholder</code> (faint hint text inside an empty field), <code>required</code> (blocks submission until filled), and <code>disabled</code> (grays out a control so the user cannot interact with it and excludes it from submission).</p>
 
-          <h3>Exam Debugging Walkthrough: Fixing a Broken Registration Form</h3>
-          <p>Past exams often give a buggy form and ask you to diagnose and rewrite it. Compare this broken Tech Workshop form with its fixed version below. Look for six classic defects: (1) missing <code>method="post"</code> exposes the password in the URL, (2) <code>&lt;label for="mail"&gt;</code> mismatches <code>id="email"</code>, (3) <code>type="text"</code> shows the password in plain sight instead of masking it, (4) radio buttons have different <code>name</code> values so a user can pick both tracks at once, (5) <code>type="button"</code> fails to submit the form, and (6) a stray <code>&lt;/input&gt;</code> illegally closes a void element.</p>
+          <h3>Exam Debugging Walkthrough: Spotting 4-Error Broken Forms</h3>
+          <p>The Final Exam asks you to diagnose and fix 4 functional errors in a broken HTML form. Always scan every broken form with this 6-point checklist:</p>
+          <ol>
+            <li><strong>Missing <code>action</code>:</strong> Check that <code>&lt;form&gt;</code> specifies the target endpoint (such as <code>action="/login"</code> or <code>action="/join"</code>).</li>
+            <li><strong>Missing or wrong <code>method</code>:</strong> Forgetting <code>method="post"</code> defaults to <code>GET</code>, exposing sensitive data in the URL.</li>
+            <li><strong>Missing <code>name</code>:</strong> Every submitted <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, and <code>&lt;textarea&gt;</code> needs a <code>name</code> attribute or PHP receives nothing.</li>
+            <li><strong>Mismatched <code>for</code>/<code>id</code>:</strong> <code>&lt;label for="..."&gt;</code> must match the target control's <code>id="..."</code> exactly.</li>
+            <li><strong>Unmasked password:</strong> Password fields must use <code>type="password"</code> instead of <code>type="text"</code>.</li>
+            <li><strong>Non-submitting button or ungrouped radios:</strong> Use <code>type="submit"</code> instead of <code>type="button"</code> or <code>type="reset"</code>, keep radio groups on one shared <code>name</code>, and never add closing tags to void inputs.</li>
+          </ol>
+          <p>For example: compare this broken Tech Workshop form with its fixed version below to see all six defects repaired cleanly.</p>
 
           <div class="code-block">
             <div class="code-block-head"><span>HTML</span><span>Broken Form (6 Exam Bugs)</span></div>
@@ -981,9 +979,9 @@
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Three Silent Form Bugs: Missing <code>name</code>, Unlinked Radios, and <code>type="button"</code></h4>
-            <p><strong>Trap:</strong> Assuming <code>id</code> sends form data, giving each radio button a unique <code>name</code>, or writing <code>&lt;input type="button" value="Send"&gt;</code> for submission.</p>
-            <p><strong>Rule:</strong> Check all three every time: (1) every submitted input needs <code>name</code>, (2) every radio in one choice group shares the same <code>name</code>, and (3) use <code>type="submit"</code> (or <code>&lt;button type="submit"&gt;</code>) to send the form.</p>
+            <h4>Six Silent Form Bugs Tested on the Final Exam</h4>
+            <p><strong>Trap:</strong> Forgetting <code>action</code> or <code>method="post"</code> (defaults to GET), omitting <code>name</code> on an <code>&lt;input&gt;</code> or <code>&lt;textarea&gt;</code> (so PHP receives nothing), mismatching <code>&lt;label for&gt;</code> with <code>id</code>, leaving passwords as <code>type="text"</code>, or using <code>type="button"</code> / <code>type="reset"</code> instead of <code>type="submit"</code>.</p>
+            <p><strong>Rule:</strong> Check every broken form top to bottom: (1) <code>action</code> and <code>method="post"</code> on <code>&lt;form&gt;</code>, (2) matching <code>for</code>/<code>id</code> on every label pair, (3) <code>name</code> on every submitted field (including <code>&lt;textarea&gt;</code>), (4) <code>type="password"</code> for passwords, (5) shared <code>name</code> on radio groups, and (6) <code>type="submit"</code> on the submit button.</p>
           </div>
 
           <div class="topic-check" data-correct="2" data-explanation="An input without a name attribute is omitted from normal form submission even when it has an id, and type='button' does not submit a form unless changed to type='submit' (or &lt;button type='submit'&gt;).">
@@ -994,210 +992,6 @@
               <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Replace <code>id="code"</code> with <code>value="code"</code> and change the button to <code>type="reset"</code>.</span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Add <code>name="code"</code> to the text input and change the button to <code>type="submit"</code>.</span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Change <code>action</code> to <code>href="/apply-coupon"</code> and add <code>name="apply"</code> to the button.</span></button>
-            </div>
-            <div class="quiz-feedback" aria-live="polite"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== TOPIC 5 ==================== -->
-      <section id="topic-5" class="topic-section">
-        <div class="topic-head">
-          <h2>5. Block vs. Inline Elements, <code>&lt;div&gt;</code>/<code>&lt;span&gt;</code>, and Semantic Sectioning</h2>
-          <span class="tag tag-tested">Frequently Tested</span>
-        </div>
-        <p class="topic-summary">Block elements stack on new lines to structure page regions, inline elements flow inside a line without wrapping blocks, and semantic sectioning tags give clear meaning to each region of a page.</p>
-
-        <div class="block-a-prose">
-          <h3>Block-Level vs. Inline Elements</h3>
-          <p>HTML elements fall into two main display categories. <strong>Block-level elements</strong> always start on a new line, stretch across the available width, and structure major content areas. A block element can hold other block elements or inline elements inside it. Examples include <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;form&gt;</code>, and <code>&lt;table&gt;</code>.</p>
-
-          <p><strong>Inline elements</strong> do not start a new line; they sit side by side within the current line of text and take only the width their content needs. Inline elements can format words inside a block element, but you must <strong>never nest a block element inside an inline element</strong>. Examples include <code>&lt;a&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;span&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;button&gt;</code>, <code>&lt;label&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;strong&gt;</code>, and <code>&lt;em&gt;</code>. For example: <code>&lt;h1&gt;&lt;span&gt;City Guide&lt;/span&gt;&lt;/h1&gt;</code> is valid (inline inside block), whereas <code>&lt;span&gt;&lt;h1&gt;City Guide&lt;/h1&gt;&lt;/span&gt;</code> is invalid (block inside inline).</p>
-
-          <div class="note-box">
-            <strong>Note: Course Slide Classification of <code>&lt;video&gt;</code>.</strong> The course slides list <code>&lt;video&gt;</code> among block-element examples, even though browsers display <code>&lt;video&gt;</code> inline by default. Keep the slide list in mind for course quizzes.
-          </div>
-
-          <h3>Generic Containers: <code>&lt;div&gt;</code> vs. <code>&lt;span&gt;</code></h3>
-          <p>When no specialized tag fits, HTML provides two neutral containers. Use <code>&lt;div&gt;</code> (a block-level container) to group larger multi-element sections together, such as a travel feature card holding a heading and paragraph. Use <code>&lt;span&gt;</code> (an inline container) to wrap a short word or phrase inside a sentence without breaking onto a new line, such as highlighting a neighborhood name inside a paragraph.</p>
-
-          <h3>Semantic Sectioning Elements</h3>
-          <p>Instead of building an entire page out of generic <code>&lt;div&gt;</code> wrappers, <strong>semantic sectioning elements</strong> describe the exact role of each page region for developers, search engines, and screen readers. On a city travel magazine page, the seven course sectioning tags map cleanly to distinct regions:</p>
-          <ul>
-            <li><code>&lt;header&gt;</code>: Represents the introductory banner or top header of a page (or section).</li>
-            <li><code>&lt;nav&gt;</code>: Represents a block of primary navigation links.</li>
-            <li><code>&lt;main&gt;</code>: Represents the primary central content area unique to the page.</li>
-            <li><code>&lt;article&gt;</code>: Represents a self-contained piece of content that stands on its own, such as a travel feature story or blog post.</li>
-            <li><code>&lt;section&gt;</code>: Represents a generic thematic section of content within a page or article (such as "Top Cafes" or "Getting Around").</li>
-            <li><code>&lt;aside&gt;</code>: Represents related secondary content not essential to the main flow, such as a currency tip sidebar or footnote.</li>
-            <li><code>&lt;footer&gt;</code>: Represents the bottom footer of the page with copyright or contact links.</li>
-          </ul>
-        </div>
-
-        <div class="live-preview-box" data-live-preview>
-          <div class="live-preview-bar">
-            <span class="live-preview-title">Live Output: Block Stacking vs. Inline Flow</span>
-            <span class="tag">Rendered Preview</span>
-          </div>
-          <div class="live-preview-grid">
-            <pre class="live-preview-code"><code></code></pre>
-            <iframe class="live-preview-frame" title="Block vs Inline Flow Preview"></iframe>
-          </div>
-          <template class="preview-src">
-<div style="border:1px solid #2b6cb0; margin-bottom:6px; padding:4px;">
-  Block &lt;div&gt; starts on its own full-width line.
-</div>
-<p style="border:1px solid #2b6cb0; margin-bottom:10px; padding:4px;">
-  Block &lt;p&gt; stacks below on the next line.
-</p>
-<span style="border:1px solid #c05621; padding:2px 4px;">Inline &lt;span&gt;</span>
-<strong style="border:1px solid #c05621; padding:2px 4px;">Inline &lt;strong&gt;</strong>
-<a href="#preview-top-note" style="border:1px solid #c05621; padding:2px 4px;">Inline &lt;a&gt;</a>
-<p id="preview-top-note"><small>Notice how the three inline elements share one line.</small></p>
-          </template>
-        </div>
-
-        <figure class="block-b-figure" data-fig-tabs>
-          <div class="block-b-head">
-            <h3 class="block-b-title">Semantic Page Layout &amp; Block-vs-Inline Nesting</h3>
-            <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="t5-semantic" data-variant="amber" data-note="Semantic sectioning tags name every structural region of a webpage clearly instead of using unnamed <div> boxes.">Semantic Page Layout</button>
-              <button type="button" class="fig-pill" data-target="t5-nesting" data-variant="cobalt" data-note="Block elements may wrap inline elements, but inline elements must never wrap block elements.">Block vs. Inline Nesting Rule</button>
-            </div>
-          </div>
-          <div class="block-b-canvas">
-            <svg viewBox="0 0 880 300" role="img" aria-label="HTML semantic layout wireframe and block vs inline nesting diagram">
-              <rect x="0" y="0" width="880" height="300" rx="10" fill="var(--svg-bg)" />
-
-              <g data-fig-panel="t5-semantic">
-                <text x="440" y="28" text-anchor="middle" fill="var(--svg-text)" font-size="15" font-weight="700">City Travel Magazine: Semantic Sectioning Wireframe</text>
-
-                <!-- Header -->
-                <rect x="60" y="42" width="760" height="38" rx="6" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.8" />
-                <text x="80" y="66" fill="var(--amber)" font-size="13.5" font-weight="700" font-family="monospace">&lt;header&gt;</text>
-                <text x="175" y="66" fill="var(--svg-muted)" font-size="12.5">Site banner, magazine title, and logo</text>
-
-                <!-- Nav -->
-                <rect x="60" y="88" width="760" height="34" rx="6" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.6" />
-                <text x="80" y="110" fill="var(--cobalt)" font-size="13.5" font-weight="700" font-family="monospace">&lt;nav&gt;</text>
-                <text x="175" y="110" fill="var(--svg-muted)" font-size="12.5">Primary navigation links (Destinations | Food | Transit)</text>
-
-                <!-- Main -->
-                <rect x="60" y="130" width="510" height="114" rx="6" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
-                <text x="78" y="152" fill="var(--sage)" font-size="13.5" font-weight="700" font-family="monospace">&lt;main&gt;</text>
-                <text x="148" y="152" fill="var(--svg-muted)" font-size="12">Primary page content</text>
-
-                <!-- Article inside Main -->
-                <rect x="80" y="162" width="230" height="70" rx="5" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.3" />
-                <text x="94" y="184" fill="var(--svg-text)" font-size="12.5" font-weight="700" font-family="monospace">&lt;article&gt;</text>
-                <text x="94" y="204" fill="var(--svg-muted)" font-size="11.5">Self-contained story</text>
-                <text x="94" y="220" fill="var(--svg-muted)" font-size="11.5">(e.g., 48 Hours in Jeddah)</text>
-
-                <!-- Section inside Main -->
-                <rect x="324" y="162" width="230" height="70" rx="5" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.3" />
-                <text x="338" y="184" fill="var(--svg-text)" font-size="12.5" font-weight="700" font-family="monospace">&lt;section&gt;</text>
-                <text x="338" y="204" fill="var(--svg-muted)" font-size="11.5">Grouped topic block</text>
-                <text x="338" y="220" fill="var(--svg-muted)" font-size="11.5">(e.g., Walking Routes)</text>
-
-                <!-- Aside -->
-                <rect x="586" y="130" width="234" height="114" rx="6" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.6" />
-                <text x="604" y="154" fill="var(--coral)" font-size="13.5" font-weight="700" font-family="monospace">&lt;aside&gt;</text>
-                <text x="604" y="180" fill="var(--svg-text)" font-size="12">Related Sidebar</text>
-                <text x="604" y="200" fill="var(--svg-muted)" font-size="11.5">Weather widget,</text>
-                <text x="604" y="218" fill="var(--svg-muted)" font-size="11.5">currency tips, footnotes</text>
-
-                <!-- Footer -->
-                <rect x="60" y="252" width="760" height="34" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.6" />
-                <text x="80" y="274" fill="var(--svg-text)" font-size="13.5" font-weight="700" font-family="monospace">&lt;footer&gt;</text>
-                <text x="175" y="274" fill="var(--svg-muted)" font-size="12.5">Copyright notice, publisher info, and legal links</text>
-              </g>
-
-              <g data-fig-panel="t5-nesting" style="display:none">
-                <text x="440" y="34" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="700">Nesting Rule: Inline Goes Inside Block, Never Block Inside Inline</text>
-
-                <!-- Valid Left -->
-                <rect x="36" y="58" width="388" height="206" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="230" y="86" text-anchor="middle" fill="var(--sage)" font-size="15" font-weight="700">VALID Nesting</text>
-
-                <rect x="64" y="102" width="332" height="62" rx="7" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.4" />
-                <text x="230" y="124" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Block wraps Inline</text>
-                <text x="230" y="148" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">&lt;h1&gt;&lt;span&gt;City Guide&lt;/span&gt;&lt;/h1&gt;</text>
-
-                <rect x="64" y="178" width="332" height="66" rx="7" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.4" />
-                <text x="230" y="200" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Block wraps Block and Inline</text>
-                <text x="230" y="224" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-family="monospace">&lt;div&gt;&lt;p&gt;Visit &lt;a href="#"&gt;Town&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;</text>
-
-                <!-- Invalid Right -->
-                <rect x="456" y="58" width="388" height="206" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
-                <text x="650" y="86" text-anchor="middle" fill="var(--coral)" font-size="15" font-weight="700">INVALID Nesting</text>
-
-                <rect x="484" y="102" width="332" height="62" rx="7" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.4" />
-                <text x="650" y="124" text-anchor="middle" fill="var(--coral)" font-size="11.5" font-weight="700">Inline &lt;span&gt; wrapping Block &lt;h1&gt;</text>
-                <text x="650" y="148" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-family="monospace">&lt;span&gt;&lt;h1&gt;City Guide&lt;/h1&gt;&lt;/span&gt;</text>
-
-                <rect x="484" y="178" width="332" height="66" rx="7" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.4" />
-                <text x="650" y="200" text-anchor="middle" fill="var(--coral)" font-size="11.5" font-weight="700">Inline &lt;strong&gt; wrapping Block &lt;p&gt;</text>
-                <text x="650" y="224" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-family="monospace">&lt;strong&gt;&lt;p&gt;Breaking Alert&lt;/p&gt;&lt;/strong&gt;</text>
-              </g>
-            </svg>
-          </div>
-          <figcaption class="block-b-note">Semantic sectioning tags name every structural region of a webpage clearly instead of using unnamed &lt;div&gt; boxes.</figcaption>
-        </figure>
-
-        <div class="block-c">
-          <div class="block-c-bento">
-            <div class="bento-card">
-              <h4><code>&lt;div&gt;</code> vs. <code>&lt;span&gt;</code></h4>
-              <p><code>&lt;div&gt;</code> is a generic block container for grouping multi-line regions; <code>&lt;span&gt;</code> is a generic inline container for formatting a short run of text inside a line.</p>
-              <div class="bento-foot">Tech News Portal: <code>&lt;div&gt;</code> wraps an author bio card; <code>&lt;span&gt;</code> wraps the "LIVE" tag inside a headline.</div>
-            </div>
-
-            <div class="bento-card">
-              <h4>Block vs. Inline Rule</h4>
-              <p>Block tags (<code>div</code>, <code>p</code>, <code>h1</code>, <code>ul</code>, <code>form</code>, <code>table</code>) start on a new line and can hold inline tags (<code>a</code>, <code>img</code>, <code>span</code>, <code>input</code>, <code>label</code>, <code>code</code>), never the reverse.</p>
-              <div class="bento-foot">Tech News Portal: <code>&lt;p&gt;Read &lt;strong&gt;today&lt;/strong&gt;&lt;/p&gt;</code> is valid; <code>&lt;span&gt;&lt;p&gt;...&lt;/p&gt;&lt;/span&gt;</code> is invalid.</div>
-            </div>
-
-            <div class="bento-card">
-              <h4><code>&lt;header&gt;</code> &amp; <code>&lt;nav&gt;</code></h4>
-              <p><code>&lt;header&gt;</code> holds the visible page banner and masthead; <code>&lt;nav&gt;</code> wraps the main navigation link list.</p>
-              <div class="bento-foot">Tech News Portal: masthead logo in <code>&lt;header&gt;</code>; AI, Hardware, and Security links inside <code>&lt;nav&gt;</code>.</div>
-            </div>
-
-            <div class="bento-card">
-              <h4><code>&lt;main&gt;</code> &amp; <code>&lt;article&gt;</code></h4>
-              <p><code>&lt;main&gt;</code> wraps the central unique content of the page; <code>&lt;article&gt;</code> holds a standalone story that makes sense on its own.</p>
-              <div class="bento-foot">Tech News Portal: full chip-launch review sits inside an <code>&lt;article&gt;</code> inside <code>&lt;main&gt;</code>.</div>
-            </div>
-
-            <div class="bento-card">
-              <h4><code>&lt;section&gt;</code> &amp; <code>&lt;aside&gt;</code></h4>
-              <p><code>&lt;section&gt;</code> groups related content by theme; <code>&lt;aside&gt;</code> holds tangential sidebar content like related links or notes.</p>
-              <div class="bento-foot">Tech News Portal: "Benchmark Results" in <code>&lt;section&gt;</code>; "Trending Stories" rail in <code>&lt;aside&gt;</code>.</div>
-            </div>
-
-            <div class="bento-card">
-              <h4><code>&lt;footer&gt;</code></h4>
-              <p>Marks the bottom region of the page or section containing copyright, editorial policy, or contact details.</p>
-              <div class="bento-foot">Tech News Portal: copyright year and press-contact email placed inside <code>&lt;footer&gt;</code>.</div>
-            </div>
-          </div>
-
-          <div class="exam-trap">
-            <div class="exam-trap-head">Exam Trap</div>
-            <h4>Confusing <code>&lt;head&gt;</code> with <code>&lt;header&gt;</code> &amp; Nesting Blocks Inside <code>&lt;span&gt;</code></h4>
-            <p><strong>Trap:</strong> Putting visible logos inside <code>&lt;head&gt;</code> instead of <code>&lt;header&gt;</code>, or wrapping a heading like <code>&lt;h2&gt;</code> inside an inline <code>&lt;span&gt;</code>.</p>
-            <p><strong>Rule:</strong> <code>&lt;head&gt;</code> is invisible metadata outside <code>&lt;body&gt;</code>, whereas <code>&lt;header&gt;</code> is a visible banner inside <code>&lt;body&gt;</code>. Always keep inline tags inside block tags, never block tags inside inline tags.</p>
-          </div>
-
-          <div class="topic-check" data-correct="3" data-explanation="&lt;aside&gt; is specifically designed for tangential sidebar content such as optional cooking tips, whereas &lt;section&gt; groups thematic main content and &lt;header&gt;/&lt;footer&gt; mark top or bottom regions.">
-            <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">On a recipe blog page, the main area displays the step-by-step dish instructions inside <code>&lt;article&gt;</code>, while a side column shows optional "Ingredient Substitutions" tips. Which semantic element best represents that side column?</p>
-            <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>&lt;section&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>&lt;header&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>&lt;footer&gt;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>&lt;aside&gt;</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -1220,18 +1014,6 @@
         <script type="application/json" class="checkpoint-data">
           {
             "questions": [
-              {
-                "scenario": "A developer finishes an HTML product sheet containing <meta>, <img>, <br>, and <input> tags, and adds </meta>, </img>, and </input> at the end of those lines.",
-                "question": "Which statement accurately describes the HTML rule for these elements?",
-                "options": [
-                  "Only <meta> and <br> are void elements; <img> and <input> require closing tags in no-quirks mode.",
-                  "Separate closing tags are optional on void elements, though adding them helps browsers parse attributes.",
-                  "Void elements must wrap fallback text inside an opening and closing tag pair whenever they load media.",
-                  "They are void elements that cannot hold child content and must never take separate closing tags."
-                ],
-                "correctAnswerIndex": 3,
-                "explanation": "Elements such as <meta>, <img>, <br>, <hr>, <link>, and <input> are self-contained void elements. They cannot wrap child content and must never have separate closing tags like </img> or </input>."
-              },
               {
                 "question": "Which HTML snippet creates a clickable image that navigates to the Google homepage?",
                 "options": [
@@ -1336,15 +1118,32 @@
                 "sourceNote": "Source: Past Exam (Fall 2024 Midterm Q2B)"
               },
               {
-                "question": "While auditing a news template, which HTML snippet violates the block-vs-inline nesting rule?",
+                "scenario": "A login form must send a POST request to /login, hide password characters, and include a submit button that actually submits:\n<form method=\"get\">\n  <label for=\"username\">Username</label><br>\n  <input type=\"text\" id=\"username\" name=\"username\"><br><br>\n  <label for=\"password\">Password</label><br>\n  <input type=\"text\" id=\"password\" name=\"password\"><br><br>\n  <input type=\"checkbox\" id=\"keepLogin\" name=\"keepLogin\" value=\"yes\">\n  <label for=\"keepLogin\">Keep me logged in</label><br><br>\n  <select id=\"role\" name=\"role\">\n    <option value=\"admin\">Admin</option>\n    <option value=\"student\">Student</option>\n    <option value=\"teacher\">Teacher</option>\n  </select><br><br>\n  <button type=\"button\">Login</button>\n</form>",
+                "question": "Which set of 4 functional fixes repairs this HTML form so it meets every requirement?",
                 "options": [
-                  "<span><h2>Breaking News</h2></span>",
-                  "<h1><span>Breaking News</span></h1>",
-                  "<nav><a href=\"#top\">Home</a></nav>",
-                  "<article><p>Full story text.</p></article>"
+                  "Add action=\"/login\" to <form>, change method=\"get\" to method=\"post\", change password input to type=\"password\", and remove value=\"yes\" from checkbox.",
+                  "Add action=\"/login\" to <form>, change method=\"get\" to method=\"post\", change password input to type=\"password\", and change <button> to type=\"submit\".",
+                  "Add action=\"/login\" to <form>, change label for=\"password\" to name=\"password\", change password to type=\"password\", and set <button type=\"submit\">.",
+                  "Add action=\"/login\" to <form>, change method=\"get\" to method=\"post\", change <select> to type=\"radio\" inputs, and change <button> to type=\"submit\"."
+                ],
+                "correctAnswerIndex": 1,
+                "explanation": "The 4 functional bugs are: (1) missing action=\"/login\" on <form>, (2) method=\"get\" instead of method=\"post\", (3) password input using type=\"text\" instead of type=\"password\", and (4) <button type=\"button\"> instead of <button type=\"submit\">. The labels, checkbox, and select dropdown are already valid.",
+                "sourceNote": "Source: Past Final Exam (Section C.1)"
+              },
+              {
+                "scenario": "This signup form must send data to /join with POST, focus the email input when its label is clicked, hide password characters, and submit the note:\n<form method=\"post\">\n  <label for=\"mail\">Email</label>\n  <input type=\"email\" id=\"email\" name=\"email\"><br>\n  <label for=\"pass\">Password</label>\n  <input type=\"text\" id=\"pass\" name=\"pass\"><br>\n  <label for=\"note\">Note</label>\n  <textarea id=\"note\"></textarea><br>\n  <input type=\"submit\" value=\"Join\">\n</form>",
+                "question": "Which set of 4 fixes resolves every functional defect in this form?",
+                "options": [
+                  "Add action=\"/join\" on <form>, change first label to for=\"email\", change password input to type=\"password\", and add name=\"note\" on <textarea>.",
+                  "Add action=\"/join\" on <form>, change first label to for=\"email\", change password input to type=\"password\", and change submit to type=\"button\".",
+                  "Add action=\"/join\" on <form>, change method=\"post\" to method=\"get\", change password input to type=\"password\", and add name=\"note\" on <textarea>.",
+                  "Add name=\"join\" on <form>, change first label to for=\"email\", change password input to type=\"password\", and add name=\"note\" on <textarea>."
                 ],
                 "correctAnswerIndex": 0,
-                "explanation": "<span> is an inline element and <h2> is a block-level element. Inline elements must never wrap block elements; the valid form is <h2><span>Breaking News</span></h2>."
+                "explanation": "The 4 defects are: (1) missing action=\"/join\" on <form>, (2) first <label for=\"mail\"> mismatches id=\"email\" (change to for=\"email\"), (3) password input uses type=\"text\" instead of type=\"password\", and (4) <textarea> lacks name=\"note\" so the note would not be sent to the server.",
+                "examQuestion": true,
+                "examBadge": "Exam Question",
+                "sourceNote": "Source: Official Final Exam Revision Guide (Practice Q9)"
               }
             ]
           }

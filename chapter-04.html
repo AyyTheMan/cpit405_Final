@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chapter 4: JavaScript Fundamentals: Types, Objects, Arrays, and Functions | CPIT-405: Internet Applications</title>
+  <title>Chapter 4: JavaScript Fundamentals: Variables, Objects, Arrays, Loops, and Functions | CPIT-405: Internet Applications</title>
   <link rel="stylesheet" href="assets/styles.css" />
   <link rel="stylesheet" href="assets/topic-tabs.css" />
 </head>
@@ -28,7 +28,7 @@
       <ul class="toc-list">
         <li><a href="#topic-1">1. Embedding JavaScript, Syntax, and var vs. let vs. const</a></li>
         <li><a href="#topic-2">2. Data Types, typeof, Operators, Coercion, and == vs. ===</a></li>
-        <li><a href="#topic-3">3. Strings, Objects, Nested Properties, this, and Math / Date</a></li>
+        <li><a href="#topic-3">3. Strings, Objects, Nested Properties, this, and Date</a></li>
         <li><a href="#topic-4">4. Arrays, Spread (...), Conditionals, and Loops</a></li>
         <li><a href="#topic-5">5. Functions, Arrow Functions, Nested Functions, and Rest (...)</a></li>
         <li><a href="#chapter-checkpoint">Chapter Checkpoint &amp; Mock Exam</a></li>
@@ -39,10 +39,10 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 4</span>
-          <span class="tag">27 min read</span>
+          <span class="tag">25 min read</span>
         </div>
-        <h1>JavaScript Fundamentals: Types, Objects, Arrays, and Functions</h1>
-        <p class="chapter-overview">Build exam-ready mastery of core JavaScript: attaching scripts in HTML, tracing <code>var</code>, <code>let</code>, and <code>const</code> scope, evaluating data types, coercion, and equality operators, working with strings, nested objects, arrays, loops, spread and rest syntax, and writing all five function forms.</p>
+        <h1>JavaScript Fundamentals: Variables, Objects, Arrays, Loops, and Functions</h1>
+        <p class="chapter-overview">Review core JavaScript for exam output tracing: attaching scripts in HTML, tracing <code>var</code>, <code>let</code>, and <code>const</code> scope, evaluating data types, coercion, and equality operators, reading nested objects and adding properties dynamically, tracing arrays (<code>length</code>, <code>push</code>, <code>pop</code>, <code>join</code>), loops, spread and rest syntax, and writing functions.</p>
       </header>
 
       <div class="quick-review-banner" role="status">
@@ -447,10 +447,10 @@ console.log('10 === "10":', 10 === "10");</code></pre>
       <!-- ==================== TOPIC 3 ==================== -->
       <section id="topic-3" class="topic-section">
         <div class="topic-head">
-          <h2>3. Strings, Objects, Nested Properties, <code>this</code>, and <code>Math</code> / <code>Date</code></h2>
+          <h2>3. Strings, Objects, Nested Properties, <code>this</code>, and <code>Date</code></h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">Strings are immutable text sequences with rich search and slicing methods, objects are mutable key-value collections that support nested data and <code>this</code> methods, and <code>Math</code> and <code>Date</code> provide built-in numeric and calendar utilities.</p>
+        <p class="topic-summary">Strings are immutable text sequences with search and slicing methods, objects store mutable key-value pairs with nested properties and dynamic property addition even on <code>const</code> objects, and <code>Date</code> tracks timestamps.</p>
 
         <div class="block-a-prose">
           <p>Strings represent Unicode textual data and can be written with single quotes (<code>'...'</code>), double quotes (<code>"..."</code>), or backticks (<code>`...`</code>). Backticks create template literals, which span multiple lines and interpolate expressions directly with <code>${expression}</code>. Special characters inside quotes use escape sequences such as <code>\'</code>, <code>\"</code>, <code>\\</code>, <code>\n</code>, and <code>\t</code>.</p>
@@ -477,11 +477,11 @@ console.log(containsTopic("Deep Ocean Audio", "ocean"));   // true</code></pre>
 
           <p>An <strong>Object</strong> is an unordered, mutable collection of unique key-value pairs where keys are usually strings (or symbols) and values can be primitives, arrays, other nested objects, or functions called <strong>methods</strong>. Objects can also share properties and methods through prototypal inheritance (inheriting from another object called a prototype). You access properties using dot notation (<code>episode.title</code>) or bracket notation (<code>episode["title"]</code>), and bracket notation is required when the key name is stored inside a variable.</p>
 
-          <p>Inside an object's method, the keyword <code>this</code> refers to the object that owns the method call, allowing the method to read or mutate the object's own properties. You can also attach a new property or method dynamically after the object is created and call it with <code>()</code>. For example, consider a nested podcast episode object:</p>
+          <p>Inside an object's method, the keyword <code>this</code> refers to the object that owns the method call, allowing the method to read or mutate the object's own properties. You can also <strong>dynamically add a new property or method</strong> to an existing object using dot notation (<code>obj.newProp = value;</code>), even when the object was declared with <code>const</code>, because <code>const</code> only prevents reassigning the variable binding, not mutating properties inside the object. For example, consider a nested podcast episode object:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>Nested Objects, Arrays, this, and Dynamic Methods</span></div>
-            <pre><code>let episode = {
+            <div class="code-block-head"><span>JavaScript</span><span>Nested Objects, Dynamic Property Addition on const, and this</span></div>
+            <pre><code>const episode = {
   title: "Ocean Acoustics",
   host: { first: "Nadia", last: "Saleh" },
   guests: ["Tariq", "Lina"],
@@ -491,21 +491,22 @@ console.log(containsTopic("Deep Ocean Audio", "ocean"));   // true</code></pre>
   }
 };
 
-console.log(episode.host.first);       // "Nadia"
-console.log(episode.guests[1]);        // "Lina"
-console.log(episode.studio.city);      // "Jeddah"
-episode.addGuest("Omar");              // guests is now ["Tariq", "Lina", "Omar"]
+// Reading top-level and nested properties in one statement
+console.log(episode.title, episode.studio.city); // "Ocean Acoustics" "Jeddah"
+console.log(episode.host.first, episode.guests[1]); // "Nadia" "Lina"
+
+// Dynamically adding a new property to an existing const object works!
+episode.durationMins = 45;
+episode.addGuest("Omar"); // guests is now ["Tariq", "Lina", "Omar"]
 
 // Dynamically assign a method returning the current Date, then invoke it
 episode.publishedAt = function() {
   return new Date();
 };
-console.log(episode.publishedAt());</code></pre>
+console.log(episode.durationMins, episode.publishedAt());</code></pre>
           </div>
 
-          <p>JavaScript includes two built-in utility objects covered in this chapter: <code>Math</code> and <code>Date</code>. The <code>Math</code> object provides numeric functions without calling <code>new</code>: <code>Math.round(4.7)</code> returns <code>5</code>, <code>Math.sqrt(16)</code> returns <code>4</code>, <code>Math.abs(-5)</code> returns <code>5</code>, <code>Math.random()</code> returns a decimal from <code>0</code> (inclusive) up to <code>1</code> (exclusive), and <code>Math.max(5, 10)</code> returns <code>10</code>.</p>
-
-          <p>The <code>Date</code> object represents dates and times using the local environment's time zone. Calling <code>new Date()</code> captures the current date and time, while <code>new Date("2025-02-03T00:00:00")</code> builds a specific timestamp. Component getters include <code>getFullYear()</code>, <code>getMonth()</code>, <code>getDate()</code>, <code>getHours()</code>, <code>getMinutes()</code>, and <code>getSeconds()</code>. Crucially, JavaScript numbers months from <code>0</code> to <code>11</code> (January is <code>0</code> and December is <code>11</code>). Formatting methods include <code>toDateString()</code>, <code>toTimeString()</code>, <code>toLocaleDateString()</code>, and <code>toUTCString()</code>, and two <code>Date</code> objects can be compared directly with <code>&lt;</code> or <code>&gt;</code> because JavaScript compares their millisecond timestamps.</p>
+          <p>The built-in <code>Date</code> object represents dates and times using the local environment's time zone. Calling <code>new Date()</code> captures the current date and time, while <code>new Date("2025-02-03T00:00:00")</code> builds a specific timestamp. Component getters include <code>getFullYear()</code>, <code>getMonth()</code>, <code>getDate()</code>, <code>getHours()</code>, <code>getMinutes()</code>, and <code>getSeconds()</code>. Crucially, JavaScript numbers months from <code>0</code> to <code>11</code> (January is <code>0</code> and December is <code>11</code>). Formatting methods such as <code>toDateString()</code> and <code>toUTCString()</code> (used heavily for browser cookies in Chapter 5) convert dates to readable strings.</p>
         </div>
 
         <figure class="block-b-figure" data-fig-tabs>
@@ -608,28 +609,29 @@ garden.logVisit = function() { return this.name; };</pre>
             </div>
 
             <div class="field-card">
-              <div class="field-top"><h4><code>Math</code> &amp; <code>Date</code></h4><span class="tag">Built-ins</span></div>
-              <pre class="field-code">Math.max(12, 29, 7); // 29
-new Date().getMonth(); // 0 = Jan, 11 = Dec</pre>
-              <div class="field-note"><code>Math</code> methods are called directly on <code>Math</code>; <code>Date</code> objects require <code>new Date()</code> and count months 0 to 11.</div>
+              <div class="field-top"><h4>Dynamic Property &amp; <code>Date</code></h4><span class="tag">const &amp; Built-in</span></div>
+              <pre class="field-code">const sensor = { city: "Abha", meta: { alt: 2270 } };
+sensor.active = true; // Allowed on const objects!
+new Date().toUTCString(); // Month 0 = Jan, 11 = Dec</pre>
+              <div class="field-note"><code>const</code> objects allow adding or editing properties directly via <code>obj.prop = value</code>; <code>Date</code> counts months 0 to 11.</div>
             </div>
           </div>
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Calling <code>.reverse()</code> on a String and 0-Based <code>getMonth()</code></h4>
-            <p><strong>Trap:</strong> When asked to reverse a courier tracking string, students write <code>tracking.reverse()</code>. On date questions, students expect <code>getMonth()</code> to return <code>4</code> for April.</p>
-            <p><strong>Rule:</strong> <code>reverse()</code> exists ONLY on arrays, so always run <code>str.split("").reverse().join("")</code>. And JavaScript months start at <code>0</code> (January = <code>0</code>, April = <code>3</code>, December = <code>11</code>).</p>
+            <h4>Calling <code>.reverse()</code> on a String, Skipping Nested Keys, and <code>const</code> Objects</h4>
+            <p><strong>Trap:</strong> Students write <code>tracking.reverse()</code> on a string, write <code>sensor.alt</code> while skipping the nested <code>meta</code> object, or think adding <code>sensor.active = true</code> to a <code>const</code> object throws a <code>TypeError</code>.</p>
+            <p><strong>Rule:</strong> Use <code>str.split("").reverse().join("")</code> to reverse a string, walk every nested key (<code>sensor.meta.alt</code>), and remember <code>obj.newProp = value</code> works on <code>const</code> objects without error.</p>
           </div>
 
-          <div class="topic-check" data-correct="2" data-explanation="Strings are immutable, so wing[0] = 'W' leaves wing as 'east'. Calling slice(1, 3) returns characters at indices 1 and 2 ('as'), and Math.max(4, 9, 2) returns 9.">
+          <div class="topic-check" data-correct="2" data-explanation="Strings are immutable, so wing[0] = 'W' leaves wing as 'east'. Calling slice(1, 3) returns characters at indices 1 and 2 ('as'), and adding gallery.floors = 3 works on a const object because const locks only the variable binding.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">An art gallery script runs: <code>let wing = "east"; wing[0] = "W"; let tag = wing.slice(1, 3); let topFloor = Math.max(4, 9, 2);</code> What are the final values of <code>wing</code>, <code>tag</code>, and <code>topFloor</code>?</p>
+            <p class="quiz-question">An art gallery script runs: <code>let wing = "east"; wing[0] = "W"; const gallery = { code: wing.slice(1, 3) }; gallery.floors = 3;</code> What are the final values of <code>wing</code>, <code>gallery.code</code>, and <code>gallery.floors</code>?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>"Wast"</code>, <code>"as"</code>, and <code>9</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>"east"</code>, <code>"ast"</code>, and <code>9</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>"east"</code>, <code>"as"</code>, and <code>9</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>"Wast"</code>, <code>"ast"</code>, and <code>9</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>"Wast"</code>, <code>"as"</code>, and <code>3</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>"east"</code>, <code>"ast"</code>, and <code>3</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>"east"</code>, <code>"as"</code>, and <code>3</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>"east"</code>, <code>"as"</code>, and <code>TypeError</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -645,9 +647,9 @@ new Date().getMonth(); // 0 = Jan, 11 = Dec</pre>
         <p class="topic-summary">Arrays store ordered zero-based lists with mutating and non-mutating methods, the spread operator <code>...</code> unpacks arrays and objects cleanly, and conditionals and six loop forms control program execution.</p>
 
         <div class="block-a-prose">
-          <p>An array in JavaScript is an object that stores an ordered list of elements starting at index <code>0</code>, with <code>.length</code> reporting the element count. When tracing array code on an exam, always track TWO things for each method: whether it mutates the original array in place, and what value it returns.</p>
+          <p>An array in JavaScript is an object that stores an ordered list of elements starting at index <code>0</code>, with <code>.length</code> reporting the total element count. Because indices start at <code>0</code>, the <strong>last element</strong> of any non-empty array is always <code>arr[arr.length - 1]</code> (whereas <code>arr[arr.length]</code> is <code>undefined</code>). When tracing array code on an exam, always trace line by line, jot down each variable as it changes, and check whether each <code>console.log()</code> prints on a new line.</p>
 
-          <p>Eight array methods appear in the course slides. <code>push(item)</code> appends one or more elements to the end (mutates) and returns the <strong>new length</strong> of the array, not the array itself. <code>pop()</code> removes the last element (mutates) and returns the <strong>removed element</strong>. <code>join(sep)</code> combines elements into a single string separated by <code>sep</code> without mutating. <code>concat(other)</code> returns a brand-new merged array without mutating the originals.</p>
+          <p>Four array methods are high-frequency exam tools: <code>push(item)</code> appends elements to the end (mutates) and returns the <strong>new length</strong>, not the array; <code>pop()</code> removes the last element (mutates) and returns the <strong>removed element</strong>; <code>join(sep)</code> combines all elements into one string separated by <code>sep</code> without mutating; and <code>concat(other)</code> returns a brand-new merged array without mutating the originals.</p>
 
           <p>The remaining four methods cover ordering, searching, and iteration. <code>reverse()</code> flips element order in place and returns the same array. <code>sort()</code> sorts elements in place and defaults to alphabetical (string) order, which means <code>[10, 2, 1].sort()</code> produces <code>[1, 10, 2]</code> because <code>"10"</code> comes before <code>"2"</code>! <code>indexOf(val)</code> returns the first index matching <code>val</code> or <code>-1</code> if not found. <code>forEach(fn)</code> invokes a callback for each element and returns <code>undefined</code>.</p>
 
@@ -692,6 +694,7 @@ nums.sort();
 
 console.log("push() returned length:", newLen);
 console.log("pop() returned item:", removed);
+console.log("last merged seat:", allSeats[allSeats.length - 1]);
 console.log("spread merged:", allSeats.join(" | "));
 console.log("default sort([10,2,1]):", nums.join(", "));
 for (let s of priority) {
@@ -717,6 +720,7 @@ for (let s of priority) {
               var out = [
                 "push() returned length: " + newLen,
                 "pop() returned item: " + removed,
+                "last merged seat: " + allSeats[allSeats.length - 1],
                 "spread merged: " + allSeats.join(" | "),
                 "default sort([10,2,1]): " + nums.join(", ")
               ];
@@ -861,9 +865,9 @@ for (let s of priority) {
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4><code>push()</code> Return Value, <code>for...in</code> Keys, and Default Numeric <code>sort()</code></h4>
-            <p><strong>Trap:</strong> On warehouse bin arrays, students assume <code>let x = bins.push("C4");</code> stores the updated array in <code>x</code>, expect <code>for (let b in bins)</code> to print bin names instead of <code>"0", "1"</code>, or think <code>[10, 2, 1].sort()</code> gives <code>[1, 2, 10]</code>.</p>
-            <p><strong>Rule:</strong> <code>push()</code> returns the NEW LENGTH (a number), <code>for...in</code> yields KEYS (use <code>obj[key]</code> or switch to <code>for...of</code> for array values), and default <code>sort()</code> sorts as STRINGS (<code>"1" &lt; "10" &lt; "2"</code>).</p>
+            <h4><code>arr[arr.length - 1]</code>, <code>push()</code> Return Value, and <code>for...in</code> Keys</h4>
+            <p><strong>Trap:</strong> On output-tracing questions, students read the last element with <code>bins[bins.length]</code> (which is <code>undefined</code>), assume <code>let x = bins.push("C4");</code> stores the updated array in <code>x</code>, or expect <code>for (let b in bins)</code> to print values instead of string indices <code>"0", "1"</code>.</p>
+            <p><strong>Rule:</strong> Always read the last item with <code>bins[bins.length - 1]</code>, trace every variable line by line (<code>push()</code> returns the NEW LENGTH), and use <code>for...of</code> for array values or <code>obj[key]</code> inside <code>for...in</code>.</p>
           </div>
 
           <div class="topic-check" data-correct="3" data-explanation="A while loop tests its condition first, so with retries = 5 the condition retries &lt; 3 is immediately false (0 runs). A do...while loop executes its body once before checking the condition, incrementing retries to 6. In object spread, later keys overwrite earlier keys, so finalCfg.mode becomes 'express'.">
@@ -886,16 +890,16 @@ for (let s of priority) {
           <h2>5. Functions, Arrow Functions, Nested Functions, and Rest Parameters (<code>...</code>)</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">Functions are reusable first-class objects written in five syntactic forms, do not require a class or a <code>return</code> statement, support nesting, and collect variable argument lists through rest parameters.</p>
+        <p class="topic-summary">Functions are reusable first-class objects written as declarations, expressions, or arrow functions; they do not require a class or a <code>return</code> statement, support nesting, and collect variable argument lists with rest parameters.</p>
 
         <div class="block-a-prose">
           <p>A function is a self-contained, reusable block of code that does not execute when declared; it runs only when <strong>invoked</strong> with parentheses <code>()</code>. In JavaScript, functions are <strong>first-class citizens</strong>: they do not need to live inside a class, they can be assigned to variables, passed as arguments to other functions, and returned from functions. Internally, functions are objects with the extra capability of being invoked (and <code>typeof fn</code> returns <code>"function"</code>).</p>
 
           <p>A <code>return</code> statement is completely <strong>optional</strong> in JavaScript. If a function finishes without executing <code>return</code> (for instance, if it only calls <code>console.log()</code>), it is still valid and automatically returns <code>undefined</code>. Remember that <code>console.log()</code> prints text to the console without sending a value back to the caller.</p>
 
-          <p>JavaScript supports five ways to define a function: (1) a <strong>Function Declaration</strong> (<code>function convertCups(n) { ... }</code>), (2) an <strong>Anonymous Function Expression</strong> assigned to a variable (<code>let formatTimer = function(m) { ... };</code>), (3) a <strong>Named Function Expression</strong> (<code>let ovenCheck = function readTemp() { ... };</code>), (4) an <strong>Arrow Function</strong> (<code>const doubleBatch = (grams) =&gt; grams * 2;</code>), and (5) an <strong>Immediately Invoked Function Expression (IIFE)</strong> wrapped in parentheses and invoked at once (<code>(function() { ... })();</code>).</p>
+          <p>JavaScript provides four core function forms tested in this course: (1) a <strong>Function Declaration</strong> (<code>function convertCups(n) { ... }</code>), (2) an <strong>Anonymous Function Expression</strong> assigned to a variable (<code>let formatTimer = function(m) { ... };</code>), (3) a <strong>Named Function Expression</strong> (<code>let ovenCheck = function readTemp() { ... };</code>), and (4) an <strong>Arrow Function</strong> (<code>const doubleBatch = (grams) =&gt; grams * 2;</code>).</p>
 
-          <p>Two syntax details inside those five forms are high-yield exam targets. In a Named Function Expression, the inner function name (<code>readTemp</code>) is ONLY accessible inside the function body itself; calling <code>readTemp()</code> outside throws a <code>ReferenceError</code>, while calling the assigned variable <code>ovenCheck()</code> succeeds. In an Arrow Function, omitting curly braces gives an automatic implicit return (<code>(a, b) =&gt; a + b</code>), whereas adding curly braces <code>{ ... }</code> requires an explicit <code>return</code> statement to send a value back. Arrow functions also do not create their own <code>this</code> binding.</p>
+          <p>Two syntax details inside those four forms are high-yield exam targets. In a Named Function Expression, the inner function name (<code>readTemp</code>) is ONLY accessible inside the function body itself; calling <code>readTemp()</code> outside throws a <code>ReferenceError</code>, while calling the assigned variable <code>ovenCheck()</code> succeeds. In an Arrow Function, omitting curly braces gives an automatic implicit return (<code>(a, b) =&gt; a + b</code>), whereas adding curly braces <code>{ ... }</code> requires an explicit <code>return</code> statement. Arrow functions also do not create their own <code>this</code> binding.</p>
 
           <div class="note-box">
             <strong>Note: Arrow Function Slide Syntax Clarification.</strong> Writing <code>() =&gt; return "IT"</code> without curly braces is a JavaScript syntax error. Either omit <code>return</code> for a concise expression (<code>() =&gt; "IT"</code>) or wrap the statement in curly braces (<code>() =&gt; { return "IT"; }</code>).
@@ -940,14 +944,14 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">Five Function Forms and Rest vs. Spread Context</h3>
+            <h3 class="block-b-title">Core Function Forms and Rest vs. Spread Context</h3>
             <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="fn-forms" data-variant="amber" data-note="All five forms produce callable functions; only the IIFE runs immediately without a separate call.">5 Function Forms</button>
+              <button type="button" class="fig-pill is-active" data-target="fn-forms" data-variant="amber" data-note="All four forms produce callable functions; nested helpers stay private inside their enclosing function.">Function Forms &amp; Nesting</button>
               <button type="button" class="fig-pill" data-target="rest-vs-spread" data-variant="cobalt" data-note="Same three dots (...): Spread unpacks at the call site; Rest collects into an array in the parameter list.">Spread vs. Rest (...)</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 280" role="img" aria-label="Five JavaScript function forms and spread versus rest parameter diagram">
+            <svg viewBox="0 0 880 280" role="img" aria-label="Core JavaScript function forms and spread versus rest parameter diagram">
               <rect x="0" y="0" width="880" height="280" rx="10" fill="var(--svg-bg)" />
 
               <g data-fig-panel="fn-forms">
@@ -967,9 +971,9 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
                 <text x="470" y="131" fill="var(--sage)" font-size="13" font-weight="700">4. Arrow Function (Implicit vs. Block)</text>
                 <text x="470" y="158" fill="var(--svg-text)" font-size="12">const dbl = (g) =&gt; g * 2;  // returns g * 2</text>
 
-                <rect x="190" y="192" width="500" height="68" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="440" y="217" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">5. Immediately Invoked Function Expression (IIFE)</text>
-                <text x="440" y="242" text-anchor="middle" fill="var(--svg-text)" font-size="12">(function() { console.log("Kitchen ready"); })();  // runs immediately</text>
+                <rect x="140" y="192" width="600" height="68" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="440" y="217" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">Nested Helper Functions (Private Scope)</text>
+                <text x="440" y="242" text-anchor="middle" fill="var(--svg-text)" font-size="12">function outer(a) { function helper(x) { return x * 4; } return helper(a); }</text>
               </g>
 
               <g data-fig-panel="rest-vs-spread" style="display:none">
@@ -995,7 +999,7 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
               </g>
             </svg>
           </div>
-          <figcaption class="block-b-note">All five forms produce callable functions; only the IIFE runs immediately without a separate call.</figcaption>
+          <figcaption class="block-b-note">All four forms produce callable functions; nested helpers stay private inside their enclosing function.</figcaption>
         </figure>
 
         <div class="block-c">
@@ -1025,9 +1029,9 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
             </div>
 
             <div class="bento-card">
-              <h4>5. IIFE</h4>
-              <p>Wrapped in <code>(...)</code> and followed by <code>()</code> so it executes immediately upon definition.</p>
-              <div class="bento-foot"><code>(function() { console.log("Tank filter online"); })();</code></div>
+              <h4>5. Nested Functions</h4>
+              <p>Declaring a helper inside an outer function keeps the helper private to that outer block.</p>
+              <div class="bento-foot"><code>function tankCalc(v) { function dbl(x) { return x * 2; } return dbl(v); }</code></div>
             </div>
 
             <div class="bento-card">
@@ -1077,10 +1081,10 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
     {
       "question": "What is the primary goal of using JavaScript on the client side?",
       "options": [
-        "Creating a rich and interactive user experience in the browser",
-        "Handling user input and validating data before server submission",
+        "Creating a rich and interactive user experience directly in the browser",
+        "Handling user input and validating data before submitting to a server",
         "Communicating with web servers asynchronously in the background",
-        "All of the above"
+        "All three goals listed above are primary roles of client-side JavaScript"
       ],
       "correctAnswerIndex": 3,
       "explanation": "Client-side JavaScript serves all three goals: building interactive user interfaces, handling and validating user input, and communicating asynchronously with web servers.",
@@ -1091,10 +1095,10 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
       "options": [
         "It is dynamically typed, so variable types are decided at runtime.",
         "Functions are first-class values and need not live inside a class.",
-        "It is interpreted and executed directly inside the web browser.",
-        "All of the above"
+        "All three other statements listed here are true about JavaScript.",
+        "It is interpreted and executed directly inside the web browser."
       ],
-      "correctAnswerIndex": 3,
+      "correctAnswerIndex": 2,
       "explanation": "All three traits define JavaScript: it is dynamically typed, treats functions as first-class citizens without requiring classes, and runs directly in the browser via interpretation and JIT compilation.",
       "sourceNote": "Source: Past Exam (Final Fall 2023, Q1.1C)"
     },
@@ -1102,7 +1106,7 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
       "question": "When is it recommended to place JavaScript inside the <head> section of an HTML document?",
       "options": [
         "When the script must wait until every element inside <body> finishes rendering",
-        "When the code needs to load and execute early, before the browser renders the HTML body",
+        "When the code needs to load and execute early, before the HTML body renders",
         "When linking an external script via <link> so styles and code share one tag",
         "When the script updates body DOM elements immediately after the closing body tag"
       ],
@@ -1113,24 +1117,24 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
     {
       "question": "When is it recommended to place JavaScript inside the <body> section of an HTML document?",
       "options": [
+        "When the script needs to read or update body elements after the page content has loaded",
         "When setup code must run before the browser parses any HTML markup in the document body",
         "When linking external .js files, because browsers disallow <script src> inside <head>",
-        "When the script needs to read or update body elements after the page content has loaded",
-        "When you want global var declarations to stay private instead of attaching to the window object"
+        "When you want global var declarations to stay private instead of attaching to window"
       ],
-      "correctAnswerIndex": 2,
+      "correctAnswerIndex": 0,
       "explanation": "Placing scripts in <body> (especially near the end) lets the browser load and render the body's HTML elements first so the script can find and work with them safely.",
       "sourceNote": "Source: Past Exam (Final Fall 2023, Q1.1E)"
     },
     {
       "question": "Which one of the following statements is FALSE?",
       "options": [
-        "An external JavaScript file can be linked using the <link> element.",
         "In JavaScript, variable and function identifier names are case-sensitive.",
         "JavaScript <script> elements can appear in both <head> and <body> sections.",
-        "Users can disable JavaScript in browser settings due to security concerns."
+        "Users can disable JavaScript in browser settings due to security concerns.",
+        "An external JavaScript file can be linked using the HTML <link> element."
       ],
-      "correctAnswerIndex": 0,
+      "correctAnswerIndex": 3,
       "explanation": "External JavaScript files MUST be attached using the script element with a src attribute (for example, src=\"file.js\"), never with <link> (which is used for CSS stylesheets).",
       "sourceNote": "Source: Past Exam (Midterm Fall 2023, Q1.5)"
     },
@@ -1197,19 +1201,6 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
       "sourceNote": "Source: Past Exam (Final Fall 2023, Q1.1F)"
     },
     {
-      "scenario": "let empty = null;\nconst device = { model: \"K9\" };\ndevice.model = \"K10\";\nconsole.log(typeof empty, device.model);",
-      "question": "What is printed to the console when this code executes?",
-      "options": [
-        "object K10",
-        "null K10",
-        "object K9",
-        "Throws TypeError"
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "Due to a historical quirk, typeof null returns \"object\" (even though null is a primitive). Updating device.model succeeds because const locks the variable binding, not the properties inside the object.",
-      "sourceNote": "Source: Chapter 4 Study Guide Transfer (typeof null & const Mutation)"
-    },
-    {
       "scenario": "let word = \"drawer\";",
       "question": "Which expression correctly reverses the string \"drawer\" into \"reward\" without causing a runtime error?",
       "options": [
@@ -1253,11 +1244,11 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
       "question": "Which code assigns profileUpdated to a function that returns the current date and time, and then invokes it?",
       "options": [
         "studentInfo.profileUpdated = function() { new Date(); }; studentInfo.profileUpdated();",
-        "studentInfo.profileUpdated = function() { return new Date(); }; studentInfo.profileUpdated;",
         "studentInfo.profileUpdated = function() { return new Date(); }; studentInfo.profileUpdated();",
+        "studentInfo.profileUpdated = function() { return new Date(); }; studentInfo.profileUpdated;",
         "studentInfo.profileUpdated = () => { console.log(new Date()); }; studentInfo.profileUpdated();"
       ],
-      "correctAnswerIndex": 2,
+      "correctAnswerIndex": 1,
       "explanation": "Assigning an anonymous function that explicitly returns new Date() turns profileUpdated into a method on studentInfo, and adding parentheses () invokes that method.",
       "sourceNote": "Source: Past Exam (Midterm Fall 2024, Q3B Part D)"
     },
@@ -1265,12 +1256,12 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
       "scenario": "let numbers = [1, 2, 3];\nlet moreNumbers = [4, 5, 6];\nlet allNumbers = [...numbers, ...moreNumbers];\nlet value1 = \"5\";\nlet value2 = 5;\nlet result = (value1 == value2) ? \"number\" : \"digit\";",
       "question": "What are the values of allNumbers and result after this code runs?",
       "options": [
-        "allNumbers is [[1, 2, 3], [4, 5, 6]] and result is \"digit\"",
         "allNumbers is [1, 2, 3, 4, 5, 6] and result is \"number\"",
+        "allNumbers is [[1, 2, 3], [4, 5, 6]] and result is \"digit\"",
         "allNumbers is [1, 2, 3, 4, 5, 6] and result is \"digit\"",
         "allNumbers is [[1, 2, 3], [4, 5, 6]] and result is \"number\""
       ],
-      "correctAnswerIndex": 1,
+      "correctAnswerIndex": 0,
       "explanation": "The spread operator unpacks both arrays into one flat array [1, 2, 3, 4, 5, 6]. Loose equality == coerces \"5\" == 5 to true, so the ternary selects the first branch, \"number\".",
       "sourceNote": "Source: Past Exam (Midterm Fall 2024, Q4A)"
     },
@@ -1300,17 +1291,30 @@ console.log(totalMinutes(5));             // prep=5, steps=[] -&gt; 5</code></pr
       "sourceNote": "Source: Past Exam (Midterm Fall 2024, Q4)"
     },
     {
-      "scenario": "function calculateTotal(base, ...extras) {\n  let sum = base;\n  for (let n of extras) {\n    sum += n;\n  }\n  return sum;\n}\nlet values = [4, 6, 8];\nconsole.log(calculateTotal(2, ...values));",
-      "question": "What does the snippet print, and which role does each ... play?",
+      "scenario": "const weather = {\n  city: \"Jeddah\",\n  info: {\n    temperature: 34,\n    unit: \"C\"\n  }\n};",
+      "question": "Which single JavaScript statement logs both the city name and the temperature from the weather object?",
       "options": [
-        "Prints 20; ...extras is the spread operator unpacking values, and ...values is a rest parameter.",
-        "Prints 20; ...extras is a rest parameter collecting arguments, and ...values spreads the array.",
-        "Prints \"24,6,8\"; ...extras joins incoming items as text, and ...values converts the array to a string.",
-        "Prints 18; ...extras skips the first array element, and ...values replaces the base parameter value."
+        "console.log(weather.city, weather.temperature);",
+        "console.log(weather.city, weather.info.temperature);",
+        "console.log(weather.info.city, weather.temperature);",
+        "console.log(weather[\"city\"][\"temperature\"]);"
       ],
       "correctAnswerIndex": 1,
-      "explanation": "At the call site, ...values spreads [4, 6, 8] into calculateTotal(2, 4, 6, 8). In the definition, ...extras is a rest parameter collecting [4, 6, 8] into an array, so sum = 2 + 4 + 6 + 8 = 20.",
-      "sourceNote": "Source: Chapter 4 Study Guide Transfer (Rest Parameters & Spread Operator)"
+      "explanation": "city sits directly on weather (weather.city), while temperature is nested inside weather.info (weather.info.temperature). Skipping info returns undefined, and indexing weather[\"city\"][\"temperature\"] tries to read a property on the string \"Jeddah\".",
+      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.A.2.3)"
+    },
+    {
+      "scenario": "const weather = {\n  city: \"Jeddah\",\n  info: {\n    temperature: 34,\n    unit: \"C\"\n  }\n};",
+      "question": "Using the weather object above, how do you add a new top-level property called humidity with the value 60?",
+      "options": [
+        "Run weather.info.humidity = 60; so humidity attaches directly to the top-level weather object.",
+        "Run weather.push({ humidity: 60 }); to append a new key-value pair onto the weather object.",
+        "It cannot be added because declaring weather with const freezes all properties with TypeError.",
+        "Run weather.humidity = 60; because const locks the variable binding, not object properties."
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Assigning weather.humidity = 60; adds the new top-level property directly to weather. Declaring an object with const only prevents reassigning the variable itself (weather = ...), not adding or changing its properties, and plain objects do not have a .push() method.",
+      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.A.2.4)"
     }
   ]
 }

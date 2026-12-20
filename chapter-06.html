@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chapter 6: JSON, Asynchronous JavaScript (AJAX), and Array Methods | CPIT-405: Internet Applications</title>
+  <title>Chapter 6: JSON, Promises, AJAX, Fetch API, and Array Methods | CPIT-405: Internet Applications</title>
   <link rel="stylesheet" href="assets/styles.css" />
   <link rel="stylesheet" href="assets/topic-tabs.css" />
 </head>
@@ -27,10 +27,9 @@
       <h2 class="toc-title">On This Page</h2>
       <ul class="toc-list">
         <li><a href="#topic-1">1. JSON Syntax, Data Types, XML Comparison, and stringify / parse</a></li>
-        <li><a href="#topic-2">2. Synchronous vs. Asynchronous Execution, Promises, and AJAX</a></li>
-        <li><a href="#topic-3">3. Making AJAX Requests: XMLHttpRequest, fetch() Promises, and async/await</a></li>
-        <li><a href="#topic-4">4. Functional Programming and Higher-Order Functions</a></li>
-        <li><a href="#topic-5">5. Functional Array Methods (map, filter, reduce, forEach, some, every)</a></li>
+        <li><a href="#topic-2">2. Sync vs. Async, Callbacks, Promises, await, and AJAX</a></li>
+        <li><a href="#topic-3">3. AJAX Requests: XMLHttpRequest, fetch() Promises, response.ok, and async/await</a></li>
+        <li><a href="#topic-4">4. Array Methods (map, filter, reduce, forEach)</a></li>
         <li><a href="#chapter-checkpoint">Chapter Checkpoint &amp; Mock Exam</a></li>
       </ul>
     </aside>
@@ -39,10 +38,10 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 6</span>
-          <span class="tag">27 min read</span>
+          <span class="tag">22 min read</span>
         </div>
-        <h1>JSON, Asynchronous JavaScript (AJAX), and Array Methods</h1>
-        <p class="chapter-overview">Exchange structured data between browser and server with JSON (<code>JSON.stringify()</code> and <code>JSON.parse()</code>), contrast synchronous blocking execution with asynchronous non-blocking AJAX and Promises, request APIs using <code>XMLHttpRequest</code>, <code>fetch().then()</code>, and <code>async</code>/<code>await</code>, and transform data cleanly with higher-order functions and non-mutating array methods.</p>
+        <h1>JSON, Promises, AJAX, Fetch API, and Array Methods</h1>
+        <p class="chapter-overview">Master the highest-weight Final Exam block: strict JSON syntax (<code>JSON.stringify()</code> and <code>JSON.parse()</code>), callbacks vs. Promises vs. <code>async</code>/<code>await</code>, non-blocking AJAX partial updates (JSON or HTML), <code>XMLHttpRequest</code> (<code>onload</code> and <code>onreadystatechange</code>), Fetch API with <code>response.ok</code> and <code>response.json()</code>, and tracing <code>map</code>, <code>filter</code>, <code>reduce</code>, and <code>forEach</code>.</p>
       </header>
 
       <div class="quick-review-banner" role="status">
@@ -65,8 +64,8 @@
             <li>Data is written as key/value pairs inside curly braces <code>{}</code>, such as <code>{"city": "Dammam"}</code>.</li>
             <li>Every key must be a string wrapped in <strong>double quotes</strong> (<code>"..."</code>); unquoted keys and single quotes are invalid.</li>
             <li>String values must also use <strong>double quotes</strong>, while numbers, booleans (<code>true</code> or <code>false</code>), and <code>null</code> are written unquoted.</li>
-            <li>Key/value pairs and array items are separated by commas, with no trailing comma after the last item.</li>
-            <li>Square brackets <code>[]</code> hold ordered arrays, and <strong>comments are not allowed</strong> anywhere in JSON.</li>
+            <li>Key/value pairs and array items are separated by commas, with <strong>no trailing comma</strong> after the last item.</li>
+            <li>Square brackets <code>[]</code> hold ordered arrays, and <strong>comments and functions are strictly forbidden</strong> anywhere in JSON (JSON carries pure data only).</li>
           </ol>
 
           <p>Every JSON value must belong to one of <strong>6 valid JSON data types</strong>:</p>
@@ -302,7 +301,7 @@ JSON.parse("{'zone': 'Lobby'}");</code></pre>
               <span class="versus-badge">VS</span>
               <div class="versus-card">
                 <h4>Invalid JS-Like Text</h4>
-                <p>Unquoted keys (<code>sku:</code>), single quotes (<code>'P-90'</code>), comments (<code>// note</code>), or trailing commas fail inside <code>JSON.parse()</code> with a <code>SyntaxError</code>.</p>
+                <p>Unquoted keys (<code>sku:</code>), single quotes (<code>'P-90'</code>), comments (<code>// note</code>), trailing commas, or functions inside data fail in <code>JSON.parse()</code> with a <code>SyntaxError</code>.</p>
               </div>
             </div>
           </div>
@@ -310,8 +309,8 @@ JSON.parse("{'zone': 'Lobby'}");</code></pre>
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
             <h4>Valid JavaScript Object Literal vs. Valid JSON String</h4>
-            <p><strong>Trap:</strong> On Greenhouse Irrigation Config snippets such as <code>{ zone: 'North', active: true, // main valve }</code>, students see valid JavaScript syntax and assume <code>JSON.parse()</code> will accept it.</p>
-            <p><strong>Rule:</strong> Check 4 things before calling a string valid JSON: double quotes on every key, double quotes on every string value, zero comments, and zero trailing commas.</p>
+            <p><strong>Trap:</strong> On Greenhouse Irrigation Config snippets such as <code>{ zone: 'North', active: true, run: function() {} }</code> or objects with trailing commas, students see valid JavaScript syntax and assume it is valid JSON.</p>
+            <p><strong>Rule:</strong> Check 5 rules before calling text valid JSON: double quotes on every key, double quotes on every string value, zero comments, zero trailing commas, and zero functions inside data.</p>
           </div>
 
           <div class="topic-check" data-correct="3" data-explanation="raw is a JSON string, so wrapping or splitting it does not expose object properties. JSON.parse(raw) decodes the string into a JavaScript object so telemetry.elevation evaluates to 42.5, whereas JSON.stringify(raw) re-encodes the string into a quoted string.">
@@ -331,10 +330,10 @@ JSON.parse("{'zone': 'Lobby'}");</code></pre>
       <!-- ==================== TOPIC 2 ==================== -->
       <section id="topic-2" class="topic-section">
         <div class="topic-head">
-          <h2>2. Synchronous vs. Asynchronous Execution, Promises, and AJAX</h2>
+          <h2>2. Sync vs. Async, Callbacks, Promises, <code>await</code>, and AJAX</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">Synchronous code blocks execution until each call returns, whereas asynchronous code, Promises, and AJAX keep web pages responsive by running network and timer tasks without freezing the page or forcing a full reload.</p>
+        <p class="topic-summary">Contrast synchronous blocking execution with asynchronous callbacks, Promises (<code>resolve</code>/<code>reject</code>), <code>async</code>/<code>await</code>, and non-blocking AJAX partial updates using JSON or HTML.</p>
 
         <div class="block-a-prose">
           <p>JavaScript programs follow two execution models when calling functions and waiting on slow tasks. In <strong>synchronous programming</strong>, instructions run strictly one at a time in top-to-bottom order: when a function is called, the script stops and waits until that function returns before moving to the next line. In <strong>asynchronous programming</strong>, slow operations (such as waiting for a timer, a user event, or an HTTP response from a server) run independently of the main flow so JavaScript immediately continues to the next line without waiting.</p>
@@ -360,25 +359,35 @@ announceArrival();
 console.log("Belt 3 is active");      // 1st output (immediately)</code></pre>
           </div>
 
-          <p>Web applications are inherently asynchronous because they constantly wait for user clicks, keystrokes, and server responses over unpredictable networks. Using synchronous HTTP requests would freeze the entire browser tab until the server replied, whereas <strong>asynchronous requests are recommended</strong> because they are non-blocking and keep the web page responsive while data loads in the background.</p>
+          <p>Web applications rely on three building blocks to handle asynchronous work cleanly. A <strong>callback</strong> is a function passed into another function to run later once a task finishes (such as the function inside <code>setTimeout</code>). A <strong>Promise</strong> is an object representing the eventual completion (<code>resolve</code>) or failure (<code>reject</code>) of an asynchronous operation. An <strong><code>async</code> function</strong> always returns a Promise and enables the <strong><code>await</code></strong> keyword inside its body.</p>
 
-          <p>To represent the future result of an asynchronous operation cleanly, JavaScript uses a <strong>Promise</strong>. A Promise is an object representing the eventual completion (fulfillment) or failure (rejection) of an asynchronous task along with its resulting value. When creating a Promise with <code>new Promise(function(resolve, reject) { ... })</code>, calling <code>resolve(value)</code> signals success and passes the value to the first callback of <code>.then()</code>, while calling <code>reject(reason)</code> signals failure and passes the reason to the second callback:</p>
+          <p>When you place <code>await</code> before a Promise-returning function inside an <code>async</code> function, JavaScript pauses only that <code>async</code> function until the Promise settles and returns its resolved value, without blocking the browser tab. To build a Promise manually, pass <code>(resolve, reject) =&gt; { ... }</code> to <code>new Promise(...)</code>, calling <code>reject(reason)</code> on error and <code>resolve(value)</code> on success:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>Creating and Handling a Promise</span></div>
-            <pre><code>let beltCheck = new Promise(function(resolve, reject) {
-  setTimeout(function() {
-    resolve("Belt 3 cleared");
-  }, 500);
-});
+            <div class="code-block-head"><span>JavaScript</span><span>Creating a Promise with resolve / reject and Awaiting It</span></div>
+            <pre><code>function delayCheck(ms) {
+  return new Promise((resolve, reject) =&gt; {
+    if (ms &lt; 0) {
+      reject("Negative delay");
+    } else {
+      setTimeout(() =&gt; resolve("Belt 3 cleared"), ms);
+    }
+  });
+}
 
-beltCheck.then(
-  function(value) { console.log(value); },   // runs on resolve
-  function(reason) { console.log(reason); }  // runs on reject
-);</code></pre>
+// Consuming with .then() / .catch()
+delayCheck(500)
+  .then(msg =&gt; console.log(msg))
+  .catch(err =&gt; console.log(err));
+
+// Consuming inside an async function with await
+async function runCheck() {
+  const result = await delayCheck(500);
+  console.log(result); // "Belt 3 cleared"
+}</code></pre>
           </div>
 
-          <p><strong>AJAX</strong> stands for <strong>Asynchronous JavaScript and XML</strong>. It is an approach that combines existing web technologies (JavaScript, HTTP requests, and the DOM) to send non-blocking requests to a server and update specific parts of a web page without reloading the entire page. Updating only the changed section makes web applications noticeably faster and smoother for users. Even though the letter X in AJAX stands for XML, <strong>JSON is preferred over XML today</strong> because JSON is lighter, easier to read, and parsed natively in JavaScript via <code>JSON.parse()</code>.</p>
+          <p><strong>AJAX</strong> stands for <strong>Asynchronous JavaScript and XML</strong>. It combines JavaScript, HTTP requests, and the DOM to send non-blocking requests to a server and update specific parts of a web page without reloading the entire page. Although <strong>JSON is preferred today</strong> over XML, a server CAN also respond to an AJAX request with <strong>HTML, plain text, or XML</strong> (read via <code>response.text()</code> or <code>xhr.responseText</code> and inserted directly into a DOM container).</p>
         </div>
 
         <figure class="block-b-figure" data-fig-tabs>
@@ -530,30 +539,38 @@ beltCheck.then(
       <!-- ==================== TOPIC 3 ==================== -->
       <section id="topic-3" class="topic-section">
         <div class="topic-head">
-          <h2>3. Making AJAX Requests: <code>XMLHttpRequest</code>, <code>fetch()</code> Promises, and <code>async</code>/<code>await</code></h2>
+          <h2>3. AJAX Requests: <code>XMLHttpRequest</code>, <code>fetch()</code> Promises, <code>response.ok</code>, and <code>async</code>/<code>await</code></h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">JavaScript offers three primary APIs for sending asynchronous HTTP requests to a server: <code>XMLHttpRequest</code> (XHR), the Promise-based <code>fetch()</code> API, and <code>fetch()</code> paired with <code>async</code>/<code>await</code>.</p>
+        <p class="topic-summary">Send non-blocking HTTP requests using <code>XMLHttpRequest</code> (<code>onload</code> or <code>onreadystatechange</code>), <code>fetch().then().catch()</code>, or <code>async</code>/<code>await</code> with <code>try</code>/<code>catch</code>, always checking <code>response.ok</code> and decoding with <code>response.json()</code>.</p>
 
         <div class="block-a-prose">
-          <p>The course slides teach <strong>3 primary ways</strong> to send and receive HTTP data asynchronously in JavaScript: (1) the <code>XMLHttpRequest</code> API, (2) the Fetch API with Promises, and (3) the Fetch API with <code>async</code>/<code>await</code>. All three fetch resources over the network without reloading the page, and all three are accepted solutions when writing an asynchronous HTTP GET request on exams.</p>
+          <p>The course covers <strong>3 primary ways</strong> to send and receive HTTP data asynchronously in JavaScript: (1) <code>XMLHttpRequest</code> (XHR), (2) the Fetch API with <code>.then()</code>/<code>.catch()</code>, and (3) the Fetch API with <code>async</code>/<code>await</code>. All three fetch data without reloading the page.</p>
 
-          <p><strong>Approach 1: The <code>XMLHttpRequest</code> (XHR) API.</strong> To send a request with XHR, create a client with <code>new XMLHttpRequest()</code>, assign an <code>onreadystatechange</code> callback that checks whether the request finished successfully (<code>xhr.readyState == 4 &amp;&amp; xhr.status == 200</code>), configure the method and URL with <code>xhr.open("GET", url, true)</code>, and dispatch the request with <code>xhr.send()</code>. When the response arrives as text in <code>xhr.responseText</code>, decode it with <code>JSON.parse(xhr.responseText)</code>. For example, requesting a Harbor Ferry Schedule API:</p>
+          <p><strong>Approach 1: The <code>XMLHttpRequest</code> (XHR) API.</strong> Create a client with <code>new XMLHttpRequest()</code>, call <code>xhr.open("GET", url)</code>, attach a listener, and dispatch with <code>xhr.send()</code>. Two listener styles appear on exams: <code>xhr.onload</code> fires once the download finishes (so you check <code>if (xhr.status === 200)</code>), whereas <code>xhr.onreadystatechange</code> fires on every state transition (so you must guard with <code>if (xhr.readyState === 4 &amp;&amp; xhr.status === 200)</code>). In both styles, decode text with <code>JSON.parse(xhr.responseText)</code>:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>Approach 1: XMLHttpRequest (Harbor Ferry Schedule API)</span></div>
-            <pre><code>const url = "https://api.example.com/ferries/status";
+            <div class="code-block-head"><span>JavaScript</span><span>Approach 1: XMLHttpRequest (onload and onreadystatechange Styles)</span></div>
+            <pre><code>// Style A: xhr.onload (fires when request finishes)
 const xhr = new XMLHttpRequest();
-
-xhr.onreadystatechange = function() {
-  if (xhr.readyState === 4 &amp;&amp; xhr.status === 200) {
+xhr.open("GET", "https://api.example.com/ferries/status");
+xhr.onload = function () {
+  if (xhr.status === 200) {
     const data = JSON.parse(xhr.responseText);
     console.log(data);
   }
 };
+xhr.send();
 
-xhr.open("GET", url, true);
-xhr.send();</code></pre>
+// Style B: xhr.onreadystatechange (must check readyState === 4)
+const xhr2 = new XMLHttpRequest();
+xhr2.onreadystatechange = function () {
+  if (xhr2.readyState === 4 &amp;&amp; xhr2.status === 200) {
+    console.log(JSON.parse(xhr2.responseText));
+  }
+};
+xhr2.open("GET", "https://api.example.com/ferries/status");
+xhr2.send();</code></pre>
           </div>
 
           <p>An XHR object moves through <strong>5 numeric <code>xhr.readyState</code> stages</strong> from creation to completion, firing <code>onreadystatechange</code> each time the state advances:</p>
@@ -573,32 +590,40 @@ xhr.send();</code></pre>
             </table>
           </div>
 
-          <p><strong>Approach 2: The Fetch API with Promises.</strong> The <code>fetch(resource [, init])</code> method offers a cleaner, more flexible replacement for XHR. Its first parameter, <code>resource</code>, is the URL string (or a <code>Request</code> object), and its optional second parameter, <code>init</code>, is a settings object holding options such as HTTP <code>method</code>, <code>headers</code>, and <code>credentials</code>. Calling <code>fetch(url)</code> immediately returns a <strong>Promise</strong> that resolves to a <code>Response</code> object; you then call <code>response.json()</code> (which itself returns a Promise) inside the first <code>.then()</code> and read the parsed JavaScript object inside the second <code>.then()</code>:</p>
+          <p><strong>Approach 2: The Fetch API with Promises.</strong> Calling <code>fetch(resource [, init])</code> immediately returns a <strong>Promise</strong> that resolves to a <code>Response</code> object (its optional second object <code>init</code> sets HTTP <code>method</code>, <code>headers</code>, and <code>body</code>). Always check <code>response.ok</code> (which is <code>true</code> for 200-299 HTTP status codes) and throw an error when it is false, then return <code>response.json()</code> to parse the body in the second <code>.then()</code>:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>Approach 2: fetch() with Promises (.then() Chain)</span></div>
+            <div class="code-block-head"><span>JavaScript</span><span>Approach 2: fetch() with response.ok, .then(), and .catch()</span></div>
             <pre><code>const url = "https://api.example.com/ferries/status";
 
 fetch(url)
-  .then(response =&gt; response.json())
+  .then(response =&gt; {
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    return response.json();
+  })
   .then(data =&gt; console.log(data))
-  .catch(err =&gt; console.log(err));</code></pre>
+  .catch(err =&gt; console.error("Error:", err));</code></pre>
           </div>
 
           <div class="note-box">
-            <strong>Note: Handling Rejected Fetch Promises.</strong> If a network failure rejects the Promise returned by <code>fetch()</code>, standard JavaScript catches that error with <code>.catch()</code> (the slide prose briefly prints <code>.error()</code> as a typographical slip, whereas Promises use <code>.catch()</code> or the second callback of <code>.then()</code>).
+            <strong>Note: Why HTTP 404 Does NOT Trigger <code>.catch()</code> Automatically.</strong> <code>fetch()</code> only rejects its Promise on a <em>network failure</em> (such as no internet or DNS failure). An HTTP <code>404</code> or <code>500</code> reply still resolves! That is why checking <code>if (!response.ok) throw new Error(...)</code> is essential before calling <code>response.json()</code>.
           </div>
 
-          <p><strong>Approach 3: The Fetch API with <code>async</code>/<code>await</code>.</strong> Putting the <code>async</code> keyword before a function declaration lets you use <code>await</code> inside that function so Promise-based code reads like clean top-to-bottom synchronous statements without nested <code>.then()</code> chains. You still need two <code>await</code> steps: the first waits for <code>fetch(url)</code> to return the HTTP response, and the second waits for <code>response.json()</code> to parse the JSON body:</p>
+          <p><strong>Approach 3: The Fetch API with <code>async</code>/<code>await</code>.</strong> Marking a function <code>async</code> lets you use <code>await</code> so asynchronous code reads top-to-bottom. Wrap the calls in <code>try / catch</code>, await <code>fetch(url)</code>, check <code>response.ok</code>, and await <code>response.json()</code>:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>Approach 3: fetch() with async / await</span></div>
+            <div class="code-block-head"><span>JavaScript</span><span>Approach 3: fetch() with async / await, response.ok, and try / catch</span></div>
             <pre><code>const url = "https://api.example.com/ferries/status";
 
 async function loadFerryStatus() {
-  const response = await fetch(url);
-  const data = await response.json();
-  console.log(data);
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const data = await response.json();
+    console.log(data);
+  } catch (err) {
+    console.error("Error:", err);
+  }
 }
 
 loadFerryStatus();</code></pre>
@@ -623,8 +648,8 @@ loadFerryStatus();</code></pre>
                 <rect x="40" y="64" width="234" height="38" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
                 <text x="157" y="88" text-anchor="middle" fill="var(--svg-text)" font-size="11">const xhr = new XMLHttpRequest()</text>
                 <rect x="40" y="112" width="234" height="52" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
-                <text x="157" y="134" text-anchor="middle" fill="var(--svg-text)" font-size="11">xhr.onreadystatechange = ...</text>
-                <text x="157" y="152" text-anchor="middle" fill="var(--amber)" font-size="11">readyState==4 &amp;&amp; status==200</text>
+                <text x="157" y="134" text-anchor="middle" fill="var(--svg-text)" font-size="11">xhr.onload / onreadystatechange</text>
+                <text x="157" y="152" text-anchor="middle" fill="var(--amber)" font-size="11">status===200 (and readyState===4)</text>
                 <rect x="40" y="174" width="234" height="38" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
                 <text x="157" y="198" text-anchor="middle" fill="var(--svg-text)" font-size="11">JSON.parse(xhr.responseText)</text>
                 <rect x="40" y="222" width="234" height="38" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
@@ -719,14 +744,14 @@ loadFerryStatus();</code></pre>
                 <span class="tag">Callback API</span>
               </div>
               <pre class="field-code">const xhr = new XMLHttpRequest();
-xhr.onreadystatechange = function() {
-  if (xhr.readyState == 4 &amp;&amp; xhr.status == 200) {
+xhr.open("GET", "https://api.example.com/rates/sar");
+xhr.onload = function() {
+  if (xhr.status === 200) {
     console.log(JSON.parse(xhr.responseText));
   }
 };
-xhr.open("GET", "https://api.example.com/rates/sar");
 xhr.send();</pre>
-              <div class="field-note">Fresh example: fetching SAR currency exchange rates and manually parsing <code>xhr.responseText</code>.</div>
+              <div class="field-note">Fresh example: fetching SAR exchange rates with <code>onload</code> (or <code>onreadystatechange</code> + <code>readyState === 4</code>).</div>
             </div>
             <div class="field-card">
               <div class="field-top">
@@ -734,9 +759,13 @@ xhr.send();</pre>
                 <span class="tag">Promise API</span>
               </div>
               <pre class="field-code">fetch("https://api.example.com/rates/sar")
-  .then(res =&gt; res.json())
-  .then(rates =&gt; console.log(rates.usd));</pre>
-              <div class="field-note">Fresh example: two-step Promise chain turning the HTTP <code>Response</code> into a parsed rates object.</div>
+  .then(res =&gt; {
+    if (!res.ok) throw new Error(res.status);
+    return res.json();
+  })
+  .then(rates =&gt; console.log(rates.usd))
+  .catch(err =&gt; console.error(err));</pre>
+              <div class="field-note">Always check <code>res.ok</code> before calling <code>res.json()</code>, and handle errors with <code>.catch()</code>.</div>
             </div>
             <div class="field-card">
               <div class="field-top">
@@ -744,11 +773,14 @@ xhr.send();</pre>
                 <span class="tag">Modern Syntax</span>
               </div>
               <pre class="field-code">async function getRate() {
-  const res = await fetch("https://api.example.com/rates/sar");
-  const rates = await res.json();
-  console.log(rates.usd);
+  try {
+    const res = await fetch("https://api.example.com/rates/sar");
+    if (!res.ok) throw new Error(res.status);
+    const rates = await res.json();
+    console.log(rates.usd);
+  } catch (err) { console.error(err); }
 }</pre>
-              <div class="field-note">Fresh example: reads top-to-bottom without <code>.then()</code> nesting; requires the <code>async</code> keyword on the function.</div>
+              <div class="field-note">Fresh example: two <code>await</code> calls inside <code>try/catch</code>; requires the <code>async</code> keyword on the function.</div>
             </div>
             <div class="field-card">
               <div class="field-top">
@@ -766,9 +798,9 @@ xhr.send();</pre>
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Forgetting <code>response.json()</code> or Writing <code>await</code> Outside <code>async</code></h4>
-            <p><strong>Trap:</strong> On a Movie Subtitle Fetcher snippet, students write <code>fetch(url).then(data =&gt; console.log(data.title))</code> expecting parsed JSON right away, or write <code>const res = await fetch(url);</code> inside a plain <code>function load()</code> without <code>async</code>.</p>
-            <p><strong>Rule:</strong> <code>fetch(url)</code> resolves to a <code>Response</code> object (not parsed JSON), so you always need <code>response.json()</code> as a second step. Any function containing <code>await</code> must be declared with <code>async</code>.</p>
+            <h4>Forgetting <code>response.json()</code> (or <code>await</code>) and the HTTP 404 <code>.catch()</code> Trap</h4>
+            <p><strong>Trap:</strong> On a Movie Subtitle Fetcher snippet, students write <code>fetch(url).then(data =&gt; console.log(data.title))</code> without calling <code>response.json()</code>, forget <code>await</code> before <code>response.json()</code>, or assume an HTTP 404 automatically jumps into <code>.catch()</code>.</p>
+            <p><strong>Rule:</strong> <code>fetch(url)</code> resolves to a <code>Response</code> object even on HTTP 404/500 (it rejects ONLY on network errors). Always check <code>if (!response.ok) throw new Error(...)</code>, then call (and <code>await</code>) <code>response.json()</code>.</p>
           </div>
 
           <div class="topic-check" data-correct="1" data-explanation="xhr.readyState === 2 means HEADERS_RECEIVED (send() has been called and response headers and status code are available), whereas 1 is OPENED, 3 is LOADING, and 4 is DONE when the full body is ready.">
@@ -788,212 +820,28 @@ xhr.send();</pre>
       <!-- ==================== TOPIC 4 ==================== -->
       <section id="topic-4" class="topic-section">
         <div class="topic-head">
-          <h2>4. Functional Programming and Higher-Order Functions</h2>
+          <h2>4. Array Methods (<code>map</code>, <code>filter</code>, <code>reduce</code>, <code>forEach</code>)</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">Because JavaScript treats functions as first-class objects, higher-order functions can accept functions as arguments, return new functions, and support declarative, immutable programming.</p>
+        <p class="topic-summary">Trace the four high-frequency non-mutating JavaScript array methods (<code>map</code>, <code>filter</code>, <code>reduce</code>, and <code>forEach</code>) step by step on exam output questions.</p>
 
         <div class="block-a-prose">
-          <p><strong>Functional programming</strong> is a programming paradigm in which programs are built by applying and composing functions. Although JavaScript is not a purely functional language like Lisp or Haskell, it supports functional techniques because it treats functions as <strong>first-class citizens</strong> (regular objects). As a result, a JavaScript function can be assigned to a variable, stored inside an object or array, passed as an argument to another function, or returned as the result of another function.</p>
+          <p>JavaScript arrays include <strong>4 core callback array methods</strong> heavily tested in output-tracing questions. A key rule across all four methods is <strong>immutability</strong>: <strong>none of these 4 methods mutates the original array</strong>. Each method also produces a distinct return type, which decides what gets stored in a variable or chained next.</p>
 
-          <p>Functional programming is a form of <strong>declarative programming</strong>: you describe <em>what</em> outcome you want (such as transforming every item in a list with <code>map()</code>) instead of writing step-by-step control mechanics. By contrast, <strong>imperative programming</strong> describes <em>how</em> to compute the result step by step (such as initializing an index <code>i = 0</code>, looping manually, and pushing values into a new array). Declarative code is usually shorter and easier to read, while an imperative <code>for</code> loop remains useful when you explicitly need <code>break</code> or <code>continue</code> to stop or skip iterations.</p>
-
-          <p>A <strong>higher-order function</strong> is any function that does at least one of the following: accepts one or more functions as arguments, returns a function as its result, or both. Higher-order functions enable <strong>function composition</strong>, where simple functions are combined to build a new behavior. For example, consider a Factory Serial Formatter that accepts a callback function, and a helper <code>applyTwice</code> that calls a passed function two times in a row:</p>
-
-          <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>Pattern 1: Passing a Function as an Argument</span></div>
-            <pre><code>function formatTag(code, transformFn) {
-  return "TAG-" + transformFn(code);
-}
-function toUpper(text) {
-  return text.toUpperCase();
-}
-console.log(formatTag("ab9", toUpper)); // "TAG-AB9"
-
-function applyTwice(fn, num) {
-  return fn(fn(num));
-}
-function addFive(n) {
-  return n + 5;
-}
-console.log(applyTwice(addFive, 10));   // addFive(addFive(10)) -&gt; addFive(15) -&gt; 20</code></pre>
-          </div>
-
-          <p>Higher-order functions can also <strong>return a new function</strong> configured with an outer parameter. For example, consider an Elevator Load Limit Checker factory <code>makeMinWeight(limit)</code>. Calling <code>makeMinWeight(50)</code> returns a new inner function that remembers <code>limit = 50</code> and compares any future weight passed to it:</p>
-
-          <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>Pattern 2: Returning a Function from a Function</span></div>
-            <pre><code>function makeMinWeight(limit) {
-  return function(weight) {
-    return weight &gt; limit;
-  };
-}
-
-const isHeavy = makeMinWeight(50);
-console.log(isHeavy(62)); // true  (62 &gt; 50)
-console.log(isHeavy(35)); // false (35 &gt; 50)</code></pre>
-          </div>
-
-          <p>The course slides highlight <strong>4 key benefits</strong> of applying functional programming in JavaScript:</p>
+          <p>Let us trace all 4 methods on one shared dataset: Solar Panel Daily kWh Readings stored in <code>const kwh = [12, 18, 9, 24, 15];</code>.</p>
           <ol>
-            <li><strong>Function composition:</strong> combining small, single-purpose functions produces shorter, cleaner, and more readable code.</li>
-            <li><strong>Predictable code via immutability:</strong> data is not modified in place after creation; instead, functions return a new array or object and leave the original untouched, reducing bugs and side effects.</li>
-            <li><strong>Easier testing and debugging:</strong> pure functions avoid shared mutable state and hidden side effects, so the same inputs always produce the same output.</li>
-            <li><strong>Framework and library support:</strong> widely used JavaScript libraries and frameworks (such as React and Redux) rely heavily on these functional concepts at their core.</li>
-          </ol>
-        </div>
-
-        <figure class="block-b-figure" data-fig-tabs>
-          <div class="block-b-head">
-            <h3 class="block-b-title">Higher-Order Function Patterns and Declarative vs. Imperative Style</h3>
-            <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="hof-patterns" data-variant="cobalt" data-note="Higher-order functions either receive a callback function as input (left) or build and return a customized function as output (right).">Higher-Order Function: Callback vs. Returned Function</button>
-              <button type="button" class="fig-pill" data-target="decl-vs-imp" data-variant="sage" data-note="Declarative map() states what transformation to apply; an imperative for loop controls every index step and supports break/continue.">Declarative (map) vs. Imperative (for Loop)</button>
-            </div>
-          </div>
-          <div class="block-b-canvas">
-            <svg viewBox="0 0 880 295" role="img" aria-label="Higher-order function callback and factory patterns plus declarative versus imperative loop comparison">
-              <rect x="0" y="0" width="880" height="295" rx="10" fill="var(--svg-bg)" />
-
-              <g data-fig-panel="hof-patterns">
-                <rect x="28" y="22" width="402" height="250" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="229" y="50" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">Pattern A: Function as Argument</text>
-
-                <rect x="52" y="68" width="354" height="44" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="229" y="95" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">Call: applyTwice(addFive, 10)</text>
-
-                <line x1="229" y1="112" x2="229" y2="132" stroke="var(--cobalt)" stroke-width="2" />
-                <polygon points="224,132 229,140 234,132" fill="var(--cobalt)" />
-
-                <rect x="52" y="140" width="354" height="44" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="229" y="167" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Inner call: addFive(10) -&gt; 15</text>
-
-                <line x1="229" y1="184" x2="229" y2="204" stroke="var(--cobalt)" stroke-width="2" />
-                <polygon points="224,204 229,212 234,204" fill="var(--cobalt)" />
-
-                <rect x="52" y="212" width="354" height="44" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="2" />
-                <text x="229" y="239" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">Outer call: addFive(15) -&gt; returns 20</text>
-
-                <rect x="450" y="22" width="402" height="250" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="651" y="50" text-anchor="middle" fill="var(--amber)" font-size="14" font-weight="700">Pattern B: Returning a Function</text>
-
-                <rect x="474" y="68" width="354" height="44" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="651" y="95" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">const isHeavy = makeMinWeight(50)</text>
-
-                <line x1="651" y1="112" x2="651" y2="132" stroke="var(--amber)" stroke-width="2" />
-                <polygon points="646,132 651,140 656,132" fill="var(--amber)" />
-
-                <rect x="474" y="140" width="354" height="44" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="651" y="167" text-anchor="middle" fill="var(--amber)" font-size="12">Returns fn(weight) { return weight &gt; 50; }</text>
-
-                <line x1="560" y1="184" x2="560" y2="204" stroke="var(--sage)" stroke-width="2" />
-                <line x1="742" y1="184" x2="742" y2="204" stroke="var(--coral)" stroke-width="2" />
-
-                <rect x="474" y="206" width="168" height="48" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="2" />
-                <text x="558" y="235" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">isHeavy(62) -&gt; true</text>
-
-                <rect x="660" y="206" width="168" height="48" rx="8" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="2" />
-                <text x="744" y="235" text-anchor="middle" fill="var(--coral)" font-size="12" font-weight="700">isHeavy(35) -&gt; false</text>
-              </g>
-
-              <g data-fig-panel="decl-vs-imp" style="display:none">
-                <rect x="28" y="22" width="402" height="250" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="229" y="52" text-anchor="middle" fill="var(--sage)" font-size="15" font-weight="700">Declarative ("What" You Want)</text>
-                <rect x="50" y="72" width="358" height="86" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="68" y="102" fill="var(--svg-text)" font-size="12">const loads = [10, 20, 30];</text>
-                <text x="68" y="128" fill="var(--sage)" font-size="12" font-weight="700">const doubled = loads.map(n =&gt; n * 2);</text>
-                <text x="68" y="150" fill="var(--svg-muted)" font-size="11">// Output: [20, 40, 60]</text>
-                <text x="50" y="192" fill="var(--svg-text)" font-size="12">Concise and easier to read</text>
-                <text x="50" y="218" fill="var(--svg-text)" font-size="12">No manual index counter or push()</text>
-                <text x="50" y="244" fill="var(--svg-muted)" font-size="12">Leaves original loads array untouched</text>
-
-                <rect x="450" y="22" width="402" height="250" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
-                <text x="651" y="52" text-anchor="middle" fill="var(--coral)" font-size="15" font-weight="700">Imperative ("How" Step by Step)</text>
-                <rect x="472" y="72" width="358" height="106" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="490" y="96" fill="var(--svg-text)" font-size="12">let doubled = [];</text>
-                <text x="490" y="118" fill="var(--coral)" font-size="12" font-weight="700">for (let i = 0; i &lt; loads.length; i++) {</text>
-                <text x="508" y="140" fill="var(--svg-text)" font-size="12">doubled.push(loads[i] * 2);</text>
-                <text x="490" y="162" fill="var(--coral)" font-size="12" font-weight="700">}</text>
-                <text x="472" y="210" fill="var(--svg-text)" font-size="12">More verbose manual loop state</text>
-                <text x="472" y="236" fill="var(--svg-muted)" font-size="12">Best choice when you need break or continue</text>
-              </g>
-            </svg>
-          </div>
-          <figcaption class="block-b-note">Higher-order functions either receive a callback function as input (left) or build and return a customized function as output (right).</figcaption>
-        </figure>
-
-        <div class="block-c">
-          <div class="block-c-bento">
-            <div class="bento-card">
-              <h4>Declarative vs. Imperative</h4>
-              <p>Declarative code states the transformation (<code>map</code>); imperative code writes every loop step (<code>for</code>) and gives you <code>break</code>/<code>continue</code> control.</p>
-              <div class="bento-foot">Fresh example: stopping a Server Log Filter loop early on the first fatal error with <code>break</code>.</div>
-            </div>
-            <div class="bento-card">
-              <h4>Passing a Callback Argument</h4>
-              <p>A higher-order function accepts another function by reference (without parentheses) and invokes it internally.</p>
-              <div class="bento-foot">Fresh example: <code>renderSign("Gate 4", addBrackets)</code> on a Digital Signage Formatter.</div>
-            </div>
-            <div class="bento-card">
-              <h4>Returning a Function</h4>
-              <p>A factory function builds and returns a new specialized function that remembers the outer parameter.</p>
-              <div class="bento-foot">Fresh example: <code>const peakFee = makeMultiplier(1.5)</code> for a Toll Gate Fee Multiplier.</div>
-            </div>
-            <div class="bento-card">
-              <h4>Immutability &amp; Composition</h4>
-              <p>Creating new arrays/objects instead of mutating originals prevents side effects and makes unit tests predictable.</p>
-              <div class="bento-foot">Fresh example: computing discounted amounts from an Immutable Price List without altering base prices.</div>
-            </div>
-          </div>
-
-          <div class="exam-trap">
-            <div class="exam-trap-head">Exam Trap</div>
-            <h4>Calling a Callback Early with <code>()</code> or Forgetting the Second Call</h4>
-            <p><strong>Trap:</strong> On a Stadium Gate Code Formatter, students write <code>formatGate("b2", toUpper())</code> instead of <code>formatGate("b2", toUpper)</code>, or log <code>makeThreshold(20)</code> expecting a boolean instead of calling the returned function like <code>makeThreshold(20)(25)</code>.</p>
-            <p><strong>Rule:</strong> Pass a function reference <em>without</em> parentheses when handing it to a higher-order function. When a higher-order function returns a function, invoke the returned function with its own argument to get the final value.</p>
-          </div>
-
-          <div class="topic-check" data-correct="2" data-explanation="makeOffset(10) returns a new function that adds 10 to its argument. Calling calibrate(14) computes 14 + 10 = 24, and calling applyTwice(calibrate, 14) computes calibrate(calibrate(14)) = calibrate(24) = 34.">
-            <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">Trace this Marine Buoy Depth Classifier snippet. What does <code>console.log(result)</code> print?<br /><code>function makeOffset(delta) { return function(d) { return d + delta; }; }</code><br /><code>function applyTwice(fn, x) { return fn(fn(x)); }</code><br /><code>const calibrate = makeOffset(10);</code><br /><code>const result = applyTwice(calibrate, 14);</code></p>
-            <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>24</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>28</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>34</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>undefined</code></span></button>
-            </div>
-            <div class="quiz-feedback" aria-live="polite"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== TOPIC 5 ==================== -->
-      <section id="topic-5" class="topic-section">
-        <div class="topic-head">
-          <h2>5. Functional Array Methods (<code>map</code>, <code>filter</code>, <code>reduce</code>, <code>forEach</code>, <code>some</code>, <code>every</code>)</h2>
-          <span class="tag tag-tested">Frequently Tested</span>
-        </div>
-        <p class="topic-summary">JavaScript provides 6 core higher-order array methods that transform, filter, aggregate, iterate, or test elements without ever mutating the original array.</p>
-
-        <div class="block-a-prose">
-          <p>JavaScript arrays include <strong>6 functional higher-order methods</strong> that accept a callback function and run it across the array elements. A core rule across all 6 methods is <strong>immutability</strong>: <strong>none of these 6 methods mutates the original array</strong>. Each method also produces a distinct return type, which determines how it behaves in expressions and assignments.</p>
-
-          <p>Let us trace all 6 methods against one shared dataset: Solar Panel Daily kWh Readings stored in <code>const kwh = [12, 18, 9, 24, 15];</code>.</p>
-          <ol>
-            <li><strong><code>map(fn)</code>:</strong> applies <code>fn</code> to every element and returns a <strong>new array of the exact same length</strong>. For example: <code>kwh.map(n =&gt; n * 2)</code> returns <code>[24, 36, 18, 48, 30]</code>.</li>
-            <li><strong><code>filter(fn)</code>:</strong> tests every element with a boolean condition and returns a <strong>new array containing only the elements where <code>fn</code> returns <code>true</code></strong>. For example: <code>kwh.filter(n =&gt; n &gt;= 15)</code> returns <code>[18, 24, 15]</code>.</li>
-            <li><strong><code>reduce((acc, item) =&gt; ..., initialValue)</code>:</strong> combines every element into a <strong>single accumulated value</strong>. It takes two arguments: a reducer callback whose first parameter is the running accumulator (<code>acc</code>) and second parameter is the current element (<code>item</code>), plus an <code>initialValue</code> that seeds <code>acc</code> on the first iteration. For example: <code>kwh.reduce((total, n) =&gt; total + n, 0)</code> starts at <code>0</code>, adds <code>12</code> -&gt; <code>12</code>, <code>+ 18</code> -&gt; <code>30</code>, <code>+ 9</code> -&gt; <code>39</code>, <code>+ 24</code> -&gt; <code>63</code>, <code>+ 15</code> -&gt; <code>78</code>, returning <code>78</code>.</li>
-            <li><strong><code>forEach(fn)</code>:</strong> executes <code>fn</code> once for each element (commonly for logging or side effects) and always returns <strong><code>undefined</code></strong>. For example: <code>kwh.forEach(n =&gt; console.log(n + 1))</code> logs each value one by one, while storing its return value gives <code>undefined</code>.</li>
-            <li><strong><code>some(fn)</code>:</strong> returns a <strong>boolean</strong> (<code>true</code> if <em>at least one</em> element makes <code>fn</code> return a truthy value; otherwise <code>false</code>). For example: <code>kwh.some(n =&gt; n &gt; 20)</code> returns <code>true</code> because <code>24 &gt; 20</code>.</li>
-            <li><strong><code>every(fn)</code>:</strong> returns a <strong>boolean</strong> (<code>true</code> only if <em>all</em> elements make <code>fn</code> return a truthy value; otherwise <code>false</code>). For example: <code>kwh.every(n =&gt; n &gt;= 10)</code> returns <code>false</code> because <code>9</code> fails the check.</li>
+            <li><strong><code>map(fn)</code>:</strong> transforms every element with <code>fn</code> and returns a <strong>new array of the exact same length</strong>. For example: <code>kwh.map(n =&gt; n * 2)</code> returns <code>[24, 36, 18, 48, 30]</code>.</li>
+            <li><strong><code>filter(fn)</code>:</strong> tests each element with a boolean condition and returns a <strong>new array containing only the elements where <code>fn</code> returns <code>true</code></strong>. Watch boundary operators like <code>&gt;=</code> vs <code>&gt;</code>: <code>kwh.filter(n =&gt; n &gt;= 15)</code> includes <code>15</code> and returns <code>[18, 24, 15]</code>.</li>
+            <li><strong><code>reduce((acc, item) =&gt; ..., initialValue)</code>:</strong> folds all elements into a <strong>single accumulated value</strong>. Its callback receives the running accumulator (<code>acc</code>) and current element (<code>item</code>), seeded by <code>initialValue</code>. For example: <code>kwh.reduce((total, n) =&gt; total + n, 0)</code> runs <code>0+12=12</code>, <code>+18=30</code>, <code>+9=39</code>, <code>+24=63</code>, <code>+15=78</code>.</li>
+            <li><strong><code>forEach(fn)</code>:</strong> executes <code>fn</code> once per element (for logging or DOM updates) and always returns <strong><code>undefined</code></strong>.</li>
           </ol>
 
-          <p>Step-by-step tracing makes <code>reduce()</code> effortless on exams. Keep a tiny two-column scratchpad of <code>acc</code> (before) and <code>acc</code> (after) for each element, starting from the exact <code>initialValue</code> (watch carefully if the initial value is not <code>0</code>, such as <code>10</code> or <code>1</code> for multiplication).</p>
+          <p>On paper exams, trace chained operations line by line: write down the filtered array first, verify its <code>.length</code>, then step through <code>reduce()</code> from the exact <code>initialValue</code>, and remember that the original array remains unchanged so <code>arr[arr.length - 1]</code> still reads the original last element.</p>
         </div>
 
         <div class="live-preview-box" data-live-preview>
           <div class="live-preview-bar">
-            <span class="live-preview-title">Live Output: All 6 Functional Array Methods on Solar Panel Daily kWh Readings</span>
+            <span class="live-preview-title">Live Output: map, filter, reduce, and forEach on Solar Panel Daily kWh Readings</span>
             <span class="tag">Rendered Preview</span>
           </div>
           <div class="live-preview-grid">
@@ -1001,14 +849,13 @@ console.log(isHeavy(35)); // false (35 &gt; 50)</code></pre>
 
 const mapped   = kwh.map(n =&gt; n * 2);
 const filtered = kwh.filter(n =&gt; n &gt;= 15);
-const total    = kwh.reduce((acc, n) =&gt; acc + n, 0);
+const total    = filtered.reduce((acc, n) =&gt; acc + n, 0);
 const eachRet  = kwh.forEach(n =&gt; n + 1);
-const anyPeak  = kwh.some(n =&gt; n &gt; 20);
-const allHigh  = kwh.every(n =&gt; n &gt;= 10);
+const lastItem = kwh[kwh.length - 1];
 
 // Original array remains untouched:
 // kwh === [12, 18, 9, 24, 15]</code></pre>
-            <iframe class="live-preview-frame" style="min-height: 290px;" title="All 6 functional array methods live output"></iframe>
+            <iframe class="live-preview-frame" style="min-height: 270px;" title="Four core array methods live output"></iframe>
           </div>
           <template class="preview-src">
             <style>
@@ -1022,19 +869,19 @@ const allHigh  = kwh.every(n =&gt; n &gt;= 10);
               .orig { margin-top: 10px; padding: 8px; border-radius: 6px; background: #1e293b; border: 1px solid #f59e0b; color: #fbbf24; font-weight: 600; }
             </style>
             <table>
-              <thead><tr><th>Method</th><th>Return Value</th><th>Type</th></tr></thead>
+              <thead><tr><th>Expression</th><th>Return Value</th><th>Type</th></tr></thead>
               <tbody id="rows"></tbody>
             </table>
             <div class="orig" id="orig"></div>
             <script>
               const kwh = [12, 18, 9, 24, 15];
+              const filtered = kwh.filter(n => n >= 15);
               const results = [
-                ["map(n => n * 2)", JSON.stringify(kwh.map(n => n * 2)), "New Array (len 5)", false],
-                ["filter(n => n >= 15)", JSON.stringify(kwh.filter(n => n >= 15)), "New Array (len 3)", false],
-                ["reduce((a,n) => a+n, 0)", String(kwh.reduce((a, n) => a + n, 0)), "Single Number", false],
-                ["forEach(n => n + 1)", String(kwh.forEach(n => n + 1)), "undefined", true],
-                ["some(n => n > 20)", String(kwh.some(n => n > 20)), "Boolean", false],
-                ["every(n => n >= 10)", String(kwh.every(n => n >= 10)), "Boolean", false]
+                ["kwh.map(n => n * 2)", JSON.stringify(kwh.map(n => n * 2)), "New Array (len 5)", false],
+                ["kwh.filter(n => n >= 15)", JSON.stringify(filtered), "New Array (len 3)", false],
+                ["filtered.reduce((a,n) => a+n, 0)", String(filtered.reduce((a, n) => a + n, 0)), "Single Number", false],
+                ["kwh.forEach(n => n + 1)", String(kwh.forEach(n => n + 1)), "undefined", true],
+                ["kwh[kwh.length - 1]", String(kwh[kwh.length - 1]), "Last Original Item", false]
               ];
               document.getElementById("rows").innerHTML = results.map(r =>
                 "<tr><td><code>" + r[0] + "</code></td><td class='" + (r[3] ? "undef" : "val") + "'>" + r[1] + "</td><td>" + r[2] + "</td></tr>"
@@ -1046,51 +893,41 @@ const allHigh  = kwh.every(n =&gt; n &gt;= 10);
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">Output Shapes of All 6 Array Methods and Step-by-Step <code>reduce()</code> Trace</h3>
+            <h3 class="block-b-title">Output Shapes of the 4 Array Methods and Step-by-Step <code>reduce()</code> Trace</h3>
             <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="six-methods" data-variant="cobalt" data-note="All 6 methods keep the input array unchanged; distinguish new arrays (map/filter), single value (reduce), undefined (forEach), and booleans (some/every).">Input Array -&gt; Output Shape of All 6 Methods</button>
+              <button type="button" class="fig-pill is-active" data-target="four-methods" data-variant="cobalt" data-note="All 4 methods leave the input array unchanged; distinguish new arrays (map/filter), a single accumulated value (reduce), and undefined (forEach).">Input Array -&gt; Output Shape of All 4 Methods</button>
               <button type="button" class="fig-pill" data-target="reduce-trace" data-variant="amber" data-note="reduce() feeds the previous return value as the next accumulator (acc), starting with the initial value 0.">Step-by-Step reduce(acc, item) Accumulator Trace</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 315" role="img" aria-label="Output shapes of six functional array methods and step-by-step reduce accumulator trace">
+            <svg viewBox="0 0 880 315" role="img" aria-label="Output shapes of map filter reduce forEach and step-by-step reduce accumulator trace">
               <rect x="0" y="0" width="880" height="315" rx="10" fill="var(--svg-bg)" />
 
-              <g data-fig-panel="six-methods">
+              <g data-fig-panel="four-methods">
                 <rect x="28" y="18" width="824" height="48" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
                 <text x="270" y="47" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">Input: const kwh = [12, 18, 9, 24];</text>
                 <rect x="530" y="28" width="302" height="28" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
                 <text x="681" y="47" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">Original Array Never Mutated</text>
 
-                <rect x="28" y="86" width="262" height="98" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="159" y="112" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">map(n =&gt; n + 2)</text>
-                <text x="159" y="140" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">[14, 20, 11, 26]</text>
-                <text x="159" y="166" text-anchor="middle" fill="var(--svg-muted)" font-size="11">New array, same length (4)</text>
+                <rect x="28" y="86" width="400" height="98" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="228" y="112" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">map(n =&gt; n + 2)</text>
+                <text x="228" y="140" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="700">[14, 20, 11, 26]</text>
+                <text x="228" y="166" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">New array with the exact same length (4)</text>
 
-                <rect x="309" y="86" width="262" height="98" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="440" y="112" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">filter(n =&gt; n &gt;= 15)</text>
-                <text x="440" y="140" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">[18, 24]</text>
-                <text x="440" y="166" text-anchor="middle" fill="var(--svg-muted)" font-size="11">New array, passing items only</text>
+                <rect x="452" y="86" width="400" height="98" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="652" y="112" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">filter(n =&gt; n &gt;= 15)</text>
+                <text x="652" y="140" text-anchor="middle" fill="var(--svg-text)" font-size="13.5" font-weight="700">[18, 24]</text>
+                <text x="652" y="166" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">New array keeping only items that pass the test</text>
 
-                <rect x="590" y="86" width="262" height="98" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="721" y="112" text-anchor="middle" fill="var(--amber)" font-size="14" font-weight="700">reduce((a, n) =&gt; a + n, 0)</text>
-                <text x="721" y="140" text-anchor="middle" fill="var(--svg-text)" font-size="15" font-weight="700">63</text>
-                <text x="721" y="166" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Single accumulated value</text>
+                <rect x="28" y="200" width="400" height="98" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="228" y="226" text-anchor="middle" fill="var(--amber)" font-size="14" font-weight="700">reduce((a, n) =&gt; a + n, 0)</text>
+                <text x="228" y="254" text-anchor="middle" fill="var(--svg-text)" font-size="15" font-weight="700">63</text>
+                <text x="228" y="280" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Folds all items into one single accumulated value</text>
 
-                <rect x="28" y="200" width="262" height="98" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
-                <text x="159" y="226" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">forEach(n =&gt; log(n))</text>
-                <text x="159" y="254" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">undefined</text>
-                <text x="159" y="280" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Runs callback; no return array</text>
-
-                <rect x="309" y="200" width="262" height="98" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="440" y="226" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">some(n =&gt; n &gt; 20)</text>
-                <text x="440" y="254" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">true</text>
-                <text x="440" y="280" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Boolean: at least 1 matches</text>
-
-                <rect x="590" y="200" width="262" height="98" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="721" y="226" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">every(n =&gt; n &gt; 10)</text>
-                <text x="721" y="254" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">false</text>
-                <text x="721" y="280" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Boolean: 9 fails, so false</text>
+                <rect x="452" y="200" width="400" height="98" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+                <text x="652" y="226" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">forEach(n =&gt; log(n))</text>
+                <text x="652" y="254" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">undefined</text>
+                <text x="652" y="280" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Runs callback for side effects; never returns an array</text>
               </g>
 
               <g data-fig-panel="reduce-trace" style="display:none">
@@ -1139,7 +976,7 @@ const allHigh  = kwh.every(n =&gt; n &gt;= 10);
               </g>
             </svg>
           </div>
-          <figcaption class="block-b-note">All 6 methods keep the input array unchanged; distinguish new arrays (map/filter), single value (reduce), undefined (forEach), and booleans (some/every).</figcaption>
+          <figcaption class="block-b-note">All 4 methods leave the input array unchanged; distinguish new arrays (map/filter), a single accumulated value (reduce), and undefined (forEach).</figcaption>
         </figure>
 
         <div class="block-c">
@@ -1191,24 +1028,6 @@ const allHigh  = kwh.every(n =&gt; n &gt;= 10);
                       "Mutates Original?": "No",
                       "Fresh Example (Battery Cells [85, 40, 92, 15])": "cells.forEach(c => console.log(c)) -> logs 4 lines, returns undefined"
                     }
-                  },
-                  {
-                    "name": "some()",
-                    "values": {
-                      "Purpose": "Tests whether at least one item passes a condition",
-                      "Return Value": "Boolean (true or false)",
-                      "Mutates Original?": "No",
-                      "Fresh Example (Battery Cells [85, 40, 92, 15])": "cells.some(c => c < 20) -> true (15 matches)"
-                    }
-                  },
-                  {
-                    "name": "every()",
-                    "values": {
-                      "Purpose": "Tests whether all items pass a condition",
-                      "Return Value": "Boolean (true or false)",
-                      "Mutates Original?": "No",
-                      "Fresh Example (Battery Cells [85, 40, 92, 15])": "cells.every(c => c >= 30) -> false (15 fails)"
-                    }
                   }
                 ]
               }
@@ -1217,12 +1036,12 @@ const allHigh  = kwh.every(n =&gt; n &gt;= 10);
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Assigning <code>forEach()</code> to a Variable or Using <code>map()</code> Like <code>filter()</code></h4>
-            <p><strong>Trap:</strong> On a Classroom Quiz Scores list, students write <code>const curved = scores.forEach(s =&gt; s + 5);</code> expecting a new array, or write <code>scores.map(s =&gt; s &gt;= 70)</code> expecting only passing numbers instead of an array of booleans like <code>[true, false, true]</code>.</p>
-            <p><strong>Rule:</strong> <code>forEach()</code> always returns <code>undefined</code>. Use <code>map()</code> to transform every element into a new value and <code>filter()</code> to keep only elements passing a condition.</p>
+            <h4>Assigning <code>forEach()</code> to a Variable or Misreading <code>&gt;=</code> in <code>filter()</code></h4>
+            <p><strong>Trap:</strong> On a Classroom Quiz Scores list, students write <code>const curved = scores.forEach(s =&gt; s + 5);</code> expecting a new array, drop boundary values when tracing <code>filter(m =&gt; m &gt;= 65)</code>, or sum the original array instead of the filtered array inside <code>reduce()</code>.</p>
+            <p><strong>Rule:</strong> <code>forEach()</code> always returns <code>undefined</code>. Use <code>map()</code> to transform every element, <code>filter()</code> to keep matching elements (including boundary matches for <code>&gt;=</code>), and verify which variable calls <code>reduce()</code>.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="reduce() starts at initial value 100 and subtracts each drift: 100 - 4 = 96, 96 - 6 = 90, 90 - 5 = 85. Because none of the 6 functional array methods mutate the original array, drifts stays [4, 6, 5].">
+          <div class="topic-check" data-correct="1" data-explanation="reduce() starts at initial value 100 and subtracts each drift: 100 - 4 = 96, 96 - 6 = 90, 90 - 5 = 85. Because map, filter, reduce, and forEach never mutate the original array, drifts stays [4, 6, 5].">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
             <p class="quiz-question">A Hydroponic Tank pH monitor runs the following code. What are the final values of <code>score</code> and <code>drifts</code>?<br /><code>const drifts = [4, 6, 5];</code><br /><code>const score = drifts.reduce((acc, d) =&gt; acc - d, 100);</code></p>
             <div class="quiz-options">
@@ -1315,94 +1134,150 @@ const allHigh  = kwh.every(n =&gt; n &gt;= 10);
       "sourceNote": "Source: Past Exam (Final Fall 2023, Q4.3)"
     },
     {
-      "question": "Which statement about JSON syntax, its MIME type, and its comparison with XML is completely accurate?",
+      "question": "Which web feature allows a page to update part of its content without reloading the entire page?",
       "options": [
-        "JSON requires double quotes on keys and string values, disallows comments, uses MIME type application/json, and parses natively with JSON.parse().",
-        "JSON allows single or double quotes on keys, supports // comments, uses MIME type text/json, and parses natively in browsers with JSON.stringify().",
-        "JSON permits unquoted object keys and trailing commas, uses MIME type application/xml, and requires a built-in XML parser before reading properties.",
-        "JSON separates integers and floats into distinct types, allows /* */ comments, uses MIME type text/plain, and is typically more verbose than XML."
+        "AJAX asynchronous requests",
+        "Server-side page rendering",
+        "Standard HTML form submits",
+        "Client-side browser cookies"
       ],
       "correctAnswerIndex": 0,
-      "explanation": "Strict JSON mandates double quotes on every key and string value, forbids comments, uses MIME type application/json (extension .json), and is shorter than XML while being decoded directly by JavaScript's built-in JSON.parse().",
-      "sourceNote": "Source: Quiz 2 Prep (JSON Syntax & XML Comparison)"
+      "explanation": "AJAX sends background HTTP requests and updates targeted DOM elements without reloading the entire page, unlike standard form submissions or full server-side page reloads.",
+      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.A.1.1)"
     },
     {
-      "scenario": "const sensor = { id: 9, ok: true };\nconst out = JSON.stringify(sensor);\nconst broken = \"{id: 9, 'ok': true}\";",
-      "question": "What is typeof out, and what happens when JavaScript executes JSON.parse(broken)?",
+      "question": "Which statement about the JavaScript Fetch API is TRUE?",
       "options": [
-        "typeof out is \"object\", and JSON.parse(broken) returns { id: 9, ok: true } by normalizing the quotes.",
-        "typeof out is \"string\", and JSON.parse(broken) returns null instead of throwing a runtime exception.",
-        "typeof out is \"json\", and JSON.parse(broken) strips the single quotes and parses both properties.",
-        "typeof out is \"string\", and JSON.parse(broken) throws a SyntaxError due to invalid JSON quoting."
+        "Fetch blocks the browser thread until the HTTP response arrives.",
+        "Fetch only supports HTTP GET requests and rejects POST payloads.",
+        "Fetch cannot send JSON strings inside an HTTP request body.",
+        "Fetch returns a Promise that resolves to a Response object."
       ],
       "correctAnswerIndex": 3,
-      "explanation": "JSON.stringify() always produces a plain text string (typeof out === \"string\"). Passing malformed JSON with unquoted keys or single quotes to JSON.parse() throws a SyntaxError.",
-      "sourceNote": "Source: Quiz 2 Prep (JSON.stringify & JSON.parse)"
+      "explanation": "Calling fetch() is non-blocking, supports GET/POST/PUT/DELETE with JSON request bodies, and immediately returns a Promise that resolves to a Response object.",
+      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.A.1.2)"
     },
     {
-      "scenario": "const pending = fetch(\"https://api.example.com/alerts\");",
-      "question": "What does fetch() return immediately into pending, and which xhr.readyState values represent HEADERS_RECEIVED versus DONE in XMLHttpRequest?",
+      "question": "Which data format is most commonly used when exchanging structured data between client and server in modern web applications?",
       "options": [
-        "pending holds the parsed JSON object immediately; readyState 1 is HEADERS_RECEIVED and readyState 3 is DONE.",
-        "pending immediately holds a Promise object; readyState 2 is HEADERS_RECEIVED and readyState 4 is DONE.",
-        "pending holds xhr.responseText as a raw string; readyState 0 is HEADERS_RECEIVED and readyState 2 is DONE.",
-        "pending holds undefined until the server replies; readyState 3 is HEADERS_RECEIVED and readyState 5 is DONE."
+        "XML (Extensible Markup Language)",
+        "JSON (JavaScript Object Notation)",
+        "CSV (Comma-Separated Values)",
+        "SQL (Structured Query Language)"
       ],
       "correctAnswerIndex": 1,
-      "explanation": "Calling fetch(url) returns a Promise right away without blocking. In XMLHttpRequest, the 5 readyState numbers are 0 UNSENT, 1 OPENED, 2 HEADERS_RECEIVED, 3 LOADING, and 4 DONE.",
-      "sourceNote": "Source: Quiz 2 Prep (Promises, fetch & XHR readyState)"
+      "explanation": "JSON (JavaScript Object Notation) is the dominant data interchange format in modern web APIs because it is compact, readable, language-independent, and parsed natively in JavaScript.",
+      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.A.1.4)"
     },
     {
-      "scenario": "console.log(\"Start\");\nsetTimeout(() => {\n  console.log(\"Timer\");\n}, 0);\nconsole.log(\"End\");",
-      "question": "In what exact order do the three lines print to the console?",
+      "question": "Can a server respond to an AJAX request with HTML instead of JSON?",
       "options": [
-        "Start, Timer, End",
-        "Timer, Start, End",
-        "End, Start, Timer",
-        "Start, End, Timer"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "Even with a 0 ms delay, setTimeout schedules its callback asynchronously. Synchronous lines execute first (\"Start\", then \"End\"), and the queued asynchronous callback prints \"Timer\" last.",
-      "sourceNote": "Source: Quiz 2 Prep (Asynchronous Execution Order)"
-    },
-    {
-      "scenario": "function multiplier(factor) {\n  return function(value) {\n    return value * factor;\n  };\n}\nfunction applyTwice(fn, x) {\n  return fn(fn(x));\n}\nconst triple = multiplier(3);\nconsole.log(applyTwice(triple, 2));",
-      "question": "What value is logged to the console?",
-      "options": [
-        "18",
-        "6",
-        "12",
-        "27"
+        "Yes, AJAX can receive HTML, plain text, or XML via response.text() or responseText.",
+        "No, AJAX requests only accept JSON responses and reject any HTML markup.",
+        "No, receiving HTML from a server always forces a full browser page reload.",
+        "Yes, but HTML responses must be parsed with JSON.parse() before DOM insertion."
       ],
       "correctAnswerIndex": 0,
-      "explanation": "multiplier(3) returns a function that multiplies its input by 3. applyTwice(triple, 2) evaluates triple(triple(2)) = triple(6) = 18.",
-      "sourceNote": "Source: Quiz 2 Prep (Higher-Order Functions)"
+      "explanation": "Although JSON is most common, AJAX works with any text-based payload including HTML fragments, plain text, or XML, read with response.text() (Fetch) or xhr.responseText (XHR) and injected into the DOM.",
+      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.A.2.2)"
     },
     {
-      "scenario": "const temps = [4, 7, 10, 3];\nconst high = temps.filter(t => t >= 5);\nconst doubled = high.map(t => t * 2);\nconst total = doubled.reduce((acc, n) => acc + n, 10);",
-      "question": "After this code runs, what are the values of total and the original temps array?",
+      "question": "What does the await keyword do when used with a Promise-returning function?",
       "options": [
-        "total is 34, and temps is still [4, 7, 10, 3]",
-        "total is 44, and temps has been modified to [14, 20]",
-        "total is 44, and temps is still [4, 7, 10, 3]",
-        "total is 58, and temps has been modified to [8, 14, 20, 6]"
+        "It blocks the entire browser tab until the network response finishes downloading.",
+        "It converts any synchronous function into an asynchronous event listener callback.",
+        "It pauses inside an async function until the Promise settles and returns its value.",
+        "It catches HTTP 404 errors automatically without needing try/catch or response.ok."
       ],
       "correctAnswerIndex": 2,
-      "explanation": "filter() produces [7, 10]; map() produces [14, 20]; reduce() starts at initial value 10 -> 10 + 14 = 24 -> 24 + 20 = 44. None of these methods mutate temps, so temps remains [4, 7, 10, 3].",
-      "sourceNote": "Source: Quiz 2 Prep (map, filter, reduce & Immutability)"
+      "explanation": "Inside an async function, await pauses only that function until the Promise settles and yields its resolved value, keeping the browser UI responsive without blocking the main thread.",
+      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.B.2.3)"
     },
     {
-      "scenario": "const readings = [12, 5, 19, 8];\nconst a = readings.forEach(n => n * 2);\nconst b = readings.some(n => n > 15);\nconst c = readings.every(n => n > 10);",
-      "question": "What are the values of a, b, and c?",
+      "scenario": "const obj = { name: \"Khalid\", age: 25 };\nconst jsonString = ________;\nconsole.log(jsonString);",
+      "question": "Which expression fills the blank to convert obj into a valid JSON string?",
       "options": [
-        "a is [24, 10, 38, 16], b is true, c is false",
-        "a is undefined, b is true, c is false",
-        "a is undefined, b is false, c is true",
-        "a is [12, 19], b is true, c is true"
+        "JSON.parse(obj)",
+        "JSON.stringify(obj)",
+        "obj.toJSONString()",
+        "String.json(obj)"
       ],
       "correctAnswerIndex": 1,
-      "explanation": "forEach() always returns undefined; some(n => n > 15) returns true because 19 passes; every(n => n > 10) returns false because 5 and 8 fail the condition.",
-      "sourceNote": "Source: Quiz 2 Prep (forEach, some, every)"
+      "explanation": "JSON.stringify(obj) serializes a JavaScript object into a JSON-formatted string (whereas JSON.parse() does the reverse: string to object).",
+      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.B.3.3)"
+    },
+    {
+      "scenario": "const api = \"https://api.weather.com/cities/jeddah\";",
+      "question": "Which Fetch API snippet requests weather data from api, checks response.ok, parses JSON, logs the result, and handles errors in the console?",
+      "options": [
+        "fetch(api).then(r => { if (r.ok) throw new Error(\"HTTP \" + r.status); return r.json(); }).then(data => console.log(data)).catch(err => console.error(err));",
+        "fetch(api).then(r => { if (!r.ok) throw new Error(\"HTTP \" + r.status); return JSON.parse(r); }).then(data => console.log(data)).catch(err => console.error(err));",
+        "fetch(api).then(r => { if (!r.ok) throw new Error(\"HTTP \" + r.status); return r.text(); }).then(data => console.log(data.city)).error(err => console.error(err));",
+        "fetch(api).then(r => { if (!r.ok) throw new Error(\"HTTP \" + r.status); return r.json(); }).then(data => console.log(data)).catch(err => console.error(err));"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Because fetch() does not reject on HTTP 404/500, check if (!r.ok) and throw an error; return r.json() (not JSON.parse(r) on the Response object), log data in the next .then(), and handle errors with .catch().",
+      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.B.4.1)"
+    },
+    {
+      "scenario": "const xhr = new ____(1)____();\nxhr.open(\"GET\", \"notes.json\");\nxhr.____(2)____ = function () {\n  if (xhr.status === ____(3)____) {\n    const notes = JSON.____(4)____(xhr.responseText);\n    console.log(notes.length);\n  }\n};\nxhr.____(5)____();",
+      "question": "Which ordered sequence of five tokens correctly fills blanks (1) through (5)?",
+      "options": [
+        "XMLHttpRequest, onload, 200, parse, send",
+        "XMLHttpRequest, onreadystatechange, 200, parse, send",
+        "XMLHttpRequest, onload, 200, stringify, send",
+        "XMLHttpRequest, onload, 201, parse, open"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "new XMLHttpRequest() creates the request; xhr.onload fires once loading completes (whereas onreadystatechange without readyState === 4 fires early during HEADERS_RECEIVED/LOADING); status 200 indicates OK; JSON.parse() decodes xhr.responseText; and xhr.send() dispatches the request.",
+      "sourceNote": "Source: Official Final Revision Guide (Code Skeleton #1)",
+      "examQuestion": true,
+      "examBadge": "Exam Question"
+    },
+    {
+      "scenario": "function wait(ms) {\n  return new ____(1)____((resolve, reject) => {\n    if (ms < 0) ____(2)____(\"Negative time\");\n    else setTimeout(____(3)____, ms);\n  });\n}\nwait(500).then(() => console.log(\"done\")).catch(e => console.log(e));",
+      "question": "Which ordered sequence of three tokens correctly fills blanks (1), (2), and (3)?",
+      "options": [
+        "Promise, resolve, reject",
+        "Promise, reject, resolve()",
+        "Async, reject, resolve",
+        "Promise, reject, resolve"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "new Promise((resolve, reject) => ...) constructs the Promise; negative ms triggers reject(\"Negative time\") so .catch() handles it; and setTimeout(resolve, ms) passes the resolve function reference without parentheses (writing resolve() would invoke it immediately).",
+      "sourceNote": "Source: Official Final Revision Guide (Code Skeleton #2)",
+      "examQuestion": true,
+      "examBadge": "Exam Question"
+    },
+    {
+      "scenario": "const user = { name: \"Sara\", level: 2 };\nconst text = JSON.____(1)____(user);\nconst back = JSON.____(2)____(text);\nconsole.log(back.____(3)____);",
+      "question": "Which ordered sequence of three tokens fills blanks (1), (2), and (3) so the code serializes user, parses it back, and logs \"Sara\"?",
+      "options": [
+        "parse, stringify, name",
+        "stringify, parse, name",
+        "toString, parse, name",
+        "stringify, parse, user"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "JSON.stringify(user) converts the JS object into a JSON string, JSON.parse(text) converts that string back into an object stored in back, and back.name logs \"Sara\".",
+      "sourceNote": "Source: Official Final Revision Guide (Code Skeleton #3)",
+      "examQuestion": true,
+      "examBadge": "Exam Question"
+    },
+    {
+      "scenario": "const marks = [50, 80, 65, 90];\nconst passed = marks.filter(m => m >= 65);\nconsole.log(passed.length);\nconsole.log(passed.reduce((a, b) => a + b, 0));\nconsole.log(marks[marks.length - 1]);",
+      "question": "What three lines does this JavaScript snippet print to the console in exact order?",
+      "options": [
+        "2, then 170, then 90",
+        "3, then 285, then 90",
+        "3, then 235, then 90",
+        "3, then 235, then undefined"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "marks.filter(m => m >= 65) includes 65 and yields [80, 65, 90] (length 3); passed.reduce((a, b) => a + b, 0) sums 80 + 65 + 90 = 235 (excluding 50); and marks[marks.length - 1] reads index 3 of the untouched marks array, which is 90.",
+      "sourceNote": "Source: Official Final Revision Guide (Practice Question #7)",
+      "examQuestion": true,
+      "examBadge": "Exam Question"
     }
   ]
 }
@@ -1414,7 +1289,7 @@ const allHigh  = kwh.every(n =&gt; n &gt;= 10);
         <div>
           <button id="mark-complete-btn" class="btn" type="button">Mark Chapter Complete</button>
         </div>
-        <div><a class="btn" href="index.html">All Chapters</a></div>
+        <div><a class="btn" href="chapter-09.html">Next Chapter</a></div>
       </nav>
     </main>
   </div>

@@ -275,3 +275,54 @@ body.show-all-topics .topic-tab-pager {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Revision Guide Exam Question Highlighting (Red Card + Exam Question Badge) */
+.checkpoint-q-card.is-exam-question {
+  border-color: #dc2626;
+  border-left: 4px solid #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+  box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.22);
+}
+
+[data-theme="light"] .checkpoint-q-card.is-exam-question {
+  border-color: #b91c1c;
+  border-left: 4px solid #b91c1c;
+  background: #fef2f2;
+  box-shadow: 0 0 0 1px rgba(185, 28, 28, 0.16);
+}
+
+.checkpoint-q-card.is-exam-question .checkpoint-q-num {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  color: #f87171;
+}
+
+[data-theme="light"] .checkpoint-q-card.is-exam-question .checkpoint-q-num {
+  color: #b91c1c;
+}
+
+.exam-q-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+[data-theme="light"] .exam-q-badge {
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+.checkpoint-q-card.is-exam-question .checkpoint-scenario {
+  border-left-color: #dc2626;
+}

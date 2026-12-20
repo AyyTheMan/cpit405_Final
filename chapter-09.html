@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chapter 9: PHP Fundamentals, Form Validation, Cookies, and Sessions | CPIT-405: Internet Applications</title>
+  <title>Chapter 9: PHP Basics, Arrays, Forms, Validation, Cookies, and Sessions | CPIT-405: Internet Applications</title>
   <link rel="stylesheet" href="assets/styles.css" />
   <link rel="stylesheet" href="assets/topic-tabs.css" />
 </head>
@@ -26,11 +26,11 @@
     <aside class="toc-sidebar" aria-label="Chapter contents">
       <h2 class="toc-title">On This Page</h2>
       <ul class="toc-list">
-        <li><a href="#topic-1">1. Server-Side Scripting, PHP Syntax, Output, Data Types, Constants, and Scopes</a></li>
-        <li><a href="#topic-2">2. Operators, String Functions, Control Statements, and Functions</a></li>
-        <li><a href="#topic-3">3. PHP Arrays and Importing Script Files (include vs. require)</a></li>
-        <li><a href="#topic-4">4. HTML Form Handling ($_GET vs. $_POST), Server-Side Validation, and SQL Injection</a></li>
-        <li><a href="#topic-5">5. PHP Cookies (setcookie, $_COOKIE) and Sessions (session_start, $_SESSION)</a></li>
+        <li><a href="#topic-1">1. Server-Side Scripting, PHP Syntax, Output, Variable Scopes, and Superglobals</a></li>
+        <li><a href="#topic-2">2. Operators, String Functions, Control Statements, and Default Parameters</a></li>
+        <li><a href="#topic-3">3. PHP Arrays (Indexed &amp; Associative) and foreach Loops</a></li>
+        <li><a href="#topic-4">4. HTML Form Handling ($_GET vs. $_POST), Validation, and SQL Injection</a></li>
+        <li><a href="#topic-5">5. PHP Cookies (Client Storage) and Sessions (Server Storage)</a></li>
         <li><a href="#chapter-checkpoint">Chapter Checkpoint &amp; Mock Exam</a></li>
       </ul>
     </aside>
@@ -39,10 +39,10 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 9</span>
-          <span class="tag">27 min read</span>
+          <span class="tag">24 min read</span>
         </div>
-        <h1>PHP Fundamentals, Form Validation, Cookies, and Sessions</h1>
-        <p class="chapter-overview">Build dynamic server-side web pages with PHP syntax, output constructs (<code>echo</code> and <code>var_dump()</code>), data types, constants, variable scopes, and the 9 superglobals; process text and logic using PHP operators, string functions, control flow, arrays, and file imports; validate HTML form input safely on the server with <code>$_GET</code>, <code>$_POST</code>, and <code>filter_var()</code>; and preserve user state with cookies and sessions.</p>
+        <h1>PHP Basics, Arrays, Forms, Validation, Cookies, and Sessions</h1>
+        <p class="chapter-overview">Build dynamic server-side web pages with PHP syntax, <code>echo</code> and <code>var_dump()</code>, variable scopes (<code>global</code> and <code>$GLOBALS</code>), and superglobals; process text and logic with dot (<code>.</code>) concatenation, all 7 string functions, loops, and functions with default parameters; work with indexed and associative arrays via <code>count()</code> and <code>foreach</code>; validate HTML forms safely with <code>$_GET</code>, <code>$_POST</code>, <code>isset()</code>/<code>!empty()</code>, <code>filter_var()</code>, and <code>htmlspecialchars()</code>; and manage state with client-side cookies versus server-side sessions.</p>
       </header>
 
       <div class="quick-review-banner" role="status">
@@ -52,19 +52,19 @@
       <!-- ==================== TOPIC 1 ==================== -->
       <section id="topic-1" class="topic-section">
         <div class="topic-head">
-          <h2>1. Server-Side Scripting, PHP Syntax, Output, Data Types, Constants, and Scopes</h2>
+          <h2>1. Server-Side Scripting, PHP Syntax, Output, Variable Scopes, and Superglobals</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">PHP is a server-side scripting language embedded inside <code>.php</code> files that runs on the web server, hides its source code from the browser, enforces strict function-level variable scoping, and exposes 9 built-in superglobals across all scopes.</p>
+        <p class="topic-summary">PHP is a server-side scripting language inside <code>&lt;?php ... ?&gt;</code> tags that runs privately on the web server, requires a <code>$</code> prefix on every variable, isolates function scope from globals, and provides built-in superglobals across all scopes.</p>
 
         <div class="block-a-prose">
-          <p><strong>Server-side scripting</strong> is a web development technique where a script executes on the web server instead of inside the user's browser. Because the code runs on the server, it gains full access to server resources such as the file system and databases, hides the script's source code from client applications, and returns rendered HTML or a structured JSON response for each HTTP request.</p>
+          <p><strong>Server-side scripting</strong> runs code on the web server rather than inside the user's browser. Because execution happens on the server, PHP can read server files and query databases privately while hiding its source code from clients and sending back rendered HTML or JSON.</p>
 
-          <p><strong>PHP</strong> is a server-side (backend) scripting language whose name is a recursive acronym for <strong>Hypertext Preprocessor</strong>. Version 1.0 launched in 1995, and PHP 8.x is the current stable release. PHP code can be embedded directly inside HTML and saved with the <code>.php</code> extension. Large-scale applications such as Wikipedia, WordPress, Etsy, Tumblr, and Facebook (which runs a PHP dialect called <strong>Hack</strong> on the <strong>HipHop Virtual Machine (HHVM)</strong>) rely on PHP, alongside web frameworks including Laravel, Symfony, CodeIgniter, Slim, and CakePHP.</p>
+          <p><strong>PHP</strong> (Hypertext Preprocessor) embeds directly inside HTML files saved with the <code>.php</code> extension. Every PHP block starts with <code>&lt;?php</code>, ends with <code>?&gt;</code>, and terminates each statement with a semicolon (<code>;</code>). PHP uses dynamic typing, so you do not declare types before assigning values.</p>
 
-          <p>Every PHP script begins with <code>&lt;?php</code>, ends with <code>?&gt;</code>, and terminates each statement with a semicolon (<code>;</code>). Variable names always start with a dollar sign (<code>$</code>), and PHP uses a <strong>dynamic type checking system</strong>, meaning you do not declare a variable's type in advance. Crucially, <strong>variable names are case-sensitive</strong> (<code>$seat</code> and <code>$Seat</code> are two separate variables), whereas PHP keywords and function names are not case-sensitive.</p>
+          <p>Every PHP variable name must begin with a dollar sign (<code>$</code>), such as <code>$price</code> or <code>$username</code>. A frequent exam mistake is forgetting the <code>$</code> prefix when referencing a variable inside an expression or loop. Crucially, <strong>variable names are case-sensitive</strong> (<code>$price</code> and <code>$Price</code> are two distinct variables), whereas PHP keywords and function names are case-insensitive.</p>
 
-          <p>PHP supports three comment styles: single-line comments using <code>//</code> or Unix shell-style <code>#</code>, and multi-line comments enclosed between <code>/*</code> and <code>*/</code>. To inspect or display values, PHP provides two distinct output tools: <code>echo</code> is a <strong>language construct</strong> (not a function, so parentheses are optional) that outputs one or more strings to the page, while <code>var_dump()</code> is a <strong>debugging function</strong> that displays structured details including both the data type and value of a variable or expression.</p>
+          <p>PHP supports single-line comments with <code>//</code> or <code>#</code> and multi-line comments with <code>/* ... */</code>. For output, <code>echo</code> is a language construct that prints strings directly to the response (without adding a line break automatically), while <code>var_dump()</code> is a debugging function that prints both the data type and value of any variable.</p>
 
           <p>For example, consider a Cinema Ticket Kiosk script saved as <code>ticket.php</code> that embeds PHP inside HTML and compares <code>echo</code> with <code>var_dump()</code>:</p>
 
@@ -82,14 +82,14 @@
   $Price = 60; // Different variable (case-sensitive)
 
   echo "&lt;p&gt;Standard ticket: $price SAR&lt;/p&gt;";
-  $seats = array("B4", "B5");
+  $seats = ["B4", "B5"];
   var_dump($seats);
 ?&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
           </div>
 
-          <p>When the server executes this file, the browser never sees <code>&lt;?php ... ?&gt;</code>. Instead, it receives the rendered paragraph <code>Standard ticket: 45 SAR</code> and the debugging output <code>array(2) { [0]=&gt; string(2) "B4" [1]=&gt; string(2) "B5" }</code>.</p>
+          <p>When the server runs <code>ticket.php</code>, the browser never sees <code>&lt;?php ... ?&gt;</code>. Instead, it receives <code>&lt;p&gt;Standard ticket: 45 SAR&lt;/p&gt;</code> and the <code>var_dump()</code> type-and-value report: <code>array(2) { [0]=&gt; string(2) "B4" [1]=&gt; string(2) "B5" }</code>.</p>
 
           <p>Every value in PHP belongs to one of <strong>8 data types</strong>:</p>
           <div class="mini-table-wrap">
@@ -102,35 +102,17 @@
                 <tr><td>2</td><td><strong>Float</strong></td><td>Numbers with a decimal point or exponential form</td><td><code>$taxRate = 0.15;</code></td></tr>
                 <tr><td>3</td><td><strong>String</strong></td><td>Sequence of characters in single or double quotes</td><td><code>$movie = 'Desert Horizon';</code></td></tr>
                 <tr><td>4</td><td><strong>Boolean</strong></td><td>Logical value: <code>true</code> or <code>false</code></td><td><code>$isImax = true;</code></td></tr>
-                <tr><td>5</td><td><strong>Array</strong></td><td>Stores multiple values in one variable</td><td><code>$snacks = array("Popcorn", "Water");</code></td></tr>
+                <tr><td>5</td><td><strong>Array</strong></td><td>Stores multiple values in one variable</td><td><code>$snacks = ["Popcorn", "Water"];</code></td></tr>
                 <tr><td>6</td><td><strong>Object</strong></td><td>Instance of a class created with <code>new</code></td><td><code>$pass = new TicketPass();</code></td></tr>
-                <tr><td>7</td><td><strong>Resource</strong></td><td>Special reference to an external resource (such as a file or database connection)</td><td><code>$log = fopen("sales.txt", "r");</code></td></tr>
-                <tr><td>8</td><td><strong>NULL</strong></td><td>Represents no value</td><td><code>$coupon = NULL;</code></td></tr>
+                <tr><td>7</td><td><strong>Resource</strong></td><td>Reference to an external resource (file or DB link)</td><td><code>$log = fopen("sales.txt", "r");</code></td></tr>
+                <tr><td>8</td><td><strong>NULL</strong></td><td>Represents an empty or unassigned value</td><td><code>$coupon = NULL;</code></td></tr>
               </tbody>
             </table>
           </div>
 
-          <p><strong>Constants</strong> are identifiers whose values cannot change during script execution. Unlike regular variables, constants have no <code>$</code> prefix, are <strong>automatically global</strong> across the entire script (including inside functions), and have case-sensitive names. You create scalar or array constants using the <code>define()</code> function.</p>
+          <p><strong>Variable scope</strong> controls where a variable is visible. Variables declared outside functions have <strong>global scope</strong>, while variables declared inside a function have <strong>local scope</strong>. Unlike JavaScript, PHP functions <strong>cannot</strong> access global variables directly; reading a global name inside a function without importing it causes an undefined variable error.</p>
 
-          <p>For example, defining a Cinema Kiosk constant and an array constant with <code>define()</code>:</p>
-
-          <div class="code-block">
-            <div class="code-block-head"><span>PHP</span><span>Scalar and Array Constants with define()</span></div>
-            <pre><code>&lt;?php
-  define("CINEMA_NAME", "Red Sea Cinema");
-  define("TICKET_TIERS", ["Standard", "VIP", "IMAX"]);
-
-  function showHeader() {
-    echo CINEMA_NAME;       // Works automatically: Red Sea Cinema
-    echo TICKET_TIERS[2];   // Outputs: IMAX
-  }
-  showHeader();
-?&gt;</code></pre>
-          </div>
-
-          <p><strong>Variable scope</strong> determines where a variable can be accessed. A variable declared outside all functions has <strong>global scope</strong>, while a variable declared inside a function has <strong>local scope</strong>. Unlike C or JavaScript, PHP functions <strong>cannot</strong> access global variables directly. Attempting to read a global variable inside a function without declaring access causes an undefined variable error.</p>
-
-          <p>PHP provides exactly <strong>2 ways</strong> to access a global variable inside a function: (1) declare it with the <code>global</code> keyword inside the function, or (2) read it through the built-in <code>$GLOBALS</code> superglobal associative array using the variable name (without <code>$</code>) as the key. For example, reading a global ticket fee inside a Cinema Kiosk receipt function:</p>
+          <p>PHP provides exactly <strong>2 ways</strong> to access a global variable inside a function: (1) declare it with the <code>global</code> keyword inside the function, or (2) read it from the built-in <code>$GLOBALS</code> superglobal array using the variable name (without <code>$</code>) as a string key. For example, reading a global ticket fee inside a receipt helper:</p>
 
           <div class="code-block">
             <div class="code-block-head"><span>PHP</span><span>Accessing Global Variables Inside a Function</span></div>
@@ -153,10 +135,10 @@
 ?&gt;</code></pre>
           </div>
 
-          <p><strong>Superglobals</strong> are built-in PHP variables that are automatically available in every scope without needing the <code>global</code> keyword. PHP defines <strong>9 superglobals</strong>: <code>$GLOBALS</code>, <code>$_GET</code>, <code>$_POST</code>, <code>$_REQUEST</code>, <code>$_SERVER</code>, <code>$_FILES</code>, <code>$_COOKIE</code>, <code>$_SESSION</code>, and <code>$_ENV</code>.</p>
+          <p><strong>Superglobals</strong> are built-in PHP arrays automatically accessible in every scope without the <code>global</code> keyword. The key exam superglobals are <code>$GLOBALS</code>, <code>$_GET</code> (URL query parameters), <code>$_POST</code> (HTTP POST form data <strong>only</strong>), <code>$_REQUEST</code> (combines GET, POST, and COOKIE data), <code>$_COOKIE</code> (client cookies), <code>$_SESSION</code> (server session data), and <code>$_SERVER</code> (server and request metadata).</p>
 
           <div class="note-box">
-            <strong>Note: Constants vs. Global Variables.</strong> Regular global variables (such as <code>$ticketFee</code>) are blocked inside functions until you use <code>global $ticketFee;</code> or <code>$GLOBALS['ticketFee']</code>. Constants defined with <code>define()</code> bypass that wall and are automatically global everywhere in the script.
+            <strong>Note: <code>$_POST</code> vs. <code>$_REQUEST</code>.</strong> Use <code>$_POST</code> when you want form data sent exclusively via the HTTP POST method. <code>$_REQUEST</code> merges data from GET, POST, and COOKIE requests, so it does not restrict input to POST only.
           </div>
         </div>
 
@@ -165,7 +147,7 @@
             <h3 class="block-b-title">PHP Server-Side Execution and the Function Scope Wall</h3>
             <div class="fig-controls">
               <button type="button" class="fig-pill is-active" data-target="php-exec" data-variant="cobalt" data-note="The web server runs PHP code privately, accesses files or databases, and sends only rendered HTML or JSON back to the browser.">Client-Server PHP Execution</button>
-              <button type="button" class="fig-pill" data-target="php-scope" data-variant="amber" data-note="Global variables cannot cross into a PHP function directly. Use the global keyword or $GLOBALS['name'] to bridge the scope wall.">PHP Scope Wall (Global vs. Local)</button>
+              <button type="button" class="fig-pill" data-target="php-scope" data-variant="amber" data-note="Global variables cannot cross into a PHP function directly. Use the global keyword or $GLOBALS['name'] to bridge the scope wall, while superglobals are always visible.">PHP Scope Wall (Global vs. Local)</button>
             </div>
           </div>
           <div class="block-b-canvas">
@@ -210,14 +192,13 @@
               <g data-fig-panel="php-scope" style="display:none">
                 <rect x="28" y="28" width="250" height="244" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
                 <text x="153" y="56" text-anchor="middle" fill="var(--amber)" font-size="15" font-weight="700">Global Scope (Outside)</text>
-                <rect x="46" y="76" width="214" height="58" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="153" y="100" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">$ticketFee = 45;</text>
-                <text x="153" y="120" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Stored in $GLOBALS['ticketFee']</text>
-                <rect x="46" y="152" width="214" height="52" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="153" y="174" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">define("CINEMA", "Red Sea");</text>
-                <text x="153" y="192" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Auto-global in all scopes</text>
-                <rect x="46" y="216" width="214" height="42" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="153" y="241" text-anchor="middle" fill="var(--cobalt)" font-size="12" font-weight="700">9 Superglobals (Always visible)</text>
+                <rect x="46" y="76" width="214" height="68" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="153" y="102" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">$ticketFee = 45;</text>
+                <text x="153" y="124" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Stored in $GLOBALS['ticketFee']</text>
+                <rect x="46" y="164" width="214" height="90" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
+                <text x="153" y="188" text-anchor="middle" fill="var(--cobalt)" font-size="12" font-weight="700">Superglobals (Always Visible)</text>
+                <text x="153" y="210" text-anchor="middle" fill="var(--svg-text)" font-size="11">$_GET, $_POST, $_REQUEST</text>
+                <text x="153" y="230" text-anchor="middle" fill="var(--svg-text)" font-size="11">$_COOKIE, $_SESSION, $_SERVER</text>
 
                 <line x1="340" y1="26" x2="340" y2="274" stroke="var(--coral)" stroke-width="3" stroke-dasharray="7,5" />
                 <rect x="292" y="132" width="96" height="32" rx="6" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.5" />
@@ -246,42 +227,42 @@
         <div class="block-c">
           <div class="block-c-bento">
             <div class="bento-card">
-              <h4><code>$GLOBALS</code> &amp; <code>$_SERVER</code> &amp; <code>$_ENV</code></h4>
-              <p><code>$GLOBALS</code> holds all script-level global variables. <code>$_SERVER</code> exposes server environment info (server name, IP address, script name, request method). <code>$_ENV</code> stores server environment variables.</p>
-              <div class="bento-foot">Fresh example: Printing Quota script checks <code>$_SERVER['SERVER_NAME']</code> and <code>$GLOBALS['maxPages']</code>.</div>
+              <h4><code>$GLOBALS</code> &amp; <code>$_SERVER</code></h4>
+              <p><code>$GLOBALS</code> stores every top-level global variable by string key (no <code>$</code>). <code>$_SERVER</code> exposes server and request metadata such as server name, script path, and HTTP request method.</p>
+              <div class="bento-foot">Fresh example: Print Portal checks <code>$_SERVER['REQUEST_METHOD']</code> and <code>$GLOBALS['maxPages']</code>.</div>
             </div>
             <div class="bento-card">
               <h4><code>$_GET</code>, <code>$_POST</code> &amp; <code>$_REQUEST</code></h4>
-              <p><code>$_GET</code> holds URL query string parameters. <code>$_POST</code> holds HTTP POST form body fields. <code>$_REQUEST</code> combines values from both GET and POST requests.</p>
-              <div class="bento-foot">Fresh example: Campus Shuttle filter reads <code>$_GET['route']</code> while booking reads <code>$_POST['studentId']</code>.</div>
+              <p><code>$_GET</code> reads URL query parameters. <code>$_POST</code> reads HTTP POST form fields <strong>only</strong>. <code>$_REQUEST</code> combines values from GET, POST, and COOKIE requests together.</p>
+              <div class="bento-foot">Fresh example: Campus Shuttle reads search filters from <code>$_GET['route']</code> and bookings strictly from <code>$_POST['studentId']</code>.</div>
             </div>
             <div class="bento-card">
-              <h4><code>$_FILES</code>, <code>$_COOKIE</code> &amp; <code>$_SESSION</code></h4>
-              <p><code>$_FILES</code> holds uploaded file details (such as <code>$_FILES['file']['name']</code>). <code>$_COOKIE</code> reads browser cookies. <code>$_SESSION</code> stores server-side user session data.</p>
-              <div class="bento-foot">Fresh example: Print Job Portal checks <code>$_FILES['doc']['name']</code> and <code>$_SESSION['quotaLeft']</code>.</div>
+              <h4><code>$_COOKIE</code> &amp; <code>$_SESSION</code></h4>
+              <p><code>$_COOKIE</code> reads cookie data stored in the user's browser. <code>$_SESSION</code> reads per-user session variables stored on the web server across multiple pages.</p>
+              <div class="bento-foot">Fresh example: Campus Portal reads theme preference from <code>$_COOKIE['theme']</code> and login state from <code>$_SESSION['user']</code>.</div>
             </div>
             <div class="bento-card">
-              <h4><code>echo</code> vs. <code>var_dump()</code> &amp; Case Rules</h4>
-              <p><code>echo</code> is a language construct for printing strings without parentheses; <code>var_dump()</code> is a debugging function printing type and value. Variable names (<code>$a</code> vs. <code>$A</code>) and constants are case-sensitive; keywords and functions are not.</p>
-              <div class="bento-foot">Fresh example: <code>var_dump(405);</code> outputs <code>int(405)</code> while <code>echo 405;</code> outputs <code>405</code>.</div>
+              <h4><code>$</code> Prefix, <code>echo</code> &amp; <code>var_dump()</code></h4>
+              <p>Every PHP variable starts with <code>$</code> and is case-sensitive (<code>$a</code> vs. <code>$A</code>). <code>echo</code> prints strings without an automatic newline; <code>var_dump()</code> prints type and value for debugging.</p>
+              <div class="bento-foot">Fresh example: <code>var_dump(405);</code> prints <code>int(405)</code> while <code>echo 405;</code> prints <code>405</code>.</div>
             </div>
           </div>
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Reading Global Variables Inside Functions &amp; Case-Sensitive Names</h4>
-            <p><strong>Trap:</strong> Students trained in JavaScript assume a PHP function can read <code>$rate</code> declared outside the function, or treat <code>$quota</code> and <code>$Quota</code> as the same variable.</p>
-            <p><strong>Rule:</strong> Inside a PHP function, global variables are invisible until declared with <code>global $rate;</code> or accessed via <code>$GLOBALS['rate']</code>. Variable names are strictly case-sensitive, whereas PHP keywords like <code>ECHO</code> and function names are case-insensitive.</p>
+            <h4>Forgetting <code>$</code> on Variables, Scope Walls, and <code>$_POST</code> vs. <code>$_REQUEST</code></h4>
+            <p><strong>Trap:</strong> Writing <code>total = 10;</code> without <code>$</code>, reading a global variable directly inside a function without <code>global</code> or <code>$GLOBALS</code>, or picking <code>$_REQUEST</code> when asked which superglobal stores POST data <em>only</em>.</p>
+            <p><strong>Rule:</strong> Prefix every PHP variable with <code>$</code>, match exact letter casing, import globals via <code>global $x;</code> or <code>$GLOBALS['x']</code>, and remember that <code>$_POST</code> holds POST data exclusively while <code>$_REQUEST</code> merges GET, POST, and COOKIE.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="PHP functions cannot read global variables directly, and variable names are strictly case-sensitive ($LockerFee differs from $lockerFee). Constants like CAMPUS are automatically global without using the global keyword, while $GLOBALS['lockerFee'] accesses the global variable by its string key name.">
+          <div class="topic-check" data-correct="1" data-explanation="PHP functions cannot access global variables directly, and variable names are case-sensitive ($LockerFee is not $lockerFee). Inside showLocker(), either global $lockerFee; or $GLOBALS['lockerFee'] (using the string key without $) reads the global variable safely.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">In a Library Locker Assignment script, <code>$lockerFee = 25;</code> and <code>define("CAMPUS", "North");</code> are written outside a function named <code>showLocker()</code>. Inside <code>showLocker()</code>, which statement accesses both values without an undefined variable error?</p>
+            <p class="quiz-question">In a Library Locker script, <code>$lockerFee = 25;</code> and <code>$building = "North";</code> are declared outside a function named <code>showLocker()</code>. Inside <code>showLocker()</code>, which line outputs both values without an error?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>echo CAMPUS . " " . $GLOBALS[$lockerFee];</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>echo CAMPUS . " " . $GLOBALS['lockerFee'];</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>global $LockerFee; echo CAMPUS . " " . $LockerFee;</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>global CAMPUS; echo CAMPUS . " " . $lockerFee;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>echo $GLOBALS[$building] . ": " . $GLOBALS[$lockerFee];</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>echo $GLOBALS['building'] . ": " . $GLOBALS['lockerFee'];</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>global $Building, $LockerFee; echo $Building . ": " . $LockerFee;</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>global $building; echo $building . ": " . $lockerFee;</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -291,28 +272,29 @@
       <!-- ==================== TOPIC 2 ==================== -->
       <section id="topic-2" class="topic-section">
         <div class="topic-head">
-          <h2>2. Operators, String Functions, Control Statements, and Functions</h2>
+          <h2>2. Operators, String Functions, Control Statements, and Default Parameters</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">PHP uses <code>.</code> and <code>.=</code> for string concatenation, separates loose equality (<code>==</code>) from strict type-and-value identity (<code>===</code>), provides built-in string utilities and standard control statements, and supports functions with default parameters.</p>
+        <p class="topic-summary">PHP joins strings with <code>.</code> and <code>.=</code> (never <code>+</code>), contrasts <code>==</code> with strict <code>===</code>, supplies 7 exam-tested string functions, and supports loops and functions with default parameters.</p>
 
         <div class="block-a-prose">
-          <p>PHP provides standard <strong>arithmetic operators</strong> (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, modulus <code>%</code>, and exponentiation <code>**</code> where <code>5 ** 2</code> equals <code>25</code>) plus pre-increment (<code>++$x</code>, increments before returning the value) and post-increment (<code>$x++</code>, returns the current value before incrementing). <strong>Assignment operators</strong> mirror JavaScript: <code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, and <code>%=</code>.</p>
+          <p>PHP provides standard <strong>arithmetic operators</strong> (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, modulus <code>%</code>, exponentiation <code>**</code>), increment/decrement operators (<code>++$x</code>, <code>$x++</code>), and compound <strong>assignment operators</strong> (<code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>). For example, <code>$year += 2;</code> adds 2 directly to <code>$year</code>.</p>
 
-          <p>Unlike JavaScript, PHP never uses <code>+</code> to join text. Instead, PHP uses the dot operator (<code>.</code>) for <strong>string concatenation</strong> and <code>.=</code> for <strong>concatenation assignment</strong> (appending text onto an existing string variable). For example, formatting a Courier Tracking ID:</p>
+          <p>Unlike JavaScript, PHP <strong>never uses <code>+</code> to concatenate strings</strong>. Instead, PHP uses the dot operator (<code>.</code>) for string concatenation (such as <code>$result = $s1 . $s2;</code>) and <code>.=</code> to append text onto an existing string variable. For example, formatting a Courier Tracking ID:</p>
 
           <div class="code-block">
             <div class="code-block-head"><span>PHP</span><span>Courier Tracking Formatter: . and .= Operators</span></div>
             <pre><code>&lt;?php
   $hub = "JED";
   $parcelNum = 804;
-  echo "&lt;p&gt;Tracking: " . $hub . "-" . $parcelNum . "&lt;/p&gt;"; // Tracking: JED-804
+  $result = $hub . "-" . $parcelNum;
+  echo "&lt;p&gt;Tracking: " . $result . "&lt;/p&gt;"; // Tracking: JED-804
   $hub .= $parcelNum; // Appends 804 to $hub
   echo $hub;          // Outputs: JED804
 ?&gt;</code></pre>
           </div>
 
-          <p>For comparisons, PHP distinguishes <strong>equality</strong> from <strong>identity</strong>. The equality operator (<code>==</code>) compares values after performing automatic type conversion, while the identity operator (<code>===</code>) checks both value and data type with <strong>no type conversion</strong>. PHP also provides two "not equal" operators (<code>!=</code> and <code>&lt;&gt;</code>), strict "not identical" (<code>!==</code>), relational checks (<code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>), and logical operators (<code>&amp;&amp;</code> / <code>and</code>, <code>||</code> / <code>or</code>, and <code>!</code>).</p>
+          <p>For comparisons, PHP distinguishes <strong>equality</strong> from <strong>identity</strong>. Loose equality (<code>==</code>) compares values after type conversion, whereas strict identity (<code>===</code>) checks both value and data type with no conversion. PHP also supports <code>!=</code> and <code>&lt;&gt;</code> (not equal), <code>!==</code> (not identical), relational operators, and logical operators (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>).</p>
 
           <p>For example, comparing integer <code>$i = 1</code> against <code>1</code>, <code>'1'</code>, and <code>true</code> shows how <code>==</code> converts types while <code>===</code> rejects type mismatches:</p>
 
@@ -330,29 +312,31 @@
 ?&gt;</code></pre>
           </div>
 
-          <p>PHP includes <strong>5 core built-in string functions</strong> tested in this course. Remember that string positions are zero-based and that <code>str_replace()</code> takes <code>(search, replace, subject)</code> in that exact order:</p>
+          <p>Master all <strong>7 built-in PHP string functions</strong> emphasized for the exam. Remember that character positions are zero-based and <code>str_replace()</code> places the subject string last:</p>
           <ol>
-            <li><code>strlen($str)</code>: returns the character length of a string. For example: <code>strlen("CPIT 405")</code> returns <code>8</code>.</li>
-            <li><code>strrev($str)</code>: reverses a string. For example: <code>strrev("JED")</code> returns <code>"DEJ"</code>.</li>
-            <li><code>strpos($str, $sub)</code>: finds the zero-based position of the first occurrence of a substring. For example: <code>strpos("Box 201, 305, 405", "405")</code> returns <code>14</code>.</li>
-            <li><code>substr($str, $offset)</code>: extracts part of a string starting at a positive index from the left or a <strong>negative index</strong> counting back from the right. For example: <code>substr("CPIT", -2)</code> returns <code>"IT"</code>.</li>
-            <li><code>str_replace($search, $replace, $subject)</code>: replaces all occurrences of <code>$search</code> with <code>$replace</code> inside <code>$subject</code>. For example: <code>str_replace("305", "405", "CPIT 305")</code> returns <code>"CPIT 405"</code>.</li>
+            <li><code>strlen($str)</code>: returns character count including spaces. Example: <code>strlen("CPIT 405")</code> returns <code>8</code>.</li>
+            <li><code>strrev($str)</code>: reverses a string. Example: <code>strrev("JED")</code> returns <code>"DEJ"</code>.</li>
+            <li><code>strpos($str, $sub)</code>: returns the zero-based index of the first matching substring. Example: <code>strpos("CPIT 405", "405")</code> returns <code>5</code>.</li>
+            <li><code>substr($str, $offset)</code>: extracts a substring from a positive index (left) or negative index (right). Example: <code>substr("CPIT", -2)</code> returns <code>"IT"</code>.</li>
+            <li><code>str_replace($search, $replace, $subject)</code>: replaces every occurrence of <code>$search</code> with <code>$replace</code> inside <code>$subject</code>. Example: <code>str_replace("305", "405", "CPIT 305")</code> returns <code>"CPIT 405"</code>.</li>
+            <li><code>trim($str)</code>: strips whitespace (spaces, tabs, newlines) from both ends of a string. Example: <code>trim("  CPIT 405  ")</code> returns <code>"CPIT 405"</code>.</li>
+            <li><code>strtoupper($str)</code>: converts all alphabetic characters in a string to uppercase. Example: <code>strtoupper("Kia")</code> returns <code>"KIA"</code>.</li>
           </ol>
 
-          <p>PHP supports the full family of <strong>control statements</strong>: conditional branching with <code>if</code>, <code>else</code>, <code>elseif</code> (or <code>else if</code>), and <code>switch</code> / <code>case</code> / <code>break</code> / <code>default</code>; repetition with <code>for</code>, <code>while</code>, <code>do...while</code>, and <code>foreach</code>; and loop control with <code>continue</code> (skips the rest of the current iteration and moves to the next item) and <code>break</code> (exits the loop immediately).</p>
+          <p>PHP supports conditional branching (<code>if</code>, <code>else</code>, <code>elseif</code>, <code>switch</code>), loops (<code>for</code>, <code>while</code>, <code>do...while</code>, <code>foreach</code>), and loop control with <code>continue</code> (skips the current iteration) and <code>break</code> (exits the loop immediately).</p>
 
-          <p>A PHP <strong>function</strong> is a reusable block of statements executed when called (invoked), optionally returning a value via <code>return</code>. PHP functions also support <strong>default parameters</strong>: if the caller omits an argument, PHP automatically uses the parameter's default value. For example, a Courier Tracking helper combining <code>foreach</code>, <code>continue</code>, <code>break</code>, and a default parameter:</p>
+          <p>A PHP <strong>function</strong> runs a reusable block of code when called and can declare <strong>default parameters</strong>: if a caller omits an argument, PHP substitutes the default value automatically. For example, a Courier helper combining a default parameter with <code>continue</code> and <code>break</code>:</p>
 
           <div class="code-block">
             <div class="code-block-head"><span>PHP</span><span>Control Flow (continue / break) and Default Parameter</span></div>
             <pre><code>&lt;?php
   function formatRoute($hub = "Jeddah") {
-    return "Dispatch Hub: " . $hub;
+    return "Dispatch Hub: " . strtoupper(trim($hub));
   }
-  echo formatRoute("Riyadh"); // Dispatch Hub: Riyadh
-  echo formatRoute();         // Dispatch Hub: Jeddah
+  echo formatRoute(" riyadh "); // Dispatch Hub: RIYADH
+  echo formatRoute();           // Dispatch Hub: JEDDAH
 
-  $stops = array("Jeddah", "Makkah", "Taif", "Riyadh", "Abha");
+  $stops = ["Jeddah", "Makkah", "Taif", "Riyadh", "Abha"];
   foreach ($stops as $city) {
     if ($city == "Makkah") { continue; } // Skip Makkah only
     elseif ($city == "Riyadh") { break; } // Stop entire loop
@@ -527,21 +511,30 @@
       }
     },
     {
+      "name": "trim()",
+      "values": {
+        "Purpose": "Removes leading and trailing whitespace (spaces, tabs, newlines).",
+        "Exact Syntax": "trim($string)",
+        "Fresh Example": "trim(\"  CPIT 405  \")",
+        "Result": "\"CPIT 405\""
+      }
+    },
+    {
+      "name": "strtoupper()",
+      "values": {
+        "Purpose": "Converts all letters in a string to uppercase.",
+        "Exact Syntax": "strtoupper($string)",
+        "Fresh Example": "strtoupper(\"Kia\")",
+        "Result": "\"KIA\""
+      }
+    },
+    {
       "name": ". and .= Operators",
       "values": {
         "Purpose": "Joins two strings or appends a string onto an existing variable.",
         "Exact Syntax": "$a . $b  and  $a .= $b",
         "Fresh Example": "$tag = \"VIP\"; $tag .= \"-07\";",
         "Result": "\"VIP-07\""
-      }
-    },
-    {
-      "name": "== vs. === Operators",
-      "values": {
-        "Purpose": "== compares values with type conversion; === compares value and type strictly.",
-        "Exact Syntax": "$a == $b  vs.  $a === $b",
-        "Fresh Example": "50 == \"50\" vs. 50 === \"50\"",
-        "Result": "true vs. false"
       }
     }
   ]
@@ -552,18 +545,18 @@
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
             <h4>Using <code>+</code> for PHP Strings and Reversing <code>str_replace()</code> Arguments</h4>
-            <p><strong>Trap:</strong> Writing <code>"Hello " + $name</code> (JavaScript habit) or putting the full subject string first inside <code>str_replace()</code>.</p>
-            <p><strong>Rule:</strong> Always join strings with <code>.</code> (or <code>.=</code>), and remember <code>str_replace(search, replace, subject)</code> puts the target text <strong>last</strong>. Also watch <code>&lt;&gt;</code>, which means "not equal" just like <code>!=</code>.</p>
+            <p><strong>Trap:</strong> Writing <code>"Hello " + $name</code> (JavaScript habit), forgetting <code>trim()</code> before <code>strlen()</code> on padded input, or placing the subject string first inside <code>str_replace()</code>.</p>
+            <p><strong>Rule:</strong> Always join PHP strings with <code>.</code> (or <code>.=</code>), remember <code>str_replace(search, replace, subject)</code> puts the target text <strong>last</strong>, and trace <code>trim()</code> and <code>strtoupper()</code> carefully during output tracing.</p>
           </div>
 
-          <div class="topic-check" data-correct="3" data-explanation="substr('BAG-742', -3) counts 3 characters from the right ('742'). str_replace('742', '900', 'BAG-742') replaces '742' with '900' to produce 'BAG-900'. Because '742' (string) !== 742 (integer), the strict check returns false.">
+          <div class="topic-check" data-correct="3" data-explanation="trim('  bag-742  ') removes outer spaces to give 'bag-742', strtoupper() converts it to 'BAG-742', substr('BAG-742', -3) takes the last 3 characters ('742'), and '742' === 742 is false because a string is not strictly identical to an integer.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">An Airline Baggage script executes: <code>$tag = "BAG-742"; $num = substr($tag, -3); $next = str_replace("742", "900", $tag);</code> What are <code>$num</code>, <code>$next</code>, and the result of <code>$num === 742</code>?</p>
+            <p class="quiz-question">An Airline Baggage script executes: <code>$raw = "  bag-742  "; $tag = strtoupper(trim($raw)); $num = substr($tag, -3);</code> What are <code>$tag</code>, <code>$num</code>, and the result of <code>$num === 742</code>?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>"BAG"</code>, <code>"BAG-900"</code>, and <code>bool(true)</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>"742"</code>, <code>"BAG-742"</code>, and <code>bool(true)</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>"G-74"</code>, <code>"BAG-900"</code>, and <code>bool(false)</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>"742"</code>, <code>"BAG-900"</code>, and <code>bool(false)</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>"BAG-742"</code>, <code>"BAG"</code>, and <code>bool(true)</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>"  BAG-742  "</code>, <code>"742"</code>, and <code>bool(true)</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>"bag-742"</code>, <code>"742"</code>, and <code>bool(false)</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>"BAG-742"</code>, <code>"742"</code>, and <code>bool(false)</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -573,184 +566,189 @@
       <!-- ==================== TOPIC 3 ==================== -->
       <section id="topic-3" class="topic-section">
         <div class="topic-head">
-          <h2>3. PHP Arrays and Importing Script Files (<code>include</code> vs. <code>require</code>)</h2>
+          <h2>3. PHP Arrays (Indexed &amp; Associative) and <code>foreach</code> Loops</h2>
+          <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">PHP organizes multiple values using indexed, associative, and multidimensional arrays, and splits reusable code across external files with <code>include</code>, <code>require</code>, <code>include_once</code>, and <code>require_once</code>.</p>
+        <p class="topic-summary">PHP stores ordered lists in indexed arrays and named key-value pairs in associative arrays using <code>=&gt;</code>, updates or adds keys dynamically, reports length with <code>count()</code>, and traverses items cleanly with <code>foreach</code> loops.</p>
 
         <div class="block-a-prose">
-          <p>An <strong>array</strong> is a data structure that stores one or more values inside a single variable. PHP supports <strong>3 types of arrays</strong>, each suited to a different data shape:</p>
-          <ol>
-            <li><strong>Indexed arrays:</strong> use zero-based numeric keys (indexes), so the first item lives at index <code>0</code> (such as <code>$sensors[0]</code>).</li>
-            <li><strong>Associative arrays:</strong> map human-readable string keys to values using the <code>=&gt;</code> arrow operator (such as <code>$zones["North"]</code>).</li>
-            <li><strong>Multidimensional arrays:</strong> store one or more nested arrays inside an outer array, accessed with multiple bracket indexes (such as <code>$readings[0][1]</code>).</li>
-          </ol>
+          <p>An <strong>array</strong> holds multiple values inside a single PHP variable. For the exam, focus on the two core array types: <strong>indexed arrays</strong> (zero-based numeric keys, such as <code>$temps = [31, 38, 35, 29];</code> where <code>$temps[0]</code> is <code>31</code>) and <strong>associative arrays</strong> (named string keys mapped to values with the <code>=&gt;</code> arrow operator, not JavaScript's colon <code>:</code>).</p>
 
-          <p>For example, a Greenhouse Sensor Inventory script can represent sensor types, zone temperatures, and full sensor rows using all 3 PHP array types:</p>
+          <p>You can update an existing associative key using bracket notation (such as <code>$device["year"] += 2;</code>) or insert a brand-new key-value pair directly (such as <code>$device["color"] = "silver";</code>). Calling <strong><code>count($arr)</code></strong> returns the current total number of elements after any additions.</p>
+
+          <p>To loop through an array, PHP provides two forms of <strong><code>foreach</code></strong>: use <code>foreach ($arr as $value)</code> when you only need each element's value, and use <code>foreach ($arr as $key =&gt; $value)</code> when you need both the key and the value. Notice that the array variable always comes <strong>first</strong> inside <code>foreach</code>, followed by <code>as</code>.</p>
+
+          <p>For example, consider a Lab Device Tracker script demonstrating associative updates, <code>count()</code>, <code>foreach</code> with keys and values, and a manual loop that finds the highest reading in an indexed array without calling <code>max()</code>:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>PHP</span><span>Greenhouse Sensor Inventory: All 3 Array Types</span></div>
+            <div class="code-block-head"><span>PHP</span><span>Lab Device Tracker: Associative Keys, foreach, and Manual Max Loop</span></div>
             <pre><code>&lt;?php
-  // 1. Indexed array (zero-based numeric keys)
-  $sensors = array("Temp", "Humidity", "Light");
-  echo $sensors[0]; // Outputs: Temp
+  // 1. Associative array: update key, add new key, count, and loop keys
+  $device = ["maker" =&gt; "Dell", "year" =&gt; 2021];
+  $device["year"] += 2;         // year becomes 2023
+  $device["color"] = "gray";    // now 3 keys total
+  echo $device["year"];         // 2023
+  echo count($device);          // 3
+  foreach ($device as $k =&gt; $v) {
+    echo $k;                    // makeryearcolor
+  }
+  echo strtoupper($device["maker"]); // DELL
+  // Combined output (no newlines): 20233makeryearcolorDELL
 
-  // 2. Associative array (string keys =&gt; values)
-  $zoneTemp = array(
-    "North" =&gt; 24,
-    "South" =&gt; 28
-  );
-  echo "North zone: " . $zoneTemp["North"] . "C"; // North zone: 24C
-
-  // 3. Multidimensional array (nested arrays)
-  $inventory = array(
-    array("SN-01", "North", 24.5),
-    array("SN-02", "South", 28.0)
-  );
-  echo $inventory[1][0] . " in " . $inventory[1][1]; // SN-02 in South
+  // 2. Indexed array: find the maximum value manually without max()
+  $readings = [22, 29, 25, 18];
+  $highest = $readings[0];      // Start with the first element
+  foreach ($readings as $val) {
+    if ($val &gt; $highest) {
+      $highest = $val;
+    }
+  }
+  echo $highest;                // Outputs: 29
 ?&gt;</code></pre>
           </div>
 
-          <p>You can iterate across any array cleanly with a <code>foreach</code> loop (for example: <code>foreach ($sensors as $sensor) { echo "$sensor &lt;br&gt;"; }</code>), which visits each stored item in order without manually tracking numeric counters.</p>
-
-          <p>As a PHP application grows, you can save reusable scripts in external <code>.php</code> files and import them using <strong><code>include</code></strong> or <strong><code>require</code></strong>. Both statements load and execute the target file at that line, but they behave very differently when the file is missing or cannot be loaded:</p>
-          <ol>
-            <li><strong><code>include './banner.php';</code></strong> produces a <strong>warning</strong> on failure, and the rest of the script <strong>continues running</strong>.</li>
-            <li><strong><code>require './pricing.php';</code></strong> produces a <strong>fatal error</strong> on failure, and the script <strong>stops immediately</strong>.</li>
-          </ol>
-
-          <p>PHP also provides <strong><code>include_once</code></strong> and <strong><code>require_once</code></strong>. They preserve the exact same failure behavior (<code>include_once</code> warns and continues; <code>require_once</code> errors and halts), except PHP first checks whether the file has already been loaded and skips importing it a second time. For example, a Greenhouse dashboard might load an optional notice banner with <code>include_once</code> while locking down critical calibration rules with <code>require_once</code>:</p>
-
-          <div class="code-block">
-            <div class="code-block-head"><span>PHP</span><span>Importing External Files Safely</span></div>
-            <pre><code>&lt;?php
-  include_once './notice_banner.php';  // Warns if missing; loads at most once
-  require_once './calibration.php';    // Stops script if missing; loads at most once
-?&gt;</code></pre>
-          </div>
+          <p>Notice two critical output-tracing habits in that script. First, <code>echo</code> does <strong>not</strong> print spaces or line breaks unless you include them (such as <code>"&lt;br&gt;"</code> or <code>"\n"</code>), so consecutive <code>echo</code> statements run together on one line. Second, when finding the highest value manually, initialize <code>$highest = $readings[0]</code> (not <code>0</code>, which breaks on negative numbers) and run <code>echo $highest;</code> <strong>after</strong> the loop finishes.</p>
         </div>
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">PHP Array Structures and External File Import Behavior</h3>
+            <h3 class="block-b-title">PHP Array Operations and foreach Execution Traces</h3>
             <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="arr-mem" data-variant="cobalt" data-note="Indexed arrays use 0-based integers, associative arrays use string keys with =>, and multidimensional arrays nest arrays inside rows.">3 PHP Array Structures</button>
-              <button type="button" class="fig-pill" data-target="imp-err" data-variant="amber" data-note="If a file is missing, include emits a warning and continues, while require emits an error and stops. The _once variants prevent duplicate imports.">include vs. require Failure Flow</button>
+              <button type="button" class="fig-pill is-active" data-target="arr-mem" data-variant="cobalt" data-note="Indexed arrays use 0-based numeric indexes, while associative arrays map string keys with => and grow dynamically when new keys are assigned.">Indexed vs. Associative Arrays</button>
+              <button type="button" class="fig-pill" data-target="foreach-trace" data-variant="sage" data-note="Trace foreach loops step by step: watch whether echo prints $k (key) or $v (value), and keep echo outside the loop when computing a single maximum.">foreach &amp; Manual Max Trace</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 300" role="img" aria-label="PHP array types memory layout and include versus require failure behavior">
+            <svg viewBox="0 0 880 300" role="img" aria-label="PHP indexed and associative array structures and foreach loop trace">
               <rect x="0" y="0" width="880" height="300" rx="10" fill="var(--svg-bg)" />
 
               <g data-fig-panel="arr-mem">
-                <rect x="26" y="26" width="256" height="248" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="154" y="54" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">1. Indexed Array</text>
-                <text x="154" y="74" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Zero-based numeric keys</text>
-                <rect x="46" y="92" width="216" height="44" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
-                <text x="82" y="119" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">[0]</text>
-                <text x="182" y="119" text-anchor="middle" fill="var(--svg-text)" font-size="13">"Temp"</text>
-                <rect x="46" y="146" width="216" height="44" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
-                <text x="82" y="173" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">[1]</text>
-                <text x="182" y="173" text-anchor="middle" fill="var(--svg-text)" font-size="13">"Humidity"</text>
-                <rect x="46" y="200" width="216" height="44" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
-                <text x="82" y="227" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">[2]</text>
-                <text x="182" y="227" text-anchor="middle" fill="var(--svg-text)" font-size="13">"Light"</text>
+                <rect x="26" y="26" width="320" height="248" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="186" y="54" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">1. Indexed Array ($readings)</text>
+                <text x="186" y="74" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Zero-based numeric keys  |  count() = 4</text>
+                <rect x="46" y="90" width="280" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
+                <text x="96" y="113" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">[0]</text>
+                <text x="220" y="113" text-anchor="middle" fill="var(--svg-text)" font-size="13">22</text>
+                <rect x="46" y="134" width="280" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
+                <text x="96" y="157" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">[1]</text>
+                <text x="220" y="157" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">29 (max)</text>
+                <rect x="46" y="178" width="280" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
+                <text x="96" y="201" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">[2]</text>
+                <text x="220" y="201" text-anchor="middle" fill="var(--svg-text)" font-size="13">25</text>
+                <rect x="46" y="222" width="280" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
+                <text x="96" y="245" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">[3]</text>
+                <text x="220" y="245" text-anchor="middle" fill="var(--svg-text)" font-size="13">18</text>
 
-                <rect x="304" y="26" width="268" height="248" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="438" y="54" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">2. Associative Array</text>
-                <text x="438" y="74" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Named string keys (=&gt;)</text>
-                <rect x="324" y="96" width="228" height="62" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
-                <text x="386" y="132" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">"North"</text>
-                <text x="444" y="132" text-anchor="middle" fill="var(--svg-muted)" font-size="13">=&gt;</text>
-                <text x="502" y="132" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">24</text>
-                <rect x="324" y="176" width="228" height="62" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
-                <text x="386" y="212" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">"South"</text>
-                <text x="444" y="212" text-anchor="middle" fill="var(--svg-muted)" font-size="13">=&gt;</text>
-                <text x="502" y="212" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">28</text>
+                <rect x="372" y="26" width="482" height="248" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="613" y="54" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">2. Associative Array ($device) After Update + Add</text>
+                <text x="613" y="74" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Named string keys (=&gt;)  |  count($device) becomes 3</text>
 
-                <rect x="594" y="26" width="260" height="248" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="724" y="54" text-anchor="middle" fill="var(--amber)" font-size="14" font-weight="700">3. Multidimensional</text>
-                <text x="724" y="74" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Arrays nested inside rows</text>
-                <rect x="612" y="94" width="224" height="72" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
-                <text x="724" y="116" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700">Row [0]</text>
-                <text x="724" y="140" text-anchor="middle" fill="var(--svg-text)" font-size="12">["SN-01", "North", 24.5]</text>
-                <text x="724" y="158" text-anchor="middle" fill="var(--svg-muted)" font-size="10">[0][0]      [0][1]    [0][2]</text>
-                <rect x="612" y="182" width="224" height="72" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
-                <text x="724" y="204" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700">Row [1]</text>
-                <text x="724" y="228" text-anchor="middle" fill="var(--svg-text)" font-size="12">["SN-02", "South", 28.0]</text>
-                <text x="724" y="246" text-anchor="middle" fill="var(--svg-muted)" font-size="10">[1][0]      [1][1]    [1][2]</text>
+                <rect x="394" y="92" width="438" height="44" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
+                <text x="480" y="119" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">"maker"</text>
+                <text x="556" y="119" text-anchor="middle" fill="var(--svg-muted)" font-size="13">=&gt;</text>
+                <text x="688" y="119" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">"Dell"</text>
+
+                <rect x="394" y="148" width="438" height="48" rx="6" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
+                <text x="480" y="177" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">"year"</text>
+                <text x="556" y="177" text-anchor="middle" fill="var(--svg-muted)" font-size="13">=&gt;</text>
+                <text x="688" y="177" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">2021 + 2 = 2023</text>
+
+                <rect x="394" y="208" width="438" height="48" rx="6" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
+                <text x="480" y="237" text-anchor="middle" fill="var(--cobalt)" font-size="13" font-weight="700">"color"</text>
+                <text x="556" y="237" text-anchor="middle" fill="var(--svg-muted)" font-size="13">=&gt;</text>
+                <text x="688" y="237" text-anchor="middle" fill="var(--cobalt)" font-size="13" font-weight="700">"gray" (newly added)</text>
               </g>
 
-              <g data-fig-panel="imp-err" style="display:none">
-                <rect x="28" y="24" width="402" height="172" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="229" y="52" text-anchor="middle" fill="var(--amber)" font-size="15" font-weight="700">include './missing.php';</text>
-                <rect x="48" y="70" width="362" height="48" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="229" y="98" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">1. PHP raises a Warning</text>
-                <rect x="48" y="132" width="362" height="48" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="229" y="160" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">2. Script CONTINUES running</text>
+              <g data-fig-panel="foreach-trace" style="display:none">
+                <rect x="26" y="22" width="828" height="114" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="46" y="48" fill="var(--sage)" font-size="13" font-weight="700">Key-Value Loop: foreach ($device as $k =&gt; $v) { echo $k; }</text>
+                <rect x="46" y="64" width="236" height="54" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
+                <text x="164" y="86" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">Iter 1: $k="maker", $v="Dell"</text>
+                <text x="164" y="106" text-anchor="middle" fill="var(--sage)" font-size="11">echo $k prints: maker</text>
+                <rect x="322" y="64" width="236" height="54" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
+                <text x="440" y="86" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">Iter 2: $k="year", $v=2023</text>
+                <text x="440" y="106" text-anchor="middle" fill="var(--sage)" font-size="11">echo $k prints: year</text>
+                <rect x="598" y="64" width="236" height="54" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
+                <text x="716" y="86" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">Iter 3: $k="color", $v="gray"</text>
+                <text x="716" y="106" text-anchor="middle" fill="var(--sage)" font-size="11">echo $k prints: color</text>
 
-                <rect x="450" y="24" width="402" height="172" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
-                <text x="651" y="52" text-anchor="middle" fill="var(--coral)" font-size="15" font-weight="700">require './missing.php';</text>
-                <rect x="470" y="70" width="362" height="48" rx="8" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
-                <text x="651" y="98" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">1. PHP raises a Fatal Error</text>
-                <rect x="470" y="132" width="362" height="48" rx="8" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
-                <text x="651" y="160" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">2. Script STOPS immediately</text>
+                <rect x="26" y="152" width="828" height="126" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="46" y="178" fill="var(--amber)" font-size="13" font-weight="700">Manual Max Loop: $highest = $readings[0]; (starts at 22)</text>
+                <rect x="46" y="194" width="184" height="66" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
+                <text x="138" y="218" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">$val = 22</text>
+                <text x="138" y="238" text-anchor="middle" fill="var(--svg-muted)" font-size="11">22 &gt; 22? No</text>
+                <text x="138" y="254" text-anchor="middle" fill="var(--amber)" font-size="11">$highest = 22</text>
 
-                <rect x="28" y="214" width="824" height="64" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="440" y="240" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">Duplicate Guard: include_once &amp; require_once</text>
-                <text x="440" y="262" text-anchor="middle" fill="var(--svg-text)" font-size="12">Same warning/error rules, but PHP checks if the file was already loaded and skips re-importing it.</text>
+                <rect x="248" y="194" width="184" height="66" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
+                <text x="340" y="218" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">$val = 29</text>
+                <text x="340" y="238" text-anchor="middle" fill="var(--sage)" font-size="11">29 &gt; 22? Yes!</text>
+                <text x="340" y="254" text-anchor="middle" fill="var(--sage)" font-size="11" font-weight="700">$highest = 29</text>
+
+                <rect x="450" y="194" width="184" height="66" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
+                <text x="542" y="218" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">$val = 25</text>
+                <text x="542" y="238" text-anchor="middle" fill="var(--svg-muted)" font-size="11">25 &gt; 29? No</text>
+                <text x="542" y="254" text-anchor="middle" fill="var(--amber)" font-size="11">$highest = 29</text>
+
+                <rect x="652" y="194" width="182" height="66" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
+                <text x="743" y="218" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">$val = 18</text>
+                <text x="743" y="238" text-anchor="middle" fill="var(--svg-muted)" font-size="11">18 &gt; 29? No</text>
+                <text x="743" y="254" text-anchor="middle" fill="var(--sage)" font-size="11" font-weight="700">Final echo: 29</text>
               </g>
             </svg>
           </div>
-          <figcaption class="block-b-note">Indexed arrays use 0-based integers, associative arrays use string keys with =&gt;, and multidimensional arrays nest arrays inside rows.</figcaption>
+          <figcaption class="block-b-note">Indexed arrays use 0-based numeric indexes, while associative arrays map string keys with =&gt; and grow dynamically when new keys are assigned.</figcaption>
         </figure>
 
         <div class="block-c">
           <div class="block-c-field">
             <div class="field-card">
-              <div class="field-top"><h4>Indexed &amp; Associative Arrays</h4><span class="tag">Arrays</span></div>
-              <pre class="field-code">$gates = array("A1", "B4");
-$status = array("A1" =&gt; "Boarding", "B4" =&gt; "Delayed");
-echo $gates[0] . ": " . $status["A1"];</pre>
-              <div class="field-note">Fresh example (Flight Gate Display): numeric index <code>[0]</code> gives <code>"A1"</code>; string key <code>["A1"]</code> gives <code>"Boarding"</code>.</div>
+              <div class="field-top"><h4>Indexed Arrays &amp; <code>count()</code></h4><span class="tag">Indexed</span></div>
+              <pre class="field-code">$gates = ["A1", "B4", "C2"];
+echo $gates[0];      // A1
+echo count($gates);  // 3</pre>
+              <div class="field-note">Fresh example (Airport Gate Board): numeric indexes start at <code>0</code>, and <code>count()</code> returns total items.</div>
             </div>
             <div class="field-card">
-              <div class="field-top"><h4>Multidimensional Arrays</h4><span class="tag">Nested</span></div>
-              <pre class="field-code">$flights = array(
-  array("SV102", "A1", "On Time"),
-  array("SV409", "B4", "Delayed")
-);
-echo $flights[1][2]; // Delayed</pre>
-              <div class="field-note">Fresh example (Flight Gate Display): first index selects the row (<code>[1]</code>), second selects the column (<code>[2]</code>).</div>
+              <div class="field-top"><h4>Associative Arrays &amp; Updates</h4><span class="tag">Key =&gt; Val</span></div>
+              <pre class="field-code">$item = ["name" =&gt; "Pen", "qty" =&gt; 5];
+$item["qty"] += 3;      // 8
+$item["shelf"] = "B2";  // adds key</pre>
+              <div class="field-note">Fresh example (Stationery Stock): PHP uses <code>=&gt;</code> (not <code>:</code>) and adds new keys dynamically on assignment.</div>
             </div>
             <div class="field-card">
-              <div class="field-top"><h4><code>include</code> / <code>include_once</code></h4><span class="tag">Warning</span></div>
-              <pre class="field-code">include './footer_links.php';
-include_once './audio_tips.php';</pre>
-              <div class="field-note">Fresh example (Museum Audio Guide): if a tips file is missing, PHP prints a warning and renders the rest of the tour page.</div>
+              <div class="field-top"><h4><code>foreach</code> Value &amp; Key-Value</h4><span class="tag">Iteration</span></div>
+              <pre class="field-code">foreach ($item as $val) {
+  echo $val . "&lt;br&gt;";
+}
+foreach ($item as $k =&gt; $v) { echo $k; }</pre>
+              <div class="field-note">Fresh example (Stationery Stock): place the array first (<code>$item as ...</code>); append <code>"&lt;br&gt;"</code> for line breaks.</div>
             </div>
             <div class="field-card">
-              <div class="field-top"><h4><code>require</code> / <code>require_once</code></h4><span class="tag">Fatal Error</span></div>
-              <pre class="field-code">require './ticket_rules.php';
-require_once './auth_check.php';</pre>
-              <div class="field-note">Fresh example (Museum Audio Guide): if access checks are missing, PHP halts execution immediately. <code>_once</code> avoids re-loading.</div>
+              <div class="field-top"><h4>Manual Maximum Loop</h4><span class="tag">Tracing</span></div>
+              <pre class="field-code">$best = $scores[0];
+foreach ($scores as $s) {
+  if ($s &gt; $best) { $best = $s; }
+}
+echo $best;</pre>
+              <div class="field-note">Fresh example (Quiz Scores): seed <code>$best</code> with element <code>[0]</code>, update on <code>&gt;</code>, and print once after the loop.</div>
             </div>
           </div>
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Confusing <code>include</code> vs. <code>require</code> and Forgetting <code>_once</code> Behavior</h4>
-            <p><strong>Trap:</strong> Assuming <code>include_once</code> stops the script on a missing file or thinking <code>include</code> and <code>require</code> differ in how they execute valid code.</p>
-            <p><strong>Rule:</strong> Both run valid files identically. The only difference is on failure: <code>include</code> (and <code>include_once</code>) issues a <strong>warning and continues</strong>, whereas <code>require</code> (and <code>require_once</code>) triggers an <strong>error and stops</strong>. The <code>_once</code> suffix only prevents loading the same file twice.</p>
+            <h4>Using JS Object Syntax, Reversing <code>foreach</code>, or Printing Values Instead of Keys</h4>
+            <p><strong>Trap:</strong> Writing <code>["name": "Pen"]</code> with a colon instead of <code>=&gt;</code>, writing <code>foreach ($val as $item)</code> backward, or assuming <code>echo</code> prints spaces or newlines between statements.</p>
+            <p><strong>Rule:</strong> Always use <code>=&gt;</code> for associative pairs, write <code>foreach ($array as $val)</code> or <code>foreach ($array as $k =&gt; $v)</code>, recount elements after adding new keys, and check carefully whether the loop echoes <code>$k</code> or <code>$v</code>.</p>
           </div>
 
-          <div class="topic-check" data-correct="0" data-explanation="Because require_once halts the script with an error if the target file is missing and refuses to load the same file a second time, it guarantees the cafeteria pricing module is present once without duplicate declarations.">
+          <div class="topic-check" data-correct="2" data-explanation="$bike['year'] += 3 changes 2020 to 2023; adding 'type' increases count($bike) from 2 to 3; foreach prints the keys 'make', 'year', 'type' with no spaces; and strtoupper('trek') prints 'TREK', yielding 20233makeyeartypeTREK.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A Campus Cafeteria Menu Loader needs <code>./meal_prices.php</code> to calculate checkout totals. The page must stop running if <code>meal_prices.php</code> is missing, and it must never be loaded twice even if two helper files reference it. Which statement should be used?</p>
+            <p class="quiz-question">Trace this Bike Shop PHP snippet line by line: <code>$bike = ["make" =&gt; "trek", "year" =&gt; 2020]; $bike["year"] += 3; $bike["type"] = "road"; echo $bike["year"]; echo count($bike); foreach ($bike as $k =&gt; $v) { echo $k; } echo strtoupper($bike["make"]);</code> What exact output is printed?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>require_once './meal_prices.php';</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>include_once './meal_prices.php';</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>require './meal_prices.php';</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>include './meal_prices.php';</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>20232makeyeartypeTREK</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>20233trek2023roadTREK</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>20233makeyeartypeTREK</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>20203makeyeartypeTREK</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -760,66 +758,45 @@ require_once './auth_check.php';</pre>
       <!-- ==================== TOPIC 4 ==================== -->
       <section id="topic-4" class="topic-section">
         <div class="topic-head">
-          <h2>4. HTML Form Handling (<code>$_GET</code> vs. <code>$_POST</code>), Server-Side Validation, and SQL Injection</h2>
+          <h2>4. HTML Form Handling (<code>$_GET</code> vs. <code>$_POST</code>), Validation, and SQL Injection</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">PHP collects HTML form fields via <code>$_GET</code> (URL query string) or <code>$_POST</code> (HTTP request body), and must always sanitize and validate input on the server with tools like <code>filter_var()</code> to ensure data integrity and prevent SQL injection.</p>
+        <p class="topic-summary">PHP reads form fields via <code>$_GET</code> or <code>$_POST</code>, checks presence with <code>isset()</code> and <code>!empty()</code>, sanitizes and validates inputs with <code>filter_var()</code>, escapes output with <code>htmlspecialchars()</code>, redirects via <code>header()</code>, and defends against SQL injection.</p>
 
         <div class="block-a-prose">
-          <p>When a user submits an HTML <code>&lt;form&gt;</code>, the browser sends each field's <code>name</code> and entered value to the script listed in the form's <code>action</code> attribute. PHP exposes those submitted name-value pairs in two superglobal associative arrays: <strong><code>$_GET</code></strong> when the form uses HTTP GET, and <strong><code>$_POST</code></strong> when the form uses HTTP POST.</p>
+          <p>When an HTML <code>&lt;form&gt;</code> is submitted, the browser sends every field's <code>name</code> attribute and value to the script in <code>action</code>. PHP exposes those values inside <strong><code>$_GET</code></strong> for HTTP GET forms and <strong><code>$_POST</code></strong> for HTTP POST forms.</p>
 
-          <p>Choosing between <strong>HTTP GET</strong> and <strong>HTTP POST</strong> is a frequent exam topic. <strong>GET</strong> is intended for requesting data from the server: it appends form data as a query string directly in the URL (for example: <code>signup.php?member=Nadia&amp;club=History</code>). Because the data travels in plain text inside the URL, it appears in the browser's history and is restricted by URL length limits. Therefore, you should <strong>never use GET to submit forms</strong>, especially sensitive data or large payloads.</p>
+          <p>Choosing between <strong>GET</strong> and <strong>POST</strong> is heavily tested. <strong>GET</strong> appends form fields in plain text onto the URL query string (such as <code>signup.php?member=Nadia</code>), exposing data in browser history and hitting URL length limits. Therefore, <strong>never use GET to submit forms</strong> containing sensitive or large data.</p>
 
-          <p><strong>POST</strong> is intended for submitting data from the client to the server. Form values travel inside the <strong>HTTP request body</strong> rather than the URL, so POST URLs are not added with form fields to browser history and do not face the same URL size restriction. Note one behavioral detail: reloading a page produced by a POST submission causes the browser to re-submit the form data to the server.</p>
+          <p><strong>POST</strong> places form fields inside the <strong>HTTP request body</strong>, keeping them out of the URL and browser history without URL length caps. One detail to remember: reloading a page generated by a POST submission prompts the browser to re-submit the form data.</p>
 
-          <p>For example, consider a Book Club Newsletter Signup form (<code>index.php</code>) posting to <code>signup.php</code>:</p>
+          <p>Before processing any submitted field, verify that it exists and is non-empty using <strong><code>isset($x) &amp;&amp; !empty($x)</code></strong>. Always validate forms on <strong>both</strong> client and server: client-side HTML/JS checks improve UX, whereas <strong>server-side validation is mandatory</strong> for security, data integrity, and stopping attacks because client checks can be disabled or bypassed.</p>
 
-          <div class="code-block">
-            <div class="code-block-head"><span>HTML + PHP</span><span>Book Club Newsletter Signup (method="post")</span></div>
-            <pre><code>&lt;!-- index.php --&gt;
-&lt;form id="clubForm" action="signup.php" method="post"&gt;
-  &lt;label for="memberName"&gt;Member Name:&lt;/label&gt;
-  &lt;input type="text" id="memberName" name="mname" required&gt;
-  &lt;label for="memberEmail"&gt;E-mail:&lt;/label&gt;
-  &lt;input type="email" id="memberEmail" name="email" required&gt;
-  &lt;input type="submit" value="Join Club"&gt;
-&lt;/form&gt;
+          <p>Server-side PHP validation pairs two steps using <strong><code>filter_var($value, $filter)</code></strong>: first <strong>sanitize</strong> bad characters (such as <code>FILTER_SANITIZE_EMAIL</code> or <code>trim()</code>), then <strong>validate</strong> format (such as <code>FILTER_VALIDATE_EMAIL</code> for emails and <code>FILTER_VALIDATE_INT</code> to verify whole numbers). When echoing user or session strings back into HTML, wrap them in <strong><code>htmlspecialchars()</code></strong> to escape special HTML characters safely, and redirect unauthenticated users with <strong><code>header("Location: login.php"); exit;</code></strong>.</p>
 
-&lt;!-- signup.php --&gt;
-&lt;p&gt;Welcome, &lt;?php echo $_POST["mname"]; ?&gt;!&lt;/p&gt;</code></pre>
-          </div>
-
-          <p>Every HTML form should be validated on <strong>both</strong> the client side and the server side, but they serve different purposes. <strong>Client-side validation</strong> uses HTML attributes (such as <code>type="email"</code> and <code>required</code>) or JavaScript checks (such as inspecting <code>document.forms["clubForm"]["mname"].value.trim() == ""</code>) to give immediate user-experience feedback as the user types. However, client-side validation can be easily disabled, manipulated, or bypassed.</p>
-
-          <p><strong>Server-side validation</strong> is mandatory for every form for 4 reasons: security, the fact that client-side validation can be disabled or bypassed, preserving data integrity, and protecting against web attacks such as SQL injection. Server-side processing distinguishes two linked steps:</p>
-          <ol>
-            <li><strong>Sanitization:</strong> cleans invalid or unwanted characters out of the raw input, either using PHP's built-in <code>filter_var($email, FILTER_SANITIZE_EMAIL)</code> or by stripping whitespace and special characters with <code>trim()</code>, <code>stripslashes()</code>, and <code>htmlspecialchars()</code>.</li>
-            <li><strong>Validation:</strong> checks whether the cleaned value matches a valid format using built-in functions like <code>filter_var($clean_email, FILTER_VALIDATE_EMAIL)</code>, regular expressions via <code>preg_match()</code>, or rigorously tested third-party libraries such as <code>Respect/Validation</code> (often preferred over hand-written regexes).</li>
-          </ol>
-
-          <p>For example, sanitizing and validating the Book Club email address on the server in <code>signup.php</code>:</p>
+          <p>For example, consider a Book Club Signup handler checking required input, validating an integer age and email address, and escaping output safely:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>PHP</span><span>Sanitize First, Then Validate with filter_var()</span></div>
+            <div class="code-block-head"><span>PHP</span><span>isset &amp;&amp; !empty, filter_var (INT &amp; EMAIL), htmlspecialchars, and header()</span></div>
             <pre><code>&lt;?php
-  // Clean whitespace/slashes/HTML chars or use FILTER_SANITIZE_EMAIL
-  $raw_email = trim($_POST["email"]);
-  $raw_email = stripslashes($raw_email);
-  $raw_email = htmlspecialchars($raw_email);
-  $clean_email = filter_var($raw_email, FILTER_SANITIZE_EMAIL);
+  $username = $_POST["username"] ?? "";
+  $age      = $_POST["age"] ?? "";
+  $email    = filter_var($_POST["email"] ?? "", FILTER_SANITIZE_EMAIL);
 
-  // Validate the sanitized email format
-  if (filter_var($clean_email, FILTER_VALIDATE_EMAIL)) {
-    echo "Valid email address.";
+  if (isset($username) &amp;&amp; !empty($username)) {
+    if (filter_var($age, FILTER_VALIDATE_INT) &amp;&amp; filter_var($email, FILTER_VALIDATE_EMAIL)) {
+      echo "Welcome " . htmlspecialchars($username);
+    } else {
+      echo "Invalid age or email address.";
+    }
   } else {
-    echo "Invalid email address.";
+    header("Location: signup.php");
+    exit;
   }
 ?&gt;</code></pre>
           </div>
 
-          <p><strong>SQL Injection</strong> is a code injection attack where an attacker inserts malicious SQL code into form input fields so the application builds an SQL query with unintended commands. When user input is poorly filtered or unparameterized, attackers can view, modify, or delete data inside the database.</p>
-
-          <p>Preventing SQL injection relies on <strong>3 defenses</strong>: (1) always sanitize and validate user input before executing SQL code, (2) use <strong>parameterized queries or prepared statements</strong> so user input is never treated as part of the SQL command (implemented in Chapter 10), and (3) run automated tools to test for SQL injection vulnerabilities.</p>
+          <p><strong>SQL Injection</strong> occurs when an attacker enters malicious SQL fragments into form fields so an unparameterized query runs unintended commands to read, alter, or delete database records. Stopping SQL injection requires sanitizing and validating input on the server, using <strong>prepared statements (parameterized queries)</strong> in Chapter 10, and testing endpoints for injection flaws.</p>
         </div>
 
         <figure class="block-b-figure" data-fig-tabs>
@@ -827,7 +804,7 @@ require_once './auth_check.php';</pre>
             <h3 class="block-b-title">GET vs. POST Form Anatomy and Server-Side Validation Pipeline</h3>
             <div class="fig-controls">
               <button type="button" class="fig-pill is-active" data-target="get-post" data-variant="cobalt" data-note="GET places form fields in the visible URL query string ($_GET); POST hides form fields inside the HTTP request body ($_POST).">GET vs. POST Form Anatomy</button>
-              <button type="button" class="fig-pill" data-target="val-pipe" data-variant="sage" data-note="Always sanitize raw input first, then validate its format with filter_var(), and pair validation with parameterized queries to stop SQL injection.">Validation &amp; SQLi Shield</button>
+              <button type="button" class="fig-pill" data-target="val-pipe" data-variant="sage" data-note="Check isset &amp;&amp; !empty, sanitize and validate with filter_var (INT or EMAIL), escape output with htmlspecialchars(), and use prepared statements against SQL injection.">Validation &amp; SQLi Shield</button>
             </div>
           </div>
           <div class="block-b-canvas">
@@ -860,48 +837,47 @@ require_once './auth_check.php';</pre>
               </g>
 
               <g data-fig-panel="val-pipe" style="display:none">
-                <rect x="24" y="34" width="168" height="118" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="108" y="64" text-anchor="middle" fill="var(--cobalt)" font-size="13" font-weight="700">1. Raw Input</text>
-                <text x="108" y="92" text-anchor="middle" fill="var(--svg-text)" font-size="12">$_POST["email"]</text>
-                <text x="108" y="116" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Untrusted user data</text>
-                <text x="108" y="134" text-anchor="middle" fill="var(--coral)" font-size="11">(Client checks bypassable)</text>
+                <rect x="24" y="34" width="182" height="118" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+                <text x="115" y="62" text-anchor="middle" fill="var(--cobalt)" font-size="13" font-weight="700">1. Presence Check</text>
+                <text x="115" y="90" text-anchor="middle" fill="var(--svg-text)" font-size="11" font-weight="700">isset($x) &amp;&amp; !empty($x)</text>
+                <text x="115" y="114" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Rejects missing or</text>
+                <text x="115" y="132" text-anchor="middle" fill="var(--svg-muted)" font-size="11">blank form inputs</text>
 
-                <line x1="192" y1="93" x2="218" y2="93" stroke="var(--cobalt)" stroke-width="2.5" />
-                <polygon points="218,87 229,93 218,99" fill="var(--cobalt)" />
+                <line x1="206" y1="93" x2="232" y2="93" stroke="var(--cobalt)" stroke-width="2.5" />
+                <polygon points="232,87 243,93 232,99" fill="var(--cobalt)" />
 
-                <rect x="230" y="34" width="212" height="118" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="336" y="64" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">2. Sanitize (Clean)</text>
-                <text x="336" y="90" text-anchor="middle" fill="var(--svg-text)" font-size="11" font-weight="700">FILTER_SANITIZE_EMAIL</text>
-                <text x="336" y="112" text-anchor="middle" fill="var(--svg-muted)" font-size="11">trim(), stripslashes(),</text>
-                <text x="336" y="130" text-anchor="middle" fill="var(--svg-muted)" font-size="11">htmlspecialchars()</text>
+                <rect x="244" y="34" width="208" height="118" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+                <text x="348" y="62" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">2. Sanitize &amp; Validate</text>
+                <text x="348" y="88" text-anchor="middle" fill="var(--svg-text)" font-size="11" font-weight="700">filter_var($v, FILTER_*)</text>
+                <text x="348" y="110" text-anchor="middle" fill="var(--svg-muted)" font-size="11">FILTER_SANITIZE_EMAIL</text>
+                <text x="348" y="128" text-anchor="middle" fill="var(--svg-muted)" font-size="11">VALIDATE_EMAIL / INT</text>
 
-                <line x1="442" y1="93" x2="468" y2="93" stroke="var(--amber)" stroke-width="2.5" />
-                <polygon points="468,87 479,93 468,99" fill="var(--amber)" />
+                <line x1="452" y1="93" x2="478" y2="93" stroke="var(--amber)" stroke-width="2.5" />
+                <polygon points="478,87 489,93 478,99" fill="var(--amber)" />
 
-                <rect x="480" y="34" width="206" height="118" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="583" y="64" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">3. Validate (Check)</text>
-                <text x="583" y="90" text-anchor="middle" fill="var(--svg-text)" font-size="11" font-weight="700">FILTER_VALIDATE_EMAIL</text>
-                <text x="583" y="112" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Also preg_match() or</text>
-                <text x="583" y="130" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Respect/Validation</text>
+                <rect x="490" y="34" width="188" height="118" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+                <text x="584" y="62" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">3. Safe Output</text>
+                <text x="584" y="90" text-anchor="middle" fill="var(--svg-text)" font-size="11" font-weight="700">htmlspecialchars($s)</text>
+                <text x="584" y="114" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Escapes HTML tags</text>
+                <text x="584" y="132" text-anchor="middle" fill="var(--svg-muted)" font-size="11">before echoing to page</text>
 
-                <line x1="686" y1="70" x2="718" y2="70" stroke="var(--sage)" stroke-width="2" />
-                <polygon points="718,65 728,70 718,75" fill="var(--sage)" />
-                <rect x="730" y="42" width="126" height="46" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="793" y="70" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">Valid -&gt; Accept</text>
+                <line x1="678" y1="93" x2="704" y2="93" stroke="var(--coral)" stroke-width="2.5" />
+                <polygon points="704,87 715,93 704,99" fill="var(--coral)" />
 
-                <line x1="686" y1="120" x2="718" y2="120" stroke="var(--coral)" stroke-width="2" />
-                <polygon points="718,115 728,120 718,125" fill="var(--coral)" />
-                <rect x="730" y="96" width="126" height="46" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
-                <text x="793" y="124" text-anchor="middle" fill="var(--coral)" font-size="12" font-weight="700">Invalid -&gt; Reject</text>
+                <rect x="716" y="34" width="140" height="118" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+                <text x="786" y="62" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">4. Redirect</text>
+                <text x="786" y="90" text-anchor="middle" fill="var(--svg-text)" font-size="10.5" font-weight="700">header("Location:")</text>
+                <text x="786" y="114" text-anchor="middle" fill="var(--svg-text)" font-size="11" font-weight="700">exit;</text>
+                <text x="786" y="132" text-anchor="middle" fill="var(--svg-muted)" font-size="10.5">Stops protected page</text>
 
                 <rect x="24" y="180" width="832" height="104" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
                 <text x="440" y="208" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">SQL Injection Defense Layer (3 Protections)</text>
                 <rect x="44" y="222" width="250" height="46" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
                 <text x="169" y="250" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">1. Sanitize &amp; Validate Input</text>
                 <rect x="315" y="222" width="250" height="46" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
-                <text x="440" y="250" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">2. Parameterized Queries (Ch. 10)</text>
+                <text x="440" y="250" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">2. Prepared Statements (Ch. 10)</text>
                 <rect x="586" y="222" width="250" height="46" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1" />
-                <text x="711" y="250" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">3. Automated Vulnerability Tests</text>
+                <text x="711" y="250" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">3. Automated Security Tests</text>
               </g>
             </svg>
           </div>
@@ -913,40 +889,35 @@ require_once './auth_check.php';</pre>
             <div class="track-card">
               <span class="track-step">Step 1</span>
               <h4>Submit with POST</h4>
-              <p>Use <code>method="post"</code> and read <code>$_POST["field"]</code> so Hospital Appointment Intake patient data stays out of URLs, browser history, and URL size limits.</p>
+              <p>Use <code>method="post"</code> and read <code>$_POST["field"]</code> so Hospital Intake data stays out of URLs, browser history, and URL length limits.</p>
             </div>
             <div class="track-card">
               <span class="track-step">Step 2</span>
-              <h4>Sanitize Input</h4>
-              <p>Clean bad characters with <code>filter_var($in, FILTER_SANITIZE_EMAIL)</code> or <code>trim()</code>, <code>stripslashes()</code>, and <code>htmlspecialchars()</code> before checking format.</p>
+              <h4>Check Set &amp; Non-Empty</h4>
+              <p>Guard required fields with <code>if (isset($user) &amp;&amp; !empty($user))</code> before validating or storing them.</p>
             </div>
             <div class="track-card">
               <span class="track-step">Step 3</span>
-              <h4>Validate Format</h4>
-              <p>Verify structure with <code>filter_var($clean, FILTER_VALIDATE_EMAIL)</code>, <code>preg_match()</code>, or a vetted library like <code>Respect/Validation</code> on the server.</p>
+              <h4>Sanitize &amp; Validate</h4>
+              <p>Clean with <code>filter_var($e, FILTER_SANITIZE_EMAIL)</code>, then validate emails with <code>FILTER_VALIDATE_EMAIL</code> or whole numbers with <code>FILTER_VALIDATE_INT</code>.</p>
             </div>
             <div class="track-card">
               <span class="track-step">Step 4</span>
-              <h4>Block SQL Injection</h4>
-              <p>Combine input validation with parameterized queries (prepared statements) and automated testing so attacker input can never view, alter, or delete database rows.</p>
-            </div>
-            <div class="track-card track-alt">
-              <span class="track-step">UX Helper</span>
-              <h4>Client-Side Checks</h4>
-              <p>HTML <code>type="email"</code>, <code>required</code>, and JavaScript checks give instant user feedback, but are never a substitute for server-side validation.</p>
+              <h4>Escape &amp; Redirect</h4>
+              <p>Escape printed user text via <code>htmlspecialchars()</code>, redirect blocked requests via <code>header("Location: login.php"); exit;</code>, and pair with prepared statements against SQL injection.</p>
             </div>
           </div>
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Trusting Client-Side Validation or Mixing Sanitize &amp; Validate Flags</h4>
-            <p><strong>Trap:</strong> Skipping PHP server-side checks because the HTML input already has <code>type="email" required</code>, or calling only <code>FILTER_SANITIZE_EMAIL</code> without <code>FILTER_VALIDATE_EMAIL</code>.</p>
-            <p><strong>Rule:</strong> Client-side validation is strictly for UX and can be disabled or bypassed. Always run server-side <strong>sanitization</strong> (cleaning bad characters) followed by <strong>validation</strong> (confirming valid format) in PHP.</p>
+            <h4>Mixing <code>filter_var()</code> Arguments, Skipping Server Validation, or Forgetting <code>!</code> on <code>empty()</code></h4>
+            <p><strong>Trap:</strong> Writing <code>isset($u) &amp;&amp; empty($u)</code> (which checks for an empty string!), swapping <code>filter_var(FILTER_VALIDATE_INT, $age)</code> arguments, or relying solely on HTML <code>required</code>.</p>
+            <p><strong>Rule:</strong> Always pass the variable first into <code>filter_var($val, FILTER_...)</code>, negate <code>!empty($u)</code> when requiring non-empty text, sanitize before validating emails, and never trust client-side validation alone.</p>
           </div>
 
-          <div class="topic-check" data-correct="2" data-explanation="FILTER_SANITIZE_EMAIL strips illegal email characters first from $_POST['email'], and FILTER_VALIDATE_EMAIL then verifies that the cleaned string matches a valid email format. Remember that filter_var($value, $filter) takes the value first and the filter constant second.">
+          <div class="topic-check" data-correct="2" data-explanation="FILTER_SANITIZE_EMAIL strips illegal characters from $_POST['email'] first, and FILTER_VALIDATE_EMAIL verifies that the cleaned value matches a valid email format. Always pass the variable first and the filter constant second.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">An Alumni Event RSVP Form receives <code>$_POST["email"]</code> containing extra illegal characters. Which PHP sequence cleans those illegal characters first and then verifies that the remaining address has a valid email format?</p>
+            <p class="quiz-question">An Alumni Event RSVP Form receives <code>$_POST["email"]</code> containing extra illegal characters. Which PHP sequence cleans those characters first and then verifies that the remaining address has a valid email format?</p>
             <div class="quiz-options">
               <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>$e = filter_var($_POST["email"], FILTER_VALIDATE_EMAIL); if (filter_var($e, FILTER_SANITIZE_EMAIL)) { ... }</code></span></button>
               <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>$e = filter_var($_GET["email"], FILTER_SANITIZE_EMAIL); if (filter_var($e, FILTER_VALIDATE_EMAIL)) { ... }</code></span></button>
@@ -961,70 +932,72 @@ require_once './auth_check.php';</pre>
       <!-- ==================== TOPIC 5 ==================== -->
       <section id="topic-5" class="topic-section">
         <div class="topic-head">
-          <h2>5. PHP Cookies (<code>setcookie</code>, <code>$_COOKIE</code>) and Sessions (<code>session_start</code>, <code>$_SESSION</code>)</h2>
+          <h2>5. PHP Cookies (Client Storage) and Sessions (Server Storage)</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">Cookies store small client-side files via <code>setcookie()</code> and <code>$_COOKIE</code>, while sessions store more secure, temporary per-user data on the web server across multiple pages via <code>session_start()</code>, <code>$_SESSION</code>, and <code>session_destroy()</code>.</p>
+        <p class="topic-summary">Cookies store data directly in the user's browser via <code>setcookie()</code> and <code>$_COOKIE</code>, whereas sessions store user data on the web server (leaving only a session ID in the browser) via <code>session_start()</code>, <code>$_SESSION</code>, and <code>session_destroy()</code>.</p>
 
         <div class="block-a-prose">
-          <p><strong>Cookies</strong> are small files stored on a user's computer to hold a small amount of data across HTTP requests. PHP supports <strong>4 common cookie usages</strong>: (1) <strong>Session Management</strong> (tracking user interaction state over multiple requests), (2) <strong>Personalization</strong> (remembering preferences such as language or theme), (3) <strong>Tracking</strong> (recording behavior for analytics, advertising, or recommendations), and (4) <strong>Authentication</strong> (remembering login info so users stay signed in across sessions).</p>
+          <p>The single most tested distinction between PHP cookies and sessions is <strong>storage location</strong>: <strong>cookies store data directly on the client (the user's browser/computer)</strong>, while <strong>sessions store user data on the web server</strong> and keep only a unique session ID in the browser. Because sensitive data never lives on the user's machine, sessions are more secure than cookies.</p>
 
-          <p>In PHP, you create a cookie with <code>setcookie(name, value, expire, path, domain, secure, httponly)</code>. Because cookies travel inside HTTP response headers, <strong><code>setcookie()</code> must be called before the <code>&lt;html&gt;</code> tag and before any output is sent to the browser</strong>. Expiration uses a Unix timestamp in seconds (such as <code>time() + (86400 * 30)</code> for 30 days, since 1 day equals 86,400 seconds).</p>
+          <p><strong>Cookies</strong> support 4 common web usages: Session Management, Personalization (language or theme), Tracking, and Authentication. Create a cookie with <code>setcookie(name, value, expire, path, domain, secure, httponly)</code> <strong>before any HTML tag or output</strong> because cookies travel inside HTTP response headers. Read cookies with <code>isset($_COOKIE["key"])</code> and delete them by setting an expiration timestamp in the past (such as <code>time() - 3600</code>).</p>
 
-          <p>To read a cookie safely on subsequent requests, check <code>isset($_COOKIE["key"])</code> and access <code>$_COOKIE["key"]</code>. To <strong>delete a cookie</strong>, call <code>setcookie()</code> with the same name and an expiration timestamp in the past (such as <code>time() - 3600</code>). For example, an E-Learning Portal saving, reading, and deleting a theme preference cookie:</p>
+          <p>For example, an E-Learning Portal saving, reading, and deleting a client-side theme cookie:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>PHP</span><span>E-Learning Portal Theme Cookie (7-Parameter Syntax)</span></div>
+            <div class="code-block-head"><span>PHP</span><span>E-Learning Portal Theme Cookie (Client-Side Storage)</span></div>
             <pre><code>&lt;?php
-  // theme.php - must appear BEFORE &lt;html&gt; or any output!
+  // theme.php - MUST appear BEFORE &lt;html&gt; or any echo output!
   // setcookie(name, value, expire, path, domain, secure, httponly)
   setcookie("theme", "dark", time() + (86400 * 30), "/", "", true, true);
 
   if (isset($_COOKIE["theme"])) {
-    echo "Active theme: " . $_COOKIE["theme"];
-  } else {
-    echo "Theme cookie is not set yet.";
+    echo "Active theme: " . htmlspecialchars($_COOKIE["theme"]);
   }
 ?&gt;
 
 &lt;?php
-  // reset_theme.php - deleting a cookie also runs BEFORE any HTML or output
+  // reset_theme.php - delete by passing a past expiration timestamp
   setcookie("theme", "", time() - 3600, "/");
 ?&gt;</code></pre>
           </div>
 
-          <p><strong>Sessions</strong> store user-specific variables across multiple pages on the <strong>web server</strong> rather than on the user's computer. To begin or resume a session, call <strong><code>session_start()</code> as the very first line of your PHP code before any HTML tags</strong>. PHP automatically generates a unique session ID for each visitor and exposes session variables in the <code>$_SESSION</code> superglobal array across every page in the application.</p>
+          <p><strong>Sessions</strong> preserve per-user variables across multiple pages on the <strong>web server</strong>. You must call <strong><code>session_start()</code> before any HTML tags or echo output</strong> on every page that reads, writes, or destroys <code>$_SESSION</code>. Calling <code>session_start()</code> after output has already started is a classic PHP error.</p>
 
-          <p>Because session data stays on the server, <strong>sessions are more secure than cookies</strong>. However, session data is <strong>temporary</strong>: it is removed when you call <code>session_destroy()</code> (after resuming the session with <code>session_start()</code>), when the user leaves the website, after a period of inactivity, or when the server reboots. For example, an Online Auction Bidder Session tracking bidder identity and clearing it on logout:</p>
+          <p>Protected pages typically check <code>if (empty($_SESSION["user"]))</code> and redirect guests with <code>header("Location: login.php"); exit;</code>. When printing the logged-in username, wrap it in <code>htmlspecialchars($_SESSION["user"])</code>. On logout, resume the session with <code>session_start()</code> and call <code>session_destroy()</code> to erase the server-side session data.</p>
+
+          <p>For example, a protected Campus Dashboard page that guards login state, escapes the greeting, and handles logout:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>PHP</span><span>Online Auction Bidder Session: Create, Read, and Destroy</span></div>
+            <div class="code-block-head"><span>PHP</span><span>Protected Dashboard: session_start(), Login Guard, and session_destroy()</span></div>
             <pre><code>&lt;?php
-  // bid_room.php - must run BEFORE any HTML
+  // dashboard.php - MUST run BEFORE any HTML or echo output
   session_start();
-  $_SESSION["bidder"] = "Tariq";
-  $_SESSION["maxBid"] = 1200;
-  echo "Bidder: " . $_SESSION["bidder"] . " (Max: " . $_SESSION["maxBid"] . ")";
-?&gt;
 
-&lt;?php
-  // logout.php - resume first, then destroy
-  session_start();
-  session_destroy();
+  if (empty($_SESSION["user"])) {
+    header("Location: login.php");
+    exit;
+  }
+
+  echo "Welcome " . htmlspecialchars($_SESSION["user"]);
+
+  if (isset($_GET["logout"])) {
+    session_destroy();
+  }
 ?&gt;</code></pre>
           </div>
         </div>
 
         <figure class="block-b-figure" data-fig-tabs>
           <div class="block-b-head">
-            <h3 class="block-b-title">PHP Cookie Lifecycle vs. Server-Side Session Lifecycle</h3>
+            <h3 class="block-b-title">PHP Cookie Lifecycle (Client) vs. Session Lifecycle (Server)</h3>
             <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="cookie-life" data-variant="amber" data-note="Cookies are set before &lt;html&gt; via HTTP headers, stored on the user's computer, read via $_COOKIE, and deleted using a past timestamp like time() - 3600.">Cookie Storage &amp; Lifecycle</button>
-              <button type="button" class="fig-pill" data-target="session-life" data-variant="cobalt" data-note="Sessions start with session_start() on line 1, assign a unique session ID, keep $_SESSION data on the server, and end via session_destroy(), exit, inactivity, or reboot.">Session Storage &amp; Lifecycle</button>
+              <button type="button" class="fig-pill is-active" data-target="cookie-life" data-variant="amber" data-note="Cookies are set before &lt;html&gt; via HTTP headers, stored in the user's browser, read via $_COOKIE, and deleted using a past timestamp like time() - 3600.">Cookie Storage (Client Browser)</button>
+              <button type="button" class="fig-pill" data-target="session-life" data-variant="cobalt" data-note="Sessions call session_start() before any output, keep only a session ID in the browser, store $_SESSION data on the server, and clear via session_destroy().">Session Storage (Web Server)</button>
             </div>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 310" role="img" aria-label="PHP cookie lifecycle on the client versus session lifecycle on the server">
+            <svg viewBox="0 0 880 310" role="img" aria-label="PHP cookie storage in client browser versus session storage on web server">
               <rect x="0" y="0" width="880" height="310" rx="10" fill="var(--svg-bg)" />
 
               <g data-fig-panel="cookie-life">
@@ -1048,9 +1021,9 @@ require_once './auth_check.php';</pre>
                 <text x="330" y="202" text-anchor="middle" fill="var(--sage)" font-size="11" font-weight="700">Cookie Sent</text>
 
                 <rect x="380" y="28" width="224" height="254" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="492" y="56" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">2. User's Computer</text>
+                <text x="492" y="56" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">2. User's Browser (Client)</text>
                 <rect x="398" y="84" width="188" height="104" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="492" y="112" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Small Cookie File</text>
+                <text x="492" y="112" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">Cookie Stored Here</text>
                 <text x="492" y="138" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700">theme = "dark"</text>
                 <text x="492" y="164" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Stored client-side</text>
                 <text x="492" y="220" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Persists until expiry</text>
@@ -1072,7 +1045,7 @@ require_once './auth_check.php';</pre>
                 <rect x="44" y="92" width="184" height="90" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
                 <text x="136" y="120" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-weight="700">Holds Unique</text>
                 <text x="136" y="142" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">Session ID Only</text>
-                <text x="136" y="166" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Data NOT stored here</text>
+                <text x="136" y="166" text-anchor="middle" fill="var(--svg-muted)" font-size="11">User data NOT stored here</text>
                 <text x="136" y="224" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Sent automatically across</text>
                 <text x="136" y="244" text-anchor="middle" fill="var(--svg-muted)" font-size="11">all pages in the app</text>
 
@@ -1081,15 +1054,15 @@ require_once './auth_check.php';</pre>
                 <text x="287" y="124" text-anchor="middle" fill="var(--cobalt)" font-size="11" font-weight="700">Session ID</text>
 
                 <rect x="330" y="28" width="276" height="254" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="468" y="56" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">Web Server (More Secure)</text>
+                <text x="468" y="56" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">Web Server (Session Storage)</text>
                 <rect x="348" y="74" width="240" height="58" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
                 <text x="468" y="98" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700">Line 1: session_start();</text>
-                <text x="468" y="118" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Must run before ANY HTML tag</text>
+                <text x="468" y="118" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Must run BEFORE any output</text>
                 <rect x="348" y="148" width="240" height="112" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
                 <text x="468" y="174" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">$_SESSION Superglobal</text>
-                <text x="468" y="200" text-anchor="middle" fill="var(--svg-text)" font-size="12">$_SESSION["bidder"] = "Tariq";</text>
-                <text x="468" y="222" text-anchor="middle" fill="var(--svg-text)" font-size="12">$_SESSION["maxBid"] = 1200;</text>
-                <text x="468" y="246" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Shared across every PHP page</text>
+                <text x="468" y="200" text-anchor="middle" fill="var(--svg-text)" font-size="12">$_SESSION["user"] = "Tariq";</text>
+                <text x="468" y="222" text-anchor="middle" fill="var(--svg-text)" font-size="12">empty($_SESSION["user"])</text>
+                <text x="468" y="246" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Stored securely on server</text>
 
                 <rect x="628" y="28" width="226" height="254" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
                 <text x="741" y="56" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">Ending a Session</text>
@@ -1098,67 +1071,67 @@ require_once './auth_check.php';</pre>
                 <text x="741" y="124" text-anchor="middle" fill="var(--coral)" font-size="12" font-weight="700">session_destroy();</text>
                 <rect x="646" y="164" width="190" height="96" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
                 <text x="741" y="188" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700">Temporary Lifetime</text>
-                <text x="741" y="210" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Cleared on user exit,</text>
+                <text x="741" y="210" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Cleared on logout,</text>
                 <text x="741" y="228" text-anchor="middle" fill="var(--svg-muted)" font-size="11">inactivity timeout, or</text>
                 <text x="741" y="246" text-anchor="middle" fill="var(--svg-muted)" font-size="11">server reboot</text>
               </g>
             </svg>
           </div>
-          <figcaption class="block-b-note">Cookies are set before &lt;html&gt; via HTTP headers, stored on the user's computer, read via $_COOKIE, and deleted using a past timestamp like time() - 3600.</figcaption>
+          <figcaption class="block-b-note">Cookies are set before &lt;html&gt; via HTTP headers, stored in the user's browser, read via $_COOKIE, and deleted using a past timestamp like time() - 3600.</figcaption>
         </figure>
 
         <div class="block-c">
           <div class="block-c-versus">
             <div class="versus-pair">
               <div class="versus-card">
-                <h4>PHP Cookies (Client-Side Storage)</h4>
-                <p>Small files stored on the user's computer for session management, personalization, tracking, or authentication. Fresh example: Conference Badge site saving <code>"fontSize" = "large"</code> for 30 days.</p>
+                <h4>PHP Cookies (Client / Browser Storage)</h4>
+                <p>Data is stored directly in the user's browser (client computer) for preferences, tracking, or login tokens. Fresh example: Conference site saving <code>"fontSize" = "large"</code> for 30 days.</p>
               </div>
               <span class="versus-badge">VS</span>
               <div class="versus-card">
-                <h4>PHP Sessions (Server-Side Storage)</h4>
-                <p>Variables stored on the web server under a unique session ID across all pages of the app. More secure than cookies. Fresh example: Music Festival Portal storing <code>$_SESSION["wristbandId"]</code> on the server.</p>
+                <h4>PHP Sessions (Web Server Storage)</h4>
+                <p>User data is stored on the web server under a unique session ID (only the ID sits in the browser), making sessions more secure. Fresh example: Festival Portal keeping <code>$_SESSION["user"]</code> on the server.</p>
               </div>
             </div>
             <div class="versus-pair">
               <div class="versus-card">
                 <h4>Setting &amp; Reading Cookies</h4>
-                <p>Call <code>setcookie(name, value, expire, path, domain, secure, httponly)</code> before <code>&lt;html&gt;</code>; check with <code>isset($_COOKIE["k"])</code> and read <code>$_COOKIE["k"]</code>.</p>
+                <p>Call <code>setcookie(name, value, expire, path, domain, secure, httponly)</code> before any output; check <code>isset($_COOKIE["k"])</code> and read <code>$_COOKIE["k"]</code>.</p>
               </div>
               <span class="versus-badge">VS</span>
               <div class="versus-card">
-                <h4>Starting &amp; Reading Sessions</h4>
-                <p>Call <code>session_start()</code> as the very first line before any HTML tag; store and read data directly through the <code>$_SESSION["k"]</code> superglobal array.</p>
+                <h4>Starting &amp; Checking Sessions</h4>
+                <p>Call <code>session_start()</code> before any output; check <code>empty($_SESSION["user"])</code> to redirect guests, and read <code>$_SESSION["user"]</code> safely with <code>htmlspecialchars()</code>.</p>
               </div>
             </div>
             <div class="versus-pair">
               <div class="versus-card">
                 <h4>Deleting Cookies</h4>
-                <p>Call <code>setcookie("key", "", time() - 3600, "/")</code> with a past expiration timestamp in seconds so the browser deletes the cookie file.</p>
+                <p>Call <code>setcookie("key", "", time() - 3600, "/")</code> with a past expiration timestamp in seconds so the browser deletes the cookie.</p>
               </div>
               <span class="versus-badge">VS</span>
               <div class="versus-card">
                 <h4>Ending Sessions</h4>
-                <p>Call <code>session_start();</code> followed by <code>session_destroy();</code>. Sessions are also temporary and vanish on exit, inactivity, or server reboot.</p>
+                <p>Resume the session with <code>session_start();</code> and call <code>session_destroy();</code> on logout. Sessions are temporary and end on inactivity or server reboot.</p>
               </div>
             </div>
           </div>
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Placing <code>setcookie()</code> or <code>session_start()</code> After HTML Output</h4>
-            <p><strong>Trap:</strong> Printing <code>&lt;html&gt;</code>, <code>&lt;body&gt;</code>, or an <code>echo</code> statement before calling <code>setcookie()</code> or <code>session_start()</code>, or calling <code>session_destroy()</code> on a logout page without calling <code>session_start()</code> first.</p>
-            <p><strong>Rule:</strong> Both cookies and session IDs rely on HTTP response headers, so <code>setcookie()</code> and <code>session_start()</code> must execute <strong>before any HTML or text output</strong>. Always resume the session with <code>session_start();</code> before calling <code>session_destroy();</code>.</p>
+            <h4>Calling <code>session_start()</code> After Output or Swapping Storage Locations</h4>
+            <p><strong>Trap:</strong> Printing HTML or <code>echo</code> before <code>session_start()</code> or <code>setcookie()</code>, claiming sessions store user data in the browser, or calling <code>session_destroy()</code> without calling <code>session_start()</code> first.</p>
+            <p><strong>Rule:</strong> Always call <code>session_start()</code> and <code>setcookie()</code> <strong>before any output</strong>. Remember storage locations: <strong>sessions = server</strong> (only session ID on client) and <strong>cookies = client browser</strong>.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="Sessions store data on the server (making them more secure than client-side cookies), require session_start() before any HTML tags on every page, and are cleared by calling session_start() followed by session_destroy().">
+          <div class="topic-check" data-correct="1" data-explanation="Sessions store user data securely on the web server, require session_start() before any HTML or echo output on every page, and end cleanly by calling session_start() followed by session_destroy() on logout.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A University Course Registration Cart needs to keep a student's selected CRNs securely on the server across 4 checkout pages and clear them when the student clicks Logout. Which implementation is correct?</p>
+            <p class="quiz-question">A University Course Registration Cart needs to store selected CRNs securely on the server across 4 checkout pages and clear them on Logout. Which implementation is correct?</p>
             <div class="quiz-options">
               <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Output <code>&lt;html&gt;&lt;body&gt;</code> first on each page, call <code>session_start();</code>, save CRNs in <code>$_SESSION["crns"]</code>, and run <code>session_destroy();</code> alone on logout.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Call <code>session_start();</code> before any HTML on every page, store CRNs in <code>$_SESSION["crns"]</code>, and run <code>session_start(); session_destroy();</code> on logout.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Call <code>setcookie("crns", $list, time() + 3600);</code> before HTML on each page, read <code>$_COOKIE["crns"]</code>, and pass <code>time() + 86400</code> on logout.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Call <code>session_start();</code> before HTML on page 1 only, store CRNs in <code>$_SESSION["crns"]</code>, and call <code>session_destroy();</code> alone on logout.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Call <code>session_start();</code> before any output on every page, store CRNs in <code>$_SESSION["crns"]</code>, and run <code>session_start(); session_destroy();</code> on logout.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Call <code>setcookie("crns", $list, time() + 3600);</code> before output on each page, read <code>$_COOKIE["crns"]</code>, and pass <code>time() + 86400</code> on logout.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Call <code>session_start();</code> before output on page 1 only, store CRNs in <code>$_SESSION["crns"]</code>, and call <code>session_destroy();</code> alone on logout.</span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -1185,10 +1158,10 @@ require_once './auth_check.php';</pre>
       "scenario": "1: <?php\n2: $url = \"https://cpit405.gitlab.io\";\n3: $text = \"CPIT-405\";\n4: function generateLink() {\n5:   // Line 6 has two bugs:\n6:   return '<a href=\"' + $url + '\">' + $text + '</a>';\n7: }\n8: echo generateLink();\n9: ?>",
       "question": "What two problems prevent generateLink() from returning the HTML anchor tag, and how do you fix them?",
       "options": [
-        "PHP functions cannot return HTML strings inside single quotes (switch to double quotes so variables interpolate automatically), and $url and $text must be declared with var before line 4.",
-        "Global variables must be imported inside generateLink() using $GLOBALS[$url] and $GLOBALS[$text] instead of bare names, and string concatenation in PHP uses the .= operator rather than +.",
+        "PHP functions cannot return HTML strings inside single quotes (switch to double quotes so variables interpolate), and $url and $text must be declared with var before line 4.",
+        "Global variables must be imported inside generateLink() using $GLOBALS[$url] and $GLOBALS[$text] as bare names, and string concatenation in PHP uses .= rather than +.",
         "Global variables $url and $text are inaccessible inside a function (use global $url, $text; or $GLOBALS['url'] / $GLOBALS['text']), and PHP joins strings with . instead of +.",
-        "The function generateLink() must declare global $_SERVER['url'] and global $_SERVER['text'] at the top of the body, and PHP only allows concatenation when both operands use double quotes."
+        "The function generateLink() must declare global $_SERVER['url'] and global $_SERVER['text'] at the top of its body, and PHP only allows joining double-quoted strings."
       ],
       "correctAnswerIndex": 2,
       "explanation": "In PHP, global variables are not automatically visible inside functions, so you must declare global $url, $text; (or read $GLOBALS['url'] and $GLOBALS['text'] using string keys). Also, PHP concatenates strings with the dot operator (.), not the arithmetic + operator.",
@@ -1232,44 +1205,7 @@ require_once './auth_check.php';</pre>
       "sourceNote": "Source: Fall 2023 Final Exam, Q4.1 (GET vs POST Form Submission)"
     },
     {
-      "question": "Which statement accurately describes PHP server-side execution, basic syntax, and output tools?",
-      "options": [
-        "PHP runs on the server and hides source code from clients; variable names are case-sensitive while keywords are not; echo is a language construct, and var_dump() prints both type and value.",
-        "PHP runs on the server and hides source code from clients; both variable names and keywords are strictly case-sensitive; echo is a function needing parentheses, and var_dump() prints only values.",
-        "PHP runs on the server and sends raw .php source alongside HTML; variable names are case-insensitive while keywords are case-sensitive; echo returns a boolean, and var_dump() formats HTML tables.",
-        "PHP runs on the client browser before DOM rendering; variable names require explicit type declarations like int or string; echo prints arrays directly, and var_dump() deletes unused variables."
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "PHP executes on the server (hiding source code and returning HTML or JSON), has 8 data types with dynamic typing, treats variable names as case-sensitive, uses //, #, and /* */ comments, and distinguishes echo (language construct) from var_dump() (debugging function showing type and value).",
-      "sourceNote": "Topic 1: Server-Side Scripting, Syntax & Output"
-    },
-    {
-      "question": "Which statement correctly compares PHP superglobals and constants created with define()?",
-      "options": [
-        "Superglobals like $_SERVER and $_SESSION are accessible in all scopes without global, whereas define() constants are local to the file or function where declared and start with a $ sign.",
-        "Both superglobals and define() constants are automatically global across all scopes, but define() constants can be reassigned at runtime and can only store primitive scalar values, never arrays.",
-        "Both superglobals (such as $GLOBALS, $_GET, $_POST, $_SERVER, $_COOKIE, $_SESSION) and define() constants are accessible in all scopes; constants are immutable and can hold scalars or arrays.",
-        "Superglobals like $_POST and $_FILES require the global keyword inside user-defined functions, whereas define() constants are automatically global, case-insensitive by default, and immutable."
-      ],
-      "correctAnswerIndex": 2,
-      "explanation": "All 9 PHP superglobals are automatically available in every scope. Constants created with define(\"NAME\", value) are also automatically global, immutable at runtime, case-sensitive, and support both scalar and array values.",
-      "sourceNote": "Topic 1: Superglobals & Constants"
-    },
-    {
-      "scenario": "$a = 100;\n$b = \"100\";",
-      "question": "What do var_dump($a == $b), var_dump($a === $b), var_dump($a <> $b), and var_dump($a !== $b) output in order?",
-      "options": [
-        "bool(false), bool(false), bool(true), bool(true)",
-        "bool(true), bool(true), bool(false), bool(false)",
-        "bool(false), bool(true), bool(true), bool(false)",
-        "bool(true), bool(false), bool(false), bool(true)"
-      ],
-      "correctAnswerIndex": 3,
-      "explanation": "== converts types so 100 == \"100\" is true, while === checks both value and type so 100 === \"100\" is false. <> means loose not-equal (false here), and !== means strict not-identical (true because integer and string differ in type).",
-      "sourceNote": "Topic 2: Equality, Identity & Comparison Operators"
-    },
-    {
-      "scenario": "function badge($dept = \"IT\") {\n  return $dept;\n}\n$items = array(\"A\", \"B\", \"C\", \"D\");\nforeach ($items as $x) {\n  if ($x == \"B\") { continue; }\n  if ($x == \"D\") { break; }\n  echo $x;\n}\necho \"-\" . badge();",
+      "scenario": "function badge($dept = \"IT\") {\n  return $dept;\n}\n$items = [\"A\", \"B\", \"C\", \"D\"];\nforeach ($items as $x) {\n  if ($x == \"B\") { continue; }\n  if ($x == \"D\") { break; }\n  echo $x;\n}\necho \"-\" . badge();",
       "question": "What exact text is printed by this PHP script?",
       "options": [
         "AB-IT",
@@ -1282,54 +1218,138 @@ require_once './auth_check.php';</pre>
       "sourceNote": "Topic 2: Control Flow & Default Function Parameters"
     },
     {
-      "scenario": "$code = \"CPIT 305\";\n$a = substr($code, -3);\n$b = str_replace(\"305\", \"405\", $code);\n$c = strpos($b, \"405\");",
-      "question": "After these lines run, what are the values of $a, $b, and $c?",
+      "scenario": "$raw = \"  CPIT 305  \";\n$code = trim($raw);\n$a = substr($code, -3);\n$b = str_replace(\"305\", \"405\", $code);\n$c = strlen($b);",
+      "question": "After these lines execute, what are the values of $a, $b, and $c?",
       "options": [
-        "$a is \"305\", $b is \"CPIT 405\", and $c is 5",
-        "$a is \"CPI\", $b is \"CPIT 405\", and $c is 6",
-        "$a is \"305\", $b is \"CPIT 305\", and $c is 4",
-        "$a is \" 305\", $b is \"CPIT 405\", and $c is 6"
+        "$a is \"305\", $b is \"CPIT 405\", and $c is 8",
+        "$a is \"CPI\", $b is \"CPIT 405\", and $c is 12",
+        "$a is \"305\", $b is \"CPIT 305\", and $c is 8",
+        "$a is \" 30\", $b is \"CPIT 405\", and $c is 10"
       ],
       "correctAnswerIndex": 0,
-      "explanation": "substr(\"CPIT 305\", -3) takes the last 3 characters (\"305\"). str_replace(\"305\", \"405\", \"CPIT 305\") follows (search, replace, subject) to return \"CPIT 405\". strpos(\"CPIT 405\", \"405\") counts from index 0: C(0) P(1) I(2) T(3) space(4) 4(5), returning 5.",
-      "sourceNote": "Topic 2: PHP String Functions"
+      "explanation": "trim() removes the 2 leading and 2 trailing spaces to give \"CPIT 305\" (length 8). substr(\"CPIT 305\", -3) takes the last 3 characters (\"305\"). str_replace(\"305\", \"405\", \"CPIT 305\") returns \"CPIT 405\", whose strlen() is 8.",
+      "sourceNote": "Topic 2: PHP String Functions (trim, substr, str_replace, strlen)"
     },
     {
-      "scenario": "$rooms = array(\n  array(\"Lab-1\", 30),\n  array(\"Lab-2\", 25)\n);\n$lead = array(\"Lab-1\" => \"Dr. Rami\", \"Lab-2\" => \"Dr. Lana\");",
-      "question": "How do you read \"Dr. Lana\" and 25, and what happens if a script calls require './missing.php' versus include './missing.php'?",
+      "question": "Which PHP superglobal stores form data sent using the HTTP POST method only?",
       "options": [
-        "$lead[1] and $rooms[2][2]; require emits a warning and continues running, whereas include produces a fatal error and halts the script.",
-        "$lead[\"Lab-2\"] and $rooms[1][0]; require emits a warning and continues running, whereas include silently ignores any missing PHP file.",
-        "$lead[\"Lab-2\"] and $rooms[2][2]; both require and include trigger a fatal error on a missing file, differing only when _once is added.",
-        "$lead[\"Lab-2\"] and $rooms[1][1]; require produces an error and stops the script, whereas include produces a warning and continues."
+        "$_GET, which holds parameters appended to the URL query string from GET submissions",
+        "$_REQUEST, which merges form inputs arriving from GET, POST, and COOKIE requests",
+        "$_SESSION, which preserves per-user variables stored on the web server across pages",
+        "$_POST, which stores form field values sent inside the HTTP POST request body only"
       ],
       "correctAnswerIndex": 3,
-      "explanation": "Associative arrays use string keys ($lead[\"Lab-2\"] gives \"Dr. Lana\"), and multidimensional arrays are zero-indexed ($rooms[1][1] gives 25). When a file is missing, require stops execution with an error while include emits a warning and continues.",
-      "sourceNote": "Topic 3: PHP Arrays & include vs. require"
+      "explanation": "$_POST contains form data transmitted exclusively via HTTP POST. $_REQUEST combines GET, POST, and COOKIE inputs, $_GET holds URL query parameters, and $_SESSION stores server-side session data.",
+      "sourceNote": "Source: Recent Final Exam, Q B.1.4 (PHP Superglobals: $_POST Only)"
     },
     {
-      "question": "Which rule set is completely accurate for creating, reading, and deleting cookies in PHP?",
+      "question": "Which PHP statement correctly concatenates two string variables $s1 and $s2 and stores the result in a new variable called $result?",
       "options": [
-        "Call setcookie(name, value, expire, path, domain, secure, httponly) inside <body> after HTML starts, read via $_COOKIE[\"name\"], and delete by passing time() + 3600.",
-        "Call setcookie(name, value, expire, path, domain, secure, httponly) before <html> or any output, read via $_COOKIE[\"name\"], and delete by passing time() - 3600.",
-        "Call setcookie(name, value, expire, path, domain, secure, httponly) before <html> or any output, read via $_SESSION[\"name\"], and delete by calling session_destroy().",
-        "Call setcookie(name, value, expire, path, domain, secure, httponly) after echo prints headers, store values on the server, and delete by passing an expiration of 0."
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "Cookies are sent inside HTTP headers, so setcookie() must run before <html> and any output. Cookie values are stored on the user's computer, read via $_COOKIE, and deleted by setting an expiration time in the past (such as time() - 3600).",
-      "sourceNote": "Topic 5: PHP Cookies"
-    },
-    {
-      "question": "Which statement correctly describes how PHP sessions work?",
-      "options": [
-        "session_start() must appear inside <body> after headers load; PHP saves $_SESSION data as small files on the user's computer across pages, making sessions permanent even after server reboots.",
-        "session_start() must appear before any HTML tags on page 1 only; PHP saves $_SESSION values on the server across pages, and a logout script can call session_destroy() directly without session_start().",
-        "session_start() must run before any HTML tags; PHP assigns a unique session ID and stores $_SESSION values on the server across pages, making them more secure than cookies but temporary.",
-        "session_start() runs automatically whenever $_SESSION is accessed; PHP stores session values inside the URL query string across pages, making them less secure than cookies and limited by URL size."
+        "$result = $s1 + $s2;",
+        "result = $s1 . $s2;",
+        "$result = $s1 . $s2;",
+        "$result .= concat($s1, $s2);"
       ],
       "correctAnswerIndex": 2,
-      "explanation": "PHP sessions keep per-user data on the server across multiple pages using a unique session ID. You must call session_start() before any HTML tags (including before calling session_destroy()). Sessions are more secure than cookies, but their data is temporary.",
-      "sourceNote": "Topic 5: PHP Session Management"
+      "explanation": "PHP uses the dot operator (.) to concatenate strings, never +, and every PHP variable name must begin with $. Thus $result = $s1 . $s2; is the exact syntax.",
+      "sourceNote": "Source: Recent Final Exam, Q B.2.4 (PHP String Concatenation with Dot Operator)"
+    },
+    {
+      "question": "What is the key difference between PHP sessions and PHP cookies regarding storage location?",
+      "options": [
+        "Sessions store user data on the web server (keeping only a session ID in the browser), whereas cookies store data directly on the client (user's browser).",
+        "Sessions store user data directly inside the user's browser storage, whereas cookies store user data on the web server and send only a cookie ID to the client.",
+        "Sessions store user data inside the URL query string on each HTTP request, whereas cookies store user data inside a MySQL table on the database server.",
+        "Sessions and cookies both store user data directly in the user's browser, differing only because sessions expire on page reload while cookies stay forever."
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Sessions keep user variables on the web server and place only a unique session ID on the client browser, making them more secure. Cookies store their data directly on the client's browser/computer.",
+      "sourceNote": "Source: Recent Final Exam, Q B.2.5 (Sessions Server Storage vs. Cookies Client Storage)"
+    },
+    {
+      "scenario": "<?php\n$username = \"Ahmad\";\nif (________($username) && ________($username)) {\n  echo \"Valid username\";\n}\n?>",
+      "question": "Which pair of checks completes the blanks to verify that $username is both set and not empty?",
+      "options": [
+        "isset and empty",
+        "isset and !empty",
+        "!isset and !empty",
+        "defined and !empty"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "isset($username) verifies the variable exists and is not null, while !empty($username) verifies it does not hold an empty string or falsy empty value. Combining them as isset($username) && !empty($username) is the standard PHP check.",
+      "sourceNote": "Source: Recent Final Exam, Q B.3.4 (Checking isset() && !empty())"
+    },
+    {
+      "question": "Which PHP snippet correctly creates an associative array with keys \"name\", \"price\", and \"quantity\", and uses foreach to print each value on its own line?",
+      "options": [
+        "$item = [\"name\": \"Notebook\", \"price\": 20, \"quantity\": 4];\nforeach ($item as $value) {\n  echo $value . \"<br>\";\n}",
+        "$item = [\"name\" => \"Notebook\", \"price\" => 20, \"quantity\" => 4];\nforeach ($value as $item) {\n  echo $value . \"<br>\";\n}",
+        "$item = [\"name\" => \"Notebook\", \"price\" => 20, \"quantity\" => 4];\nforeach ($item as $k => $v) {\n  echo $k . \"<br>\";\n}",
+        "$item = [\"name\" => \"Notebook\", \"price\" => 20, \"quantity\" => 4];\nforeach ($item as $value) {\n  echo $value . \"<br>\";\n}"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "PHP associative arrays map keys to values using => (not :), and foreach places the array first ($item as $value). Option C prints the keys ($k) instead of the values, and Option B reverses the foreach operands.",
+      "sourceNote": "Source: Recent Final Exam, Q B.4.3 (Associative Array & foreach Value Loop)"
+    },
+    {
+      "examQuestion": true,
+      "examBadge": "Exam Question",
+      "scenario": "<?php\nsession_start();\nif (______(1)______($_SESSION[\"user\"])) {\n  ______(2)______(\"Location: login.php\");\n  exit;\n}\necho \"Welcome \" . ______(3)______($_SESSION[\"user\"]);\nif (isset($_GET[\"logout\"])) {\n  session_______(4)______();\n}",
+      "question": "Which sequence of four entries correctly completes blanks (1), (2), (3), and (4) to check login state, redirect guests, safely print the username, and end the session on logout?",
+      "options": [
+        "(1) !isset, (2) redirect, (3) htmlspecialchars, (4) destroy",
+        "(1) empty, (2) header, (3) strip_tags, (4) unset",
+        "(1) empty, (2) header, (3) htmlspecialchars, (4) destroy",
+        "(1) isset, (2) header, (3) htmlspecialchars, (4) close"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "empty($_SESSION[\"user\"]) detects a missing or blank login session; header(\"Location: login.php\") sends the HTTP redirect header; htmlspecialchars() escapes special HTML characters before echoing; and session_destroy() ends the session on logout.",
+      "sourceNote": "Source: Official Final Exam Revision Guide, Code Skeleton #6 (PHP Login Check, Output Safety & Logout)"
+    },
+    {
+      "examQuestion": true,
+      "examBadge": "Exam Question",
+      "scenario": "<?php\nif (______________($age, FILTER_VALIDATE_INT)) {\n  echo \"OK\";\n}\n?>",
+      "question": "Which PHP function fills the blank to check that $age is a valid whole number using FILTER_VALIDATE_INT?",
+      "options": [
+        "filter_var",
+        "filter_input",
+        "validate_var",
+        "is_integer"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "filter_var($age, FILTER_VALIDATE_INT) validates a PHP variable against a built-in filter constant. filter_input() expects an input-type constant like INPUT_POST as its first argument, is_integer() takes only one argument (and fails on numeric form strings), and validate_var does not exist in PHP.",
+      "sourceNote": "Source: Official Final Exam Revision Guide, Practice Question #3 (Validating Whole Numbers with filter_var)"
+    },
+    {
+      "examQuestion": true,
+      "examBadge": "Exam Question",
+      "scenario": "$temps = [31, 38, 35, 29];",
+      "question": "Without calling max(), which PHP loop correctly finds and prints only the highest value in $temps?",
+      "options": [
+        "$hot = $temps[0];\nforeach ($temps as $t) {\n  if ($t < $hot) { $hot = $t; }\n}\necho $hot;",
+        "$hot = $temps[0];\nforeach ($temps as $t) {\n  if ($t > $hot) { $hot = $t; }\n}\necho $hot;",
+        "$hot = $temps[0];\nforeach ($t as $temps) {\n  if ($t > $hot) { $hot = $t; }\n}\necho $hot;",
+        "$hot = $temps[0];\nforeach ($temps as $t) {\n  if ($t > $hot) { $hot = $t; echo $hot; }\n}"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Start with $hot = $temps[0] (31), loop with foreach ($temps as $t), replace $hot whenever $t > $hot, and echo $hot once after the loop ends (printing 38). Option A finds the minimum (<), Option C reverses foreach, and Option D echoes inside the loop.",
+      "sourceNote": "Source: Official Final Exam Revision Guide, Practice Question #5 (Finding Maximum Value with foreach)"
+    },
+    {
+      "examQuestion": true,
+      "examBadge": "Exam Question",
+      "scenario": "<?php\n$car = [\"brand\" => \"Kia\", \"year\" => 2020];\n$car[\"year\"] += 2;\n$car[\"color\"] = \"red\";\necho $car[\"year\"];\necho count($car);\nforeach ($car as $k => $v) { echo $k; }\necho strtoupper($car[\"brand\"]);\n?>",
+      "question": "What is the exact output printed by this PHP script?",
+      "options": [
+        "20222brandyearcolorKIA",
+        "20223Kia2022redKIA",
+        "20223brandyearcolorKIA",
+        "20203brandyearcolorKIA"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "$car[\"year\"] += 2 updates 2020 to 2022. Adding $car[\"color\"] = \"red\" raises count($car) from 2 to 3. The foreach loop echoes each key ($k, not $v): brand, year, color. Finally, strtoupper(\"Kia\") outputs KIA. Because echo adds no spaces or newlines, the result is 20223brandyearcolorKIA.",
+      "sourceNote": "Source: Official Final Exam Revision Guide, Practice Question #8 (PHP Output Tracing)"
     }
   ]
 }
@@ -1337,7 +1357,7 @@ require_once './auth_check.php';</pre>
       </section>
 
       <nav class="chapter-footer-nav" aria-label="Chapter navigation">
-        <div><a class="btn" href="chapter-06.html">Previous Built: Chapter 6</a></div>
+        <div><a class="btn" href="chapter-06.html">Previous Chapter</a></div>
         <div>
           <button id="mark-complete-btn" class="btn" type="button">Mark Chapter Complete</button>
         </div>

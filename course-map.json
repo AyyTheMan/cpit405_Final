@@ -1,25 +1,25 @@
 {
-  "courseTitle": "CPIT-405: Internet Applications",
+  "courseTitle": "CPIT-405: Internet Applications (Final Exam Revision Edition)",
   "courseCode": "CPIT-405",
   "courseSlug": "cpit-405-internet-applications",
-  "description": "Plain-English chapter lessons, interactive visuals, quick references, and chapter mock exams built strictly from CPIT-405 slides, student notes, and past exams.",
+  "description": "Focused CPIT-405 Final Exam study site trimmed strictly to the official Revision Guide and all past exams (HTTP, HTML Forms, CSS, JS, DOM/Events, JSON/AJAX/Fetch, PHP, and PDO/MySQL).",
   "chapters": [
     {
       "id": "ch-01",
       "number": "1",
       "file": "chapter-01.html",
-      "title": "The Internet, Web Protocols, and Architecture",
-      "summary": "Internet vs World Wide Web, OSI and TCP/IP models, HTTP versions, URLs and URIs, HTTP methods, headers, status codes, how a webpage loads, static vs dynamic sites, and three-tier architecture.",
+      "title": "HTTP Methods, Status Codes, and Web Essentials",
+      "summary": "Internet vs World Wide Web, HTTP methods (GET, POST, PUT, DELETE), GET vs POST form limits, and HTTP status codes (200, 201, 301, 302, 400, 401, 403, 404, 500). Part of the ~9.5-mark (32%) AJAX, fetch, JSON, and HTTP block.",
       "sources": [
         {
           "extract": "_extracted/github1_cpit405__web-slides__slides_md.txt",
-          "range": "Lines 135-567 (Slides 12-52)",
+          "range": "Web Slides 21-28 (HTTP methods and status codes) + Internet vs WWW",
           "role": "professor-slides"
         },
         {
-          "extract": "_extracted/attached_student_study_guides_and_mocks.txt",
-          "range": "Section 1 (Web & HTTP)",
-          "role": "helper-notes"
+          "extract": "_extracted/attached_final_revision_guide.txt",
+          "range": "Section 1 Review (Web slides 21-28), Topic Checklist (HTTP methods & status codes), Practice Q1 (201 Created)",
+          "role": "revision-guide"
         },
         {
           "extract": "_extracted/attached_past_midterm_fall2023.txt",
@@ -35,92 +35,58 @@
           "extract": "_extracted/attached_past_final_fall2023.txt",
           "range": "Q4.1 (GET vs POST security/limits)",
           "role": "old-exam"
+        },
+        {
+          "extract": "_extracted/attached_past_final_recent.txt",
+          "range": "A.1.3 (status 200), A.2.1 (PUT updates existing data via AJAX)",
+          "role": "old-exam"
         }
       ],
       "terms": [
         "Internet",
         "World Wide Web",
-        "ARPANET",
-        "TCP/IP",
-        "OSI model",
         "HTTP",
-        "HTTPS",
-        "stateless protocol",
-        "HTTP/1.1",
-        "HTTP/2",
-        "HTTP/3",
-        "QUIC",
-        "URL",
-        "URI",
-        "protocol",
-        "domain name",
-        "port",
-        "path",
-        "query string",
-        "fragment",
         "HTTP methods",
         "GET",
         "POST",
         "PUT",
         "PATCH",
         "DELETE",
-        "HEAD",
-        "OPTIONS",
-        "HTTP headers",
-        "Authorization",
-        "Content-Type",
-        "User-Agent",
-        "Cookie",
-        "Set-Cookie",
-        "HTTP body",
         "HTTP status codes",
-        "1xx",
-        "2xx",
-        "3xx",
-        "4xx",
-        "5xx",
-        "DNS",
-        "three-way handshake",
-        "TLS handshake",
-        "Certificate Authority",
-        "static website",
-        "dynamic website",
-        "three-tier architecture",
-        "Presentation Tier",
-        "Application Tier",
-        "Data Tier",
-        "CRUD",
-        "Frontend",
-        "Backend",
-        "Full Stack"
+        "200",
+        "201",
+        "301",
+        "302",
+        "400",
+        "401",
+        "403",
+        "404",
+        "500"
       ],
       "frequentlyTested": [
-        "Internet vs World Wide Web",
-        "HTTP Status Codes (200/201/301/302/401/403/404/500)",
-        "HTTP Methods (GET vs POST, PUT vs PATCH)",
-        "URL Components & URL vs URI",
-        "Page-Loading Sequence (URL -> DNS -> TCP -> TLS -> HTTP)",
-        "Static vs Dynamic & Three-Tier Architecture"
+        "HTTP Methods (GET, POST, PUT, DELETE & GET vs POST Form Limits)",
+        "HTTP Status Codes (200, 201, 301, 302, 400, 401, 403, 404, 500)",
+        "Internet vs World Wide Web"
       ],
       "built": true,
-      "alreadyTaughtSummary": "Covered Internet vs World Wide Web & history timeline (1962-today); 7-layer OSI vs 4-layer TCP/IP, HTTP statelessness, and HTTP/1.1 vs HTTP/2 vs HTTP/3 (QUIC/UDP); URI vs URL & 6 URL components, HTTP methods (GET/POST/PUT/PATCH/DELETE/HEAD/OPTIONS), headers, body, and status codes (1xx-5xx, 200/201/204/301/302/400/401/403/404/500/502/503); 7-step HTTPS page load (DNS UDP 53, TCP 3-way handshake, TLS/CA handshake, HTTP request/response, connection reuse); and Static vs Dynamic sites, Three-Tier Architecture (Presentation/Application/Data+CRUD), Web Technologies/Tools, and Frontend/Backend/Full Stack roles. Scenarios used: FTP assignment upload vs browser apps, campus bookstore browsing & Wi-Fi-to-cellular switch, JSONPlaceholder /posts/1 & public/images redirects, Hind shopping at amazon.com, course website cpit405.gitlab.io vs live news site, university course enrollment portal, library API pin comparator, bakery vs banking bento."
+      "alreadyTaughtSummary": "Trimmed to Revision Guide & past exams: Internet vs World Wide Web; HTTP methods (GET, POST, PUT, PATCH, DELETE), GET vs POST form security and size limits, and HTTP status codes (200, 201 after POST, 301, 302, 400, 401, 403, 404, 500). Removed OSI/TCP-IP, HTTP/1.1-3 evolution, URL/URI 6-part parsing, 7-step page loading, and static/dynamic/three-tier architecture."
     },
     {
       "id": "ch-02",
       "number": "2",
       "file": "chapter-02.html",
-      "title": "HTML Structure, Links, Tables, and Forms",
-      "summary": "HTML document skeleton, DOCTYPE modes, headings, text formatting, external/internal/email links, lists, multimedia, tables with colspan and rowspan, semantic tags, forms, inline vs block, and void elements.",
+      "title": "HTML Forms, Tables, Links, and Structure",
+      "summary": "HTML document skeleton and void elements, hyperlinks and lists, tables with colspan and rowspan, and Focus coverage of HTML forms and fixing 4-error broken forms. Part of the 3-mark (10%) HTML Forms and CSS block.",
       "sources": [
         {
           "extract": "_extracted/github2_cpit405__html-slides__slides_md.txt",
-          "range": "Lines 68-77, 120-557 (skip History of HTML slides)",
+          "range": "HTML Slides 27-29 (Forms Focus) & Slides 3-26, 30-36 (Structure, Links, Lists, Tables Review)",
           "role": "professor-slides"
         },
         {
-          "extract": "_extracted/attached_student_study_guides_and_mocks.txt",
-          "range": "Section 2 (HTML)",
-          "role": "helper-notes"
+          "extract": "_extracted/attached_final_revision_guide.txt",
+          "range": "Section 5 Focus (HTML 27-29) & Review (3-26, 30-36), Common Mistakes (Forms), Practice Q9 (4-error /join form)",
+          "role": "revision-guide"
         },
         {
           "extract": "_extracted/attached_past_midterm_fall2023.txt",
@@ -134,37 +100,27 @@
         },
         {
           "extract": "_extracted/attached_past_final_fall2023.txt",
-          "range": "Q3.2.1",
+          "range": "Q3.2.1 (phone label and tel input)",
+          "role": "old-exam"
+        },
+        {
+          "extract": "_extracted/attached_past_final_recent.txt",
+          "range": "C.1 (Fix 4 functional errors in /login HTML form)",
           "role": "old-exam"
         }
       ],
       "terms": [
         "HTML element",
-        "opening tag",
-        "closing tag",
         "attribute",
         "!DOCTYPE",
-        "quirks mode",
-        "head",
-        "body",
+        "void element",
         "anchor tag",
         "href",
-        "target=_blank",
         "internal link",
         "mailto",
-        "tel",
         "ul",
         "ol",
         "li",
-        "dl",
-        "dt",
-        "dd",
-        "img",
-        "alt",
-        "video",
-        "audio",
-        "source",
-        "iframe",
         "table",
         "caption",
         "thead",
@@ -174,13 +130,6 @@
         "td",
         "colspan",
         "rowspan",
-        "header",
-        "nav",
-        "main",
-        "article",
-        "section",
-        "aside",
-        "footer",
         "form",
         "action",
         "method",
@@ -189,47 +138,37 @@
         "input",
         "name",
         "id",
+        "type",
         "required",
         "disabled",
         "select",
         "option",
-        "textarea",
-        "div",
-        "span",
-        "inline element",
-        "block element",
-        "void element"
+        "textarea"
       ],
       "frequentlyTested": [
-        "HTML Forms & Fixing Form Bugs (method, label/id, name, radio groups)",
-        "Tables with colspan and rowspan",
-        "Internal Fragment Links, mailto, and Clickable Images",
-        "Void Elements and Inline vs Block Elements"
+        "Fixing 4-Error Broken HTML Forms (action, method, name, type, label for/id, submit button)",
+        "HTML Tables with colspan and rowspan",
+        "Internal Fragment Links, mailto, and Clickable Images"
       ],
       "built": true,
-      "alreadyTaughtSummary": "Covered HTML element/attribute/comment syntax, <!DOCTYPE html> modes, <head>/<meta>/<title>/<link>/<script>, single <body>, and void elements (no closing tag); headings h1-h6, p/sup/sub/strong/em, code/pre/samp, links (href, target=_blank, internal #id, mailto, tel, clickable img), lists (ul/ol/li nesting, dl/dt/dd), img/video/audio/source, and iframe (src); tables (table/caption/thead/tbody/tr/th/td, colspan, rowspan, logical column rule); forms (action, method get/post, label for/id vs submitted name, input types, same-name radio groups, checkbox, select/option, textarea, required/disabled, submit vs button/reset, form bug debugging); and block vs inline elements, div/span, and 7 semantic sectioning tags. Scenarios used: portfolio.html (Layla Mansour), Campus Dental Clinic, Regional Train Schedule, Tech Workshop Registration Form, City Travel Magazine, Museum Exhibit, Podcast Archive, Quarterly Sales table, Coupon checkout form, Hotel Room comparator."
+      "alreadyTaughtSummary": "Trimmed to Revision Guide & past exams: HTML document skeleton & void elements; links (href, internal #id, mailto, clickable image) & lists; tables (colspan, rowspan); and Focus topic on HTML forms (action, method get/post, label for/id, name attribute for PHP, input types including password/email/tel/radio/checkbox/submit vs button/reset, select/option, textarea, required/disabled, and debugging 4-error forms). Removed multimedia/iframe and block/inline/semantic sectioning."
     },
     {
       "id": "ch-03",
       "number": "3",
       "file": "chapter-03.html",
-      "title": "CSS Selectors, Cascade, Box Model, and Units",
-      "summary": "Applying CSS (external, internal, inline), core/attribute/combinator selectors, pseudo-classes and pseudo-elements, box model spacing and shorthand, CSS units (rem vs em), and cascade, specificity, and !important.",
+      "title": "CSS Selectors, States, Box Model, and Specificity",
+      "summary": "Applying CSS, selectors and combinators, Focus coverage of :hover and :focus states plus font-size, color, background-color, and borders, Box Model shorthand, CSS units (rem vs em), and specificity. Layouts (float, Flexbox, Grid) are excluded from the exam.",
       "sources": [
         {
           "extract": "_extracted/github3_cpit405__css-slides__slides_md.txt",
-          "range": "Lines 86-94, 114-219, 231-975 (skip CSS History, user stylesheets, and optional Layouts)",
+          "range": "CSS Slides 17-38 & 43-45 (Focus) + Slides 4-16 & 47-59 (Review); Slides 60-70 Layouts excluded",
           "role": "professor-slides"
         },
         {
-          "extract": "_extracted/attached_student_study_guides_and_mocks.txt",
-          "range": "Section 3 (CSS)",
-          "role": "helper-notes"
-        },
-        {
-          "extract": "_extracted/attached_quiz2_prep.txt",
-          "range": "CSS section (slides 17-59)",
-          "role": "helper-notes"
+          "extract": "_extracted/attached_final_revision_guide.txt",
+          "range": "Section 5 Focus (CSS 17-38, 43-45) & Review (4-16, 47-59); Layouts 60-70 explicitly excluded",
+          "role": "revision-guide"
         },
         {
           "extract": "_extracted/attached_past_midterm_fall2023.txt",
@@ -240,87 +179,74 @@
           "extract": "_extracted/attached_past_midterm_solved_notes.txt",
           "range": "Q3, Q5, Q6, Q2C, Q2D, Q3A (CSS)",
           "role": "old-exam"
+        },
+        {
+          "extract": "_extracted/attached_past_final_recent.txt",
+          "range": "C.1 CSS (label color blue, input:focus background-color yellow)",
+          "role": "old-exam"
         }
       ],
       "terms": [
         "CSS rule",
         "selector",
-        "property",
-        "value",
-        "declaration",
         "external CSS",
         "internal CSS",
         "inline CSS",
-        "media query",
-        "user-agent stylesheet",
-        "cascade",
-        "specificity",
-        "!important",
-        "universal selector",
         "element selector",
         "ID selector",
         "class selector",
         "attribute selector",
         "descendant combinator",
         "child combinator",
-        "general sibling combinator",
         "adjacent sibling combinator",
+        "general sibling combinator",
         "pseudo-class",
         ":hover",
-        ":visited",
         ":focus",
+        ":visited",
         ":first-child",
         ":last-child",
         ":nth-child",
-        "pseudo-element",
-        "::first-line",
-        "::before",
-        "::after",
-        "::selection",
-        "box model",
-        "content",
-        "padding",
+        "font-size",
         "border",
+        "box model",
+        "padding",
         "margin",
         "border-width shorthand",
         "px",
-        "pt",
-        "cm",
         "em",
         "rem",
         "vw",
         "vh",
-        "float",
-        "clear",
-        "Flexbox",
-        "Grid"
+        "cascade",
+        "specificity",
+        "!important"
       ],
       "frequentlyTested": [
+        "CSS Selectors, :hover and :focus States, font-size, and Borders",
         "CSS Box Model & 4-Value Shorthand (Top Right Bottom Left)",
-        "Pseudo-classes (:hover, :visited, :first-child, :last-child, :nth-child)",
-        "Combinators (>, space, +, ~) & Attribute Selectors",
-        "Specificity, Cascade, and !important",
-        "CSS Units (rem vs em, vw/vh)"
+        "Pseudo-classes (:visited, :first-child, :last-child, :nth-child)",
+        "Specificity, Cascade, Units (rem vs em), and !important"
       ],
       "built": true,
-      "alreadyTaughtSummary": "Covered CSS rule syntax, comments, external (<link> + media=print), internal (<style>), inline, and browser default stylesheets; universal/element/ID/class/compound/grouping selectors, all 6 attribute selectors (=, ~=, ^=, $=, *=), and all 4 combinators (descendant, >, ~, +); all 8 pseudo-classes (:visited, :hover, :focus, :required, :optional, :first-child, :last-child, :nth-child) including nested lists, horizontal nav bars, striped tables, and all 4 pseudo-elements (::first-line, ::before, ::after, ::selection); core CSS properties, Box Model (Content->Padding->Border->Margin) + TRBL 4-value shorthand, absolute (px/pt/cm/in) vs relative (%/vw/vh/em/rem) units; and 5-step Cascade, Specificity (Inline > ID > Class/Attr/Pseudo-class > Element/Pseudo-element), and !important. Scenarios used: University Syllabus, City Library Catalog, Campus Weather Dashboard, Astronomy Observatory, Fitness Workout Card, Hardware Store Aisle Directory, Campus Bus Schedule, Scholarship Application, Parcel Shipping Label, University Notice Banner, Campus Radio Player."
+      "alreadyTaughtSummary": "Trimmed to Revision Guide & past exams: applying CSS (external/internal/inline); core, attribute, and combinator selectors; pseudo-classes spotlighting :hover and :focus plus :visited/:first-child/:last-child/:nth-child (removed pseudo-elements); Focus properties (font-size, color, background-color, border), Box Model (padding/margin/TRBL border-width), units (px/em/rem/vw/vh); and cascade, specificity, and !important. Excluded all optional layout modules (float, Flexbox, Grid)."
     },
     {
       "id": "ch-04",
       "number": "4",
       "file": "chapter-04.html",
-      "title": "JavaScript Fundamentals: Types, Objects, Arrays, and Functions",
-      "summary": "Embedding JavaScript, var vs let vs const scoping, primitive types and typeof, coercion and == vs ===, objects and this, strings, numbers, Math and Date, arrays, spread/rest syntax, loops, and functions.",
+      "title": "JavaScript Fundamentals: Variables, Objects, Arrays, Loops, and Functions",
+      "summary": "Core JavaScript review for code-output tracing: script placement, var vs let vs const, types and coercion, == vs ===, objects and nested properties, arrays (push, pop, join, length), loops, spread/rest, and functions.",
       "sources": [
         {
           "extract": "_extracted/github4_cpit405__js-slides__slides_md.txt",
-          "range": "Lines 71-83, 164-200, 228-1466 (skip JS History, DevTools, Node.js setup)",
+          "range": "JS Slides 3-58 (Variables, Objects, Loops, Arrays 31-37, Functions 47-58)",
           "role": "professor-slides"
         },
         {
-          "extract": "_extracted/attached_student_study_guides_and_mocks.txt",
-          "range": "Section 4 (JS Basics)",
-          "role": "helper-notes"
+          "extract": "_extracted/attached_final_revision_guide.txt",
+          "range": "Section 2 Review (JS 3-58), Topic Checklist (objects, arrays, loops, push/pop/join), Output Tracing tips",
+          "role": "revision-guide"
         },
         {
           "extract": "_extracted/attached_past_midterm_fall2023.txt",
@@ -336,38 +262,34 @@
           "extract": "_extracted/attached_past_final_fall2023.txt",
           "range": "Q1.1A, Q1.1C, Q1.1D, Q1.1E, Q1.1F, Q1.1H",
           "role": "old-exam"
+        },
+        {
+          "extract": "_extracted/attached_past_final_recent.txt",
+          "range": "A.2.3 (nested weather object console.log), A.2.4 (adding weather.humidity = 60)",
+          "role": "old-exam"
         }
       ],
       "terms": [
         "script tag",
-        "external JavaScript",
-        "dynamically typed",
         "var",
         "let",
         "const",
         "block scope",
         "function scope",
-        "primitive types",
         "typeof",
-        "typeof null",
-        "NaN",
         "type coercion",
         "loose equality ==",
         "strict equality ===",
         "object literal",
-        "method",
+        "nested properties",
         "this keyword",
-        "template literal",
-        "string immutability",
-        "Math object",
         "Date object",
         "array",
+        "length",
         "push",
         "pop",
         "join",
-        "concat",
         "reverse",
-        "sort",
         "indexOf",
         "spread operator",
         "rest parameters",
@@ -375,37 +297,34 @@
         "for...of",
         "for...in",
         "function declaration",
-        "function expression",
-        "arrow function",
-        "IIFE",
-        "nested function"
+        "arrow function"
       ],
       "frequentlyTested": [
-        "var vs let vs const Scope Tracing",
+        "var vs let vs const Scope & Line-by-Line Output Tracing",
+        "Objects, Nested Access, Dynamic Property Addition & push()",
         "Type Coercion (+ vs -) & == vs ===",
-        "Objects, Nested Properties, Methods & push() Return Value",
-        "Spread Operator (...) vs Rest Parameters (...)",
-        "Script Placement (<head> vs <body>, <script src> not <link>)"
+        "Script Placement (<head> vs <body>, <script src> not <link>)",
+        "Loops (for, for...in, for...of), Arrays, and Arrow Functions"
       ],
       "built": true,
-      "alreadyTaughtSummary": "Covered client-side JS traits (dynamically typed, interpreted, no class needed), <script> in <head> vs <body>, external <script src> (not <link>), var (function/global) vs let (block) vs const (block, mutable object properties); 7 primitives + Object, typeof quirks (typeof null === object, typeof NaN === number), arithmetic/coercion (+ vs -), prefix/postfix ++, loose == vs strict ===; strings (template literals, immutability, slice/indexOf/toLowerCase/split-reverse-join), objects/nested access/this methods, Math & Date (0-based getMonth); arrays (push returns length, pop returns item, join/concat/reverse/sort/indexOf/forEach), spread (...), conditionals (if/switch/ternary), loops (for/while/do...while/forEach/for...of values vs for...in keys); and 5 function forms (declaration, anonymous/named expression, arrow, IIFE), nested functions, extra/missing args, and rest parameters (...) vs spread. Scenarios used: Coffee Roastery, Arcade Scoreboard, Drone Telemetry, Podcast Catalog, Botanical Garden Pass, Art Gallery, Airline Boarding Queue, Music Festival, Shipping Retries, Recipe Calculator, Aquarium Maintenance, Delivery Route."
+      "alreadyTaughtSummary": "Aligned with Revision Guide JS 3-58 review and all past exams: <script> placement, var/let/const scoping, typeof & coercion, == vs ===, strings (split/reverse/join/toLowerCase/indexOf), objects & nested properties & adding properties to const objects (weather.humidity = 60), arrays (push/pop/join/length/spread), loops (for/for...in/for...of), and functions/arrow functions/rest. Trimmed IIFE and unused Math trivia."
     },
     {
       "id": "ch-05",
       "number": "5",
       "file": "chapter-05.html",
-      "title": "Browser JavaScript: Events, Cookies, and the DOM API",
-      "summary": "Mouse and keyboard events (inline vs addEventListener), browser cookies, the DOM tree and node types, selecting and traversing elements, updating styles/classes/text, and creating or removing DOM nodes.",
+      "title": "Browser JavaScript: DOM Manipulation, Events, and Cookies",
+      "summary": "High-weight Final Exam Focus (~8 marks, 27%): DOM tree, selecting single vs multiple elements, changing textContent/innerHTML/value/style/classList/src, creating and removing nodes, addEventListener events (click, dblclick, input, change, submit, blur, focus, keyup, mouseout, load), and JS cookies.",
       "sources": [
         {
           "extract": "_extracted/github4_cpit405__js-slides__slides_md.txt",
-          "range": "Lines 1473-2084 (Parts 2-3, Slides 89-137)",
+          "range": "JS Slides 59-68 (Events Focus), 69-74 (Cookies Review), 75-100 (DOM Focus)",
           "role": "professor-slides"
         },
         {
-          "extract": "_extracted/attached_quiz2_prep.txt",
-          "range": "JS Events, DOM, Cookies (slides 60-100)",
-          "role": "helper-notes"
+          "extract": "_extracted/attached_final_revision_guide.txt",
+          "range": "Section 2 Focus (JS 59-68, 75-100) & Review (69-74), Common Mistakes (DOM), Skeletons #4 & #5, Practice Q2 & Q4",
+          "role": "revision-guide"
         },
         {
           "extract": "_extracted/attached_past_midterm_fall2023.txt",
@@ -416,6 +335,11 @@
           "extract": "_extracted/attached_past_final_fall2023.txt",
           "range": "Q1.1B, Q1.1G, Q2.1, Q2.2, Q2.3, Q3.1, Q3.2.2, Q3.3",
           "role": "old-exam"
+        },
+        {
+          "extract": "_extracted/attached_past_final_recent.txt",
+          "range": "B.1.1 (DOM), B.1.2 (addEventListener), B.1.3 (click), B.2.1 (single element selectors), B.2.2 (submit), B.3.1 (select all p + Array.from), B.3.2 (create img + src + appendChild), B.4.2 (#saveBtn click -> Done)",
+          "role": "old-exam"
         }
       ],
       "terms": [
@@ -423,69 +347,75 @@
         "DOM tree",
         "element node",
         "text node",
-        "window object",
-        "mouse events",
-        "keyboard events",
-        "onmousedown",
-        "onmouseout",
-        "onmouseover",
-        "onkeydown",
-        "onkeyup",
-        "onchange",
-        "addEventListener",
-        "removeEventListener",
-        "document.cookie",
-        "cookie expiration",
-        "toUTCString",
         "getElementById",
         "getElementsByTagName",
         "getElementsByClassName",
-        "getElementsByName",
         "querySelector",
         "querySelectorAll",
-        "style property",
-        "classList",
+        "textContent",
         "innerText",
         "innerHTML",
         "input.value",
-        "DOM traversal",
-        "children",
+        "style property",
+        "classList",
+        "src",
         "createElement",
-        "createTextNode",
         "appendChild",
-        "insertAdjacentText",
-        "insertAdjacentHTML",
-        "remove"
+        "removeChild",
+        "firstElementChild",
+        "remove",
+        "addEventListener",
+        "click",
+        "dblclick",
+        "input",
+        "change",
+        "submit",
+        "blur",
+        "focus",
+        "mouseout",
+        "mouseover",
+        "mousedown",
+        "keydown",
+        "keyup",
+        "load",
+        "document.cookie",
+        "toUTCString"
       ],
       "frequentlyTested": [
-        "DOM Tree Drawing (Element & Text Nodes)",
-        "DOM Selection Methods (getElementById, querySelector, querySelectorAll)",
-        "Event Handling (addEventListener without parentheses, Mouse & Keyboard Events)",
-        "Reading/Writing Cookies with document.cookie"
+        "DOM Selection (Single vs List: getElementById, querySelector, querySelectorAll, getElementsByTagName)",
+        "Changing DOM Content, Attributes & Styles (textContent, innerHTML, value, style, classList, src)",
+        "Creating & Removing Nodes (createElement, appendChild, removeChild, firstElementChild)",
+        "Events & addEventListener (click, dblclick, input, change, submit, blur, focus, keyup, mouseout, load)",
+        "DOM Tree Drawing & document.cookie"
       ],
       "built": true,
-      "alreadyTaughtSummary": "Covered DOM tree & #text leaf nodes, 5 DOM Node Types (ELEMENT/ATTRIBUTE/TEXT/COMMENT/DOCUMENT), and window.document root; selecting elements (getElementById, getElementsByTagName, getElementsByClassName, getElementsByName, querySelector, querySelectorAll) and DOM traversal (parentElement/closest/children/childNodes/siblings); modifying styles (camelCase el.style), classList (add/remove/toggle), attributes, input.value, innerText property (not method) vs innerHTML, creating/inserting/deleting nodes (createElement, createTextNode, appendChild, insertAdjacentText/HTML 4 positions, remove); mouse/keyboard/form events (click, mousedown, mouseover, mouseout, keydown, keyup, change), inline onclick with () vs addEventListener without () & removeEventListener; and cookies (document.cookie, origin scope, expires/toUTCString/max-age/path, append behavior, split parsing, past-date delete). Scenarios used: Campus Bike-Share, Bakery Menu, Camping Packing Checklist, Kilometers-to-Miles Converter, Travel Expense Calculator, News Reader Preferences."
+      "alreadyTaughtSummary": "Aligned with Revision Guide Focus (JS 59-68, 75-100) and all past exams: DOM tree & node types; single vs list selectors + Array.from().forEach() loop rule (never .style on NodeList); modifying textContent/innerText/innerHTML/value/style (camelCase fontWeight)/classList/src; creating & removing nodes (createElement, appendChild, removeChild, firstElementChild, remove); addEventListener and all exam events (click, dblclick, input, change, submit, blur, focus, mouseout, mouseover, mousedown, keydown, keyup, load); and document.cookie review."
     },
     {
       "id": "ch-06",
       "number": "6",
       "file": "chapter-06.html",
-      "title": "JSON, Asynchronous JavaScript (AJAX), and Array Methods",
-      "summary": "JSON syntax and conversion (stringify/parse), synchronous vs asynchronous requests, Promises, AJAX using XMLHttpRequest, Fetch API (.then and async/await), higher-order functions, and functional array methods.",
+      "title": "JSON, Promises, AJAX, Fetch API, and Array Methods",
+      "summary": "Highest-weight Final Exam Focus (~9.5 marks, 32% + array tracing): JSON syntax and stringify/parse, callbacks vs Promises vs async/await, AJAX & XMLHttpRequest (onload/onreadystatechange), Fetch API with .then()/.catch(), async/await, and response.ok, plus map/filter/reduce/forEach.",
       "sources": [
         {
           "extract": "_extracted/github4_cpit405__js-slides__slides_md.txt",
-          "range": "Lines 2085-2919 (Parts 4-6, Slides 139-199)",
+          "range": "JS Slides 101-125 (JSON, AJAX, Promises, XHR, Fetch Focus) & Slides 139-146 (map, filter, reduce, forEach Review)",
           "role": "professor-slides"
         },
         {
-          "extract": "_extracted/attached_quiz2_prep.txt",
-          "range": "JSON, Promises/fetch, Array methods (slides 103-146)",
-          "role": "helper-notes"
+          "extract": "_extracted/attached_final_revision_guide.txt",
+          "range": "Section 1 Focus (JS 101-111, 115, 121-125) & Review (112-114, 118-120, 139-146), Common Mistakes (JSON/Fetch), Skeletons #1, #2, #3, Practice Q7",
+          "role": "revision-guide"
         },
         {
           "extract": "_extracted/attached_past_final_fall2023.txt",
-          "range": "Q1.2, Q1.3, Q4.2, Q4.3",
+          "range": "Q1.2 (AJAX), Q1.3 (sync vs async), Q4.2 (JSON flow), Q4.3 (XHR / fetch / async-await)",
+          "role": "old-exam"
+        },
+        {
+          "extract": "_extracted/attached_past_final_recent.txt",
+          "range": "A.1.1 (AJAX no reload), A.1.2 (Fetch returns Promise), A.1.4 (JSON format), A.2.2 (AJAX HTML response), B.2.3 (await keyword), B.3.3 (JSON.stringify), B.4.1 (Fetch weather API with error handling)",
           "role": "old-exam"
         }
       ],
@@ -493,170 +423,100 @@
         "JSON",
         "JSON.stringify",
         "JSON.parse",
-        "JSON vs XML",
         "synchronous",
         "asynchronous",
-        "non-blocking",
+        "callback",
         "Promise",
+        "resolve",
+        "reject",
         "AJAX",
         "XMLHttpRequest",
+        "onload",
+        "onreadystatechange",
         "readyState",
         "responseText",
         "Fetch API",
         "fetch",
+        "response.ok",
+        "response.json",
         "then",
+        "catch",
         "async",
         "await",
-        "functional programming",
-        "higher-order function",
         "map",
         "filter",
         "reduce",
-        "forEach",
-        "some",
-        "every"
+        "forEach"
       ],
       "frequentlyTested": [
-        "AJAX Definition & Synchronous vs Asynchronous Requests",
-        "Client-Server JSON Flow (JSON.stringify & JSON.parse)",
-        "Async HTTP GET with XMLHttpRequest, fetch/.then, and async/await",
-        "Functional Array Methods (map, filter, reduce, some, every)"
+        "Fetch API with .then()/.catch(), async/await, response.ok (404 Trap), and response.json()",
+        "JSON Syntax (Double Quotes, No Functions/Trailing Commas) & JSON.stringify / JSON.parse",
+        "Callbacks, Creating Promises (resolve/reject), and await",
+        "AJAX Partial Reloads (JSON or HTML) & XMLHttpRequest (onload / status 200)",
+        "Array Methods Output Tracing (map, filter, reduce, forEach)"
       ],
       "built": true,
-      "alreadyTaughtSummary": "Covered JSON syntax (double quotes on keys/strings, no comments, .json, application/json), 6 JSON types, JSON vs XML, JSON.stringify() & JSON.parse() + client-server flow; synchronous (blocking) vs asynchronous (non-blocking, setTimeout order), Promises (resolve/reject, .then), and AJAX partial updates; XMLHttpRequest (onreadystatechange, readyState 0-4, status 200, JSON.parse(responseText)), fetch() with .then() Promises, and fetch() with async/await; declarative vs imperative programming, higher-order functions (callback args & function-returning factories), composition & immutability; and all 6 non-mutating array methods (map, filter, reduce with accumulator/initial value, forEach returning undefined, some, every). Scenarios used: EV Charging Station, Smart Thermostat, Satellite Dish Telemetry, Airport Baggage Belt, Pharmacy Refill Portal, Harbor Ferry API, Currency Exchange API, Factory Serial Formatter, Elevator Load Checker, Solar Panel kWh Readings, Smart Grid Battery Cells, Hydroponic Tank pH Monitor."
-    },
-    {
-      "id": "ch-07",
-      "number": "7",
-      "file": "chapter-07.html",
-      "title": "React Fundamentals: Components, Props, State, and Effects",
-      "summary": "Single Page Applications (SPAs), creating a React app with Vite, JSX syntax, Class vs Functional components, passing Props, managing State with useState, and fetching API data with useEffect.",
-      "sources": [
-        {
-          "extract": "_extracted/github5_cpit405__react-slides__slides_md.txt",
-          "range": "Lines 50-904 (Slides 3-46)",
-          "role": "professor-slides"
-        }
-      ],
-      "terms": [
-        "Single Page Application",
-        "Multi-Page Application",
-        "React",
-        "Vite",
-        "index.html",
-        "main.jsx",
-        "App.jsx",
-        "JSX",
-        "React component",
-        "Class component",
-        "Functional component",
-        "Props",
-        "State",
-        "useState",
-        "useEffect",
-        "dependency array",
-        "side effects"
-      ],
-      "frequentlyTested": [
-        "SPA vs MPA",
-        "Class vs Functional Components & JSX",
-        "Props vs State (useState)",
-        "Fetching API Data with useEffect"
-      ],
-      "built": false,
-      "alreadyTaughtSummary": ""
-    },
-    {
-      "id": "ch-08",
-      "number": "8",
-      "file": "chapter-08.html",
-      "title": "React Router, Authentication, and Deployment",
-      "summary": "Client-side routing with React Router, declarative vs imperative navigation, nested routes, URL vs query parameters, Firebase Authentication with Context and Protected Routes, and GitHub Pages deployment.",
-      "sources": [
-        {
-          "extract": "_extracted/github5_cpit405__react-slides__slides_md.txt",
-          "range": "Lines 905-1580 (Slides 49-83)",
-          "role": "professor-slides"
-        }
-      ],
-      "terms": [
-        "React Router",
-        "BrowserRouter",
-        "Routes",
-        "Route",
-        "Link",
-        "declarative navigation",
-        "useNavigate",
-        "imperative navigation",
-        "nested routes",
-        "Outlet",
-        "URL parameters",
-        "useParams",
-        "query parameters",
-        "Firebase Authentication",
-        "Auth Context",
-        "createContext",
-        "useContext",
-        "Protected Route",
-        "GitHub Pages deployment"
-      ],
-      "frequentlyTested": [
-        "Declarative (<Link>) vs Imperative (useNavigate) Navigation",
-        "URL Parameters vs Query Parameters & Nested Routes",
-        "Authentication Context & Protected Routes"
-      ],
-      "built": false,
-      "alreadyTaughtSummary": ""
+      "alreadyTaughtSummary": "Aligned with Revision Guide #1 Focus (32% exam weight) and all past exams: JSON rules (double quotes, no trailing commas/functions) & stringify/parse; sync vs async, callbacks vs Promises (resolve/reject) vs async/await, AJAX without reload (including HTML/text responses); XMLHttpRequest (onload & onreadystatechange, status 200, responseText, send) and Fetch API (.then/.catch & async/await, response.ok 404 trap, response.json()); and map/filter/reduce/forEach tracing. Removed Higher-Order Function factory theory and some/every."
     },
     {
       "id": "ch-09",
       "number": "9",
       "file": "chapter-09.html",
-      "title": "PHP Fundamentals, Form Validation, Cookies, and Sessions",
-      "summary": "Server-side scripting in PHP, syntax, variable scopes (global and $GLOBALS), superglobals, string concatenation (.), control statements, arrays, include vs require, form handling, server-side validation (filter_var), SQL injection, cookies, and sessions.",
+      "title": "PHP Basics, Arrays, Forms, Validation, Cookies, and Sessions",
+      "summary": "Major Final Exam Focus (~7 marks, 23%): PHP syntax, scopes, operators (dot concatenation), string functions (strlen, strrev, strpos, substr, str_replace, trim, strtoupper), indexed & associative arrays with foreach, functions with default parameters, $_GET/$_POST, filter_var validation, isset/empty/htmlspecialchars, SQL injection, cookies, and sessions.",
       "sources": [
         {
           "extract": "_extracted/github6_cpit405__php-slides__slides_md.txt",
-          "range": "Lines 56-1092 (Slides 4-60)",
+          "range": "PHP Slides 18, 34-39, 42-56 (Focus) & Slides 10-41 (Review)",
           "role": "professor-slides"
         },
         {
-          "extract": "_extracted/github6_cpit405__php-slides__php-slides_md.txt",
-          "range": "Lines 1-595 (PHP basics & validation)",
-          "role": "professor-slides"
+          "extract": "_extracted/attached_final_revision_guide.txt",
+          "range": "Section 3 Focus (PHP 18, 34-39, 42-56) & Review (10-41), Common Mistakes (PHP), Skeleton #6, Practice Q3, Q5, Q8",
+          "role": "revision-guide"
         },
         {
           "extract": "_extracted/attached_past_final_fall2023.txt",
-          "range": "Q5.1, Q5.2, Q5.3",
+          "range": "Q4.1 (GET vs POST), Q5.1 (global scope & . concat), Q5.2 (filter_var email), Q5.3 (server-side validation)",
+          "role": "old-exam"
+        },
+        {
+          "extract": "_extracted/attached_past_final_recent.txt",
+          "range": "B.1.4 ($_POST only), B.2.4 ($s1 . $s2 concat), B.2.5 (sessions server vs cookies client), B.3.4 (isset && !empty), B.4.3 (associative array + foreach)",
           "role": "old-exam"
         }
       ],
       "terms": [
-        "server-side scripting",
         "PHP",
         "echo",
         "var_dump",
-        "local scope",
         "global keyword",
         "$GLOBALS",
         "superglobals",
         "$_GET",
         "$_POST",
-        "$_SERVER",
+        "$_REQUEST",
         "$_COOKIE",
         "$_SESSION",
         "dot concatenation operator",
-        "PHP == vs ===",
+        "strlen",
+        "strrev",
+        "strpos",
+        "substr",
+        "str_replace",
+        "trim",
+        "strtoupper",
+        "default parameters",
         "indexed array",
         "associative array",
-        "multidimensional array",
+        "count",
         "foreach",
-        "include",
-        "require",
-        "include_once",
-        "require_once",
-        "server-side validation",
+        "isset",
+        "empty",
+        "htmlspecialchars",
+        "header",
         "filter_var",
+        "FILTER_VALIDATE_INT",
         "FILTER_SANITIZE_EMAIL",
         "FILTER_VALIDATE_EMAIL",
         "SQL injection",
@@ -665,34 +525,45 @@
         "session_destroy"
       ],
       "frequentlyTested": [
-        "PHP Variable Scope (global / $GLOBALS) & Dot (.) Concatenation",
-        "Server-Side Form Validation & filter_var() Sanitize/Validate",
-        "Why Server-Side Validation & SQL Injection Prevention Matter",
-        "PHP Cookies vs Sessions & Superglobals"
+        "Forms ($_GET vs $_POST), isset/empty, filter_var (INT & EMAIL), htmlspecialchars, and SQL Injection",
+        "PHP Cookies (Client Storage) vs Sessions (Server Storage, session_start Before Output, session_destroy)",
+        "PHP Arrays (Indexed & Associative, count) & foreach Loops (Output Tracing & Max Loop)",
+        "PHP String Functions (strlen, strrev, strpos, substr, str_replace, trim, strtoupper) & Dot (.) Concatenation",
+        "PHP Functions with Default Parameters & Variable Scope (global / $GLOBALS)"
       ],
       "built": true,
-      "alreadyTaughtSummary": "Covered server-side scripting & PHP overview (Hypertext Preprocessor, .php, PHP 8.x, Hack/HHVM, frameworks), basic syntax (<?php ?>, $, case-sensitive vars vs insensitive keywords, comments, dynamic typing), echo vs var_dump(), 8 PHP data types, define() scalar/array constants, variable scopes (global keyword & $GLOBALS), and all 9 superglobals; arithmetic/assignment/comparison/logical operators, dot (.) & .= string concatenation, == vs === / <> / !==, 5 string functions (strlen, strrev, strpos, substr with negative index, str_replace), control statements (if/else/elseif, switch, for/while/do-while/foreach, break/continue), and functions with default parameters; indexed/associative(=>)/multidimensional arrays and include/require/include_once/require_once; HTML form handling ($_GET vs $_POST, GET vs POST), client-side vs server-side validation, sanitization (FILTER_SANITIZE_EMAIL, trim, stripslashes, htmlspecialchars) vs validation (FILTER_VALIDATE_EMAIL, preg_match, Respect/Validation), and SQL injection + 3 conceptual defenses; and PHP cookies (7-param setcookie before <html>, $_COOKIE, time()-3600 delete, 4 usages) vs sessions (session_start on line 1, unique session ID, server-side $_SESSION, session_destroy, temporary lifetime). Scenarios used: Cinema Ticket Kiosk, University Printing Quota, Courier Tracking Formatter, Grade Tier Evaluator, Greenhouse Sensor Inventory, Flight Gate Display, Book Club Newsletter Signup, Hospital Appointment Intake, E-Learning Portal Theme Cookie, Online Auction Bidder Session."
+      "alreadyTaughtSummary": "Aligned with Revision Guide Section 3 Focus (23% exam weight) and all past exams: PHP syntax/scopes/superglobals (removed Hack/HHVM/frameworks/define constants); operators (dot concatenation), string functions (including trim & strtoupper), control flow & default parameters; indexed & associative arrays (count, adding keys, foreach, manual max loop; removed include/require bloat); forms ($_GET/$_POST, isset && !empty, filter_var FILTER_VALIDATE_INT & EMAIL, htmlspecialchars, header redirect, SQL injection); and cookies (client) vs sessions (server, session_start before output, session_destroy)."
     },
     {
       "id": "ch-10",
       "number": "10",
       "file": "chapter-10.html",
-      "title": "PHP Databases (MySQL/MariaDB), CRUD Apps, and REST APIs",
-      "summary": "Connecting PHP to MySQL/MariaDB using PDO and MySQLi, prepared statements to prevent SQL injection, building Create/Read/Update/Delete (CRUD) operations, separation of PHP from HTML, and CRUD REST APIs.",
+      "title": "PDO and MySQL: Prepared Statements and CRUD Queries",
+      "summary": "Focused Final Exam coverage (~2.5 marks, 8% + prepared statements in MCQs/short answers): connecting with new PDO() and exception error mode, prepared statements with :named placeholders (bindParam, execute, PDO::PARAM_INT/STR), SELECT/INSERT/UPDATE/DELETE with fetch/fetchAll/rowCount, SQL injection defense, plus MySQLi prepared INSERT for past-exam coverage.",
       "sources": [
         {
           "extract": "_extracted/github6_cpit405__php-slides__slides_md.txt",
-          "range": "Lines 1093-1341 (Slides 61-76)",
+          "range": "PHP Slides 63-67 (PDO CRUD Focus) & Slides 57-62 (PDO & SQL Review)",
           "role": "professor-slides"
         },
         {
           "extract": "_extracted/github6_cpit405__php-slides__php-slides_md.txt",
-          "range": "Lines 596-884 (MySQLi CRUD & SQL injection)",
+          "range": "MySQLi Prepared Statement INSERT (for Fall 2023 Final Q5.4)",
           "role": "professor-slides"
+        },
+        {
+          "extract": "_extracted/attached_final_revision_guide.txt",
+          "range": "Section 4 Focus (PHP 63-67) & Review (57-62), Common Mistakes (PDO), Skeleton #7, Practice Q6 & Q10",
+          "role": "revision-guide"
         },
         {
           "extract": "_extracted/attached_past_final_fall2023.txt",
           "range": "Q5.4 (MySQLi connect & prepared INSERT)",
+          "role": "old-exam"
+        },
+        {
+          "extract": "_extracted/attached_past_final_recent.txt",
+          "range": "B.1.5 (PDO prepare() with bound parameters prevents SQL injection), B.3.5 (PDO bindParam & execute)",
           "role": "old-exam"
         }
       ],
@@ -700,27 +571,37 @@
         "MySQL",
         "MariaDB",
         "PDO",
-        "MySQLi",
-        "database connection",
         "DSN",
+        "PDO::ATTR_ERRMODE",
+        "PDO::ERRMODE_EXCEPTION",
+        "PDOException",
+        "getMessage",
         "prepared statement",
-        "bind_param",
-        "parameterized query",
+        "named parameters",
+        "bindParam",
+        "PDO::PARAM_INT",
+        "PDO::PARAM_STR",
+        "execute",
+        "fetch",
+        "fetchAll",
+        "PDO::FETCH_ASSOC",
+        "rowCount",
         "SELECT",
         "INSERT",
         "UPDATE",
         "DELETE",
         "SQL injection defense",
-        "CRUD web app",
-        "REST API in PHP"
+        "MySQLi",
+        "bind_param"
       ],
       "frequentlyTested": [
-        "PHP Database Connection & Error Checking (MySQLi & PDO)",
-        "Prepared Statements for INSERT/CRUD & SQL Injection Prevention",
-        "Separating PHP Logic from HTML & REST API Architecture"
+        "PDO Connection with Exception Error Mode (try/catch PDOException & getMessage)",
+        "PDO Prepared Statements (:named placeholders, bindParam, execute, SQL Injection Defense)",
+        "PDO CRUD Queries (SELECT fetch/fetchAll, INSERT, UPDATE, DELETE, rowCount)",
+        "MySQLi Connect & Prepared INSERT (Past Final Coverage)"
       ],
       "built": true,
-      "alreadyTaughtSummary": "Covered CRUD (Create/Read/Update/Delete) and MySQL/MariaDB SQL DDL/DML (CREATE DATABASE, USE, CREATE TABLE, AUTO_INCREMENT, VARCHAR, DATETIME, BOOLEAN/TINYINT(1), PRIMARY KEY, INSERT ... NOW(), DESCRIBE); PHP PDO (abstraction layer, 4 benefits: Flexibility, Consistency, Security, Error handling; DSN mysql:host=...;port=...;dbname=..., PDO::ATTR_ERRMODE/ERRMODE_EXCEPTION, try/catch PDOException) vs MySQLi (new mysqli / mysqli_connect, $conn->connect_error, die(), require_once('./db_connection.php') + $GLOBALS['conn']); SQL injection ('; OR '1'='1') and prepared/parameterized statements in MySQLi (? placeholders, bind_param('ssi'/'sss', ...), execute(), close()) and PDO (:named placeholders, bindParam(..., PDO::PARAM_STR/INT), execute(), rowCount()); complete SELECT/INSERT/UPDATE/DELETE CRUD in PDO (fetchAll(PDO::FETCH_ASSOC)) and MySQLi (query(), num_rows > 0, fetch_array(), foreach batch updates/deletes, mandatory WHERE clause); and Separation of Concerns (why embedding PHP DB logic in HTML is bad, returning JSON instead) plus CRUD RESTful API endpoints (POST /api/create, GET /api/readAll.php, GET /api/readOne.php, PUT /api/update, DELETE /api/delete) and Postman testing. Scenarios used: Campus Equipment Lending Inventory, Sports Facility Locker DB, Student Club Events, Public Library Book Catalog, Research Lab Samples, Campus Shuttle Pass Registry, Tech Support Helpdesk Tickets, Scholarship Applications, Maintenance Work Orders, Lab Reservations, University Room Booking API, Campus Parking Permits API, Student Gradebook API."
+      "alreadyTaughtSummary": "Aligned with Revision Guide Section 4 Focus (PHP 63-67) and all past exams: PDO connection & ATTR_ERRMODE/ERRMODE_EXCEPTION try/catch + getMessage(); PDO prepared statements (:named placeholders, bindParam with PARAM_INT/PARAM_STR, execute) and why separating SQL from user data prevents SQL injection; SELECT (fetch vs fetchAll with PDO::FETCH_ASSOC), INSERT, UPDATE, DELETE, and rowCount(); plus concise MySQLi prepared INSERT for Fall 2023 Final Q5.4. Removed Separation of Concerns and RESTful APIs/Postman topic."
     }
   ]
 }

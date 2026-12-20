@@ -286,8 +286,46 @@
     });
   }
 
+  function initExamQuestionBadges() {
+    const section = document.querySelector(".checkpoint");
+    if (!section) return;
+    const dataEl = section.querySelector("script.checkpoint-data");
+    const bodyEl = section.querySelector(".checkpoint-body");
+    if (!dataEl || !bodyEl) return;
+
+    let questions = [];
+    try {
+      const parsed = JSON.parse(dataEl.textContent);
+      questions = Array.isArray(parsed) ? parsed : parsed.questions || [];
+    } catch {
+      return;
+    }
+    if (!questions.length) return;
+
+    function decorate() {
+      const cards = bodyEl.querySelectorAll(".checkpoint-q-card");
+      cards.forEach((card, idx) => {
+        const q = questions[idx];
+        if (!q || !q.examQuestion) return;
+        card.classList.add("is-exam-question");
+        const numEl = card.querySelector(".checkpoint-q-num");
+        if (numEl && !numEl.querySelector(".exam-q-badge")) {
+          const badge = document.createElement("span");
+          badge.className = "exam-q-badge";
+          badge.textContent = q.examBadge || "Exam Question";
+          numEl.appendChild(badge);
+        }
+      });
+    }
+
+    decorate();
+    const observer = new MutationObserver(() => decorate());
+    observer.observe(bodyEl, { childList: true, subtree: false });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initTopicTabs();
     dedentLivePreviewCode();
+    initExamQuestionBadges();
   });
 })();
