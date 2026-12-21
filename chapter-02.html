@@ -26,7 +26,8 @@
     <aside class="toc-sidebar" aria-label="Chapter contents">
       <h2 class="toc-title">On This Page</h2>
       <ul class="toc-list">
-        <li><a href="#topic-1">1. HTML Forms &amp; Debugging Broken Forms</a></li>
+        <li><a href="#topic-1">1. Form Skeleton, Labels &amp; Radio Groups</a></li>
+        <li><a href="#topic-2">2. Input Types, Controls &amp; Debugging Forms</a></li>
         <li><a href="#chapter-checkpoint">Chapter Checkpoint &amp; Mock Exam</a></li>
       </ul>
     </aside>
@@ -35,10 +36,10 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 2</span>
-          <span class="tag">~9 min read</span>
+          <span class="tag">~35 min study</span>
         </div>
         <h1>HTML Forms and Debugging Broken Forms</h1>
-        <p class="chapter-overview">Final Exam Focus coverage of HTML forms: <code>action</code>, <code>method</code>, <code>name</code>, input <code>type</code>s, <code>&lt;label for&gt;</code> matched to <code>id</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>, submit controls, and diagnosing 4-error broken forms.</p>
+        <p class="chapter-overview">Master HTML form structure (<code>action</code> and <code>method</code>), label wiring (<code>for</code>/<code>id</code> vs. <code>name</code>), input types, dropdowns, multi-line text boxes, submit buttons, and spotting functional form errors.</p>
       </header>
 
       <div class="quick-review-banner" role="status">
@@ -48,313 +49,456 @@
       <!-- ==================== TOPIC 1 ==================== -->
       <section id="topic-1" class="topic-section">
         <div class="topic-head">
-          <h2>1. HTML Forms, Input Controls, and Fixing 4-Error Broken Forms</h2>
+          <h2>1. Form Skeleton, Labels, and Radio Groups</h2>
           <span class="tag tag-tested">Final Exam Focus</span>
         </div>
-        <p class="topic-summary">HTML forms collect user input via <code>&lt;form&gt;</code>, wire clickable <code>&lt;label for&gt;</code> captions to matching <code>id</code> attributes, transmit values under each control's <code>name</code> attribute, and rely on accurate input types and submit controls to avoid silent bugs.</p>
+        <p class="topic-summary">An HTML form uses <code>action</code> and <code>method</code> to send user input to a server URL, pairs <code>&lt;label for&gt;</code> with <code>id</code> for browser click focus, and relies on <code>name</code> so the server receives every field and keeps radio buttons mutually exclusive.</p>
 
         <div class="block-a-prose">
-          <h3>HTML Building Blocks: Tags, Attributes, and Void Elements</h3>
-          <p><strong>HTML (HyperText Markup Language)</strong> is the language that defines the building blocks of every webpage, like boxes and printed captions on a paper form. Each building block is an <strong>HTML element</strong>, usually built from an <strong>opening tag</strong> and a matching <strong>closing tag</strong> with a forward slash <code>/</code> wrapping its inner content (for example: <code>&lt;label&gt;Email&lt;/label&gt;</code> wraps the text "Email" inside a caption).</p>
-          <p>To configure how an element behaves, you write an <strong>attribute</strong> inside its opening tag as a <code>name="value"</code> setting (for example: <code>&lt;input type="email"&gt;</code> tells the browser to expect an email address). While most elements use an opening-and-closing pair, a <strong>void element</strong> is a self-contained tag like <code>&lt;input&gt;</code> or <code>&lt;br&gt;</code> (a line break) that holds no inner text and must <strong>never</strong> have a closing tag such as <code>&lt;/input&gt;</code>.</p>
+          <h3>HTML Elements, Attributes, and Void Elements</h3>
+          <p><strong>HTML (HyperText Markup Language)</strong> is the markup language that builds the structure of a web page using building blocks called <strong>HTML elements</strong>. Most elements wrap content between an opening tag and a closing tag with a slash (for example: <code>&lt;label&gt;Email&lt;/label&gt;</code>), and you configure how a tag behaves by adding <code>name="value"</code> settings called <strong>attributes</strong> inside the opening tag. A <strong>void element</strong> is a self-contained tag with no inner text and no closing tag at all, such as <code>&lt;input&gt;</code> for a form box or <code>&lt;br&gt;</code> for a line break.</p>
 
-          <h3>The <code>&lt;form&gt;</code> Element: <code>action</code> and <code>method</code></h3>
-          <p>The <code>&lt;form&gt;</code> element wraps user input fields and sends their values to a <strong>server endpoint</strong> (the specific URL on the web server waiting to receive and process the submitted data). Two attributes on the opening <code>&lt;form&gt;</code> tag control where and how that data travels:</p>
+          <h3>The <code>&lt;form&gt;</code> Skeleton: <code>action</code> and <code>method</code></h3>
+          <p>The <code>&lt;form&gt;</code> element wraps all the fields a user fills out and packages them for delivery when submitted. Two attributes on the opening <code>&lt;form&gt;</code> tag control where the data goes and how it travels:</p>
           <ul>
-            <li><strong><code>action</code>:</strong> Sets the destination URL on the server that will receive the form submission (for example: <code>action="/login"</code> or <code>action="/join"</code>).</li>
-            <li><strong><code>method</code>:</strong> Sets the HTTP method used to send the data. Writing <code>method="post"</code> places form values inside the hidden HTTP request body (essential for passwords, signups, and long messages), while <code>method="get"</code> appends values onto the visible URL query string.</li>
+            <li><strong><code>action</code>:</strong> Sets the <strong>server endpoint</strong> (the specific URL on the web server that receives and processes the submitted data). For example: <code>action="/login"</code> sends the form to the login handler on the server.</li>
+            <li><strong><code>method</code>:</strong> Chooses the HTTP method used to send the data. Setting <code>method="post"</code> places form values inside the hidden <strong>request body</strong> (the unseen data envelope of an HTTP message, keeping passwords and long notes out of the address bar). Setting <code>method="get"</code> attaches values onto the visible <strong>query string</strong> (the <code>?key=value</code> text added to the end of the URL).</li>
           </ul>
-          <p>Watch out for the default-method trap: if you forget to write <code>method="post"</code> on <code>&lt;form&gt;</code>, the browser silently defaults to <code>GET</code>. That exposes form values in the address bar and leaves server-side PHP scripts reading <code>$_POST</code> (covered in Chapter 9) completely empty.</p>
-
-          <h3>Accessible Labels (<code>for</code> / <code>id</code>) vs. Submission Keys (<code>name</code>)</h3>
-          <p>Every interactive form control relies on two completely separate attributes that exams often test together. First, <code>&lt;label for="attendee-email"&gt;</code> links a readable caption to the control whose unique <code>id</code> attribute is <code>"attendee-email"</code>. When those two strings match character for character, clicking the caption places <strong>cursor focus</strong> (the blinking typing cursor) directly inside that input box and lets screen readers announce the field clearly.</p>
-          <p>Second, the <code>name</code> attribute sets the exact key name paired with the user's input when the browser sends the form to the server (for example: <code>email=sara%40workshop.org</code>, which PHP reads as <code>$_POST["email"]</code>). If an <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, or <code>&lt;textarea&gt;</code> has an <code>id</code> but lacks a <code>name</code> attribute, clicking its label still moves the cursor into the box, yet the browser drops that field on submission so the server receives nothing.</p>
-
-          <h3>HTML Input Types and Form Controls</h3>
-          <p>Because <code>&lt;input&gt;</code> is a void element (no closing <code>&lt;/input&gt;</code> tag), a single tag creates many different form controls simply by changing its <code>type</code> attribute:</p>
-          <ul>
-            <li><strong>Text and specialized entry types:</strong> <code>type="text"</code> (plain single-line text), <code>type="password"</code> (masks typed characters on screen with dots, though HTTPS is still needed to encrypt traffic), <code>type="email"</code> (checks email format), <code>type="number"</code> (numeric entry), and <code>type="tel"</code> (telephone number).</li>
-            <li><strong>Choice controls:</strong> <code>type="radio"</code> allows only one choice at a time, <em>provided</em> every radio button in the group shares the exact same <code>name</code> attribute. A shared <code>name</code> links them like preset buttons on a car radio, where pressing one pops the others out. By contrast, <code>type="checkbox"</code> lets users toggle zero, one, or multiple independent options.</li>
-            <li><strong>Action buttons:</strong> <code>type="submit"</code> (or <code>&lt;button type="submit"&gt;</code>) actually sends the form to the <code>action</code> URL. By contrast, <code>type="button"</code> does nothing on its own without JavaScript, and <code>type="reset"</code> wipes all typed fields back to their starting values without submitting.</li>
-          </ul>
-
-          <p>Two paired elements (with opening and closing tags) round out most exam forms. A dropdown menu uses <code>&lt;select name="role"&gt;</code> wrapping one or more <code>&lt;option value="..."&gt;</code> choices. A multi-line text box uses <code>&lt;textarea id="note" name="note"&gt;&lt;/textarea&gt;</code>, and forgetting <code>name</code> on a <code>&lt;textarea&gt;</code> is a classic exam trap.</p>
-          <p>Finally, three helper attributes polish form behavior: <code>placeholder</code> shows faint hint text inside an empty box, <code>required</code> blocks submission until the user fills the field, and <code>disabled</code> locks a control so users cannot click or edit it and omits it from the submitted data.</p>
-
-          <h3>Exam Debugging Walkthrough: Spotting 4-Error Broken Forms</h3>
-          <p>Section C of the Final Exam gives you a broken HTML form and asks you to find and fix 4 functional errors. Always scan every form top to bottom with this 6-point checklist:</p>
-          <ol>
-            <li><strong>Missing <code>action</code>:</strong> Verify that <code>&lt;form&gt;</code> includes the required target URL (such as <code>action="/login"</code> or <code>action="/join"</code>).</li>
-            <li><strong>Missing or wrong <code>method</code>:</strong> Verify <code>method="post"</code> when the prompt asks for a POST request (omitting <code>method</code> defaults to <code>GET</code>).</li>
-            <li><strong>Missing <code>name</code>:</strong> Check every single <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, and <code>&lt;textarea&gt;</code>. Any field without <code>name</code> will not be sent to PHP.</li>
-            <li><strong>Mismatched <code>for</code> / <code>id</code>:</strong> Check every <code>&lt;label for="..."&gt;</code> against its input's <code>id="..."</code> character by character (for example: <code>for="mail"</code> does NOT match <code>id="email"</code>).</li>
-            <li><strong>Wrong <code>type</code> on passwords or specialized inputs:</strong> Password fields must use <code>type="password"</code> (never <code>type="text"</code>), emails use <code>type="email"</code>, and phone fields use <code>type="tel"</code>.</li>
-            <li><strong>Broken submit button or radio group:</strong> Make sure the submit control uses <code>type="submit"</code> (not <code>type="button"</code> or <code>type="reset"</code>), radio buttons share one <code>name</code>, and void <code>&lt;input&gt;</code> tags have no closing <code>&lt;/input&gt;</code>.</li>
-          </ol>
-          <p>For example: compare this broken workshop registration form with its repaired version below to see all six bugs fixed cleanly.</p>
+          <p>If you omit the <code>method</code> attribute on <code>&lt;form&gt;</code>, the browser silently defaults to <code>GET</code>. That default exposes submitted fields in the browser address bar and sends nothing in the POST request body, so a server script expecting POST data receives an empty submission.</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>HTML</span><span>Broken Form (6 Exam Bugs)</span></div>
-            <pre><code>&lt;form action="/register"&gt; &lt;!-- Bug 1: missing method="post" (defaults to GET) --&gt;
-  &lt;label for="mail"&gt;Email:&lt;/label&gt; &lt;!-- Bug 2: for="mail" does not match id="email" --&gt;
-  &lt;input id="email" name="email" type="email" required&gt;
-
-  &lt;label for="pass"&gt;Password:&lt;/label&gt;
-  &lt;input id="pass" name="pass" type="text" required&gt; &lt;!-- Bug 3: unmasked password --&gt;
-
-  &lt;label for="bio"&gt;Short Note:&lt;/label&gt;
-  &lt;textarea id="bio"&gt;&lt;/textarea&gt; &lt;!-- Bug 4: missing name="bio" --&gt;
-
-  &lt;!-- Bug 5: different names allow both radio buttons to stay checked --&gt;
-  &lt;input type="radio" id="t1" name="track1" value="web"&gt;&lt;label for="t1"&gt;Web&lt;/label&gt;
-  &lt;input type="radio" id="t2" name="track2" value="cloud"&gt;&lt;label for="t2"&gt;Cloud&lt;/label&gt;
-
-  &lt;button type="button"&gt;Register&lt;/button&gt; &lt;!-- Bug 6: type="button" never submits --&gt;
+            <div class="code-block-head"><span>HTML</span><span>Form Skeleton With action and method</span></div>
+            <pre><code>&lt;form action="/login" method="post"&gt;
+  &lt;!-- Input controls go here --&gt;
 &lt;/form&gt;</code></pre>
           </div>
+        </div>
 
-          <div class="code-block">
-            <div class="code-block-head"><span>HTML</span><span>Fixed Form (All 6 Bugs Repaired)</span></div>
-            <pre><code>&lt;form action="/register" method="post"&gt;
-  &lt;label for="email"&gt;Email:&lt;/label&gt;
-  &lt;input id="email" name="email" type="email" required&gt;
-
-  &lt;label for="pass"&gt;Password:&lt;/label&gt;
-  &lt;input id="pass" name="pass" type="password" required&gt;
-
-  &lt;label for="bio"&gt;Short Note:&lt;/label&gt;
-  &lt;textarea id="bio" name="bio"&gt;&lt;/textarea&gt;
-
-  &lt;input type="radio" id="t1" name="track" value="web" required&gt;&lt;label for="t1"&gt;Web&lt;/label&gt;
-  &lt;input type="radio" id="t2" name="track" value="cloud"&gt;&lt;label for="t2"&gt;Cloud&lt;/label&gt;
-
-  &lt;button type="submit"&gt;Register&lt;/button&gt;
-&lt;/form&gt;</code></pre>
+        <figure class="block-b-figure">
+          <div class="block-b-head">
+            <h3 class="block-b-title">How <code>method="post"</code> Compares to Omitting <code>method</code> (Default <code>GET</code>)</h3>
           </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 276" role="img" aria-label="Diagram comparing explicit form method post against omitted method defaulting to get">
+              <rect x="0" y="0" width="880" height="276" rx="10" fill="var(--svg-bg)" />
+              <text x="440" y="32" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="700">Form Delivery: Explicit method="post" vs. Omitted method</text>
+
+              <rect x="28" y="52" width="400" height="202" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+              <text x="228" y="80" text-anchor="middle" fill="var(--sage)" font-size="14.5" font-weight="700">Explicit POST (Recommended for Submissions)</text>
+              <rect x="48" y="96" width="360" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.2" />
+              <text x="228" y="119" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-family="monospace">&lt;form action="/login" method="post"&gt;</text>
+              <text x="228" y="156" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">1. Targets server endpoint /login</text>
+              <text x="228" y="178" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">2. Packs fields inside hidden request body</text>
+              <rect x="48" y="196" width="360" height="42" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.2" />
+              <text x="228" y="214" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">URL stays clean: /login</text>
+              <text x="228" y="231" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Server script reads POST body fields</text>
+
+              <rect x="452" y="52" width="400" height="202" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+              <text x="652" y="80" text-anchor="middle" fill="var(--coral)" font-size="14.5" font-weight="700">Omitted method (Silently Defaults to GET)</text>
+              <rect x="472" y="96" width="360" height="36" rx="6" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.2" />
+              <text x="652" y="119" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-family="monospace">&lt;form action="/login"&gt;</text>
+              <text x="652" y="156" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">1. Browser assumes method="get"</text>
+              <text x="652" y="178" text-anchor="middle" fill="var(--svg-text)" font-size="12.5">2. Appends fields onto URL query string</text>
+              <rect x="472" y="196" width="360" height="42" rx="6" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.2" />
+              <text x="652" y="214" text-anchor="middle" fill="var(--coral)" font-size="12" font-weight="700">/login?user=ali&amp;pass=secret123</text>
+              <text x="652" y="231" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Exposes values; POST-only server gets nothing</text>
+            </svg>
+          </div>
+          <figcaption class="block-b-note">Always write method="post" when submitting sensitive or multi-line form data; leaving method out quietly falls back to GET.</figcaption>
+        </figure>
+
+        <div class="block-a-prose">
+          <h3>Label Wiring (<code>for</code> / <code>id</code>) vs. Submission Key (<code>name</code>)</h3>
+          <p>Form fields use two separate attributes that perform completely different jobs. First, <code>&lt;label for="..."&gt;</code> links a caption to the control whose <code>id</code> attribute matches that exact text. When <code>for</code> and <code>id</code> match character for character, clicking the caption places <strong>cursor focus</strong> (the blinking typing cursor) directly inside the input box. For example: <code>&lt;label for="user-email"&gt;Email&lt;/label&gt;</code> focuses <code>&lt;input id="user-email" ...&gt;</code>.</p>
+          <p>Second, the <code>name</code> attribute defines the key sent to the server when the form is submitted. A server script reads each submitted field by its <code>name</code> attribute, never by its <code>id</code>. If an input has an <code>id</code> but no <code>name</code>, clicking its label still moves the cursor into the box, yet the browser drops that field during submission and the server receives nothing.</p>
+
+          <h3>Shared <code>name</code> for Radio Button Groups</h3>
+          <p>Radio buttons (<code>type="radio"</code>) let a user pick only one choice from a list. To lock a set of radio buttons into one mutually exclusive group, every button in that group must share the exact same <code>name</code> attribute while carrying its own <code>value</code>. For example: giving both a Morning radio button and an Evening radio button <code>name="session"</code> ensures clicking Evening automatically unchecks Morning, whereas giving them different <code>name</code> values allows both to stay selected at once.</p>
+        </div>
+
+        <figure class="block-b-figure">
+          <div class="block-b-head">
+            <h3 class="block-b-title">Browser Focus (<code>for</code>/<code>id</code>) vs. Server Submission (<code>name</code>) &amp; Radio Groups</h3>
+          </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 350" role="img" aria-label="Diagram showing label for matching id for browser focus, name attribute for server submission, and shared name for radio button groups">
+              <rect x="0" y="0" width="880" height="350" rx="10" fill="var(--svg-bg)" />
+
+              <text x="440" y="28" text-anchor="middle" fill="var(--svg-text)" font-size="15.5" font-weight="700">Two Different Jobs: for/id (Browser UI) vs. name (Server Data)</text>
+
+              <rect x="28" y="48" width="224" height="78" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.8" />
+              <text x="140" y="72" text-anchor="middle" fill="var(--amber)" font-size="13.5" font-weight="700">Clickable Label</text>
+              <text x="140" y="95" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-family="monospace">&lt;label for="phone-in"&gt;</text>
+              <text x="140" y="114" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Phone:&lt;/label&gt;</text>
+
+              <line x1="252" y1="87" x2="314" y2="87" stroke="var(--amber)" stroke-width="2.2" />
+              <polygon points="311,81 323,87 311,93" fill="var(--amber)" />
+              <rect x="256" y="59" width="58" height="20" rx="4" fill="var(--svg-bg)" />
+              <text x="285" y="73" text-anchor="middle" fill="var(--amber)" font-size="11" font-weight="700">focuses</text>
+
+              <rect x="326" y="40" width="244" height="94" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.8" />
+              <text x="448" y="62" text-anchor="middle" fill="var(--cobalt)" font-size="13.5" font-weight="700">Input Control</text>
+              <text x="448" y="83" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-family="monospace">&lt;input type="tel"</text>
+              <text x="448" y="102" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700" font-family="monospace">  id="phone-in"</text>
+              <text x="448" y="121" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700" font-family="monospace">  name="phone"&gt;</text>
+
+              <line x1="570" y1="87" x2="632" y2="87" stroke="var(--sage)" stroke-width="2.2" />
+              <polygon points="629,81 641,87 629,93" fill="var(--sage)" />
+              <rect x="574" y="59" width="58" height="20" rx="4" fill="var(--svg-bg)" />
+              <text x="603" y="73" text-anchor="middle" fill="var(--sage)" font-size="11" font-weight="700">submits</text>
+
+              <rect x="644" y="48" width="208" height="78" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
+              <text x="748" y="72" text-anchor="middle" fill="var(--sage)" font-size="13.5" font-weight="700">Server Receives</text>
+              <text x="748" y="95" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-family="monospace">phone = "0551234567"</text>
+              <text x="748" y="114" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Reads name, ignores id</text>
+
+              <line x1="28" y1="154" x2="852" y2="154" stroke="var(--svg-border)" stroke-width="1" />
+              <text x="440" y="178" text-anchor="middle" fill="var(--svg-text)" font-size="15.5" font-weight="700">Radio Group Wiring: Shared name Controls Single Selection</text>
+
+              <rect x="28" y="196" width="400" height="132" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.8" />
+              <text x="228" y="220" text-anchor="middle" fill="var(--coral)" font-size="13.5" font-weight="700">Broken: Different name Attributes</text>
+              <circle cx="58" cy="245" r="7" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="2" />
+              <circle cx="58" cy="245" r="3.5" fill="var(--coral)" />
+              <text x="74" y="249" fill="var(--svg-text)" font-size="12" font-family="monospace">name="planA" value="basic" (Basic)</text>
+              <circle cx="58" cy="272" r="7" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="2" />
+              <circle cx="58" cy="272" r="3.5" fill="var(--coral)" />
+              <text x="74" y="276" fill="var(--svg-text)" font-size="12" font-family="monospace">name="planB" value="pro"   (Pro)</text>
+              <text x="228" y="308" text-anchor="middle" fill="var(--coral)" font-size="12" font-weight="700">Bug: Both radio buttons stay checked at once</text>
+
+              <rect x="452" y="196" width="400" height="132" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
+              <text x="652" y="220" text-anchor="middle" fill="var(--sage)" font-size="13.5" font-weight="700">Fixed: Identical Shared name="plan"</text>
+              <circle cx="482" cy="245" r="7" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="2" />
+              <circle cx="482" cy="245" r="3.5" fill="var(--sage)" />
+              <text x="498" y="249" fill="var(--svg-text)" font-size="12" font-family="monospace">name="plan" value="basic" (Basic)</text>
+              <circle cx="482" cy="272" r="7" fill="var(--svg-bg)" stroke="var(--svg-muted)" stroke-width="2" />
+              <text x="498" y="276" fill="var(--svg-text)" font-size="12" font-family="monospace">name="plan" value="pro"   (Pro)</text>
+              <text x="652" y="308" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">Fixed: Picking Pro clears Basic automatically</text>
+            </svg>
+          </div>
+          <figcaption class="block-b-note">Matching for and id connects a label to its input in the browser, while name supplies the key to the server and links radio choices into one group.</figcaption>
+        </figure>
+
+        <div class="block-c">
+          <div class="block-c-label">Quick Reference: Form Attributes &amp; Wiring Contrasts</div>
+          <div class="block-c-versus">
+            <div class="versus-pair">
+              <div class="versus-card">
+                <h4><code>method="post"</code></h4>
+                <p>Sends form values inside the hidden HTTP request body so sensitive inputs stay out of the URL.</p>
+                <p><strong>Example:</strong> <code>&lt;form action="/checkout" method="post"&gt;</code> keeps billing details out of the address bar.</p>
+              </div>
+              <span class="versus-badge">VS</span>
+              <div class="versus-card">
+                <h4>Omitted <code>method</code> (Defaults to <code>GET</code>)</h4>
+                <p>Silently switches to <code>GET</code> and appends every field onto the visible URL query string.</p>
+                <p><strong>Example:</strong> <code>&lt;form action="/checkout"&gt;</code> leaks inputs in <code>/checkout?card=...</code> and breaks POST scripts.</p>
+              </div>
+            </div>
+
+            <div class="versus-pair">
+              <div class="versus-card">
+                <h4><code>for</code> and <code>id</code></h4>
+                <p>Pairs a <code>&lt;label&gt;</code> caption with one control in the browser so clicking the text moves cursor focus.</p>
+                <p><strong>Example:</strong> <code>&lt;label for="city-box"&gt;City&lt;/label&gt;</code> focuses <code>&lt;input id="city-box" ...&gt;</code>.</p>
+              </div>
+              <span class="versus-badge">VS</span>
+              <div class="versus-card">
+                <h4><code>name</code></h4>
+                <p>Sets the submission key read by the server script and groups radio buttons into a single-choice set.</p>
+                <p><strong>Example:</strong> <code>name="city"</code> delivers the typed city to the server; <code>name="tier"</code> links radio choices.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exam-trap">
+            <div class="exam-trap-head">Exam Trap</div>
+            <h4>Having <code>id</code> Without <code>name</code></h4>
+            <p><strong>Trap:</strong> Seeing <code>&lt;label for="zip"&gt;ZIP&lt;/label&gt;&lt;input id="zip" type="text"&gt;</code> and assuming the form will send the ZIP code because clicking the label works.</p>
+            <p><strong>Rule:</strong> Browser click focus checks <code>for</code> against <code>id</code>, whereas form submission checks <code>name</code>. Without <code>name="zip"</code>, the server receives nothing for that field.</p>
+          </div>
+
+          <div class="topic-check" data-correct="1" data-explanation="Setting for='room-in' to match id='room-in' enables label click focus, adding name='room' ensures the server receives the value, and sharing name='meal' across both radio buttons restricts selection to one option.">
+            <div class="quiz-eyebrow">Topic Knowledge Check</div>
+            <p class="quiz-question">A hotel reservation form has <code>&lt;label for="room"&gt;Room Code&lt;/label&gt;&lt;input type="text" id="room-in"&gt;</code> and two radio buttons with <code>name="opt1"</code> and <code>name="opt2"</code> for meal plans. Clicking the Room Code label fails to focus the box, the server gets no room code, and both meal radio buttons stay checked. Which fix repairs all three issues?</p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Change the label to <code>name="room-in"</code>, add <code>action="/room"</code> on the input, and give both radio buttons <code>id="meal"</code>.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Change the label to <code>for="room-in"</code>, add <code>name="room"</code> to the text input, and give both radio buttons <code>name="meal"</code>.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Remove <code>id="room-in"</code>, switch the form to <code>method="get"</code>, and change both radio buttons to <code>type="checkbox"</code>.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Change the text input to <code>for="room"</code>, add <code>value="room"</code> on the label, and wrap both radio buttons in a closing <code>&lt;/input&gt;</code> tag.</span></button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TOPIC 2 ==================== -->
+      <section id="topic-2" class="topic-section">
+        <div class="topic-head">
+          <h2>2. Input Types, Controls, and 4-Error Form Debugging</h2>
+          <span class="tag tag-tested">Final Exam Focus</span>
+        </div>
+        <p class="topic-summary">Choosing the right <code>type</code>, pairing <code>&lt;select&gt;</code> and <code>&lt;textarea&gt;</code> with <code>name</code>, applying <code>required</code> or <code>disabled</code>, and using <code>type="submit"</code> keeps forms functional and lets you spot exam defects in seconds.</p>
+
+        <div class="block-a-prose">
+          <h3>Core HTML Input Types</h3>
+          <p>Because <code>&lt;input&gt;</code> is a void element, changing its <code>type</code> attribute turns the same tag into different controls:</p>
+          <ul>
+            <li><strong><code>text</code>:</strong> Accepts plain single-line text with characters visible on screen (for example: usernames or street names).</li>
+            <li><strong><code>password</code>:</strong> Masks typed characters with dots or bullets on screen so onlookers cannot read them. Visual masking alone does not encrypt network traffic, so always pair password fields with <code>method="post"</code>.</li>
+            <li><strong><code>email</code>:</strong> Accepts an email address and lets the browser check for an <code>@</code> format before submission.</li>
+            <li><strong><code>number</code>:</strong> Accepts numeric values (such as quantity or age).</li>
+            <li><strong><code>tel</code>:</strong> Accepts telephone numbers (for example: <code>&lt;input id="phone" name="phone" type="tel"&gt;</code>).</li>
+            <li><strong><code>radio</code> and <code>checkbox</code>:</strong> <code>radio</code> picks one option from a shared-<code>name</code> group, whereas <code>checkbox</code> lets users toggle zero, one, or multiple independent choices.</li>
+          </ul>
+
+          <h3>Dropdowns (<code>&lt;select&gt;</code>), Multi-Line Text (<code>&lt;textarea&gt;</code>), and Field States</h3>
+          <p>Unlike <code>&lt;input&gt;</code>, two common form controls use opening and closing tags. A dropdown list uses <code>&lt;select name="..."&gt;</code> wrapping one or more <code>&lt;option value="..."&gt;...&lt;/option&gt;</code> choices. A multi-line text box uses <code>&lt;textarea id="..." name="..."&gt;&lt;/textarea&gt;</code>, and it still requires a <code>name</code> attribute for the server to receive what the user typed.</p>
+          <p>Two boolean attributes (attributes written without needing a value) control whether a user must fill or can edit a field. Adding <code>required</code> stops form submission until the user fills in that control. Adding <code>disabled</code> greys out and locks a control so users cannot edit or click it, and the browser skips disabled fields when submitting the form.</p>
+
+          <h3>Submit Controls: <code>type="submit"</code> vs. <code>type="button"</code> and <code>type="reset"</code></h3>
+          <p>Every working form needs a control that actually triggers submission, written as either <code>&lt;input type="submit" value="Send"&gt;</code> or <code>&lt;button type="submit"&gt;Send&lt;/button&gt;</code>. By contrast, <code>type="button"</code> creates a clickable button that does nothing on its own without JavaScript, and <code>type="reset"</code> clears every field back to its initial state without sending data to the server.</p>
         </div>
 
         <div class="live-preview-box" data-live-preview>
           <div class="live-preview-bar">
-            <span class="live-preview-title">Live Output: Working Tech Workshop Registration Form</span>
+            <span class="live-preview-title">Live Output: Form Input Types, Select, Textarea, and Submit vs. Reset</span>
             <span class="tag">Rendered Preview</span>
           </div>
           <div class="live-preview-grid">
             <pre class="live-preview-code"><code></code></pre>
-            <iframe class="live-preview-frame" title="Tech Workshop Registration Form Preview"></iframe>
+            <iframe class="live-preview-frame" title="HTML Form Controls Live Preview"></iframe>
           </div>
           <template class="preview-src">
-<form action="https://example.org/register" method="post">
+<form action="/demo" method="post">
   <p>
-    <label for="preview-ws-email">Email:</label>
-    <input id="preview-ws-email" name="email" type="email" placeholder="nora@campus.edu" required />
+    <label for="pv-email">Email:</label>
+    <input id="pv-email" name="email" type="email" required />
   </p>
   <p>
-    <label for="preview-ws-pass">Password:</label>
-    <input id="preview-ws-pass" name="pass" type="password" placeholder="Hidden dots" required />
+    <label for="pv-pass">Password:</label>
+    <input id="pv-pass" name="pass" type="password" required />
   </p>
   <p>
-    <label for="preview-ws-phone">Phone:</label>
-    <input id="preview-ws-phone" name="phone" type="tel" placeholder="055-010-2200" />
+    <label for="pv-tel">Phone:</label>
+    <input id="pv-tel" name="phone" type="tel" />
   </p>
   <p>
-    Track:
-    <input id="preview-ws-web" name="track" type="radio" value="web" checked />
-    <label for="preview-ws-web">Web</label>
-    <input id="preview-ws-cloud" name="track" type="radio" value="cloud" />
-    <label for="preview-ws-cloud">Cloud</label>
+    <label for="pv-qty">Seats:</label>
+    <input id="pv-qty" name="seats" type="number" value="2" />
   </p>
   <p>
-    <label for="preview-ws-session">Session:</label>
-    <select id="preview-ws-session" name="session">
-      <option value="">Choose a time</option>
-      <option value="am">Morning</option>
-      <option value="pm">Evening</option>
+    <input id="pv-agree" name="agree" type="checkbox" value="yes" />
+    <label for="pv-agree">Send updates</label>
+  </p>
+  <p>
+    <label for="pv-topic">Topic:</label>
+    <select id="pv-topic" name="topic">
+      <option value="support">Support</option>
+      <option value="billing">Billing</option>
     </select>
   </p>
   <p>
-    <label for="preview-ws-note">Note:</label>
-    <textarea id="preview-ws-note" name="note" rows="2" cols="24"></textarea>
+    <label for="pv-msg">Message:</label>
+    <textarea id="pv-msg" name="msg" rows="2" cols="24"></textarea>
   </p>
   <p>
-    <button type="submit">Register</button>
+    <button type="submit">Send</button>
     <input type="reset" value="Clear" />
+    <button type="button" disabled>Locked</button>
   </p>
 </form>
           </template>
         </div>
 
-        <figure class="block-b-figure" data-fig-tabs>
+        <figure class="block-b-figure">
           <div class="block-b-head">
-            <h3 class="block-b-title">Form Wiring: <code>for</code>/<code>id</code> vs. <code>name</code> &amp; Radio Groups</h3>
-            <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="t1-wiring" data-variant="amber" data-note="for and id wire the clickable label inside the browser, while name sets the key sent to PHP or the server on submission.">Label for/id vs. Submitted name</button>
-              <button type="button" class="fig-pill" data-target="t1-radio" data-variant="cobalt" data-note="Radio buttons enforce a single choice only when every option in the group shares the exact same name attribute.">Radio Single-Select vs. Broken</button>
-            </div>
+            <h3 class="block-b-title">Button Types (<code>submit</code> vs. <code>button</code> vs. <code>reset</code>) &amp; Password Masking</h3>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 270" role="img" aria-label="HTML form label id name wiring and radio group behavior diagram">
-              <rect x="0" y="0" width="880" height="270" rx="10" fill="var(--svg-bg)" />
+            <svg viewBox="0 0 880 300" role="img" aria-label="Diagram comparing submit, button, and reset controls alongside password input masking">
+              <rect x="0" y="0" width="880" height="300" rx="10" fill="var(--svg-bg)" />
+              <text x="440" y="30" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="700">Action Buttons and Password Masking</text>
 
-              <g data-fig-panel="t1-wiring">
-                <text x="440" y="34" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="700">Two Different Jobs: for/id (Browser UI) vs. name (Server Data)</text>
+              <rect x="28" y="48" width="260" height="134" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+              <text x="158" y="76" text-anchor="middle" fill="var(--sage)" font-size="14.5" font-weight="700">type="submit"</text>
+              <text x="158" y="100" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-family="monospace">&lt;button type="submit"&gt;</text>
+              <text x="158" y="124" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Checks required fields</text>
+              <text x="158" y="144" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Sends data to action URL</text>
+              <text x="158" y="168" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">Result: Submits form</text>
 
-                <rect x="34" y="72" width="230" height="84" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.8" />
-                <text x="149" y="98" text-anchor="middle" fill="var(--amber)" font-size="13.5" font-weight="700">Clickable Label</text>
-                <text x="149" y="122" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-family="monospace">&lt;label for="phone-in"&gt;</text>
-                <text x="149" y="142" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Phone Number:&lt;/label&gt;</text>
+              <rect x="310" y="48" width="260" height="134" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+              <text x="440" y="76" text-anchor="middle" fill="var(--coral)" font-size="14.5" font-weight="700">type="button"</text>
+              <text x="440" y="100" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-family="monospace">&lt;button type="button"&gt;</text>
+              <text x="440" y="124" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Plain clickable button</text>
+              <text x="440" y="144" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Does nothing without JavaScript</text>
+              <text x="440" y="168" text-anchor="middle" fill="var(--coral)" font-size="12" font-weight="700">Result: Never submits</text>
 
-                <line x1="264" y1="114" x2="322" y2="114" stroke="var(--amber)" stroke-width="2.2" />
-                <polygon points="319,108 331,114 319,120" fill="var(--amber)" />
-                <rect x="268" y="84" width="54" height="20" rx="4" fill="var(--svg-bg)" />
-                <text x="295" y="98" text-anchor="middle" fill="var(--amber)" font-size="11" font-weight="700">focuses</text>
+              <rect x="592" y="48" width="260" height="134" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+              <text x="722" y="76" text-anchor="middle" fill="var(--amber)" font-size="14.5" font-weight="700">type="reset"</text>
+              <text x="722" y="100" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-family="monospace">&lt;input type="reset"&gt;</text>
+              <text x="722" y="124" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Wipes all entered values</text>
+              <text x="722" y="144" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Restores starting defaults</text>
+              <text x="722" y="168" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700">Result: Never submits</text>
 
-                <rect x="334" y="62" width="256" height="106" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.8" />
-                <text x="462" y="88" text-anchor="middle" fill="var(--cobalt)" font-size="13.5" font-weight="700">Input Control</text>
-                <text x="462" y="112" text-anchor="middle" fill="var(--svg-text)" font-size="12" font-family="monospace">&lt;input type="tel"</text>
-                <text x="462" y="132" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700" font-family="monospace">  id="phone-in"</text>
-                <text x="462" y="152" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700" font-family="monospace">  name="phone"&gt;</text>
-
-                <line x1="590" y1="114" x2="648" y2="114" stroke="var(--sage)" stroke-width="2.2" />
-                <polygon points="645,108 657,114 645,120" fill="var(--sage)" />
-                <rect x="594" y="84" width="54" height="20" rx="4" fill="var(--svg-bg)" />
-                <text x="621" y="98" text-anchor="middle" fill="var(--sage)" font-size="11" font-weight="700">submits</text>
-
-                <rect x="660" y="72" width="186" height="84" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
-                <text x="753" y="98" text-anchor="middle" fill="var(--sage)" font-size="13.5" font-weight="700">Sent to Server</text>
-                <text x="753" y="124" text-anchor="middle" fill="var(--svg-text)" font-size="12.5" font-family="monospace">$_POST["phone"]</text>
-                <text x="753" y="144" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Uses name, NOT id</text>
-
-                <rect x="34" y="192" width="812" height="52" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.4" />
-                <text x="440" y="214" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">Common Bug: Having id="phone-in" Without a name Attribute</text>
-                <text x="440" y="234" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Clicking the label still focuses the box, but the browser drops the field completely when submitting the form.</text>
-              </g>
-
-              <g data-fig-panel="t1-radio" style="display:none">
-                <text x="440" y="34" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="700">How the name Attribute Controls Radio Button Groups</text>
-
-                <rect x="36" y="56" width="388" height="186" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.8" />
-                <text x="230" y="84" text-anchor="middle" fill="var(--coral)" font-size="14.5" font-weight="700">Broken: Missing or Different name</text>
-
-                <circle cx="80" cy="122" r="8" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="2" />
-                <circle cx="80" cy="122" r="4" fill="var(--coral)" />
-                <text x="98" y="126" fill="var(--svg-text)" font-size="12" font-family="monospace">name="track1"  (Web)</text>
-
-                <circle cx="80" cy="158" r="8" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="2" />
-                <circle cx="80" cy="158" r="4" fill="var(--coral)" />
-                <text x="98" y="162" fill="var(--svg-text)" font-size="12" font-family="monospace">name="track2"  (Cloud)</text>
-
-                <rect x="60" y="184" width="340" height="42" rx="6" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.2" />
-                <text x="230" y="202" text-anchor="middle" fill="var(--coral)" font-size="12" font-weight="700">Result: BOTH stay selected at once!</text>
-                <text x="230" y="219" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Browser treats them as unrelated groups</text>
-
-                <rect x="456" y="56" width="388" height="186" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
-                <text x="650" y="84" text-anchor="middle" fill="var(--sage)" font-size="14.5" font-weight="700">Fixed: Identical Shared name="track"</text>
-
-                <circle cx="500" cy="122" r="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="2" />
-                <circle cx="500" cy="122" r="4" fill="var(--sage)" />
-                <text x="518" y="126" fill="var(--svg-text)" font-size="12" font-family="monospace">name="track" value="web" (Web)</text>
-
-                <circle cx="500" cy="158" r="8" fill="var(--svg-bg)" stroke="var(--svg-muted)" stroke-width="2" />
-                <text x="518" y="162" fill="var(--svg-text)" font-size="12" font-family="monospace">name="track" value="cloud" (Cloud)</text>
-
-                <rect x="480" y="184" width="340" height="42" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.2" />
-                <text x="650" y="202" text-anchor="middle" fill="var(--sage)" font-size="12" font-weight="700">Result: Exactly ONE option selected</text>
-                <text x="650" y="219" text-anchor="middle" fill="var(--svg-muted)" font-size="11.5">Picking Cloud automatically clears Web</text>
-              </g>
+              <rect x="28" y="200" width="824" height="78" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.8" />
+              <text x="440" y="224" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">Password Input Rule: Always Use type="password" (Never type="text")</text>
+              <text x="235" y="252" text-anchor="middle" fill="var(--coral)" font-size="12.5" font-family="monospace">type="text"     -&gt;  myPass99</text>
+              <text x="645" y="252" text-anchor="middle" fill="var(--sage)" font-size="12.5" font-family="monospace">type="password" -&gt;  ••••••••</text>
             </svg>
           </div>
-          <figcaption class="block-b-note">for and id wire the clickable label inside the browser, while name sets the key sent to PHP or the server on submission.</figcaption>
+          <figcaption class="block-b-note">Only type="submit" sends the form; type="button" stays inert without JavaScript, type="reset" clears inputs, and type="password" hides typed characters.</figcaption>
+        </figure>
+
+        <div class="block-a-prose">
+          <h3>5-Point Form Debugging Checklist (Spotting 4-Error Forms)</h3>
+          <p>When an exam question gives you a broken form and asks you to fix 4 functional errors, scan the markup top to bottom using these 5 checks:</p>
+          <ol>
+            <li><strong>Check <code>&lt;form&gt;</code> attributes:</strong> Confirm <code>action="..."</code> points to the required URL and <code>method="post"</code> is present (omitting <code>method</code> defaults to <code>GET</code>).</li>
+            <li><strong>Check <code>&lt;label for&gt;</code> and <code>id</code> pairs:</strong> Confirm every label's <code>for</code> matches its control's <code>id</code> character for character so clicking the label focuses the field.</li>
+            <li><strong>Check <code>name</code> on every submitted field:</strong> Confirm every <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, and <code>&lt;textarea&gt;</code> has a <code>name</code> attribute so the server receives its value.</li>
+            <li><strong>Check input <code>type</code> and radio groups:</strong> Confirm password fields use <code>type="password"</code> (not <code>type="text"</code>), email/phone fields use <code>email</code>/<code>tel</code>, and radio buttons in one group share the same <code>name</code>.</li>
+            <li><strong>Check the submit button:</strong> Confirm the submit button uses <code>type="submit"</code> rather than <code>type="button"</code> or <code>type="reset"</code>, and verify void <code>&lt;input&gt;</code> tags have no closing <code>&lt;/input&gt;</code>.</li>
+          </ol>
+
+          <p>For example: compare the broken support ticket form below (which contains 4 functional errors) against its fixed version.</p>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>HTML</span><span>Broken Support Ticket Form (4 Errors)</span></div>
+            <pre><code>&lt;form action="/ticket"&gt; &lt;!-- 1. Missing method="post" (defaults to GET) --&gt;
+  &lt;label for="custMail"&gt;Email:&lt;/label&gt; &lt;!-- 2. for="custMail" mismatches id="email" --&gt;
+  &lt;input id="email" name="email" type="email" required&gt;&lt;br&gt;
+
+  &lt;label for="details"&gt;Issue:&lt;/label&gt;
+  &lt;textarea id="details"&gt;&lt;/textarea&gt;&lt;br&gt; &lt;!-- 3. Missing name="details" --&gt;
+
+  &lt;button type="button"&gt;Open Ticket&lt;/button&gt; &lt;!-- 4. type="button" never submits --&gt;
+&lt;/form&gt;</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>HTML</span><span>Fixed Support Ticket Form</span></div>
+            <pre><code>&lt;form action="/ticket" method="post"&gt;
+  &lt;label for="email"&gt;Email:&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" required&gt;&lt;br&gt;
+
+  &lt;label for="details"&gt;Issue:&lt;/label&gt;
+  &lt;textarea id="details" name="details"&gt;&lt;/textarea&gt;&lt;br&gt;
+
+  &lt;button type="submit"&gt;Open Ticket&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+          </div>
+        </div>
+
+        <figure class="block-b-figure">
+          <div class="block-b-head">
+            <h3 class="block-b-title">Visual Scanner: Spotting Common Form Errors Top to Bottom</h3>
+          </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 310" role="img" aria-label="Visual form scanner highlighting five common form bugs top to bottom">
+              <rect x="0" y="0" width="880" height="310" rx="10" fill="var(--svg-bg)" />
+              <text x="440" y="30" text-anchor="middle" fill="var(--svg-text)" font-size="16" font-weight="700">5-Point Form Scanner: Spot Every Exam Bug Top to Bottom</text>
+
+              <rect x="28" y="48" width="436" height="240" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.6" />
+              <text x="46" y="82" fill="var(--coral)" font-size="12.5" font-weight="700" font-family="monospace">1  &lt;form action="/apply"&gt;</text>
+              <text x="46" y="116" fill="var(--amber)" font-size="12.5" font-weight="700" font-family="monospace">2  &lt;label for="userMail"&gt;Email&lt;/label&gt;</text>
+              <text x="46" y="138" fill="var(--svg-muted)" font-size="12" font-family="monospace">   &lt;input id="email" name="email"&gt;</text>
+              <text x="46" y="176" fill="var(--cobalt)" font-size="12.5" font-weight="700" font-family="monospace">3  &lt;input id="pin" name="pin" type="text"&gt;</text>
+              <text x="46" y="216" fill="var(--coral)" font-size="12.5" font-weight="700" font-family="monospace">4  &lt;textarea id="msg"&gt;&lt;/textarea&gt;</text>
+              <text x="46" y="256" fill="var(--amber)" font-size="12.5" font-weight="700" font-family="monospace">5  &lt;button type="button"&gt;Send&lt;/button&gt;</text>
+
+              <line x1="464" y1="78" x2="496" y2="78" stroke="var(--coral)" stroke-width="2" stroke-dasharray="4 3" />
+              <line x1="464" y1="122" x2="496" y2="122" stroke="var(--amber)" stroke-width="2" stroke-dasharray="4 3" />
+              <line x1="464" y1="172" x2="496" y2="172" stroke="var(--cobalt)" stroke-width="2" stroke-dasharray="4 3" />
+              <line x1="464" y1="212" x2="496" y2="212" stroke="var(--coral)" stroke-width="2" stroke-dasharray="4 3" />
+              <line x1="464" y1="252" x2="496" y2="252" stroke="var(--amber)" stroke-width="2" stroke-dasharray="4 3" />
+
+              <rect x="496" y="60" width="356" height="36" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.6" />
+              <text x="512" y="83" fill="var(--svg-text)" font-size="12.5" font-weight="700">1. Missing method="post" (defaults to GET)</text>
+
+              <rect x="496" y="104" width="356" height="36" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.6" />
+              <text x="512" y="127" fill="var(--svg-text)" font-size="12.5" font-weight="700">2. for="userMail" mismatches id="email"</text>
+
+              <rect x="496" y="154" width="356" height="36" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.6" />
+              <text x="512" y="177" fill="var(--svg-text)" font-size="12.5" font-weight="700">3. Password uses type="text" (not masked)</text>
+
+              <rect x="496" y="194" width="356" height="36" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.6" />
+              <text x="512" y="217" fill="var(--svg-text)" font-size="12.5" font-weight="700">4. &lt;textarea&gt; missing name="msg"</text>
+
+              <rect x="496" y="234" width="356" height="36" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.6" />
+              <text x="512" y="257" fill="var(--svg-text)" font-size="12.5" font-weight="700">5. type="button" fails to submit form</text>
+            </svg>
+          </div>
+          <figcaption class="block-b-note">Scan from &lt;form&gt; down to the submit button: check method/action, label for/id, every name attribute, input types, and type="submit".</figcaption>
         </figure>
 
         <div class="block-c">
-          <div class="block-c-label">Quick Reference: 6-Point Form Control &amp; Debugging Comparator</div>
-          <div class="block-c-pin" data-pin-comparator>
-            <div class="pin-bar">
-              <div class="pin-select-group"><label>Compare A</label><select class="pin-select-a"></select></div>
-              <div class="pin-select-group"><label>Compare B</label><select class="pin-select-b"></select></div>
-            </div>
-            <div class="pin-grid">
-              <div class="pin-col pin-col-a"></div>
-              <div class="pin-col pin-col-b"></div>
-            </div>
-            <script type="application/json" class="pin-data">
-              {
-                "fields": ["Primary Job", "Key Attribute Rule", "Submission Effect", "Fresh Example (Hotel Booking)"],
-                "items": [
-                  {
-                    "name": "id vs. name",
-                    "values": {
-                      "Primary Job": "id targets one element inside the page; name labels the field for form submission.",
-                      "Key Attribute Rule": "id must be unique and matches <label for>; name is required on every submitted field.",
-                      "Submission Effect": "Only controls with a name attribute arrive in PHP $_POST or $_GET.",
-                      "Fresh Example (Hotel Booking)": "id='guest-id' links the Room Guest label, while name='guestName' sends the typed name."
-                    }
-                  },
-                  {
-                    "name": "method='post' vs. Default GET",
-                    "values": {
-                      "Primary Job": "method sets whether form fields travel in the request body (POST) or URL (GET).",
-                      "Key Attribute Rule": "Always write method='post' explicitly; omitting method silently defaults to GET.",
-                      "Submission Effect": "GET exposes values in the URL and never populates PHP $_POST.",
-                      "Fresh Example (Hotel Booking)": "Use <form action='/book' method='post'> so guest contact details stay out of the URL."
-                    }
-                  },
-                  {
-                    "name": "type='submit' vs. button / reset",
-                    "values": {
-                      "Primary Job": "submit sends the form to action; button is inert without JS; reset clears fields.",
-                      "Key Attribute Rule": "Use <input type='submit' value='Book'> or <button type='submit'>Book</button>.",
-                      "Submission Effect": "Only submit triggers browser validation and sends the HTTP request.",
-                      "Fresh Example (Hotel Booking)": "Change <button type='button'>Confirm</button> to type='submit' so booking sends."
-                    }
-                  },
-                  {
-                    "name": "type='password' vs. type='text'",
-                    "values": {
-                      "Primary Job": "password hides typed characters with dots; text shows characters openly.",
-                      "Key Attribute Rule": "Always pair password fields with method='post' over HTTPS.",
-                      "Submission Effect": "Both transmit the typed string; password masking is visual only.",
-                      "Fresh Example (Hotel Booking)": "Use type='password' for the loyalty PIN and type='text' for the guest name."
-                    }
-                  },
-                  {
-                    "name": "radio vs. checkbox",
-                    "values": {
-                      "Primary Job": "radio allows one choice from a group; checkbox allows zero, one, or many choices.",
-                      "Key Attribute Rule": "Radio buttons must share the exact same name; checkboxes toggle independently.",
-                      "Submission Effect": "Only checked options send their name=value pairs.",
-                      "Fresh Example (Hotel Booking)": "radio picks Single vs. Suite bed type; checkboxes pick Breakfast and Shuttle."
-                    }
-                  },
-                  {
-                    "name": "<select> vs. <textarea>",
-                    "values": {
-                      "Primary Job": "<select> offers fixed dropdown choices; <textarea> accepts multi-line free text.",
-                      "Key Attribute Rule": "<select> wraps <option value='...'> items; <textarea> is paired and still needs name.",
-                      "Submission Effect": "Both submit their chosen option or text under their name attribute.",
-                      "Fresh Example (Hotel Booking)": "<select name='nights'> picks stay length; <textarea name='note'> sends arrival notes."
-                    }
-                  }
-                ]
-              }
-            </script>
+          <div class="block-c-label">Quick Reference: Form Controls &amp; Debugging Rules</div>
+          <div class="block-c-table-wrap">
+            <table class="block-c-table">
+              <thead>
+                <tr>
+                  <th>Control or Attribute</th>
+                  <th>Purpose</th>
+                  <th>Common Mistake</th>
+                  <th>Fresh Example (Library Card)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>type="password"</code></td>
+                  <td>Masks sensitive characters on screen</td>
+                  <td>Using <code>type="text"</code> instead</td>
+                  <td><code>&lt;input id="pin" name="pin" type="password"&gt;</code></td>
+                </tr>
+                <tr>
+                  <td><code>type="email"</code> / <code>tel</code> / <code>number</code></td>
+                  <td>Matches email, phone, or numeric input</td>
+                  <td>Using mismatched <code>type</code> or missing <code>name</code></td>
+                  <td><code>&lt;input id="mobile" name="mobile" type="tel"&gt;</code></td>
+                </tr>
+                <tr>
+                  <td><code>&lt;select&gt;</code> &amp; <code>&lt;option&gt;</code></td>
+                  <td>Dropdown list of fixed choices</td>
+                  <td>Missing <code>name</code> on <code>&lt;select&gt;</code></td>
+                  <td><code>&lt;select name="branch"&gt;&lt;option value="main"&gt;Main&lt;/option&gt;&lt;/select&gt;</code></td>
+                </tr>
+                <tr>
+                  <td><code>&lt;textarea&gt;</code></td>
+                  <td>Multi-line free-text box</td>
+                  <td>Adding <code>id</code> only and forgetting <code>name</code></td>
+                  <td><code>&lt;textarea id="notes" name="notes"&gt;&lt;/textarea&gt;</code></td>
+                </tr>
+                <tr>
+                  <td><code>required</code> / <code>disabled</code></td>
+                  <td>Requires entry / locks and skips field</td>
+                  <td>Putting <code>disabled</code> on a submit button by mistake</td>
+                  <td><code>&lt;input name="cardId" type="text" required&gt;</code></td>
+                </tr>
+                <tr>
+                  <td><code>type="submit"</code></td>
+                  <td>Validates and sends form to <code>action</code></td>
+                  <td>Using <code>type="button"</code> or <code>type="reset"</code></td>
+                  <td><code>&lt;button type="submit"&gt;Issue Card&lt;/button&gt;</code></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Six Silent Form Bugs Tested on the Final Exam</h4>
-            <p><strong>Trap:</strong> Forgetting <code>action</code> or <code>method="post"</code> (defaults to GET), omitting <code>name</code> on an <code>&lt;input&gt;</code> or <code>&lt;textarea&gt;</code> (so PHP gets nothing), mismatching <code>&lt;label for&gt;</code> with <code>id</code>, leaving passwords as <code>type="text"</code>, or using <code>type="button"</code> or <code>type="reset"</code> instead of <code>type="submit"</code>.</p>
-            <p><strong>Rule:</strong> Check every broken form top to bottom: (1) <code>action</code> and <code>method="post"</code> on <code>&lt;form&gt;</code>, (2) exact matching <code>for</code>/<code>id</code> on every label pair, (3) <code>name</code> on every submitted field including <code>&lt;textarea&gt;</code>, (4) <code>type="password"</code> for passwords, (5) shared <code>name</code> on radio groups, and (6) <code>type="submit"</code> on the submit button.</p>
+            <h4><code>&lt;textarea&gt;</code> Without <code>name</code> &amp; Non-Submitting Buttons</h4>
+            <p><strong>Trap:</strong> Seeing <code>&lt;textarea id="notes"&gt;&lt;/textarea&gt;</code> or <code>&lt;button type="button"&gt;Save&lt;/button&gt;</code> and assuming both work because the box renders and the button looks clickable.</p>
+            <p><strong>Rule:</strong> Every control that sends data (including <code>&lt;textarea&gt;</code> and <code>&lt;select&gt;</code>) must have a <code>name</code> attribute, and the submit control must be <code>type="submit"</code> (never <code>type="button"</code> or <code>type="reset"</code>).</p>
           </div>
 
-          <div class="topic-check" data-correct="2" data-explanation="An input without a name attribute is omitted from form submission even when it has an id, and type='button' never submits a form unless changed to type='submit' (or <button type='submit'>).">
+          <div class="topic-check" data-correct="2" data-explanation="Changing input type='reset' to type='submit' makes the button send the form instead of clearing it, and adding name='reason' on <textarea> ensures the server receives the typed text.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A checkout discount form has <code>&lt;form action="/apply-coupon" method="post"&gt;&lt;label for="code"&gt;Coupon:&lt;/label&gt;&lt;input type="text" id="code"&gt;&lt;input type="button" value="Apply"&gt;&lt;/form&gt;</code>. Clicking the label focuses the input box, yet clicking Apply never sends the coupon code to the server. Which fix resolves both problems?</p>
+            <p class="quiz-question">A course drop request form uses <code>&lt;form action="/drop" method="post"&gt;&lt;label for="reason"&gt;Reason&lt;/label&gt;&lt;textarea id="reason" required&gt;&lt;/textarea&gt;&lt;input type="reset" value="Confirm Drop"&gt;&lt;/form&gt;</code>. Clicking Confirm Drop clears the text instead of submitting, and the reason text would never reach the server anyway. Which fix resolves both defects?</p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Change <code>method="post"</code> to <code>method="get"</code> and add <code>required</code> to the text input.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Replace <code>id="code"</code> with <code>value="code"</code> and change the button to <code>type="reset"</code>.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Add <code>name="code"</code> to the text input and change the button to <code>type="submit"</code>.</span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Change <code>action</code> to <code>href="/apply-coupon"</code> and add <code>name="apply"</code> to the button.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span>Change <code>method="post"</code> to <code>method="get"</code> and replace <code>type="reset"</code> with <code>type="button"</code>.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span>Remove <code>required</code> from <code>&lt;textarea&gt;</code> and add <code>disabled</code> to the reset button.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span>Add <code>name="reason"</code> to <code>&lt;textarea&gt;</code> and change the button to <code>type="submit"</code>.</span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Change <code>&lt;label for="reason"&gt;</code> to <code>&lt;label name="reason"&gt;</code> and wrap the input in <code>&lt;/input&gt;</code>.</span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -378,20 +522,7 @@
           {
             "questions": [
               {
-                "scenario": "A login form must send a POST request to /login, hide password characters, and include a submit button that actually submits:\n<form method=\"get\">\n  <label for=\"username\">Username</label><br>\n  <input type=\"text\" id=\"username\" name=\"username\"><br><br>\n  <label for=\"password\">Password</label><br>\n  <input type=\"text\" id=\"password\" name=\"password\"><br><br>\n  <input type=\"checkbox\" id=\"keepLogin\" name=\"keepLogin\" value=\"yes\">\n  <label for=\"keepLogin\">Keep me logged in</label><br><br>\n  <select id=\"role\" name=\"role\">\n    <option value=\"admin\">Admin</option>\n    <option value=\"student\">Student</option>\n    <option value=\"teacher\">Teacher</option>\n  </select><br><br>\n  <button type=\"button\">Login</button>\n</form>",
-                "question": "Which set of 4 functional fixes repairs this HTML form so it meets every requirement?",
-                "options": [
-                  "Add action=\"/login\" on <form>, switch to method=\"post\", set password to type=\"password\", and remove value=\"yes\" from checkbox.",
-                  "Add action=\"/login\" on <form>, switch to method=\"post\", set password to type=\"password\", and change <button> to type=\"submit\".",
-                  "Add action=\"/login\" on <form>, change label for=\"password\" to name=\"password\", set type=\"password\", and use type=\"submit\".",
-                  "Add action=\"/login\" on <form>, switch to method=\"post\", convert <select> into radio inputs, and change <button> to type=\"submit\"."
-                ],
-                "correctAnswerIndex": 1,
-                "explanation": "The 4 functional bugs are: (1) missing action=\"/login\" on <form>, (2) method=\"get\" instead of method=\"post\", (3) password input using type=\"text\" instead of type=\"password\", and (4) <button type=\"button\"> instead of <button type=\"submit\">. The labels, checkbox, and select dropdown are already valid.",
-                "sourceNote": "Source: Recent Final Exam (Section C.1)"
-              },
-              {
-                "scenario": "This signup form must send data to /join with POST, focus the email input when its label is clicked, hide password characters, and submit the note:\n<form method=\"post\">\n  <label for=\"mail\">Email</label>\n  <input type=\"email\" id=\"email\" name=\"email\"><br>\n  <label for=\"pass\">Password</label>\n  <input type=\"text\" id=\"pass\" name=\"pass\"><br>\n  <label for=\"note\">Note</label>\n  <textarea id=\"note\"></textarea><br>\n  <input type=\"submit\" value=\"Join\">\n</form>",
+                "scenario": "A signup form must send data to /join with POST, focus the email input when its label is clicked, hide password characters, and submit the note:\n<form method=\"post\">\n  <label for=\"mail\">Email</label>\n  <input type=\"email\" id=\"email\" name=\"email\"><br>\n  <label for=\"pass\">Password</label>\n  <input type=\"text\" id=\"pass\" name=\"pass\"><br>\n  <label for=\"note\">Note</label>\n  <textarea id=\"note\"></textarea><br>\n  <input type=\"submit\" value=\"Join\">\n</form>",
                 "question": "Which set of 4 fixes resolves every functional defect in this form?",
                 "options": [
                   "Add action=\"/join\" on <form>, change first label to for=\"email\", set password to type=\"password\", and add name=\"note\" on <textarea>.",
@@ -402,40 +533,53 @@
                 "correctAnswerIndex": 0,
                 "explanation": "The 4 defects are: (1) missing action=\"/join\" on <form>, (2) first <label for=\"mail\"> mismatches id=\"email\" (change to for=\"email\"), (3) password input uses type=\"text\" instead of type=\"password\", and (4) <textarea> lacks name=\"note\" so the note would not be submitted.",
                 "examQuestion": true,
-                "examBadge": "Exam Question",
+                "examBadge": "Exam question",
                 "sourceNote": "Source: Official Final Exam Revision Guide (Practice Q9)"
               },
               {
-                "scenario": "A feedback form has <form action=\"/feedback.php\" method=\"post\"><label for=\"comment\">Comment:</label><textarea id=\"comment\"></textarea><button type=\"submit\">Send</button></form>.",
+                "scenario": "A login form must send a POST request to /login, hide password characters, and include a submit button that actually submits:\n<form method=\"get\">\n  <label for=\"username\">Username</label><br>\n  <input type=\"text\" id=\"username\" name=\"username\"><br><br>\n  <label for=\"password\">Password</label><br>\n  <input type=\"text\" id=\"password\" name=\"password\"><br><br>\n  <input type=\"checkbox\" id=\"keepLogin\" name=\"keepLogin\" value=\"yes\">\n  <label for=\"keepLogin\">Keep me logged in</label><br><br>\n  <select id=\"role\" name=\"role\">\n    <option value=\"admin\">Admin</option>\n    <option value=\"student\">Student</option>\n    <option value=\"teacher\">Teacher</option>\n  </select><br><br>\n  <button type=\"button\">Login</button>\n</form>",
+                "question": "Which set of 4 functional fixes repairs this HTML form so it meets every requirement?",
+                "options": [
+                  "Add action=\"/login\" on <form>, switch to method=\"post\", set password to type=\"password\", and remove value=\"yes\" from checkbox.",
+                  "Add action=\"/login\" on <form>, switch to method=\"post\", set password to type=\"password\", and change <button> to type=\"submit\".",
+                  "Add action=\"/login\" on <form>, change label for=\"password\" to name=\"password\", set type=\"password\", and use type=\"submit\".",
+                  "Add action=\"/login\" on <form>, switch to method=\"post\", convert <select> into radio inputs, and change <button> to type=\"submit\"."
+                ],
+                "correctAnswerIndex": 1,
+                "explanation": "The 4 functional errors are: (1) missing action=\"/login\" on <form>, (2) method=\"get\" instead of method=\"post\", (3) password input using type=\"text\" instead of type=\"password\", and (4) <button type=\"button\"> instead of <button type=\"submit\">. The labels, checkbox, and select dropdown are already valid.",
+                "sourceNote": "Source: Recent Final Exam (Section C.1)"
+              },
+              {
+                "scenario": "A feedback form has <form action=\"/feedback\" method=\"post\"><label for=\"comment\">Comment:</label><textarea id=\"comment\"></textarea><button type=\"submit\">Send</button></form>.",
                 "question": "What happens when the user types a message and clicks Send, and why?",
                 "options": [
-                  "PHP receives the message in $_POST[\"comment\"] automatically because id=\"comment\" acts as the fallback submission key.",
+                  "The server script receives the message under key \"comment\" automatically because id=\"comment\" acts as the fallback submission key.",
                   "The browser refuses to submit the form and shows a validation error because <textarea> lacks a required attribute.",
                   "Clicking the Comment label fails to focus the box because <textarea> requires a name attribute before labels can bind.",
-                  "PHP receives nothing for the comment because the <textarea> has an id attribute but is missing a name attribute."
+                  "The server receives nothing for the comment because the <textarea> has an id attribute but is missing a name attribute."
                 ],
                 "correctAnswerIndex": 3,
-                "explanation": "The browser only includes controls that have a name attribute in the submitted form payload. Having id=\"comment\" makes the clickable <label for=\"comment\"> work inside the page, but without name=\"comment\", PHP $_POST receives nothing for that field.",
+                "explanation": "The browser only includes controls that have a name attribute in the submitted form data. Having id=\"comment\" makes <label for=\"comment\"> focus the box in the browser, but without name=\"comment\", the server script receives nothing for that field.",
                 "sourceNote": "Source: Revision Guide Common Mistakes (Missing name)"
               },
               {
-                "scenario": "A developer writes <form action=\"/save-profile.php\"> with text and password inputs (all having valid name attributes) and <button type=\"submit\">Save</button>, but forgets the method attribute.",
+                "scenario": "A developer writes <form action=\"/save-profile\"> with text and password inputs (all having valid name attributes) and <button type=\"submit\">Save</button>, but forgets the method attribute.",
                 "question": "What happens when the user submits this form?",
                 "options": [
                   "The browser blocks form submission completely and displays an invalid-method warning until method=\"post\" is added.",
                   "The browser defaults to HTTP POST automatically whenever a form contains an <input type=\"password\"> control.",
-                  "The browser defaults to HTTP GET, appending the form values to the URL instead of sending them in a POST body.",
+                  "The browser defaults to HTTP GET, appending the form values to the URL query string instead of sending them in a POST body.",
                   "The browser sends the form values inside an HTTP PUT request body so the existing profile can be updated."
                 ],
                 "correctAnswerIndex": 2,
-                "explanation": "When the method attribute is omitted from <form>, HTML always defaults to GET. That appends the form data (including password fields!) onto the URL query string and leaves PHP's $_POST empty.",
+                "explanation": "When the method attribute is omitted from <form>, HTML always defaults to GET. That appends the form values (including password fields) onto the URL query string and leaves the POST request body empty.",
                 "sourceNote": "Source: Revision Guide Common Mistakes (Missing method)"
               },
               {
                 "scenario": "A registration form has two buttons at the bottom: <button type=\"button\">Submit Form</button> and <input type=\"reset\" value=\"Send Now\">.",
                 "question": "Why will neither button submit the form to the server, and how should a working submit control be written?",
                 "options": [
-                  "type=\"button\" is inert without JS and type=\"reset\" only clears fields; use type=\"submit\" to submit the form.",
+                  "type=\"button\" does nothing without JavaScript and type=\"reset\" only clears fields; use type=\"submit\" to submit the form.",
                   "type=\"button\" submits via GET and type=\"reset\" submits via PUT; add method=\"post\" directly on the button tag.",
                   "Both buttons need a matching <label for> tag before the browser allows either button to send form data.",
                   "Only <input type=\"submit\"> can submit HTML forms; the <button> element cannot submit a form even with type=\"submit\"."
@@ -445,7 +589,7 @@
                 "sourceNote": "Source: Revision Guide Common Mistakes (Submit Button Trap)"
               },
               {
-                "scenario": "A customer callback form needs a clickable 'Phone number:' label that focuses a telephone input field and sends the typed number to PHP as $_POST[\"phone\"].",
+                "scenario": "A customer callback form needs a clickable 'Phone number:' label that focuses a telephone input field and sends the typed number to the server under the key \"phone\".",
                 "question": "Which HTML snippet wires both label focus and server submission accurately?",
                 "options": [
                   "<label name=\"phone\">Phone number:</label><input id=\"phone\" name=\"phone\" type=\"number\">",
@@ -454,8 +598,8 @@
                   "<label for=\"phone\">Phone number:</label><input id=\"tel\" name=\"phone\" type=\"phone\">"
                 ],
                 "correctAnswerIndex": 2,
-                "explanation": "Match <label for=\"phone\"> to <input id=\"phone\"> so clicking the label focuses the input, include name=\"phone\" so PHP receives $_POST[\"phone\"], and use type=\"tel\" for telephone fields.",
-                "sourceNote": "Source: Revision Guide Checklist (Label for/id, name & type)"
+                "explanation": "Match <label for=\"phone\"> to <input id=\"phone\"> so clicking the label focuses the input, include name=\"phone\" so the server script receives the field under key \"phone\", and use type=\"tel\" for telephone fields.",
+                "sourceNote": "Source: Past Final (Fall 2023 Q3.2.1) & Revision Guide Checklist"
               },
               {
                 "scenario": "On a user profile form, clicking both radio buttons ('Male' and 'Female') leaves both selected at the same time. In addition, the submit button must be locked so users cannot click it until verification finishes.",
@@ -464,7 +608,7 @@
                   "Give both radio inputs unique name attributes and add the required attribute to the submit button.",
                   "Give both radio inputs the same name attribute and add the disabled attribute to the submit button.",
                   "Give both radio inputs the same id attribute and change the submit button attribute to type=\"reset\".",
-                  "Change both radio inputs to type=\"checkbox\" and add the readonly attribute to the submit button."
+                  "Change both radio inputs to type=\"checkbox\" and add the required attribute to the label."
                 ],
                 "correctAnswerIndex": 1,
                 "explanation": "Radio buttons enforce single-choice selection only when they share the exact same name attribute, and adding the boolean disabled attribute locks out the submit button.",
@@ -472,7 +616,7 @@
               },
               {
                 "scenario": "A course inquiry form must collect a student's Email address, select a Topic from a dropdown (Admissions or Advising), capture a multi-line Question, and submit all three fields via POST to /inquire.",
-                "question": "Which complete HTML form markup ensures every field validates and submits properly?",
+                "question": "Which complete HTML form markup ensures every field submits properly?",
                 "options": [
                   "<form action=\"/inquire\" method=\"post\"><input type=\"mail\" id=\"em\"><select id=\"top\"><option>Admissions</option><option>Advising</option></select><textarea id=\"q\"></textarea><input type=\"button\" value=\"Send\"></form>",
                   "<form action=\"/inquire\" method=\"get\"><input type=\"email\" name=\"em\"><dropdown name=\"top\"><option>Admissions</option><option>Advising</option></dropdown><textarea name=\"q\"></textarea><input type=\"reset\" value=\"Send\"></form>",

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Chapter 4: JavaScript Tracing: Variables, Objects, Arrays, Loops, and Functions | CPIT-405: Internet Applications</title>
+  <title>Chapter 4: JavaScript Tracing: Variables, Objects, Arrays, Loops, Functions, and Array Methods | CPIT-405: Internet Applications</title>
   <link rel="stylesheet" href="assets/styles.css" />
   <link rel="stylesheet" href="assets/topic-tabs.css" />
 </head>
@@ -26,9 +26,10 @@
     <aside class="toc-sidebar" aria-label="Chapter contents">
       <h2 class="toc-title">On This Page</h2>
       <ul class="toc-list">
-        <li><a href="#topic-1">1. Variables (let, const, var), Data Types, Coercion, and == vs. ===</a></li>
-        <li><a href="#topic-2">2. Objects, Nested Properties, Dynamic Properties, and Strings</a></li>
-        <li><a href="#topic-3">3. Arrays (push, pop, join, length), Loops, Functions, and Output Tracing</a></li>
+        <li><a href="#topic-1">1. Variables, Types, Coercion, and == vs. ===</a></li>
+        <li><a href="#topic-2">2. Objects, Nested Properties, this, and Strings</a></li>
+        <li><a href="#topic-3">3. Arrays, Loops, Arrow Functions, and Tracing</a></li>
+        <li><a href="#topic-4">4. Callback Array Methods: map, filter, reduce, forEach</a></li>
         <li><a href="#chapter-checkpoint">Chapter Checkpoint &amp; Mock Exam</a></li>
       </ul>
     </aside>
@@ -37,10 +38,10 @@
       <header class="chapter-header">
         <div class="chapter-eyebrow">
           <span class="tag tag-cobalt">Chapter 4</span>
-          <span class="tag">~17 min read</span>
+          <span class="tag">~55 min study</span>
         </div>
-        <h1>JavaScript Tracing: Variables, Objects, Arrays, Loops, and Functions</h1>
-        <p class="chapter-overview">Build rock-solid JavaScript output-tracing skills for the Final Exam: track <code>let</code>, <code>const</code>, and <code>var</code> scope, evaluate data types, <code>typeof</code>, coercion, and <code>==</code> vs. <code>===</code>, read nested objects and add properties dynamically, and trace arrays (<code>length</code>, <code>push</code>, <code>pop</code>, <code>join</code>, spread), loops, and functions line by line.</p>
+        <h1>JavaScript Tracing: Variables, Objects, Arrays, Loops, Functions, and Array Methods</h1>
+        <p class="chapter-overview">Build accurate line-by-line JavaScript output tracing for the Final Exam: compare <code>var</code>, <code>let</code>, and <code>const</code> scope and mutation, evaluate <code>typeof</code>, <code>x++</code> vs. <code>++x</code>, <code>+</code> vs. <code>-</code> coercion, and <code>==</code> vs. <code>===</code>, read and update objects and strings, trace arrays, loops, and arrow functions, and trace <code>map</code>, <code>filter</code>, <code>reduce</code>, and <code>forEach</code>.</p>
       </header>
 
       <div class="quick-review-banner" role="status">
@@ -50,72 +51,108 @@
       <!-- ==================== TOPIC 1 ==================== -->
       <section id="topic-1" class="topic-section">
         <div class="topic-head">
-          <h2>1. Variables (<code>let</code>, <code>const</code>, <code>var</code>), Data Types, Coercion, and <code>==</code> vs. <code>===</code></h2>
+          <h2>1. Variables (<code>let</code>, <code>const</code>, <code>var</code>), Types, Coercion, and <code>==</code> vs. <code>===</code></h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">Accurate line-by-line tracing starts with knowing how <code>var</code>, <code>let</code>, and <code>const</code> behave inside blocks, what <code>typeof</code> reports for primitives and objects, how <code>+</code> vs. <code>-</code> coerces strings, and how <code>==</code> differs from <code>===</code>.</p>
+        <p class="topic-summary">Line-by-line tracing starts with knowing where variables live (<code>scope</code>), what <code>typeof</code> reports, how <code>+</code> and <code>-</code> convert mixed types, and why <code>===</code> is stricter than <code>==</code>.</p>
 
+        <!-- A1: Script Placement, Variables, Scope, and const Mutation -->
         <div class="block-a-prose">
-          <p><strong>JavaScript</strong> runs logic directly inside the web browser so pages can compute values, change content, and react to user actions. To hold data while code runs, you declare a <strong>variable</strong>: a labeled container in memory that stores a value so your script can read or update it later. JavaScript is <strong>dynamically typed</strong>, meaning you do not lock a variable to one data type ahead of time; it adapts to whatever value you store in it. It is also strictly case-sensitive, so <code>roastFee</code> and <code>RoastFee</code> are separate variables.</p>
+          <p><strong>JavaScript</strong> runs directly inside the web browser without needing classes around every function. You add it to an HTML page with <code>&lt;script&gt;...&lt;/script&gt;</code> or an external file via <code>&lt;script src="app.js"&gt;&lt;/script&gt;</code>. Place a script in <code>&lt;head&gt;</code> when it must run before any HTML renders, and place it inside <code>&lt;body&gt;</code> (at the bottom) when it needs to find and update HTML elements after the page loads.</p>
 
-          <p><strong>Scope</strong> is the visibility zone where a variable exists. Think of curly braces <code>{ ... }</code> as a closed room. Variables declared with <code>let</code> and <code>const</code> are <strong>block-scoped</strong>, so they stay private inside that room and cannot overwrite an outer variable of the same name. By contrast, <code>var</code> is <strong>function-scoped</strong> (or global outside functions): it ignores <code>if</code> and <code>for</code> walls and spills outward, overwriting an outer variable with the same name when redeclared.</p>
+          <p>A <strong>variable</strong> is a named container in memory that holds a value. JavaScript is <strong>dynamically typed</strong>, meaning a variable has no fixed type and adapts to whatever value you assign to it. It is also case-sensitive, so <code>score</code> and <code>Score</code> are two different variables.</p>
 
-          <p>A <code>const</code> variable follows an important <strong>binding vs. mutation</strong> rule. Reassigning a <code>const</code> variable throws a <code>TypeError</code> because you cannot peel its label off and stick it onto a brand-new value. However, if a <code>const</code> points to an object or array, you can still modify, add, or remove items inside that box because the label still points to the same container in memory:</p>
+          <p><strong>Scope</strong> means the region of code where a variable exists and can be read. Think of curly braces <code>{ ... }</code> in an <code>if</code> statement or loop as a walled room. Variables declared with <code>let</code> and <code>const</code> are <strong>block-scoped</strong>, so they stay sealed inside those curly braces. By contrast, <code>var</code> is <strong>function-scoped</strong> (or global outside functions): it ignores <code>if</code> and <code>for</code> walls and overwrites an outer <code>var</code> of the same name.</p>
+
+          <p>A <code>const</code> variable locks the variable name to one box in memory, so reassigning it with <code>=</code> throws a <code>TypeError</code>. However, if that box is an object or array, you can still change, add, or remove values inside the box because the name still points to the same container. For example, updating a property on a <code>const</code> object succeeds while reassigning the whole variable fails:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>Tracing var vs. let Scope and const Object Mutation</span></div>
-            <pre><code>// var ignores if-block walls and overwrites the outer variable
-var roastFee = 12;
-if (roastFee == 12) {
-  var roastFee = 20;
-  console.log(roastFee); // 20
+            <div class="code-block-head"><span>JavaScript</span><span>var vs. let Scope and const Mutation</span></div>
+            <pre><code>var fee = 10;
+if (fee == 10) {
+  var fee = 25;
+  console.log(fee); // 25
 }
-console.log(roastFee);   // 20 (outer value was overwritten!)
+console.log(fee);   // 25 (outer var was overwritten)
 
-// let stays sealed inside its { ... } block
-let bagLimit = 12;
-if (bagLimit == 12) {
-  let bagLimit = 20;
-  console.log(bagLimit); // 20
+let limit = 10;
+if (limit == 10) {
+  let limit = 25;
+  console.log(limit); // 25
 }
-console.log(bagLimit);   // 12 (outer value stays intact!)
+console.log(limit);   // 10 (outer let stayed protected)
 
-// const blocks reassignment, NOT mutating properties inside an object
-const roastBatch = { origin: "Yemen", grams: 250 };
-roastBatch.grams = 500;       // Allowed
-roastBatch.roast = "Medium";  // Allowed: adds a new property
-// roastBatch = {};           // TypeError: Assignment to constant variable</code></pre>
+const ticket = { seat: "A1", price: 40 };
+ticket.price = 55;     // Allowed: mutates property inside object
+ticket.gate = "B2";    // Allowed: adds new property
+// ticket = {};        // TypeError: cannot reassign const</code></pre>
           </div>
+        </div>
 
-          <p>JavaScript values split into <strong>primitive types</strong> (single standalone values) and the non-primitive <strong><code>Object</code></strong> type (structured containers such as plain objects, arrays, and functions). The primitives are <code>Number</code> (including <code>Infinity</code> and <code>NaN</code>, short for Not-a-Number, from invalid math like <code>0 / 0</code>), <code>String</code> (text), <code>Boolean</code> (<code>true</code> or <code>false</code>), <code>Undefined</code> (a declared variable with no value yet), and <code>Null</code> (an intentional empty slot).</p>
+        <!-- B1: Standalone SVG (var vs let block trace) -->
+        <figure class="block-b-figure">
+          <div class="block-b-head">
+            <h3 class="block-b-title">How <code>var</code> Leaks Out of an <code>if</code> Block While <code>let</code> Stays Sealed</h3>
+          </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 260" role="img" aria-label="Comparison of var leaking out of an if block versus let staying block scoped">
+              <rect x="0" y="0" width="880" height="260" rx="10" fill="var(--svg-bg)" />
+              <!-- Left card: var -->
+              <rect x="24" y="20" width="404" height="220" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+              <text x="44" y="48" fill="var(--coral)" font-size="15" font-weight="700">var: Function-Scoped (Ignores if Braces)</text>
+              <rect x="44" y="64" width="364" height="36" rx="6" fill="var(--svg-elev)" stroke="var(--svg-border)" />
+              <text x="58" y="87" fill="var(--svg-text)" font-size="13">Outer box: var fee = 10</text>
+              <rect x="58" y="112" width="336" height="62" rx="6" fill="var(--svg-bg)" stroke="var(--coral)" stroke-dasharray="5 4" />
+              <text x="72" y="136" fill="var(--svg-muted)" font-size="13">if (true) { var fee = 25; }</text>
+              <text x="72" y="158" fill="var(--coral)" font-size="13" font-weight="700">Overwrites outer box -> fee becomes 25</text>
+              <text x="44" y="204" fill="var(--svg-text)" font-size="14" font-weight="700">Logs: inside = 25, outside = 25</text>
+              <text x="44" y="224" fill="var(--svg-muted)" font-size="12">Same function = same single variable</text>
 
-          <p>The <code>typeof</code> operator inspects any value and always returns a lowercase string naming its type. Watch three exam favorites closely: <code>typeof []</code> is <code>"object"</code>, <code>typeof NaN</code> is <code>"number"</code>, and <code>typeof null</code> is <code>"object"</code>.</p>
+              <!-- Right card: let -->
+              <rect x="452" y="20" width="404" height="220" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+              <text x="472" y="48" fill="var(--sage)" font-size="15" font-weight="700">let: Block-Scoped (Sealed Inside { })</text>
+              <rect x="472" y="64" width="364" height="36" rx="6" fill="var(--svg-elev)" stroke="var(--svg-border)" />
+              <text x="486" y="87" fill="var(--svg-text)" font-size="13">Outer box: let limit = 10</text>
+              <rect x="486" y="112" width="336" height="62" rx="6" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
+              <text x="500" y="136" fill="var(--svg-muted)" font-size="13">if (true) { let limit = 25; }</text>
+              <text x="500" y="158" fill="var(--sage)" font-size="13" font-weight="700">Private inner box = 25 (outer stays 10)</text>
+              <text x="472" y="204" fill="var(--svg-text)" font-size="14" font-weight="700">Logs: inside = 25, outside = 10</text>
+              <text x="472" y="224" fill="var(--svg-muted)" font-size="12">Inner block ends; outer limit is untouched</text>
+            </svg>
+          </div>
+          <figcaption class="block-b-note">Because <code>var</code> ignores curly-brace block walls, redeclaring it inside <code>if</code> overwrites the outer variable; <code>let</code> creates an isolated inner variable.</figcaption>
+        </figure>
+
+        <!-- A2: Data Types, typeof, ++, + vs - Coercion, and == vs === -->
+        <div class="block-a-prose">
+          <p>JavaScript values fall into <strong>primitive types</strong> (single standalone values) and the non-primitive <strong><code>Object</code></strong> type (structured containers such as plain objects, arrays, and functions). The common primitives are <code>Number</code> (including <code>Infinity</code> and <code>NaN</code>, Not-a-Number, from invalid math like <code>0 / 0</code>), <code>String</code> (text), <code>Boolean</code> (<code>true</code> or <code>false</code>), <code>Undefined</code> (declared with no assigned value), and <code>Null</code> (an intentional empty slot).</p>
+
+          <p>The <code>typeof</code> operator returns a lowercase string naming a value's type. Watch three exam favorites closely: <code>typeof []</code> is <code>"object"</code>, <code>typeof NaN</code> is <code>"number"</code>, and <code>typeof null</code> is <code>"object"</code>.</p>
 
           <div class="note-box">
-            <strong>Note: Why <code>typeof null</code> Returns <code>"object"</code>.</strong> Even though <code>typeof null</code> evaluates to <code>"object"</code>, <code>null</code> is a <strong>primitive</strong> value representing an intentional empty slot. This quirk comes from an early JavaScript implementation detail kept for compatibility.
+            <strong>Note: <code>typeof null</code> Quirk.</strong> Even though <code>typeof null</code> returns <code>"object"</code> for backward compatibility, <code>null</code> is actually a <strong>primitive</strong> value representing an empty slot.
           </div>
 
-          <p>When tracing arithmetic, watch postfix <code>x++</code> (returns the old value first, then adds 1) versus prefix <code>++x</code> (adds 1 first, then returns the new value). Whenever an operator mixes different data types, JavaScript performs <strong>type coercion</strong>: it silently converts a value from one type to another (such as turning a number into text) so the operation can finish.</p>
+          <p>When tracing increment operators, postfix <code>x++</code> returns the current value first and then adds 1, whereas prefix <code>++x</code> adds 1 first and then returns the updated value. For example, if <code>let n = 4</code>, then <code>console.log(n++)</code> prints <code>4</code> (leaving <code>n</code> at <code>5</code>), while <code>console.log(++n)</code> prints <code>6</code>.</p>
 
-          <p>Coercion behaves very differently for <code>+</code> versus <code>-</code>. With <code>+</code>, JavaScript evaluates strictly <strong>left-to-right</strong> and switches to joining text (<strong>string concatenation</strong>) the moment a string appears. For example, <code>"5" + 2 + 3</code> becomes <code>("5" + 2) + 3</code> = <code>"523"</code>, while <code>2 + 3 + "5"</code> adds the numbers first and becomes <code>"55"</code>. By contrast, <code>-</code>, <code>*</code>, and <code>/</code> only do math and coerce numeric strings into numbers, so <code>"5" - 2</code> evaluates to the number <code>3</code>.</p>
+          <p><strong>Type coercion</strong> happens when an operator mixes two different types and JavaScript automatically converts one value so the operation can finish. With <code>+</code>, JavaScript evaluates left to right and switches to joining text as soon as any operand is a string. By contrast, <code>-</code>, <code>*</code>, and <code>/</code> only perform math, so they convert numeric strings into numbers.</p>
 
-          <p>For comparisons, loose equality (<code>==</code> and <code>!=</code>) uses type coercion automatically before comparing values. For example, <code>10 == "10"</code>, <code>0 == false</code>, and <code>null == undefined</code> all evaluate to <code>true</code>. Strict equality (<code>===</code> and <code>!==</code>) skips coercion and requires BOTH the value and the exact data type to match, making all three <code>false</code>:</p>
+          <p>For comparisons, <strong>loose equality (<code>==</code>)</strong> applies type coercion before checking equality, so <code>"10" == 10</code> and <code>0 == false</code> and <code>null == undefined</code> all evaluate to <code>true</code>. <strong>Strict equality (<code>===</code>)</strong> performs no coercion: both the value and the data type must match, making all three <code>false</code>.</p>
 
           <div class="mini-table-wrap">
             <table class="mini-table">
               <thead>
                 <tr>
                   <th>Expression</th>
-                  <th>Loose (<code>==</code>)</th>
-                  <th>Strict (<code>===</code>)</th>
+                  <th>Result</th>
                   <th>Why</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td><code>10</code> vs. <code>"10"</code></td><td><code>true</code></td><td><code>false</code></td><td><code>==</code> coerces <code>"10"</code> to <code>10</code>; types differ (Number vs. String)</td></tr>
-                <tr><td><code>0</code> vs. <code>false</code></td><td><code>true</code></td><td><code>false</code></td><td><code>==</code> coerces <code>false</code> to <code>0</code>; types differ (Number vs. Boolean)</td></tr>
-                <tr><td><code>null</code> vs. <code>undefined</code></td><td><code>true</code></td><td><code>false</code></td><td><code>==</code> treats them as equal; types differ (Null vs. Undefined)</td></tr>
-                <tr><td><code>"7"</code> vs. <code>"7"</code></td><td><code>true</code></td><td><code>true</code></td><td>Same value and same String type</td></tr>
+                <tr><td><code>"5" + 2 + 3</code></td><td><code>"523"</code></td><td>Left-to-right: <code>"5" + 2</code> is <code>"52"</code>, then <code>"52" + 3</code> is <code>"523"</code></td></tr>
+                <tr><td><code>2 + 3 + "5"</code></td><td><code>"55"</code></td><td><code>2 + 3</code> adds to <code>5</code> first, then <code>5 + "5"</code> becomes <code>"55"</code></td></tr>
+                <tr><td><code>"5" - 2</code></td><td><code>3</code></td><td>Subtraction only does math and coerces <code>"5"</code> to <code>5</code></td></tr>
+                <tr><td><code>10 == "10"</code> vs. <code>10 === "10"</code></td><td><code>true</code> vs. <code>false</code></td><td><code>==</code> coerces types; <code>===</code> checks value and type</td></tr>
               </tbody>
             </table>
           </div>
@@ -123,175 +160,114 @@ roastBatch.roast = "Medium";  // Allowed: adds a new property
 
         <div class="live-preview-box" data-live-preview>
           <div class="live-preview-bar">
-            <span class="live-preview-title">Live Output: Tracing Types, ++, + vs. - Coercion, and == vs. ===</span>
-            <span class="tag">Live JS Execution</span>
+            <span class="live-preview-title">Live Output: Tracing typeof, ++, Coercion, and ===</span>
+            <span class="tag">Rendered Preview</span>
           </div>
           <div class="live-preview-grid">
-            <pre class="live-preview-code"><code>let emptySlot = null;
-let level = 3;
-let shown = level++;
-let boosted = ++level;
-
-console.log("typeof null:", typeof emptySlot);
-console.log("typeof NaN:", typeof (0 / 0));
-console.log("shown (level++):", shown);
-console.log("boosted (++level):", boosted);
-console.log('"5" + 2 + 3:', "5" + 2 + 3);
-console.log('2 + 3 + "5":', 2 + 3 + "5");
-console.log('"5" - 2:', "5" - 2);
-console.log('10 == "10":', 10 == "10");
-console.log('10 === "10":', 10 === "10");</code></pre>
-            <iframe class="live-preview-frame" title="JavaScript Types Coercion and Equality Live Console Output"></iframe>
+            <pre class="live-preview-code"><code></code></pre>
+            <iframe class="live-preview-frame" title="Topic 1 JavaScript Tracing Live Preview"></iframe>
           </div>
           <template class="preview-src">
-            <style>
-              body { margin: 0; padding: 12px; background: #0f172a; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.55; }
-              .hdr { color: #38bdf8; font-weight: 700; margin-bottom: 6px; border-bottom: 1px solid #334155; padding-bottom: 4px; }
-              pre { margin: 0; white-space: pre-wrap; }
-            </style>
-            <div class="hdr">Console Output (Evaluated Live)</div>
+            <div id="out" style="font-family: monospace; line-height: 1.7; padding: 10px;"></div>
             <script>
-              var emptySlot = null;
-              var level = 3;
-              var shown = level++;
-              var boosted = ++level;
-              var lines = [
-                "typeof null: " + (typeof emptySlot),
-                "typeof NaN: " + (typeof (0 / 0)),
-                "shown (level++): " + shown,
-                "boosted (++level): " + boosted,
-                '"5" + 2 + 3: ' + ("5" + 2 + 3),
-                '2 + 3 + "5": ' + (2 + 3 + "5"),
-                '"5" - 2: ' + ("5" - 2),
+              let x = 5;
+              const lines = [
+                "typeof null: " + typeof null,
+                "typeof NaN: " + typeof NaN,
+                "x++ returns: " + (x++) + " (now x=" + x + ")",
+                "++x returns: " + (++x),
+                '"5" + 2 + 3 = ' + ("5" + 2 + 3),
+                '"5" - 2 = ' + ("5" - 2),
                 '10 == "10": ' + (10 == "10"),
                 '10 === "10": ' + (10 === "10")
               ];
-              document.write("<pre>" + lines.join("\n") + "</pre>");
+              document.getElementById("out").innerHTML = lines.join("<br>");
             </script>
           </template>
         </div>
 
-        <figure class="block-b-figure" data-fig-tabs>
+        <!-- B2: Standalone SVG (+ vs - coercion and == vs ===) -->
+        <figure class="block-b-figure">
           <div class="block-b-head">
-            <h3 class="block-b-title">Scope Walls, Coercion Flow, and <code>typeof</code> Quirks</h3>
-            <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="scope-trace" data-variant="amber" data-note="var leaks out of the if block and overwrites the outer variable; let stays isolated inside { ... }.">var vs. let Block Trace</button>
-              <button type="button" class="fig-pill" data-target="coercion-flow" data-variant="cobalt" data-note="+ switches to string concatenation left-to-right as soon as a string appears; - forces numbers; === skips coercion.">+ vs. - Coercion &amp; == vs. ===</button>
-              <button type="button" class="fig-pill" data-target="types-quirks" data-variant="sage" data-note="Remember typeof null === 'object', typeof [] === 'object', and typeof NaN === 'number'.">Primitive vs. Object &amp; typeof</button>
-            </div>
+            <h3 class="block-b-title">Left-to-Right Coercion (<code>+</code> vs. <code>-</code>) and Equality (<code>==</code> vs. <code>===</code>)</h3>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 270" role="img" aria-label="Comparison of var and let block scope, coercion flow, and typeof outputs">
-              <rect x="0" y="0" width="880" height="270" rx="10" fill="var(--svg-bg)" />
+            <svg viewBox="0 0 880 250" role="img" aria-label="Diagram comparing plus and minus coercion and loose versus strict equality">
+              <rect x="0" y="0" width="880" height="250" rx="10" fill="var(--svg-bg)" />
+              <!-- Top Left: + coercion -->
+              <rect x="24" y="18" width="404" height="100" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+              <text x="42" y="44" fill="var(--amber)" font-size="14" font-weight="700">+ Operator (String Wins Left-to-Right)</text>
+              <text x="42" y="70" fill="var(--svg-text)" font-size="13">("5" + 2) + 3  -&gt;  "52" + 3  -&gt;  "523"</text>
+              <text x="42" y="96" fill="var(--svg-muted)" font-size="13">(2 + 3) + "5"  -&gt;   5 + "5"  -&gt;  "55"</text>
 
-              <g data-fig-panel="scope-trace">
-                <rect x="30" y="24" width="395" height="222" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
-                <text x="50" y="54" fill="var(--coral)" font-size="16" font-weight="700">var: Function / Global Scope</text>
-                <text x="50" y="80" fill="var(--svg-text)" font-size="13">var roastFee = 12;</text>
-                <rect x="50" y="94" width="355" height="86" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" stroke-dasharray="5 4" />
-                <text x="66" y="118" fill="var(--svg-muted)" font-size="12">if (true) block (var ignores block walls)</text>
-                <text x="66" y="142" fill="var(--svg-text)" font-size="13">var roastFee = 20;  // overwrites outer!</text>
-                <text x="66" y="166" fill="var(--amber)" font-size="13" font-weight="700">Inside log: 20</text>
-                <text x="50" y="206" fill="var(--svg-text)" font-size="13">console.log(roastFee);</text>
-                <text x="50" y="230" fill="var(--coral)" font-size="14" font-weight="700">Outside log: 20 (outer overwritten)</text>
+              <!-- Top Right: - coercion -->
+              <rect x="452" y="18" width="404" height="100" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+              <text x="470" y="44" fill="var(--cobalt)" font-size="14" font-weight="700">- Operator (Always Numeric Math)</text>
+              <text x="470" y="70" fill="var(--svg-text)" font-size="13">"5" - 2  -&gt;  5 - 2  -&gt;  3 (Number)</text>
+              <text x="470" y="96" fill="var(--svg-muted)" font-size="13">"abc" - 2  -&gt;  NaN (typeof NaN is "number")</text>
 
-                <rect x="455" y="24" width="395" height="222" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="475" y="54" fill="var(--sage)" font-size="16" font-weight="700">let: Block Scope { ... }</text>
-                <text x="475" y="80" fill="var(--svg-text)" font-size="13">let bagLimit = 12;</text>
-                <rect x="475" y="94" width="355" height="86" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.8" />
-                <text x="491" y="118" fill="var(--sage)" font-size="12">if (true) block (separate sealed scope)</text>
-                <text x="491" y="142" fill="var(--svg-text)" font-size="13">let bagLimit = 20;  // local copy only</text>
-                <text x="491" y="166" fill="var(--amber)" font-size="13" font-weight="700">Inside log: 20</text>
-                <text x="475" y="206" fill="var(--svg-text)" font-size="13">console.log(bagLimit);</text>
-                <text x="475" y="230" fill="var(--sage)" font-size="14" font-weight="700">Outside log: 12 (outer unchanged)</text>
-              </g>
+              <!-- Bottom Left: == -->
+              <rect x="24" y="132" width="404" height="98" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+              <text x="42" y="158" fill="var(--amber)" font-size="14" font-weight="700">== Loose Equality (Coerces First)</text>
+              <text x="42" y="184" fill="var(--svg-text)" font-size="13">10 == "10"  -&gt;  10 == 10  -&gt;  true</text>
+              <text x="42" y="208" fill="var(--svg-muted)" font-size="13">0 == false (true)  |  null == undefined (true)</text>
 
-              <g data-fig-panel="coercion-flow" style="display:none">
-                <rect x="28" y="22" width="402" height="226" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="48" y="50" fill="var(--amber)" font-size="15" font-weight="700">Left-to-Right + vs. - Coercion</text>
-                <text x="48" y="84" fill="var(--svg-text)" font-size="13">Expression 1: "5" + 2 + 3</text>
-                <text x="48" y="106" fill="var(--coral)" font-size="13">Step 1: "5" + 2 -&gt; "52" (string wins)</text>
-                <text x="48" y="128" fill="var(--coral)" font-size="13">Step 2: "52" + 3 -&gt; "523"</text>
-                <line x1="48" y1="146" x2="408" y2="146" stroke="var(--svg-border)" stroke-width="1" />
-                <text x="48" y="174" fill="var(--svg-text)" font-size="13">Expression 2: 2 + 3 + "5"</text>
-                <text x="48" y="196" fill="var(--sage)" font-size="13">Step 1: 2 + 3 -&gt; 5, then 5 + "5" -&gt; "55"</text>
-                <text x="48" y="228" fill="var(--cobalt)" font-size="13" font-weight="700">Subtraction: "5" - 2 -&gt; 3 (number!)</text>
-
-                <rect x="450" y="22" width="402" height="226" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="470" y="50" fill="var(--cobalt)" font-size="15" font-weight="700">Loose (==) vs. Strict (===)</text>
-                <rect x="470" y="68" width="362" height="72" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="486" y="94" fill="var(--amber)" font-size="14" font-weight="700">10 == "10"  -&gt;  true</text>
-                <text x="486" y="120" fill="var(--svg-muted)" font-size="12">Converts types first, then checks value</text>
-                <rect x="470" y="156" width="362" height="72" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="486" y="182" fill="var(--sage)" font-size="14" font-weight="700">10 === "10"  -&gt;  false</text>
-                <text x="486" y="208" fill="var(--svg-muted)" font-size="12">No coercion: Number !== String</text>
-              </g>
-
-              <g data-fig-panel="types-quirks" style="display:none">
-                <rect x="28" y="22" width="465" height="226" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="48" y="50" fill="var(--amber)" font-size="15" font-weight="700">Core Primitive Data Types</text>
-                <text x="48" y="84" fill="var(--svg-text)" font-size="13">Number (37, 3.14, NaN, Infinity) -&gt; "number"</text>
-                <text x="48" y="114" fill="var(--svg-text)" font-size="13">String ("Arcade") -&gt; "string"</text>
-                <text x="48" y="144" fill="var(--svg-text)" font-size="13">Boolean (true / false) -&gt; "boolean"</text>
-                <text x="48" y="174" fill="var(--svg-text)" font-size="13">Undefined (let x;) -&gt; "undefined"</text>
-                <text x="48" y="204" fill="var(--coral)" font-size="13" font-weight="700">Null (null) -&gt; typeof returns "object" (quirk!)</text>
-                <text x="48" y="234" fill="var(--svg-muted)" font-size="12">typeof ALWAYS returns a lowercase string</text>
-
-                <rect x="515" y="22" width="337" height="226" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="535" y="50" fill="var(--cobalt)" font-size="15" font-weight="700">Non-Primitive Type: Object</text>
-                <text x="535" y="84" fill="var(--svg-text)" font-size="13">Plain object { score: 90 } -&gt; "object"</text>
-                <text x="535" y="114" fill="var(--svg-text)" font-size="13">Array [1, 2, 3] -&gt; "object"</text>
-                <text x="535" y="144" fill="var(--sage)" font-size="13">Function () =&gt; {} -&gt; "function"</text>
-                <rect x="535" y="186" width="297" height="46" rx="6" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="550" y="214" fill="var(--svg-muted)" font-size="12">const locks binding, not properties</text>
-              </g>
+              <!-- Bottom Right: === -->
+              <rect x="452" y="132" width="404" height="98" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+              <text x="470" y="158" fill="var(--sage)" font-size="14" font-weight="700">=== Strict Equality (Value AND Type)</text>
+              <text x="470" y="184" fill="var(--svg-text)" font-size="13">10 === "10"  -&gt;  Number vs String  -&gt;  false</text>
+              <text x="470" y="208" fill="var(--svg-muted)" font-size="13">0 === false (false) | null === undefined (false)</text>
             </svg>
           </div>
-          <figcaption class="block-b-note">var leaks out of the if block and overwrites the outer variable; let stays isolated inside { ... }.</figcaption>
+          <figcaption class="block-b-note">Check operator direction for <code>+</code> vs. <code>-</code>, and remember that <code>===</code> skips type coercion completely.</figcaption>
         </figure>
 
+        <!-- C1: Block C (versus) + Exam Trap + Topic Check -->
         <div class="block-c">
           <div class="block-c-versus">
             <div class="versus-pair">
               <div class="versus-card">
-                <h4><code>var</code> vs. <code>let</code> Inside Blocks</h4>
-                <p><code>var</code> is function-scoped (or global) and ignores <code>if</code> / <code>for</code> braces, overwriting outer variables. <code>let</code> is block-scoped to <code>{ ... }</code> and keeps inner declarations private.</p>
+                <h4><code>var</code> (Function-Scoped)</h4>
+                <p>Ignores <code>if</code> and <code>for</code> curly braces and belongs to the enclosing function or global window.</p>
+                <p><strong>Fresh example:</strong> <code>var port = 80; if (true) { var port = 443; }</code> leaves <code>port</code> equal to <code>443</code> outside.</p>
               </div>
               <span class="versus-badge">VS</span>
               <div class="versus-card">
-                <h4>Reassigning vs. Mutating <code>const</code></h4>
-                <p>Reassigning a <code>const</code> variable (<code>ticket = {}</code>) throws a <code>TypeError</code>, whereas mutating or adding properties inside a <code>const</code> object (<code>ticket.seat = "C1"</code>) works without error.</p>
+                <h4><code>let</code> (Block-Scoped)</h4>
+                <p>Stays private inside the nearest <code>{ ... }</code> block and cannot overwrite an outer variable.</p>
+                <p><strong>Fresh example:</strong> <code>let port = 80; if (true) { let port = 443; }</code> keeps outer <code>port</code> at <code>80</code>.</p>
               </div>
             </div>
-
             <div class="versus-pair">
               <div class="versus-card">
-                <h4><code>+</code> String Concatenation vs. <code>-</code> Math</h4>
-                <p><code>+</code> runs left-to-right and concatenates once a string appears (<code>"4" + 1 + 2</code> -&gt; <code>"412"</code>). Subtraction coerces numeric strings to numbers (<code>"4" - 1</code> -&gt; <code>3</code>).</p>
+                <h4><code>==</code> (Loose Equality)</h4>
+                <p>Converts operands to a common type before comparing values.</p>
+                <p><strong>Fresh example:</strong> <code>"" == 0</code> evaluates to <code>true</code> because an empty string coerces to <code>0</code>.</p>
               </div>
               <span class="versus-badge">VS</span>
               <div class="versus-card">
-                <h4>Loose <code>==</code> vs. Strict <code>===</code></h4>
-                <p><code>==</code> coerces types before comparing (<code>10 == "10"</code> is <code>true</code>). <code>===</code> skips coercion and requires matching value AND type (<code>10 === "10"</code> is <code>false</code>).</p>
+                <h4><code>===</code> (Strict Equality)</h4>
+                <p>Requires matching values and identical data types without coercion.</p>
+                <p><strong>Fresh example:</strong> <code>"" === 0</code> evaluates to <code>false</code> (String vs. Number).</p>
               </div>
             </div>
           </div>
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Left-to-Right <code>+</code> Coercion, <code>const</code> Mutation, and <code>typeof null</code></h4>
-            <p><strong>Trap:</strong> On output traces, students compute <code>"4" + 1 + 2</code> as <code>"43"</code> (adding <code>1 + 2</code> first), assume <code>const obj = {}; obj.x = 5;</code> throws a <code>TypeError</code>, or write <code>"null"</code> for <code>typeof null</code>.</p>
-            <p><strong>Rule:</strong> Evaluate <code>+</code> strictly left-to-right (<code>"4" + 1</code> -&gt; <code>"41"</code> -&gt; <code>"412"</code>), remember <code>const</code> allows editing or adding object properties, and remember <code>typeof null</code> returns <code>"object"</code>.</p>
+            <h4><code>typeof null</code>, <code>typeof []</code>, and Reassigning <code>const</code></h4>
+            <p><strong>Trap:</strong> Students often answer <code>"null"</code> for <code>typeof null</code>, <code>"array"</code> for <code>typeof []</code>, or assume <code>const</code> locks object properties.</p>
+            <p><strong>Rule:</strong> Both <code>typeof null</code> and <code>typeof []</code> return <code>"object"</code>, <code>typeof NaN</code> returns <code>"number"</code>, and <code>const</code> only forbids reassigning the variable with <code>=</code>.</p>
           </div>
 
-          <div class="topic-check" data-correct="2" data-explanation="Postfix tokens++ assigns 4 to shown first and then increments tokens to 5. Next, '12' - 4 coerces '12' to a number (8), and '5' + 2 + 1 concatenates left-to-right into '521'.">
+          <div class="topic-check" data-correct="2" data-explanation="Postfix score++ returns 10 first while incrementing score to 11. Then '2' + 4 + 1 evaluates left-to-right as '24' + 1 = '241', and 0 === false is false because Number !== Boolean.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A vending script runs: <code>let tokens = 4; let shown = tokens++; let balance = "12" - shown; let code = "5" + 2 + 1;</code> What are the final values of <code>shown</code>, <code>balance</code>, and <code>code</code>?</p>
+            <p class="quiz-question">What does the following snippet print to the console?<br /><code>let score = 10;</code><br /><code>console.log(score++, "2" + 4 + 1, 0 === false);</code></p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>shown = 5</code>, <code>balance = 7</code>, and <code>code = "53"</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>shown = 4</code>, <code>balance = "124"</code>, and <code>code = "521"</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>shown = 4</code>, <code>balance = 8</code>, and <code>code = "521"</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>shown = 5</code>, <code>balance = 8</code>, and <code>code = 8</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>11</code>, <code>"25"</code>, <code>true</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>10</code>, <code>"25"</code>, <code>false</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>10</code>, <code>"241"</code>, <code>false</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>11</code>, <code>"241"</code>, <code>true</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -301,158 +277,203 @@ console.log('10 === "10":', 10 === "10");</code></pre>
       <!-- ==================== TOPIC 2 ==================== -->
       <section id="topic-2" class="topic-section">
         <div class="topic-head">
-          <h2>2. Objects, Nested Properties, Dynamic Properties, and Strings</h2>
+          <h2>2. Objects, Nested Properties, <code>this</code>, and Strings</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">JavaScript objects store mutable key-value pairs (including nested objects, arrays, and <code>this</code>-bound methods), allow adding new properties even when declared with <code>const</code>, and pair cleanly with template literals and basic string helpers.</p>
+        <p class="topic-summary">Read nested properties step by step with dot notation, add new properties directly to <code>const</code> objects, trace <code>this</code> inside methods, and trace template literals and string helpers.</p>
 
+        <!-- A1: Objects, Nested Properties, Adding Properties, and this -->
         <div class="block-a-prose">
-          <p>An <strong>object</strong> is a single bundle of named <code>key: value</code> facts wrapped in curly braces <code>{ ... }</code> that describes one real-world item, like a student ID card or a weather report. A <strong>nested object</strong> is simply an object stored inside one of another object's properties (like a small details folder tucked inside a larger file). To read a nested value, step through one dot at a time (for example, <code>weather.info.temperature</code>), or use bracket notation (<code>weather[key]</code>) when the property name lives inside a variable.</p>
+          <p>An <strong>object</strong> is a container of unordered <strong>key-value pairs</strong> inside curly braces <code>{ ... }</code>. A value can be a primitive, an array, another nested object, or a function (called a <strong>method</strong> when stored inside an object). You reach any property by chaining dot notation from the outer object down through each nested key.</p>
 
-          <p>You can <strong>add or update properties dynamically</strong> at any time using simple assignment (for example, <code>weather.humidity = 60;</code>). Because <code>const</code> locks only the variable label and not the object's contents, adding a top-level or nested property to a <code>const</code> object works with zero errors. Keep in mind that plain objects do NOT have a <code>.push()</code> method because <code>.push()</code> belongs strictly to arrays.</p>
+          <p>When an object is declared with <code>const</code>, you can add or update properties directly with <code>object.newKey = value</code>. Unlike an array, a plain object does not have a <code>.push()</code> method. Inside an object method, the <code>this</code> keyword refers to the object that called the method, letting the method read its own sibling properties.</p>
 
-          <p>An object can also hold behavior in the form of a <strong>method</strong>: a function stored inside an object as one of its properties. Inside a method written with <code>function</code>, the keyword <strong><code>this</code></strong> acts as a pointer meaning "the exact object this method was called on." For example, calling <code>weather.addAlert("Windy")</code> lets <code>this.alerts</code> reach and update <code>weather.alerts</code> directly:</p>
+          <p>For example, on a nested <code>weather</code> object, <code>city</code> sits at the top level while <code>temperature</code> sits inside <code>info</code>, and adding <code>humidity</code> attaches straight onto <code>weather</code>:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>Nested Object Lookup, Dynamic Property Addition on const, and this</span></div>
+            <div class="code-block-head"><span>JavaScript</span><span>Nested Object Access, Adding Properties, and this</span></div>
             <pre><code>const weather = {
   city: "Jeddah",
   info: {
     temperature: 34,
     unit: "C"
   },
-  alerts: ["UV High"],
-  addAlert: function(note) {
-    this.alerts.push(note);
+  describe: function () {
+    return this.city + ": " + this.info.temperature + this.info.unit;
   }
 };
 
-// Reading top-level and nested properties (must include .info!)
 console.log(weather.city, weather.info.temperature); // Jeddah 34
-
-// Adding a new top-level property to a const object is valid
-weather.humidity = 60;
-weather.addAlert("Windy");
-console.log(weather.humidity, weather.alerts[1]);    // 60 Windy</code></pre>
+weather.humidity = 60; // Adds a new top-level property
+console.log(weather.humidity);                       // 60
+console.log(weather.describe());                     // Jeddah: 34C</code></pre>
           </div>
-
-          <p>Strings often appear alongside objects in output-tracing questions. Backtick <strong>template literals</strong> embed expressions directly inside <code>${...}</code> (for example, <code>`${weather.city}: ${weather.info.temperature}C`</code>). Strings are <strong>immutable</strong> (methods return a brand-new string instead of editing characters in place) and offer three handy tracing tools: <code>.length</code> for character count, <code>.toLowerCase()</code> / <code>.toUpperCase()</code> for case changes, and <code>.indexOf(sub)</code>, which returns the starting index or <code>-1</code> when the substring is missing.</p>
         </div>
 
-        <figure class="block-b-figure" data-fig-tabs>
+        <!-- B1: Standalone SVG (Nested Object Path + Valid Mutation vs Error) -->
+        <figure class="block-b-figure">
           <div class="block-b-head">
-            <h3 class="block-b-title">Nested Object Paths and Dynamic Properties on <code>const</code></h3>
-            <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="nested-obj" data-variant="amber" data-note="Walk every nested key with dot notation (weather.info.temperature) and index arrays inside objects with [i].">Nested Object &amp; Array Access</button>
-              <button type="button" class="fig-pill" data-target="dynamic-const" data-variant="cobalt" data-note="Adding weather.humidity = 60 works on a const object; reassigning weather = {} or calling weather.push() fails.">Adding Properties on a const Object</button>
-            </div>
+            <h3 class="block-b-title">Navigating Nested Properties and Valid <code>const</code> Object Mutation</h3>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 270" role="img" aria-label="Nested object access path and dynamic property addition on const objects">
-              <rect x="0" y="0" width="880" height="270" rx="10" fill="var(--svg-bg)" />
+            <svg viewBox="0 0 880 260" role="img" aria-label="Diagram showing weather nested object path and valid property assignment versus push error">
+              <rect x="0" y="0" width="880" height="260" rx="10" fill="var(--svg-bg)" />
+              <!-- Left: Object hierarchy -->
+              <rect x="24" y="20" width="424" height="220" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+              <text x="44" y="48" fill="var(--cobalt)" font-size="15" font-weight="700">const weather = { ... }</text>
+              <rect x="44" y="64" width="384" height="36" rx="6" fill="var(--svg-elev)" stroke="var(--svg-border)" />
+              <text x="58" y="87" fill="var(--svg-text)" font-size="13">city: "Jeddah"  -&gt;  weather.city</text>
 
-              <g data-fig-panel="nested-obj">
-                <rect x="30" y="88" width="165" height="94" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="112" y="122" text-anchor="middle" fill="var(--amber)" font-size="16" font-weight="700">weather</text>
-                <text x="112" y="148" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Root Object</text>
+              <rect x="44" y="112" width="384" height="72" rx="6" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
+              <text x="58" y="135" fill="var(--amber)" font-size="13" font-weight="700">info: { ... }  (nested object)</text>
+              <text x="72" y="158" fill="var(--svg-text)" font-size="13">temperature: 34  -&gt;  weather.info.temperature</text>
+              <text x="72" y="176" fill="var(--svg-muted)" font-size="12">unit: "C"  -&gt;  weather.info.unit</text>
 
-                <line x1="195" y1="112" x2="275" y2="62" stroke="var(--cobalt)" stroke-width="2" />
-                <line x1="195" y1="135" x2="275" y2="135" stroke="var(--sage)" stroke-width="2" />
-                <line x1="195" y1="158" x2="275" y2="208" stroke="var(--coral)" stroke-width="2" />
+              <rect x="44" y="194" width="384" height="32" rx="6" fill="var(--svg-elev)" stroke="var(--sage)" />
+              <text x="58" y="215" fill="var(--sage)" font-size="13" font-weight="700">humidity: 60 (added dynamically)</text>
 
-                <rect x="275" y="26" width="245" height="62" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="397" y="52" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">.info.temperature</text>
-                <text x="397" y="74" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Nested object property</text>
-                <text x="550" y="61" text-anchor="middle" fill="var(--svg-muted)" font-size="15">-&gt;</text>
-                <rect x="580" y="34" width="270" height="46" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="715" y="62" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">34</text>
+              <!-- Right top: Valid -->
+              <rect x="472" y="20" width="384" height="102" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+              <text x="492" y="48" fill="var(--sage)" font-size="14" font-weight="700">Allowed: Dot Assignment</text>
+              <text x="492" y="74" fill="var(--svg-text)" font-size="13">weather.humidity = 60;</text>
+              <text x="492" y="98" fill="var(--svg-muted)" font-size="12">Same object box in memory; adds key directly</text>
 
-                <rect x="275" y="104" width="245" height="62" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="397" y="130" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">.alerts[0]</text>
-                <text x="397" y="152" text-anchor="middle" fill="var(--svg-muted)" font-size="12">0-based array inside object</text>
-                <text x="550" y="139" text-anchor="middle" fill="var(--svg-muted)" font-size="15">-&gt;</text>
-                <rect x="580" y="112" width="270" height="46" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="715" y="140" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">"UV High"</text>
-
-                <rect x="275" y="182" width="245" height="62" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
-                <text x="397" y="208" text-anchor="middle" fill="var(--svg-text)" font-size="13" font-weight="700">.addAlert("Windy")</text>
-                <text x="397" y="230" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Method updates this.alerts</text>
-                <text x="550" y="217" text-anchor="middle" fill="var(--svg-muted)" font-size="15">-&gt;</text>
-                <rect x="580" y="190" width="270" height="46" rx="8" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="715" y="218" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">["UV High", "Windy"]</text>
-              </g>
-
-              <g data-fig-panel="dynamic-const" style="display:none">
-                <rect x="28" y="26" width="400" height="218" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="48" y="56" fill="var(--sage)" font-size="15" font-weight="700">Valid on const Objects</text>
-                <text x="48" y="88" fill="var(--svg-text)" font-size="13">const weather = { city: "Jeddah" };</text>
-                <rect x="48" y="106" width="360" height="54" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="64" y="130" fill="var(--svg-text)" font-size="13">weather.humidity = 60;</text>
-                <text x="64" y="150" fill="var(--sage)" font-size="12">Adds top-level property dynamically</text>
-                <rect x="48" y="172" width="360" height="54" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="64" y="196" fill="var(--svg-text)" font-size="13">weather.city = "Abha";</text>
-                <text x="64" y="216" fill="var(--sage)" font-size="12">Updates existing property in place</text>
-
-                <rect x="452" y="26" width="400" height="218" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
-                <text x="472" y="56" fill="var(--coral)" font-size="15" font-weight="700">Invalid Operations (Common Traps)</text>
-                <rect x="472" y="84" width="360" height="66" rx="8" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
-                <text x="488" y="110" fill="var(--coral)" font-size="13">weather = { city: "Abha" };</text>
-                <text x="488" y="134" fill="var(--svg-muted)" font-size="12">TypeError: cannot reassign const binding</text>
-                <rect x="472" y="164" width="360" height="66" rx="8" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
-                <text x="488" y="190" fill="var(--coral)" font-size="13">weather.push({ humidity: 60 });</text>
-                <text x="488" y="214" fill="var(--svg-muted)" font-size="12">TypeError: plain objects have no .push()</text>
-              </g>
+              <!-- Right bottom: Invalid -->
+              <rect x="472" y="138" width="384" height="102" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+              <text x="492" y="166" fill="var(--coral)" font-size="14" font-weight="700">Throws TypeError</text>
+              <text x="492" y="192" fill="var(--svg-text)" font-size="13">weather.push(...)  -&gt;  no .push() on objects</text>
+              <text x="492" y="214" fill="var(--svg-muted)" font-size="12">weather = {}  -&gt;  cannot reassign const variable</text>
             </svg>
           </div>
-          <figcaption class="block-b-note">Walk every nested key with dot notation (weather.info.temperature) and index arrays inside objects with [i].</figcaption>
+          <figcaption class="block-b-note">Follow each nested object key in order (<code>weather.info.temperature</code>), and use dot assignment to add properties to a <code>const</code> object.</figcaption>
         </figure>
 
+        <!-- A2: Strings and Template Literals -->
+        <div class="block-a-prose">
+          <p>A <strong>string</strong> represents text wrapped in single quotes (<code>'...'</code>), double quotes (<code>"..."</code>), or backticks (<code>`...`</code>). Backticks create <strong>template literals</strong>, which embed variables or expressions directly inside <code>${...}</code> instead of chaining <code>+</code> signs.</p>
+
+          <p>Strings are <strong>immutable</strong>, meaning once a string is created, its characters cannot be changed in place. Writing <code>word[0] = "K"</code> fails silently and leaves the original string untouched. Methods like <code>.toUpperCase()</code> and <code>.toLowerCase()</code> always return a brand-new string rather than changing the original variable.</p>
+
+          <p>Every character sits at a 0-based index from <code>0</code> up to <code>str.length - 1</code>. When tracing <code>.indexOf(sub)</code>, remember that it returns the first starting index where <code>sub</code> appears, or <code>-1</code> when <code>sub</code> is absent. For example:</p>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>JavaScript</span><span>Template Literals, Immutability, and String Helpers</span></div>
+            <pre><code>let code = "cpit-405";
+code[0] = "C"; // Ignored: strings are immutable
+
+console.log(`Course: ${code.toUpperCase()}`); // Course: CPIT-405
+console.log(code);                            // cpit-405 (original unchanged)
+console.log(code.length);                     // 8
+console.log(code.indexOf("405"));             // 5
+console.log(code.indexOf("999"));             // -1 (not found)</code></pre>
+          </div>
+        </div>
+
+        <!-- B2: Standalone SVG (String Indices and indexOf) -->
+        <figure class="block-b-figure">
+          <div class="block-b-head">
+            <h3 class="block-b-title">0-Based String Indices, <code>.length</code>, and <code>.indexOf()</code></h3>
+          </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 235" role="img" aria-label="Diagram showing 0-based string indices for cpit-405 and indexOf outputs">
+              <rect x="0" y="0" width="880" height="235" rx="10" fill="var(--svg-bg)" />
+              <text x="440" y="34" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">let code = "cpit-405";   (code.length === 8, last index === 7)</text>
+
+              <!-- 8 character boxes centered: 8 * 76 = 608, start x = 136 -->
+              <rect x="136" y="52" width="70" height="58" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" />
+              <text x="171" y="79" text-anchor="middle" fill="var(--svg-text)" font-size="18" font-weight="700">c</text>
+              <text x="171" y="100" text-anchor="middle" fill="var(--svg-muted)" font-size="12">0</text>
+
+              <rect x="212" y="52" width="70" height="58" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" />
+              <text x="247" y="79" text-anchor="middle" fill="var(--svg-text)" font-size="18" font-weight="700">p</text>
+              <text x="247" y="100" text-anchor="middle" fill="var(--svg-muted)" font-size="12">1</text>
+
+              <rect x="288" y="52" width="70" height="58" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" />
+              <text x="323" y="79" text-anchor="middle" fill="var(--svg-text)" font-size="18" font-weight="700">i</text>
+              <text x="323" y="100" text-anchor="middle" fill="var(--svg-muted)" font-size="12">2</text>
+
+              <rect x="364" y="52" width="70" height="58" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" />
+              <text x="399" y="79" text-anchor="middle" fill="var(--svg-text)" font-size="18" font-weight="700">t</text>
+              <text x="399" y="100" text-anchor="middle" fill="var(--svg-muted)" font-size="12">3</text>
+
+              <rect x="440" y="52" width="70" height="58" rx="6" fill="var(--svg-card)" stroke="var(--svg-border)" />
+              <text x="475" y="79" text-anchor="middle" fill="var(--svg-text)" font-size="18" font-weight="700">-</text>
+              <text x="475" y="100" text-anchor="middle" fill="var(--svg-muted)" font-size="12">4</text>
+
+              <rect x="516" y="52" width="70" height="58" rx="6" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+              <text x="551" y="79" text-anchor="middle" fill="var(--sage)" font-size="18" font-weight="700">4</text>
+              <text x="551" y="100" text-anchor="middle" fill="var(--sage)" font-size="12">5</text>
+
+              <rect x="592" y="52" width="70" height="58" rx="6" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+              <text x="627" y="79" text-anchor="middle" fill="var(--sage)" font-size="18" font-weight="700">0</text>
+              <text x="627" y="100" text-anchor="middle" fill="var(--sage)" font-size="12">6</text>
+
+              <rect x="668" y="52" width="70" height="58" rx="6" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+              <text x="703" y="79" text-anchor="middle" fill="var(--sage)" font-size="18" font-weight="700">5</text>
+              <text x="703" y="100" text-anchor="middle" fill="var(--sage)" font-size="12">7</text>
+
+              <!-- Bottom result boxes -->
+              <rect x="80" y="136" width="340" height="74" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+              <text x="250" y="166" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">code.indexOf("405")  -&gt;  5</text>
+              <text x="250" y="190" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Returns index where match begins</text>
+
+              <rect x="460" y="136" width="340" height="74" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+              <text x="630" y="166" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">code.indexOf("999")  -&gt;  -1</text>
+              <text x="630" y="190" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Missing substring always returns -1</text>
+            </svg>
+          </div>
+          <figcaption class="block-b-note">Characters count from <code>0</code> to <code>length - 1</code>, and <code>.indexOf()</code> returns <code>-1</code> whenever a substring is not present.</figcaption>
+        </figure>
+
+        <!-- C2: Block C (field) + Exam Trap + Topic Check -->
         <div class="block-c">
           <div class="block-c-field">
             <div class="field-card">
-              <div class="field-top"><h4>Nested Dot &amp; Bracket Access</h4><span class="tag">Objects</span></div>
-              <pre class="field-code">sensor.meta.altitude;
-sensor[keyName];</pre>
-              <div class="field-note">Walk every nested object key with dots; use <code>obj[key]</code> when the property name lives in a variable.</div>
+              <div class="field-top"><h4>Nested Object Read</h4><span class="tag">Dot Chain</span></div>
+              <pre class="field-code">const order = { id: 12, buyer: { name: "Nora" } };
+console.log(order.buyer.name); // "Nora"</pre>
+              <div class="field-note">Walk one key at a time; skipping <code>buyer</code> gives <code>undefined</code>.</div>
             </div>
-
             <div class="field-card">
-              <div class="field-top"><h4>Dynamic Properties on <code>const</code></h4><span class="tag">Mutation</span></div>
-              <pre class="field-code">const box = { id: "A4" };
-box.weight = 12; // Valid on const!</pre>
-              <div class="field-note">Assigning a new key adds it directly to the object; never call <code>.push()</code> on a plain object.</div>
+              <div class="field-top"><h4>Add Property to const</h4><span class="tag">Object Mutation</span></div>
+              <pre class="field-code">const car = { brand: "Toyota" };
+car.year = 2024;
+console.log(car.year); // 2024</pre>
+              <div class="field-note">Assign directly with <code>=</code>; objects do not have <code>.push()</code>.</div>
             </div>
-
             <div class="field-card">
-              <div class="field-top"><h4>Object Methods &amp; <code>this</code></h4><span class="tag">Methods</span></div>
-              <pre class="field-code">const car = { km: 10, drive(d) { this.km += d; } };
-car.drive(5); // car.km is now 15</pre>
-              <div class="field-note">Inside a method, <code>this</code> refers to the owning object so it can read or update sibling properties.</div>
+              <div class="field-top"><h4>this Inside a Method</h4><span class="tag">Method Context</span></div>
+              <pre class="field-code">const user = {
+  tag: "U9",
+  show() { return this.tag; }
+}; // user.show() -> "U9"</pre>
+              <div class="field-note"><code>this</code> points to <code>user</code> when called as <code>user.show()</code>.</div>
             </div>
-
             <div class="field-card">
-              <div class="field-top"><h4>Template Literals &amp; Strings</h4><span class="tag">Strings</span></div>
-              <pre class="field-code">let msg = `Code: ${tag.toLowerCase()} (${tag.length})`;
-msg.indexOf("code"); // 0 (or -1 if not found)</pre>
-              <div class="field-note">Strings are immutable; <code>.length</code> counts characters and <code>.indexOf()</code> returns <code>-1</code> when missing.</div>
+              <div class="field-top"><h4>String Helpers</h4><span class="tag">Immutable</span></div>
+              <pre class="field-code">let msg = "Web Lab";
+msg[0] = "w"; // ignored
+console.log(msg.toLowerCase(), msg.indexOf("Lab"));
+// "web lab" 4</pre>
+              <div class="field-note"><code>toLowerCase()</code> returns a new string; <code>msg</code> stays <code>"Web Lab"</code>.</div>
             </div>
           </div>
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Skipping Nested Keys or Using <code>.push()</code> on an Object</h4>
-            <p><strong>Trap:</strong> On object tracing questions, students write <code>weather.temperature</code> (skipping <code>.info</code>, which gives <code>undefined</code>), try <code>weather.push({ humidity: 60 })</code>, or think adding a property to a <code>const</code> object throws a <code>TypeError</code>.</p>
-            <p><strong>Rule:</strong> Follow the exact nesting chain (<code>weather.info.temperature</code>), add top-level properties directly with <code>weather.humidity = 60;</code>, and save <code>.push()</code> strictly for arrays.</p>
+            <h4>Assuming String Methods Mutate the Original Variable</h4>
+            <p><strong>Trap:</strong> Calling <code>label.toUpperCase();</code> on its own line without saving the return value, then expecting <code>console.log(label)</code> to print uppercase letters.</p>
+            <p><strong>Rule:</strong> Strings are immutable, so <code>toUpperCase()</code> and <code>toLowerCase()</code> return a new string and leave the original variable unchanged unless you reassign it.</p>
           </div>
 
-          <div class="topic-check" data-correct="1" data-explanation="Walking the nested object reads gallery.info.city ('Abha'), and assigning gallery.floors = 3 works on a const object because const locks only the variable binding, not object properties.">
+          <div class="topic-check" data-correct="1" data-explanation="room.floor is 3, room.info.seats is 24, room.booked = true adds a new top-level property, and title.indexOf('x') returns -1 because 'x' is missing.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A museum script runs: <code>const gallery = { info: { city: "Abha" } }; gallery.floors = 3; console.log(gallery.info.city, gallery.floors);</code> What are the values of <code>gallery.info.city</code> and <code>gallery.floors</code>?</p>
+            <p class="quiz-question">What does this code print?<br /><code>const room = { floor: 3, info: { seats: 24 } };</code><br /><code>room.booked = true;</code><br /><code>let title = "Lab";</code><br /><code>console.log(room.info.seats, room.booked, title.indexOf("x"));</code></p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>city</code> is <code>undefined</code>, <code>floors</code> is <code>3</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>city</code> is <code>"Abha"</code>, <code>floors</code> is <code>3</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>city</code> is <code>"Abha"</code>, throws <code>TypeError</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>city</code> is <code>"Jeddah"</code>, <code>floors</code> is <code>3</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>24</code>, <code>undefined</code>, <code>0</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>24</code>, <code>true</code>, <code>-1</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>undefined</code>, <code>true</code>, <code>-1</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span>Throws a <code>TypeError</code> because <code>room</code> is <code>const</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
@@ -462,194 +483,159 @@ msg.indexOf("code"); // 0 (or -1 if not found)</pre>
       <!-- ==================== TOPIC 3 ==================== -->
       <section id="topic-3" class="topic-section">
         <div class="topic-head">
-          <h2>3. Arrays (<code>push</code>, <code>pop</code>, <code>join</code>, <code>length</code>), Loops, Functions, and Output Tracing</h2>
+          <h2>3. Arrays, Loops, Arrow Functions, and Line-by-Line Tracing</h2>
           <span class="tag tag-tested">Frequently Tested</span>
         </div>
-        <p class="topic-summary">Trace arrays, loops, conditionals, and functions step by step by tracking each variable as it changes, watching <code>push</code>/<code>pop</code>/<code>join</code> return values, separating <code>for...of</code> from <code>for...in</code>, and checking every function's <code>return</code>.</p>
+        <p class="topic-summary">Track how <code>push()</code>, <code>pop()</code>, and <code>join()</code> change arrays or strings, tell <code>for...of</code> apart from <code>for...in</code>, spot missing <code>return</code> statements in arrow functions, and trace code line by line.</p>
 
+        <!-- A1: Arrays (length, arr[arr.length - 1], push, pop, join) -->
         <div class="block-a-prose">
-          <p>An <strong>array</strong> is an ordered, numbered list written inside square brackets <code>[...]</code> whose slots always start counting at index <code>0</code> (like numbered lockers starting at locker 0). Because counting begins at <code>0</code>, <code>.length</code> holds the total item count and <code>arr[arr.length - 1]</code> is always the <strong>last element</strong>, while <code>arr[arr.length]</code> is <code>undefined</code>.</p>
+          <p>An <strong>array</strong> is an ordered list inside square brackets <code>[ ... ]</code> where positions start at index <code>0</code>. The <code>.length</code> property holds the number of items, so <code>arr[arr.length - 1]</code> always reads the final element.</p>
 
-          <p>Four array operations dominate tracing questions. Calling <code>push(item)</code> appends to the end in place and returns the <strong>new length</strong> (not the array), while <code>pop()</code> removes the last item in place and returns the <strong>removed item</strong>. Calling <code>join(sep)</code> builds one combined string separated by <code>sep</code> without changing the array, and spread <code>[...a, ...b]</code> unpacks arrays into one flat array (whereas <code>[a, b]</code> nests two sub-arrays). Additional array methods (<code>map</code>, <code>filter</code>, <code>reduce</code>, and <code>forEach</code>) build on these basics in Chapter 6.</p>
-
-          <p>Code makes decisions with <code>if / else if / else</code> or the inline ternary <code>condition ? ifTrue : ifFalse</code>. To repeat work automatically instead of copy-pasting lines (like stamping every sheet in a stack one by one), JavaScript uses a <strong>loop</strong>. Alongside counter <code>for</code> loops and condition-checked <code>while</code> loops, distinguish <strong><code>for...of</code></strong> (walks through each <strong>value</strong> in an array or string) from <strong><code>for...in</code></strong> (walks through each <strong>key or property name</strong> in an object, paired with <code>obj[key]</code>).</p>
-
-          <p>A <strong>function</strong> is a reusable named recipe that takes input values called <strong>parameters</strong>, runs its steps only when called with <code>()</code>, and hands back a result with <code>return</code> (omitting <code>return</code> hands back <code>undefined</code>). You can write functions as declarations (<code>function add(a, b) { ... }</code>), expressions (<code>const fn = function(x) { ... };</code>), or shorter <strong>arrow functions (<code>=&gt;</code>)</strong>.</p>
-
-          <p>Watch how arrow functions handle <code>return</code>. Without curly braces, <code>(x) =&gt; x * 2</code> returns the expression automatically (an <strong>implicit return</strong>). However, an arrow function with curly braces like <code>(x) =&gt; { x * 2; }</code> creates a block body and returns <code>undefined</code> unless you write an explicit <code>return</code>. Finally, a <strong>rest parameter</strong> (<code>...items</code>, always written last) collects any extra arguments into an array.</p>
-
-          <p><strong>Line-by-Line Output Tracing Method:</strong> On exam output questions, never guess in your head. Work one line at a time, write down each variable's current value whenever it changes, and check whether each <code>console.log()</code> prints on a new line:</p>
+          <p>Three array methods appear constantly in output-tracing questions. <code>push(item)</code> appends one or more items to the end of the array and returns the <strong>new length</strong> (a number, not the array). <code>pop()</code> removes the last item from the array and returns that <strong>removed item</strong>. By contrast, <code>join(separator)</code> returns one <strong>string</strong> combining all items without mutating the original array. For example:</p>
 
           <div class="code-block">
-            <div class="code-block-head"><span>JavaScript</span><span>Step-by-Step Output Trace Walkthrough</span></div>
-            <pre><code>let items = [3, 8, 5];
-let count = items.push(6);        // items=[3,8,5,6], count=4
-let removed = items.pop();        // items=[3,8,5],   removed=6
-const bonus = (n) =&gt; n * 2;       // implicit return
-const broken = (n) =&gt; { n * 2; }; // missing return -&gt; undefined
+            <div class="code-block-head"><span>JavaScript</span><span>Tracing length, push(), pop(), and join()</span></div>
+            <pre><code>let items = ["Pen", "Book"];
+let count = items.push("Bag");        // items is ["Pen", "Book", "Bag"]
+let last = items.pop();               // removes "Bag"; items is ["Pen", "Book"]
+let text = items.join(" | ");         // "Pen | Book" (array unchanged)
 
-let sum = 0;
-for (let v of items) {            // v = 3, then 8, then 5
-  if (v &gt;= 5) sum += v;           // sum = 0 -&gt; 8 -&gt; 13
-}
-
-console.log(count, removed);      // Line 1: 4 6
-console.log(sum, items.join("-"));// Line 2: 13 3-8-5
-console.log(bonus(4), broken(4)); // Line 3: 8 undefined</code></pre>
+console.log(count);                   // 3
+console.log(last);                    // Bag
+console.log(items[items.length - 1]); // Book
+console.log(text);                    // Pen | Book</code></pre>
           </div>
+        </div>
 
-          <div class="mini-table-wrap">
-            <table class="mini-table">
-              <thead>
-                <tr>
-                  <th>Step</th>
-                  <th><code>items</code></th>
-                  <th><code>sum</code> / Vars</th>
-                  <th>Console Line Printed</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>After <code>push(6)</code></td><td><code>[3, 8, 5, 6]</code></td><td><code>count = 4</code></td><td><em>(none yet)</em></td></tr>
-                <tr><td>After <code>pop()</code></td><td><code>[3, 8, 5]</code></td><td><code>removed = 6</code></td><td><em>(none yet)</em></td></tr>
-                <tr><td>Loop finishes</td><td><code>[3, 8, 5]</code></td><td><code>sum = 8 + 5 = 13</code></td><td><em>(none yet)</em></td></tr>
-                <tr><td>3 <code>console.log</code> calls</td><td><code>[3, 8, 5]</code></td><td><code>bonus(4)=8, broken(4)=undefined</code></td><td>Line 1: <code>4 6</code> | Line 2: <code>13 3-8-5</code> | Line 3: <code>8 undefined</code></td></tr>
-              </tbody>
-            </table>
+        <!-- B1: Standalone SVG (push return length vs pop return removed item) -->
+        <figure class="block-b-figure">
+          <div class="block-b-head">
+            <h3 class="block-b-title">What <code>push()</code> and <code>pop()</code> Mutate vs. What They Return</h3>
           </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 235" role="img" aria-label="State transition diagram showing push returning new length and pop returning removed item">
+              <rect x="0" y="0" width="880" height="235" rx="10" fill="var(--svg-bg)" />
+              <defs>
+                <marker id="arrow-t3-b1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)" />
+                </marker>
+              </defs>
+
+              <!-- Step 1 -->
+              <rect x="24" y="34" width="228" height="166" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="2" />
+              <text x="138" y="64" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="700">Initial Array</text>
+              <text x="138" y="96" text-anchor="middle" fill="var(--cobalt)" font-size="13">["Pen", "Book"]</text>
+              <text x="138" y="132" text-anchor="middle" fill="var(--svg-muted)" font-size="12">length: 2</text>
+              <text x="138" y="156" text-anchor="middle" fill="var(--svg-muted)" font-size="12">items[length - 1] = "Book"</text>
+
+              <line x1="252" y1="117" x2="294" y2="117" stroke="var(--amber)" stroke-width="2" marker-end="url(#arrow-t3-b1)" />
+
+              <!-- Step 2 -->
+              <rect x="302" y="34" width="268" height="166" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+              <text x="436" y="64" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">count = items.push("Bag")</text>
+              <text x="436" y="96" text-anchor="middle" fill="var(--svg-text)" font-size="13">Array: ["Pen", "Book", "Bag"]</text>
+              <rect x="326" y="118" width="220" height="58" rx="6" fill="var(--svg-elev)" stroke="var(--sage)" />
+              <text x="436" y="144" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">Returns: 3 (new length)</text>
+              <text x="436" y="164" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Does NOT return the array</text>
+
+              <line x1="570" y1="117" x2="604" y2="117" stroke="var(--amber)" stroke-width="2" marker-end="url(#arrow-t3-b1)" />
+
+              <!-- Step 3 -->
+              <rect x="612" y="34" width="244" height="166" rx="10" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="2" />
+              <text x="734" y="64" text-anchor="middle" fill="var(--coral)" font-size="14" font-weight="700">last = items.pop()</text>
+              <text x="734" y="96" text-anchor="middle" fill="var(--svg-text)" font-size="13">Array: ["Pen", "Book"]</text>
+              <rect x="634" y="118" width="200" height="58" rx="6" fill="var(--svg-elev)" stroke="var(--coral)" />
+              <text x="734" y="144" text-anchor="middle" fill="var(--coral)" font-size="13" font-weight="700">Returns: "Bag"</text>
+              <text x="734" y="164" text-anchor="middle" fill="var(--svg-muted)" font-size="11">Removed item from end</text>
+            </svg>
+          </div>
+          <figcaption class="block-b-note"><code>push()</code> returns the updated array length (a number), whereas <code>pop()</code> returns the removed element.</figcaption>
+        </figure>
+
+        <!-- A2: Loops (for, while, for...of vs for...in), Arrow Functions, and Line-by-Line Tracing -->
+        <div class="block-a-prose">
+          <p>Loops repeat a block of code without copying lines. A standard <code>for</code> loop uses an index counter (<code>for (let i = 0; i &lt; arr.length; i++)</code>), while a <code>while</code> loop repeats as long as its condition stays true. When iterating directly over containers, watch the difference between <code>for...of</code> and <code>for...in</code>: <code>for...of</code> gives the <strong>element values</strong> of an array, whereas <code>for...in</code> gives the <strong>keys</strong> of an object (or index strings of an array).</p>
+
+          <p>A <strong>function</strong> is a reusable block of code that runs when invoked with <code>()</code>. An <strong>arrow function</strong> writes a compact function using <code>=&gt;</code>. Without curly braces (<code>n =&gt; n * 2</code>), it automatically returns the expression. Once you add curly braces (<code>n =&gt; { n * 2; }</code>), you have a regular block body, so it returns <code>undefined</code> unless you explicitly write <code>return</code>.</p>
+
+          <p>To trace any code output accurately on paper, follow the <strong>3-step Line-by-Line Tracing Method</strong>:</p>
+          <ol>
+            <li>Write down each variable name and update its value line by line as code executes.</li>
+            <li>Track array contents and object properties after every mutation (<code>push</code>, <code>pop</code>, or assignment).</li>
+            <li>Record every <code>console.log()</code> call on its own line in exact execution order.</li>
+          </ol>
         </div>
 
         <div class="live-preview-box" data-live-preview>
           <div class="live-preview-bar">
-            <span class="live-preview-title">Live Output: Array Methods, Spread, Loops, and Function Tracing</span>
-            <span class="tag">Live JS Execution</span>
+            <span class="live-preview-title">Live Output: Loops, Arrow Returns, and Line-by-Line Trace</span>
+            <span class="tag">Rendered Preview</span>
           </div>
           <div class="live-preview-grid">
-            <pre class="live-preview-code"><code>let priority = ["1A", "1B"];
-let cabin = ["12C", "12D"];
-let newLen = cabin.push("14A");
-let removed = cabin.pop();
-let allSeats = [...priority, ...cabin];
-const double = (n) =&gt; n * 2;
-const noReturn = (n) =&gt; { n * 2; };
-
-console.log("push() length:", newLen);
-console.log("pop() item:", removed);
-console.log("last seat:", allSeats[allSeats.length - 1]);
-console.log("joined:", allSeats.join(" | "));
-console.log("arrow returns:", double(5), noReturn(5));</code></pre>
-            <iframe class="live-preview-frame" title="Array Methods Loops and Functions Live Output"></iframe>
+            <pre class="live-preview-code"><code></code></pre>
+            <iframe class="live-preview-frame" title="Topic 3 Loops and Arrow Functions Live Preview"></iframe>
           </div>
           <template class="preview-src">
-            <style>
-              body { margin: 0; padding: 12px; background: #0f172a; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.55; }
-              .hdr { color: #38bdf8; font-weight: 700; margin-bottom: 6px; border-bottom: 1px solid #334155; padding-bottom: 4px; }
-              pre { margin: 0; white-space: pre-wrap; }
-            </style>
-            <div class="hdr">Console Output (Evaluated Live)</div>
+            <div id="trace-out" style="font-family: monospace; line-height: 1.7; padding: 10px;"></div>
             <script>
-              var priority = ["1A", "1B"];
-              var cabin = ["12C", "12D"];
-              var newLen = cabin.push("14A");
-              var removed = cabin.pop();
-              var allSeats = priority.concat(cabin);
-              var double = function(n) { return n * 2; };
-              var noReturn = function(n) { var x = n * 2; };
-              var out = [
-                "push() length: " + newLen,
-                "pop() item: " + removed,
-                "last seat: " + allSeats[allSeats.length - 1],
-                "joined: " + allSeats.join(" | "),
-                "arrow returns: " + double(5) + " " + noReturn(5)
+              const double = n => n * 2;
+              const broken = n => { n * 2; };
+              let arr = ["A", "B"];
+              let vals = [];
+              let idxs = [];
+              for (let v of arr) { vals.push(v); }
+              for (let i in arr) { idxs.push(i); }
+              const out = [
+                "double(5): " + double(5),
+                "broken(5): " + broken(5),
+                "for...of: " + vals.join(","),
+                "for...in: " + idxs.join(",")
               ];
-              document.write("<pre>" + out.join("\n") + "</pre>");
+              document.getElementById("trace-out").innerHTML = out.join("<br>");
             </script>
           </template>
         </div>
 
-        <figure class="block-b-figure" data-fig-tabs>
+        <!-- B2: Standalone SVG (for...of vs for...in & arrow return trap) -->
+        <figure class="block-b-figure">
           <div class="block-b-head">
-            <h3 class="block-b-title">Array Return Values, Loop Variables, and Function Returns</h3>
-            <div class="fig-controls">
-              <button type="button" class="fig-pill is-active" data-target="push-spread" data-variant="amber" data-note="push() returns the new array length, pop() returns the removed item, and ... unpacks elements flat.">push/pop &amp; Spread (...)</button>
-              <button type="button" class="fig-pill" data-target="of-vs-in" data-variant="cobalt" data-note="for...of gives element values directly; for...in gives property keys (or string indices) for bracket lookup.">for...of vs. for...in</button>
-              <button type="button" class="fig-pill" data-target="fn-forms" data-variant="sage" data-note="Arrow functions return implicitly without braces, return undefined if braces omit return, and collect extra args with ...rest.">Arrow Return &amp; Rest (...)</button>
-            </div>
+            <h3 class="block-b-title"><code>for...of</code> vs. <code>for...in</code> and Arrow Function <code>return</code> Rules</h3>
           </div>
           <div class="block-b-canvas">
-            <svg viewBox="0 0 880 270" role="img" aria-label="Array push pop return values, for of versus for in, and function return rules">
-              <rect x="0" y="0" width="880" height="270" rx="10" fill="var(--svg-bg)" />
+            <svg viewBox="0 0 880 245" role="img" aria-label="Comparison of for...of versus for...in and arrow function implicit return versus curly braces without return">
+              <rect x="0" y="0" width="880" height="245" rx="10" fill="var(--svg-bg)" />
 
-              <g data-fig-panel="push-spread">
-                <rect x="28" y="24" width="400" height="222" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="48" y="52" fill="var(--amber)" font-size="15" font-weight="700">push() and pop() Return Values</text>
-                <text x="48" y="84" fill="var(--svg-text)" font-size="13">let cabin = ["12C", "12D"];</text>
-                <rect x="48" y="98" width="360" height="58" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="62" y="122" fill="var(--svg-text)" font-size="13">let len = cabin.push("14A");</text>
-                <text x="62" y="144" fill="var(--sage)" font-size="12" font-weight="700">Returns: 3 (new length)  |  Mutates cabin</text>
-                <rect x="48" y="170" width="360" height="58" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="62" y="194" fill="var(--svg-text)" font-size="13">let item = cabin.pop();</text>
-                <text x="62" y="216" fill="var(--cobalt)" font-size="12" font-weight="700">Returns: "14A" (removed)  |  Mutates cabin</text>
+              <!-- Left: Loops -->
+              <rect x="24" y="20" width="404" height="205" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+              <text x="44" y="48" fill="var(--cobalt)" font-size="15" font-weight="700">for...of vs. for...in</text>
+              <rect x="44" y="64" width="364" height="62" rx="6" fill="var(--svg-elev)" stroke="var(--sage)" />
+              <text x="58" y="88" fill="var(--sage)" font-size="13" font-weight="700">for (let v of ["A", "B"])</text>
+              <text x="58" y="110" fill="var(--svg-text)" font-size="13">Reads VALUES: "A", then "B"</text>
+              <rect x="44" y="140" width="364" height="66" rx="6" fill="var(--svg-elev)" stroke="var(--amber)" />
+              <text x="58" y="164" fill="var(--amber)" font-size="13" font-weight="700">for (let k in { M1: 95, M2: 89 })</text>
+              <text x="58" y="186" fill="var(--svg-text)" font-size="13">Reads KEYS / INDICES: "M1", then "M2"</text>
 
-                <rect x="452" y="24" width="400" height="222" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="472" y="52" fill="var(--cobalt)" font-size="15" font-weight="700">Spread Unpacking vs. Nesting</text>
-                <text x="472" y="84" fill="var(--svg-muted)" font-size="12">priority = ["1A", "1B"], cabin = ["12C", "12D"]</text>
-                <rect x="472" y="98" width="360" height="58" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="486" y="122" fill="var(--svg-text)" font-size="13">[...priority, ...cabin]</text>
-                <text x="486" y="144" fill="var(--sage)" font-size="12" font-weight="700">-&gt; ["1A", "1B", "12C", "12D"] (flat, len 4)</text>
-                <rect x="472" y="170" width="360" height="58" rx="8" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
-                <text x="486" y="194" fill="var(--svg-text)" font-size="13">[priority, cabin]</text>
-                <text x="486" y="216" fill="var(--coral)" font-size="12" font-weight="700">-&gt; [["1A","1B"], ["12C","12D"]] (len 2)</text>
-              </g>
-
-              <g data-fig-panel="of-vs-in" style="display:none">
-                <rect x="28" y="24" width="400" height="222" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="48" y="54" fill="var(--sage)" font-size="15" font-weight="700">for...of -&gt; Iterates VALUES</text>
-                <text x="48" y="84" fill="var(--svg-text)" font-size="13">let seats = ["1A", "2B"];</text>
-                <text x="48" y="110" fill="var(--svg-text)" font-size="13">for (let seat of seats) {</text>
-                <text x="64" y="134" fill="var(--svg-text)" font-size="13">console.log(seat);</text>
-                <text x="48" y="158" fill="var(--svg-text)" font-size="13">}</text>
-                <rect x="48" y="176" width="360" height="52" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="64" y="207" fill="var(--sage)" font-size="13" font-weight="700">Output: "1A", then "2B"</text>
-
-                <rect x="452" y="24" width="400" height="222" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
-                <text x="472" y="54" fill="var(--amber)" font-size="15" font-weight="700">for...in -&gt; Iterates KEYS / INDICES</text>
-                <text x="472" y="84" fill="var(--svg-text)" font-size="13">let info = { gate: "B7", row: 4 };</text>
-                <text x="472" y="110" fill="var(--svg-text)" font-size="13">for (let k in info) {</text>
-                <text x="488" y="134" fill="var(--svg-text)" font-size="13">console.log(k, info[k]);</text>
-                <text x="472" y="158" fill="var(--svg-text)" font-size="13">}</text>
-                <rect x="472" y="176" width="360" height="52" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="488" y="207" fill="var(--amber)" font-size="13" font-weight="700">Output: "gate B7", then "row 4"</text>
-              </g>
-
-              <g data-fig-panel="fn-forms" style="display:none">
-                <rect x="28" y="24" width="400" height="222" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
-                <text x="48" y="54" fill="var(--sage)" font-size="15" font-weight="700">Arrow Functions &amp; Optional return</text>
-                <rect x="48" y="72" width="360" height="46" rx="8" fill="var(--svg-bg)" stroke="var(--sage)" stroke-width="1.5" />
-                <text x="62" y="100" fill="var(--svg-text)" font-size="12.5">const dbl = (x) =&gt; x * 2;  // returns x * 2</text>
-                <rect x="48" y="128" width="360" height="46" rx="8" fill="var(--svg-bg)" stroke="var(--coral)" stroke-width="1.5" />
-                <text x="62" y="156" fill="var(--coral)" font-size="12.5">const bad = (x) =&gt; { x * 2; }; // undefined!</text>
-                <rect x="48" y="184" width="360" height="46" rx="8" fill="var(--svg-bg)" stroke="var(--amber)" stroke-width="1.5" />
-                <text x="62" y="212" fill="var(--svg-text)" font-size="12.5">const ok = (x) =&gt; { return x * 2; };</text>
-
-                <rect x="452" y="24" width="400" height="222" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
-                <text x="472" y="54" fill="var(--cobalt)" font-size="15" font-weight="700">Rest Parameters (...items)</text>
-                <text x="472" y="86" fill="var(--svg-muted)" font-size="12">Collects all remaining arguments into an array</text>
-                <rect x="472" y="104" width="360" height="54" rx="8" fill="var(--svg-bg)" stroke="var(--svg-border)" stroke-width="1.5" />
-                <text x="488" y="136" fill="var(--svg-text)" font-size="13">function total(prep, ...steps)</text>
-                <rect x="472" y="172" width="360" height="58" rx="8" fill="var(--svg-bg)" stroke="var(--cobalt)" stroke-width="1.5" />
-                <text x="488" y="198" fill="var(--svg-text)" font-size="12.5">total(5, 10, 15) -&gt; prep=5, steps=[10, 15]</text>
-                <text x="488" y="218" fill="var(--cobalt)" font-size="12" font-weight="700">Rule: ...rest MUST be the last parameter</text>
-              </g>
+              <!-- Right: Arrow functions -->
+              <rect x="452" y="20" width="404" height="205" rx="10" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="2" />
+              <text x="472" y="48" fill="var(--amber)" font-size="15" font-weight="700">Arrow Function Return Trap</text>
+              <rect x="472" y="64" width="364" height="62" rx="6" fill="var(--svg-elev)" stroke="var(--sage)" />
+              <text x="486" y="88" fill="var(--sage)" font-size="13" font-weight="700">const f = n =&gt; n * 2;</text>
+              <text x="486" y="110" fill="var(--svg-text)" font-size="13">No braces -&gt; implicit return: f(5) = 10</text>
+              <rect x="472" y="140" width="364" height="66" rx="6" fill="var(--svg-elev)" stroke="var(--coral)" />
+              <text x="486" y="164" fill="var(--coral)" font-size="13" font-weight="700">const g = n =&gt; { n * 2; };</text>
+              <text x="486" y="186" fill="var(--svg-text)" font-size="13">Braces + no return -&gt; g(5) = undefined</text>
             </svg>
           </div>
-          <figcaption class="block-b-note">push() returns the new array length, pop() returns the removed item, and ... unpacks elements flat.</figcaption>
+          <figcaption class="block-b-note">Use <code>for...of</code> for array values, <code>for...in</code> for object keys, and always check whether an arrow function with <code>{ }</code> includes <code>return</code>.</figcaption>
         </figure>
 
+        <!-- C3: Block C (pin comparator) + Exam Trap + Topic Check -->
         <div class="block-c">
           <div class="block-c-pin" data-pin-comparator>
             <div class="pin-bar">
-              <div class="pin-select-group"><label>Compare A</label><select class="pin-select-a"></select></div>
-              <div class="pin-select-group"><label>Compare B</label><select class="pin-select-b"></select></div>
+              <div class="pin-select-group"><label for="t3-pin-a">Compare A</label><select id="t3-pin-a" class="pin-select-a"></select></div>
+              <div class="pin-select-group"><label for="t3-pin-b">Compare B</label><select id="t3-pin-b" class="pin-select-b"></select></div>
             </div>
             <div class="pin-grid">
               <div class="pin-col pin-col-a"></div>
@@ -657,42 +643,51 @@ console.log("arrow returns:", double(5), noReturn(5));</code></pre>
             </div>
             <script type="application/json" class="pin-data">
               {
-                "fields": ["Behavior", "Mutates Original?", "Return / Output", "Fresh Tracing Example"],
+                "fields": ["Purpose", "Mutates Array?", "Return Value", "Fresh Example"],
                 "items": [
                   {
-                    "name": "push() vs. pop()",
+                    "name": "push()",
                     "values": {
-                      "Behavior": "push() appends to the end; pop() removes from the end.",
-                      "Mutates Original?": "Yes, both modify the array in place.",
-                      "Return / Output": "push() returns the NEW length; pop() returns the REMOVED item.",
-                      "Fresh Tracing Example": "bands.push('Atlas') returns 4; bands.pop() returns 'Atlas'."
+                      "Purpose": "Appends item(s) to the end of an array",
+                      "Mutates Array?": "Yes",
+                      "Return Value": "New array length (number)",
+                      "Fresh Example": "let q = [10]; q.push(20) returns 2"
                     }
                   },
                   {
-                    "name": "join() & Spread (...)",
+                    "name": "pop()",
                     "values": {
-                      "Behavior": "join(sep) turns an array into a string; [...a, ...b] unpacks flat.",
-                      "Mutates Original?": "No, source arrays remain unchanged.",
-                      "Return / Output": "join() returns a string; spread builds a flat combined array.",
-                      "Fresh Tracing Example": "[...day1, ...day2].join(', ') merges and formats both lists."
+                      "Purpose": "Removes the final item from an array",
+                      "Mutates Array?": "Yes",
+                      "Return Value": "The removed element",
+                      "Fresh Example": "let q = [10, 20]; q.pop() returns 20"
                     }
                   },
                   {
-                    "name": "for...of vs. for...in",
+                    "name": "join()",
                     "values": {
-                      "Behavior": "for...of walks iterable values; for...in walks object keys or indices.",
-                      "Mutates Original?": "No, read-only iteration unless loop body mutates.",
-                      "Return / Output": "for...of gives values directly; for...in gives key strings for obj[key].",
-                      "Fresh Tracing Example": "Use for...in on stageTimes = { Main: '8PM' } with stageTimes[k]."
+                      "Purpose": "Combines all elements into a single string",
+                      "Mutates Array?": "No",
+                      "Return Value": "Joined string",
+                      "Fresh Example": "[\"Sat\", \"Sun\"].join(\"-\") returns \"Sat-Sun\""
                     }
                   },
                   {
-                    "name": "Arrow Implicit vs. Block { }",
+                    "name": "for...of",
                     "values": {
-                      "Behavior": "No braces returns the expression; braces { } require explicit return.",
-                      "Mutates Original?": "No.",
-                      "Return / Output": "Omitting return inside { } or any function returns undefined.",
-                      "Fresh Tracing Example": "const f = (m) => { m * 5; }; returns undefined, not 15."
+                      "Purpose": "Loops over element values of an array or string",
+                      "Mutates Array?": "No",
+                      "Return Value": "Each item value per step",
+                      "Fresh Example": "for (let c of [\"Red\", \"Blue\"]) -> \"Red\", \"Blue\""
+                    }
+                  },
+                  {
+                    "name": "for...in",
+                    "values": {
+                      "Purpose": "Loops over property keys of an object (or array indices)",
+                      "Mutates Array?": "No",
+                      "Return Value": "Each key or index string",
+                      "Fresh Example": "for (let k in { a: 1, b: 2 }) -> \"a\", \"b\""
                     }
                   }
                 ]
@@ -702,31 +697,280 @@ console.log("arrow returns:", double(5), noReturn(5));</code></pre>
 
           <div class="exam-trap">
             <div class="exam-trap-head">Exam Trap</div>
-            <h4>Output-Tracing Traps: <code>arr[arr.length]</code>, <code>push()</code> Return, Block Arrows, and Line Breaks</h4>
-            <p><strong>Trap:</strong> On output questions, students index <code>arr[arr.length]</code> (which is <code>undefined</code>), assume <code>let n = arr.push(x)</code> stores the array instead of the new length, assume <code>(x) =&gt; { x * 2; }</code> returns <code>x * 2</code>, or forget that every <code>console.log()</code> starts a new line.</p>
-            <p><strong>Rule:</strong> Trace line by line writing each variable's value as it changes: read the last item with <code>arr[arr.length - 1]</code>, treat <code>push()</code> as returning the new length, check for explicit <code>return</code> inside <code>{ }</code>, and place each <code>console.log()</code> on its own line.</p>
+            <h4>Curly Braces on Arrow Functions and <code>push()</code> Return Value</h4>
+            <p><strong>Trap:</strong> Treating <code>const sq = x =&gt; { x * x; };</code> as returning <code>x * x</code>, or assuming <code>const res = arr.push(9);</code> stores the updated array inside <code>res</code>.</p>
+            <p><strong>Rule:</strong> Curly braces disable implicit return (write <code>return</code> or remove <code>{ }</code>), and <code>push()</code> returns the new length integer, not the array.</p>
           </div>
 
-          <div class="topic-check" data-correct="3" data-explanation="stops.push('D4') mutates stops to ['A1', 'B2', 'D4'] and returns the new length 3. Spread merges stops with 'E5' into ['A1', 'B2', 'D4', 'E5'], so route[route.length - 1] is 'E5', and label('Ship') returns undefined because its curly-brace body omits return.">
+          <div class="topic-check" data-correct="0" data-explanation="nums.push(8) makes nums = [3, 6, 8] (len = 3). while pops once while nums.length > 2, removing 8 (leaving [3, 6]). double(nums[nums.length - 1]) is double(6) = 12.">
             <div class="quiz-eyebrow">Topic Knowledge Check</div>
-            <p class="quiz-question">A shipping script runs: <code>let stops = ["A1", "B2"]; let count = stops.push("D4"); let route = [...stops, "E5"]; const label = (s) =&gt; { s + "-OK"; };</code> What are <code>count</code>, <code>route[route.length - 1]</code>, and <code>label("Ship")</code>?</p>
+            <p class="quiz-question">Trace the snippet below. What does <code>console.log()</code> print?<br /><code>let nums = [3, 6];</code><br /><code>let len = nums.push(8);</code><br /><code>while (nums.length &gt; 2) { nums.pop(); }</code><br /><code>const double = n =&gt; n * 2;</code><br /><code>console.log(len, double(nums[nums.length - 1]));</code></p>
             <div class="quiz-options">
-              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>"D4"</code>, <code>"E5"</code>, and <code>"Ship-OK"</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>3</code>, <code>"D4"</code>, and <code>"Ship-OK"</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>3</code>, <code>"E5"</code>, and <code>"Ship-OK"</code></span></button>
-              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>3</code>, <code>"E5"</code>, and <code>undefined</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>3</code> and <code>12</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>8</code> and <code>16</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>3</code> and <code>16</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>3</code> and <code>undefined</code></span></button>
             </div>
             <div class="quiz-feedback" aria-live="polite"></div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== CHAPTER CHECKPOINT (10 QUESTIONS) ==================== -->
+      <!-- ==================== TOPIC 4 ==================== -->
+      <section id="topic-4" class="topic-section">
+        <div class="topic-head">
+          <h2>4. Callback Array Methods: <code>map</code>, <code>filter</code>, <code>reduce</code>, and <code>forEach</code></h2>
+          <span class="tag tag-tested">Frequently Tested</span>
+        </div>
+        <p class="topic-summary">Master all four non-mutating callback array methods so you can predict exact lengths, transformed arrays, single accumulated totals, and <code>undefined</code> return values.</p>
+
+        <!-- A1: Callback overview + non-mutating map, filter, reduce, forEach + Live Preview -->
+        <div class="block-a-prose">
+          <p>A <strong>callback</strong> is a function passed as an argument into another method so that method can call it automatically once for each item in an array. Unlike <code>push()</code> and <code>pop()</code>, the four array methods <code>map()</code>, <code>filter()</code>, <code>reduce()</code>, and <code>forEach()</code> are <strong>non-mutating</strong>: they never modify the original array.</p>
+
+          <p>Each method produces a distinct output shape from the same input array. <code>map()</code> transforms every element and returns a <strong>new array of the exact same length</strong>. <code>filter()</code> runs a true/false test and returns a <strong>new array containing only items that passed</strong>. <code>reduce()</code> folds every item down into <strong>one single value</strong>. Finally, <code>forEach()</code> executes the callback for side effects (like logging) and always returns <code>undefined</code>.</p>
+
+          <p>For example, tracing all four methods on <code>prices = [10, 25, 40, 15]</code> leaves <code>prices</code> unchanged while producing four different return shapes:</p>
+
+          <div class="code-block">
+            <div class="code-block-head"><span>JavaScript</span><span>Comparing map, filter, reduce, and forEach on [10, 25, 40, 15]</span></div>
+            <pre><code>const prices = [10, 25, 40, 15];
+
+const doubled = prices.map(p => p * 2);           // [20, 50, 80, 30]
+const high    = prices.filter(p => p >= 25);      // [25, 40]
+const total   = prices.reduce((acc, p) => acc + p, 0); // 90
+const res     = prices.forEach(p => console.log(p));   // logs 4 lines; res is undefined
+
+console.log(prices.length); // 4 (original array is never mutated)</code></pre>
+          </div>
+        </div>
+
+        <div class="live-preview-box" data-live-preview>
+          <div class="live-preview-bar">
+            <span class="live-preview-title">Live Output: All 4 Callback Methods on One Array</span>
+            <span class="tag">Rendered Preview</span>
+          </div>
+          <div class="live-preview-grid">
+            <pre class="live-preview-code"><code></code></pre>
+            <iframe class="live-preview-frame" title="Topic 4 Callback Array Methods Live Preview"></iframe>
+          </div>
+          <template class="preview-src">
+            <div id="arr-out" style="font-family: monospace; line-height: 1.7; padding: 10px;"></div>
+            <script>
+              const prices = [10, 25, 40, 15];
+              const doubled = prices.map(p => p * 2);
+              const high = prices.filter(p => p >= 25);
+              const total = prices.reduce((acc, p) => acc + p, 0);
+              let logged = [];
+              const res = prices.forEach(p => logged.push(p));
+              document.getElementById("arr-out").innerHTML = [
+                "original: [" + prices.join(", ") + "]",
+                "map:      [" + doubled.join(", ") + "]",
+                "filter:   [" + high.join(", ") + "]",
+                "reduce:   " + total,
+                "forEach:  " + String(res) + " (visited: " + logged.join(",") + ")"
+              ].join("<br>");
+            </script>
+          </template>
+        </div>
+
+        <!-- B1: Standalone SVG (Input array -> Output shape of all 4 methods) -->
+        <figure class="block-b-figure">
+          <div class="block-b-head">
+            <h3 class="block-b-title">Input Array to Output Shape Across <code>map</code>, <code>filter</code>, <code>reduce</code>, and <code>forEach</code></h3>
+          </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 270" role="img" aria-label="Diagram showing how one input array maps to different return shapes across map, filter, reduce, and forEach">
+              <rect x="0" y="0" width="880" height="270" rx="10" fill="var(--svg-bg)" />
+              <defs>
+                <marker id="arrow-t4-b1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-muted)" />
+                </marker>
+              </defs>
+
+              <!-- Input array box -->
+              <rect x="24" y="75" width="180" height="120" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+              <text x="114" y="106" text-anchor="middle" fill="var(--cobalt)" font-size="14" font-weight="700">Input Array</text>
+              <text x="114" y="134" text-anchor="middle" fill="var(--svg-text)" font-size="14">[10, 25, 40, 15]</text>
+              <text x="114" y="164" text-anchor="middle" fill="var(--svg-muted)" font-size="12">Length: 4 (unchanged)</text>
+
+              <!-- Connector lines -->
+              <line x1="204" y1="100" x2="256" y2="46" stroke="var(--svg-muted)" stroke-width="1.5" marker-end="url(#arrow-t4-b1)" />
+              <line x1="204" y1="120" x2="256" y2="106" stroke="var(--svg-muted)" stroke-width="1.5" marker-end="url(#arrow-t4-b1)" />
+              <line x1="204" y1="150" x2="256" y2="166" stroke="var(--svg-muted)" stroke-width="1.5" marker-end="url(#arrow-t4-b1)" />
+              <line x1="204" y1="170" x2="256" y2="226" stroke="var(--svg-muted)" stroke-width="1.5" marker-end="url(#arrow-t4-b1)" />
+
+              <!-- Row 1: map -->
+              <rect x="264" y="20" width="592" height="48" rx="8" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="1.8" />
+              <text x="282" y="49" fill="var(--sage)" font-size="14" font-weight="700">map(p =&gt; p * 2)</text>
+              <text x="480" y="49" fill="var(--svg-text)" font-size="13">[20, 50, 80, 30]   (New array, same length 4)</text>
+
+              <!-- Row 2: filter -->
+              <rect x="264" y="80" width="592" height="48" rx="8" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="1.8" />
+              <text x="282" y="109" fill="var(--cobalt)" font-size="14" font-weight="700">filter(p =&gt; p &gt;= 25)</text>
+              <text x="480" y="109" fill="var(--svg-text)" font-size="13">[25, 40]   (New array, 0 to 4 passing items)</text>
+
+              <!-- Row 3: reduce -->
+              <rect x="264" y="140" width="592" height="48" rx="8" fill="var(--svg-card)" stroke="var(--amber)" stroke-width="1.8" />
+              <text x="282" y="169" fill="var(--amber)" font-size="14" font-weight="700">reduce((a, b) =&gt; a + b, 0)</text>
+              <text x="480" y="169" fill="var(--svg-text)" font-size="13">90   (Single accumulated value)</text>
+
+              <!-- Row 4: forEach -->
+              <rect x="264" y="200" width="592" height="48" rx="8" fill="var(--svg-card)" stroke="var(--coral)" stroke-width="1.8" />
+              <text x="282" y="229" fill="var(--coral)" font-size="14" font-weight="700">forEach(p =&gt; log(p))</text>
+              <text x="480" y="229" fill="var(--svg-text)" font-size="13">undefined   (Runs side effects only; returns nothing)</text>
+            </svg>
+          </div>
+          <figcaption class="block-b-note">Check the return shape first: <code>map</code> keeps length, <code>filter</code> shrinks by condition, <code>reduce</code> folds to one value, and <code>forEach</code> returns <code>undefined</code>.</figcaption>
+        </figure>
+
+        <!-- A2: Step-by-step reduce & filter+reduce chaining -->
+        <div class="block-a-prose">
+          <p>Inside <code>reduce((acc, item) =&gt; ..., initialValue)</code>, the <strong>accumulator</strong> (<code>acc</code>) is a running result carried from one step to the next. Before the first item runs, <code>acc</code> starts at <code>initialValue</code>. On each item, whatever the callback returns becomes the new <code>acc</code> for the next item.</p>
+
+          <p>Exam questions frequently chain or combine <code>filter()</code> before <code>reduce()</code>. Always verify which variable calls <code>reduce()</code> and include boundary matches when the condition uses <code>&gt;=</code> or <code>&lt;=</code>. For example, filtering <code>[15, 25, 10, 40]</code> with <code>x &gt;= 15</code> keeps <code>[15, 25, 40]</code>, and then <code>reduce((acc, item) =&gt; acc + item, 0)</code> runs as shown below:</p>
+
+          <div class="mini-table-wrap">
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>Step</th>
+                  <th><code>acc</code> Entering</th>
+                  <th>Current <code>item</code></th>
+                  <th><code>acc + item</code> Returned</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Start</td><td><code>0</code> (initial value)</td><td>None yet</td><td><code>0</code></td></tr>
+                <tr><td>1</td><td><code>0</code></td><td><code>15</code></td><td><code>15</code></td></tr>
+                <tr><td>2</td><td><code>15</code></td><td><code>25</code></td><td><code>40</code></td></tr>
+                <tr><td>3</td><td><code>40</code></td><td><code>40</code></td><td><code>80</code> (final result)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- B2: Standalone SVG (Step-by-step reduce accumulator trace) -->
+        <figure class="block-b-figure">
+          <div class="block-b-head">
+            <h3 class="block-b-title">Step-by-Step <code>reduce((acc, item) =&gt; acc + item, 0)</code> on <code>[15, 25, 40]</code></h3>
+          </div>
+          <div class="block-b-canvas">
+            <svg viewBox="0 0 880 220" role="img" aria-label="Step by step accumulator trace for reduce on [15, 25, 40] starting at 0 and ending at 80">
+              <rect x="0" y="0" width="880" height="220" rx="10" fill="var(--svg-bg)" />
+              <defs>
+                <marker id="arrow-t4-b2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--amber)" />
+                </marker>
+              </defs>
+
+              <!-- Init -->
+              <rect x="24" y="42" width="180" height="136" rx="10" fill="var(--svg-card)" stroke="var(--svg-border)" stroke-width="2" />
+              <text x="114" y="72" text-anchor="middle" fill="var(--svg-muted)" font-size="13" font-weight="700">Initial Value</text>
+              <text x="114" y="108" text-anchor="middle" fill="var(--amber)" font-size="18" font-weight="700">acc = 0</text>
+              <text x="114" y="146" text-anchor="middle" fill="var(--svg-muted)" font-size="12">2nd arg of reduce()</text>
+
+              <line x1="204" y1="110" x2="236" y2="110" stroke="var(--amber)" stroke-width="2" marker-end="url(#arrow-t4-b2)" />
+
+              <!-- Step 1 -->
+              <rect x="244" y="42" width="184" height="136" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+              <text x="336" y="72" text-anchor="middle" fill="var(--cobalt)" font-size="13" font-weight="700">Item 1: 15</text>
+              <text x="336" y="104" text-anchor="middle" fill="var(--svg-text)" font-size="14">0 + 15 = 15</text>
+              <text x="336" y="146" text-anchor="middle" fill="var(--cobalt)" font-size="13" font-weight="700">acc becomes 15</text>
+
+              <line x1="428" y1="110" x2="460" y2="110" stroke="var(--amber)" stroke-width="2" marker-end="url(#arrow-t4-b2)" />
+
+              <!-- Step 2 -->
+              <rect x="468" y="42" width="184" height="136" rx="10" fill="var(--svg-card)" stroke="var(--cobalt)" stroke-width="2" />
+              <text x="560" y="72" text-anchor="middle" fill="var(--cobalt)" font-size="13" font-weight="700">Item 2: 25</text>
+              <text x="560" y="104" text-anchor="middle" fill="var(--svg-text)" font-size="14">15 + 25 = 40</text>
+              <text x="560" y="146" text-anchor="middle" fill="var(--cobalt)" font-size="13" font-weight="700">acc becomes 40</text>
+
+              <line x1="652" y1="110" x2="684" y2="110" stroke="var(--amber)" stroke-width="2" marker-end="url(#arrow-t4-b2)" />
+
+              <!-- Step 3 -->
+              <rect x="692" y="42" width="164" height="136" rx="10" fill="var(--svg-card)" stroke="var(--sage)" stroke-width="2" />
+              <text x="774" y="72" text-anchor="middle" fill="var(--sage)" font-size="13" font-weight="700">Item 3: 40</text>
+              <text x="774" y="104" text-anchor="middle" fill="var(--svg-text)" font-size="14">40 + 40 = 80</text>
+              <text x="774" y="146" text-anchor="middle" fill="var(--sage)" font-size="14" font-weight="700">Returns 80</text>
+            </svg>
+          </div>
+          <figcaption class="block-b-note"><code>acc</code> carries the running result forward on every iteration until the final item returns the single output value.</figcaption>
+        </figure>
+
+        <!-- C4: Block C (table) + Exam Trap + Topic Check -->
+        <div class="block-c">
+          <div class="block-c-table-wrap">
+            <table class="block-c-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Callback Role</th>
+                  <th>Return Value</th>
+                  <th>Mutates Original?</th>
+                  <th>Fresh Example (<code>[2, 5, 8]</code>)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>map()</code></td>
+                  <td>Transforms each element</td>
+                  <td>New array (same length)</td>
+                  <td>No</td>
+                  <td><code>nums.map(n =&gt; n + 1)</code> -&gt; <code>[3, 6, 9]</code></td>
+                </tr>
+                <tr>
+                  <td><code>filter()</code></td>
+                  <td>Returns <code>true</code> to keep item</td>
+                  <td>New array (0 to N items)</td>
+                  <td>No</td>
+                  <td><code>nums.filter(n =&gt; n &gt; 4)</code> -&gt; <code>[5, 8]</code></td>
+                </tr>
+                <tr>
+                  <td><code>reduce()</code></td>
+                  <td>Updates <code>acc</code> with each item</td>
+                  <td>Single final value</td>
+                  <td>No</td>
+                  <td><code>nums.reduce((a, b) =&gt; a * b, 1)</code> -&gt; <code>80</code></td>
+                </tr>
+                <tr>
+                  <td><code>forEach()</code></td>
+                  <td>Runs side effect per item</td>
+                  <td><code>undefined</code></td>
+                  <td>No</td>
+                  <td><code>const r = nums.forEach(n =&gt; n + 1);</code> -&gt; <code>r</code> is <code>undefined</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="exam-trap">
+            <div class="exam-trap-head">Exam Trap</div>
+            <h4>Assigning <code>forEach()</code> to a Variable or Misreading <code>&gt;=</code> in <code>filter()</code></h4>
+            <p><strong>Trap:</strong> Writing <code>const out = arr.forEach(x =&gt; x * 2);</code> expecting an array, dropping an exact boundary match on <code>&gt;=</code>, or reducing the original array instead of the filtered one.</p>
+            <p><strong>Rule:</strong> <code>forEach()</code> always returns <code>undefined</code>; use <code>map()</code> to build a transformed array, keep boundary values that satisfy <code>&gt;=</code>, and verify which array variable calls <code>reduce()</code>.</p>
+          </div>
+
+          <div class="topic-check" data-correct="2" data-explanation="filter(h => h >= 4) keeps [4, 6] (length 2). reduce starts at 10 and subtracts each kept item: 10 - 4 = 6, then 6 - 6 = 0. Because filter and reduce do not mutate hours, hours stays [2, 4, 6].">
+            <div class="quiz-eyebrow">Topic Knowledge Check</div>
+            <p class="quiz-question">What are the final values of <code>rem</code> and <code>hours.length</code>?<br /><code>const hours = [2, 4, 6];</code><br /><code>const active = hours.filter(h =&gt; h &gt;= 4);</code><br /><code>const rem = active.reduce((acc, h) =&gt; acc - h, 10);</code></p>
+            <div class="quiz-options">
+              <button type="button" class="quiz-option"><span class="opt-letter">A</span><span><code>rem</code> is <code>-2</code>, and <code>hours.length</code> is <code>3</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">B</span><span><code>rem</code> is <code>0</code>, and <code>hours.length</code> is <code>2</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">C</span><span><code>rem</code> is <code>0</code>, and <code>hours.length</code> is <code>3</code></span></button>
+              <button type="button" class="quiz-option"><span class="opt-letter">D</span><span><code>rem</code> is <code>[6, 0]</code>, and <code>hours.length</code> is <code>3</code></span></button>
+            </div>
+            <div class="quiz-feedback" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CHAPTER CHECKPOINT ==================== -->
       <section id="chapter-checkpoint" class="checkpoint">
         <div class="checkpoint-head">
           <div>
             <h2>Chapter Checkpoint &amp; Mock Exam</h2>
-            <p>Use Practice Mode for instant explanations after each question, or switch to Mock Exam Mode to test your JavaScript output-tracing accuracy under exam conditions.</p>
+            <p>Use Practice Mode for instant explanations after each question, or switch to Mock Exam Mode to test yourself under exam conditions and get scored at the end.</p>
           </div>
           <div class="mode-switch" role="group" aria-label="Checkpoint mode">
             <button type="button" class="mode-btn is-active" data-mode="practice" aria-pressed="true">Practice Mode</button>
@@ -738,134 +982,136 @@ console.log("arrow returns:", double(5), noReturn(5));</code></pre>
 {
   "questions": [
     {
+      "examQuestion": true,
+      "examBadge": "Exam question",
+      "scenario": "const marks = [50, 80, 65, 90];\nconst passed = marks.filter(m => m >= 65);\nconsole.log(passed.length);\nconsole.log(passed.reduce((a, b) => a + b, 0));\nconsole.log(marks[marks.length - 1]);",
+      "question": "What exact output does this JavaScript snippet print to the console (one line per console.log)?",
+      "options": [
+        "2, 170, 90",
+        "3, 285, 90",
+        "3, 235, 90",
+        "3, 235, 4"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "marks.filter(m => m >= 65) keeps [80, 65, 90], so passed.length is 3. Reducing passed from 0 gives 80 + 65 + 90 = 235. Because filter does not mutate marks, marks[marks.length - 1] is 90.",
+      "sourceNote": "Source: Official Final Revision Guide (Practice Q7)"
+    },
+    {
       "scenario": "const weather = {\n  city: \"Jeddah\",\n  info: {\n    temperature: 34,\n    unit: \"C\"\n  }\n};",
-      "question": "Which single JavaScript statement logs both the city name and the temperature from the weather object?",
+      "question": "Which single JavaScript statement logs both the city name and the temperature using console.log()?",
       "options": [
         "console.log(weather.city, weather.temperature);",
         "console.log(weather.city, weather.info.temperature);",
-        "console.log(weather.info.city, weather.temperature);",
-        "console.log(weather[\"city\"], weather[\"temperature\"]);"
+        "console.log(weather.info.city, weather.info.temperature);",
+        "console.log(weather[0], weather[1].temperature);"
       ],
       "correctAnswerIndex": 1,
-      "explanation": "city sits directly on weather (weather.city), while temperature is nested inside weather.info (weather.info.temperature). Skipping info returns undefined.",
-      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.A.2.3)"
+      "explanation": "city sits directly on weather (weather.city), while temperature is nested inside weather.info (weather.info.temperature).",
+      "sourceNote": "Source: Final Exam Recent Edition (Question A.2.3)"
     },
     {
       "scenario": "const weather = {\n  city: \"Jeddah\",\n  info: {\n    temperature: 34,\n    unit: \"C\"\n  }\n};",
-      "question": "Using the weather object above, how do you add a new top-level property called humidity with the value 60?",
+      "question": "How do you add a new top-level property called humidity with value 60 to the weather object above?",
       "options": [
-        "Run weather.info.humidity = 60; so humidity attaches directly to the weather object.",
-        "Run weather.push({ humidity: 60 }); to append a new key-value pair onto weather.",
-        "It cannot be added because declaring weather with const freezes all its properties.",
-        "Run weather.humidity = 60; because const locks the variable binding, not properties."
+        "weather.humidity = 60;",
+        "weather.info.humidity = 60;",
+        "weather.push({ humidity: 60 });",
+        "It throws an error because const locks all properties."
       ],
-      "correctAnswerIndex": 3,
-      "explanation": "Assigning weather.humidity = 60; adds the new top-level property directly to weather. Declaring an object with const only prevents reassigning the variable itself, not adding or modifying its properties, and plain objects do not have a .push() method.",
-      "sourceNote": "Source: Past Exam (Final Recent Edition, Q.A.2.4)"
+      "correctAnswerIndex": 0,
+      "explanation": "weather.humidity = 60; adds the property directly to weather. Declaring an object with const prevents reassigning the variable itself, not adding or editing its properties, and plain objects have no .push() method.",
+      "sourceNote": "Source: Final Exam Recent Edition (Question A.2.4)"
     },
     {
-      "scenario": "function foo() {\n  var x = 1;\n  let y = 2;\n  if (true) {\n    var x = 3;\n    let y = 4;\n    console.log(x, y);\n  }\n  console.log(x, y);\n}\nfoo();",
-      "question": "What will be printed to the console when foo() runs?",
+      "scenario": "function run() {\n  var a = 10;\n  let b = 20;\n  if (true) {\n    var a = 30;\n    let b = 40;\n    console.log(a, b);\n  }\n  console.log(a, b);\n}\nrun();",
+      "question": "What does run() print to the console?",
       "options": [
-        "3 4 followed by 1 2",
-        "3 4 followed by 3 4",
-        "3 4 followed by 3 2",
-        "3 4 followed by 1 4"
+        "30 40, then 10 20",
+        "30 40, then 30 40",
+        "30 40, then 30 20",
+        "30 40, then 10 40"
       ],
       "correctAnswerIndex": 2,
-      "explanation": "Inside the if block, both x (3) and y (4) print '3 4'. Because var is function-scoped, var x = 3 overwrote the outer x, while let y = 4 stayed sealed inside the if block, so the second log prints '3 2'.",
-      "sourceNote": "Source: Core Tracing Pattern (var vs. let Scope)"
+      "explanation": "Inside the if block, a is 30 and b is 40. Because var is function-scoped, var a = 30 overwrites the outer a, whereas let b = 40 stays sealed inside the if block, so the second log prints 30 20.",
+      "sourceNote": "Source: Final Fall 2023 (Question 1.1H Scope)"
     },
     {
-      "scenario": "let a = \"5\" + 2 + 3;\nlet b = \"5\" - 2;\nconsole.log(a, b);",
-      "question": "What are the values of a and b after this JavaScript snippet runs?",
+      "scenario": "const profile = { name: \"Sara\", credits: 12 };\nprofile.credits = 15;\nprofile.campus = \"Main\";\nconsole.log(profile.credits, profile.campus);",
+      "question": "What happens when this JavaScript code runs?",
       "options": [
-        "a is \"523\" and b is 3",
-        "a is \"55\" and b is 3",
-        "a is \"523\" and b is NaN",
-        "a is 10 and b is \"3\""
+        "It throws a TypeError on line 2 because profile uses const.",
+        "It prints 15 Main because const blocks reassignment, not property changes.",
+        "It prints 12 undefined because new properties are ignored on const objects.",
+        "It prints 15 undefined because properties can be edited but not added."
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "A const binding prevents reassigning profile = ..., but properties inside the object can still be updated (credits becomes 15) and added (campus becomes 'Main').",
+      "sourceNote": "Source: Revision Guide JS Review (const Object Mutation)"
+    },
+    {
+      "scenario": "let x = \"5\" + 2 + 3;\nlet y = \"5\" - 2;\nconsole.log(x, y, 5 == \"5\", 5 === \"5\");",
+      "question": "What four values are logged by console.log()?",
+      "options": [
+        "\"523\", 3, true, false",
+        "\"55\", 3, true, false",
+        "\"523\", 3, true, true",
+        "10, \"3\", false, false"
       ],
       "correctAnswerIndex": 0,
-      "explanation": "JavaScript evaluates + from left to right: \"5\" + 2 becomes \"52\", and \"52\" + 3 becomes \"523\". By contrast, the subtraction operator coerces \"5\" to the number 5, giving 5 - 2 = 3.",
-      "sourceNote": "Source: Core Tracing Pattern (+ vs. - Type Coercion)"
+      "explanation": "+ evaluates left-to-right and concatenates once a string appears ('5' + 2 + 3 becomes '523'). Subtraction coerces '5' to 5 (5 - 2 = 3). Loose equality (==) coerces types (true), while strict equality (===) requires matching value and type (false).",
+      "sourceNote": "Source: Final Fall 2023 (Question 1.1F & Coercion)"
     },
     {
-      "scenario": "let code = \"7\";\nlet loose = (code == 7) ? \"match\" : \"miss\";\nlet strict = (code === 7) ? \"same\" : \"diff\";\nconsole.log(loose, strict);",
-      "question": "What are the values of loose and strict after this code executes?",
+      "scenario": "console.log(typeof null, typeof NaN, typeof [1, 2]);",
+      "question": "What three type strings does console.log() print?",
       "options": [
-        "loose is \"match\", strict is \"same\"",
-        "loose is \"miss\", strict is \"same\"",
-        "loose is \"miss\", strict is \"diff\"",
-        "loose is \"match\", strict is \"diff\""
+        "\"null\", \"number\", \"array\"",
+        "\"object\", \"NaN\", \"object\"",
+        "\"null\", \"NaN\", \"object\"",
+        "\"object\", \"number\", \"object\""
       ],
       "correctAnswerIndex": 3,
-      "explanation": "Loose equality (==) coerces \"7\" to 7 so \"7\" == 7 is true (\"match\"). Strict equality (===) checks value AND data type without coercion, so String \"7\" === Number 7 is false (\"diff\").",
-      "sourceNote": "Source: Core Tracing Pattern (== vs. === & Ternary)"
+      "explanation": "In JavaScript, typeof null returns 'object' (a historical quirk), typeof NaN returns 'number', and arrays report typeof 'object'.",
+      "sourceNote": "Source: Revision Guide JS Review (typeof Quirks)"
     },
     {
-      "scenario": "let tags = [\"HTML\", \"CSS\"];\nlet len = tags.push(\"JS\", \"PHP\");\nlet removed = tags.pop();\nconsole.log(len, removed, tags[tags.length - 1]);",
-      "question": "What three values are printed by console.log()?",
+      "scenario": "let stack = [\"HTML\", \"CSS\"];\nlet len = stack.push(\"JS\", \"PHP\");\nlet popped = stack.pop();\nconsole.log(len, popped, stack.join(\"-\"));",
+      "question": "What does console.log() output?",
       "options": [
-        "4, \"PHP\", and \"JS\"",
-        "4, \"JS\", and \"CSS\"",
-        "3, \"PHP\", and \"JS\"",
-        "4, \"PHP\", and \"PHP\""
-      ],
-      "correctAnswerIndex": 0,
-      "explanation": "tags.push(\"JS\", \"PHP\") mutates tags to [\"HTML\", \"CSS\", \"JS\", \"PHP\"] and returns the new length 4. Next, tags.pop() removes and returns \"PHP\", leaving [\"HTML\", \"CSS\", \"JS\"], so tags[tags.length - 1] is \"JS\".",
-      "sourceNote": "Source: Revision Guide Checklist (push, pop, length)"
-    },
-    {
-      "scenario": "let front = [\"GET\", \"POST\"];\nlet back = [\"PUT\", \"DELETE\"];\nlet methods = [...front, ...back];\nconsole.log(methods.length, methods.join(\"-\"));",
-      "question": "What is logged to the console by this snippet?",
-      "options": [
-        "2 and \"GET,POST-PUT,DELETE\"",
-        "4 and \"GET-POST-PUT-DELETE\"",
-        "4 and \"GET,POST,PUT,DELETE\"",
-        "2 and \"GET-POST-PUT-DELETE\""
+        "4, \"JS\", \"HTML-CSS-PHP\"",
+        "4, \"PHP\", \"HTML-CSS-JS\"",
+        "2, \"PHP\", \"HTML-CSS-JS\"",
+        "4, \"PHP\", \"HTML-CSS-JS-PHP\""
       ],
       "correctAnswerIndex": 1,
-      "explanation": "The spread operator unpacks both arrays into one flat 4-element array [\"GET\", \"POST\", \"PUT\", \"DELETE\"], and join(\"-\") concatenates every element with hyphens into \"GET-POST-PUT-DELETE\".",
-      "sourceNote": "Source: Revision Guide Checklist (Arrays, Spread, join)"
+      "explanation": "push('JS', 'PHP') appends both items and returns the new length 4. pop() removes and returns 'PHP', leaving ['HTML', 'CSS', 'JS'], which join('-') formats as 'HTML-CSS-JS'.",
+      "sourceNote": "Source: Revision Guide Checklist (push, pop, join)"
     },
     {
-      "scenario": "let scores = { M1: 95, M2: 89 };\nlet items = [\"A\", \"B\"];\nlet keys = [];\nlet vals = [];\nfor (let k in scores) { keys.push(k); }\nfor (let v of items) { vals.push(v); }\nconsole.log(keys.join(\",\"), vals.join(\",\"));",
-      "question": "What two strings are printed by console.log()?",
+      "scenario": "const course = { code: \"CPIT\", num: 405 };\nconst list = [\"Lab\", \"Quiz\"];\nlet a = [];\nlet b = [];\nfor (let k in course) { a.push(k); }\nfor (let v of list) { b.push(v); }\nconsole.log(a.join(\",\"), b.join(\",\"));",
+      "question": "What two strings are printed to the console?",
       "options": [
-        "\"95,89\" and \"A,B\"",
-        "\"M1,M2\" and \"0,1\"",
-        "\"M1,M2\" and \"A,B\"",
-        "\"95,89\" and \"0,1\""
+        "\"CPIT,405\" and \"Lab,Quiz\"",
+        "\"code,num\" and \"0,1\"",
+        "\"code,num\" and \"Lab,Quiz\"",
+        "\"CPIT,405\" and \"0,1\""
       ],
       "correctAnswerIndex": 2,
-      "explanation": "for...in iterates over the property keys of an object (\"M1\", \"M2\"), whereas for...of iterates over the element values of an array (\"A\", \"B\").",
-      "sourceNote": "Source: Core Tracing Pattern (for...in vs. for...of)"
+      "explanation": "for...in iterates over the property keys of an object ('code', 'num'), while for...of iterates over the element values of an array ('Lab', 'Quiz').",
+      "sourceNote": "Source: Revision Guide JS Review (for...in vs. for...of)"
     },
     {
-      "scenario": "const double = (n) => n * 2;\nconst triple = (n) => { n * 3; };\nconsole.log(double(5), triple(5));",
-      "question": "What values are returned by double(5) and triple(5)?",
+      "scenario": "const nums = [2, 4];\nconst mapped = nums.map(n => { n * 3; });\nconst each = nums.forEach(n => n * 3);\nconsole.log(mapped, each);",
+      "question": "What are the values of mapped and each logged to the console?",
       "options": [
-        "double(5) returns 10; triple(5) returns undefined",
-        "double(5) returns 10; triple(5) returns 15",
-        "double(5) returns undefined; triple(5) returns 15",
-        "double(5) returns 10; triple(5) throws TypeError"
+        "[6, 12] and [6, 12]",
+        "[6, 12] and undefined",
+        "[undefined, undefined] and [6, 12]",
+        "[undefined, undefined] and undefined"
       ],
-      "correctAnswerIndex": 0,
-      "explanation": "An arrow function without curly braces implicitly returns its expression (double(5) -> 10). Adding curly braces { ... } creates a function body that returns undefined unless an explicit return statement is written.",
-      "sourceNote": "Source: Core Tracing Pattern (Arrow Functions & Optional return)"
-    },
-    {
-      "scenario": "let nums = [4, 7, 2];\nlet total = 0;\nnums.push(5);\nfor (let i = 0; i < nums.length; i++) {\n  if (nums[i] >= 5) {\n    total += nums[i];\n  }\n}\nconsole.log(nums.length);\nconsole.log(total);\nconsole.log(nums[nums.length - 1]);",
-      "question": "Tracing the code line by line, what exact output does this script print?",
-      "options": [
-        "3, 7, 2 (each on its own line)",
-        "4, 12, 5 (each on its own line)",
-        "4, 18, 5 (each on its own line)",
-        "4, 12, 5 printed on a single line"
-      ],
-      "correctAnswerIndex": 1,
-      "explanation": "nums.push(5) makes nums = [4, 7, 2, 5] (length 4). The loop adds only items >= 5 (7 + 5 = 12). The last element nums[3] is 5, and each console.log() prints on its own line: 4, then 12, then 5.",
-      "sourceNote": "Source: Revision Guide Output-Tracing Format (Line-by-Line Trace)"
+      "correctAnswerIndex": 3,
+      "explanation": "Adding curly braces { n * 3; } without a return keyword causes the arrow function to return undefined for every element, so map() produces [undefined, undefined]. Meanwhile, forEach() always returns undefined.",
+      "sourceNote": "Source: Revision Guide Checklist (Arrow return & map vs. forEach)"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "courseTitle": "CPIT-405: Internet Applications (Final Exam Revision Edition)",
   "courseCode": "CPIT-405",
   "courseSlug": "cpit-405-internet-applications",
-  "description": "Focused CPIT-405 Final Exam study site trimmed strictly to the official Revision Guide and all past exams (HTTP, HTML Forms, CSS, JS, DOM/Events, JSON/AJAX/Fetch, PHP, and PDO/MySQL).",
+  "description": "Focused CPIT-405 Final Exam study site built strictly from the official Revision Guide and past exams: plain-English context, interleaved A-B-A-B diagrams, and red Exam question checkpoints.",
   "chapters": [
     {
       "id": "ch-01",
@@ -70,7 +70,8 @@
         "Internet vs World Wide Web"
       ],
       "built": true,
-      "alreadyTaughtSummary": "Trimmed to Revision Guide & past exams: Internet vs World Wide Web; HTTP methods (GET, POST, PUT, PATCH, DELETE), GET vs POST form security and size limits, and HTTP status codes (200, 201 after POST, 301, 302, 400, 401, 403, 404, 500). Removed OSI/TCP-IP, HTTP/1.1-3 evolution, URL/URI 6-part parsing, 7-step page loading, and static/dynamic/three-tier architecture."
+      "alreadyTaughtSummary": "Rebuilt with A-B-A-B flow and 4 standalone SVGs: HTTP request/response, GET/POST/PUT/DELETE, GET vs POST forms, 8 status codes, and Practice Q1 at top of Checkpoint.",
+      "readMinutes": 30
     },
     {
       "id": "ch-02",
@@ -153,7 +154,8 @@
         "Internal Fragment Links, mailto, and Clickable Images"
       ],
       "built": true,
-      "alreadyTaughtSummary": "Trimmed to Revision Guide & past exams: HTML document skeleton & void elements; links (href, internal #id, mailto, clickable image) & lists; tables (colspan, rowspan); and Focus topic on HTML forms (action, method get/post, label for/id, name attribute for PHP, input types including password/email/tel/radio/checkbox/submit vs button/reset, select/option, textarea, required/disabled, and debugging 4-error forms). Removed multimedia/iframe and block/inline/semantic sectioning."
+      "alreadyTaughtSummary": "Rebuilt with A-B-A-B flow and 4 standalone SVGs: HTML form attributes (action, method), label for/id vs name, radio shared name, input types, submit vs button/reset, 4-error debugging, and Practice Q9 at top of Checkpoint.",
+      "readMinutes": 35
     },
     {
       "id": "ch-03",
@@ -232,7 +234,8 @@
         "Specificity, Cascade, Units (rem vs em), and !important"
       ],
       "built": true,
-      "alreadyTaughtSummary": "Trimmed to Revision Guide & past exams: applying CSS (external/internal/inline); core, attribute, and combinator selectors; pseudo-classes spotlighting :hover and :focus plus :visited/:first-child/:last-child/:nth-child (removed pseudo-elements); Focus properties (font-size, color, background-color, border), Box Model (padding/margin/TRBL border-width), units (px/em/rem/vw/vh); and cascade, specificity, and !important. Excluded all optional layout modules (float, Flexbox, Grid)."
+      "alreadyTaughtSummary": "Rebuilt with A-B-A-B flow and 4 standalone SVGs: CSS rule anatomy, core/compound/combinator selectors, :hover/:focus and child pseudo-classes, and font-size/color/background-color/border. Layouts excluded.",
+      "readMinutes": 35
     },
     {
       "id": "ch-04",
@@ -240,7 +243,7 @@
       "file": "chapter-04.html",
       "examMarks": "~8 marks block (JS + Ch 5 DOM)",
       "title": "JavaScript Tracing: Variables, Objects, Arrays, Loops, and Functions",
-      "summary": "Everything needed to read and trace JS code output line by line: let, const, and var scoping, coercion and == vs ===, nested and dynamic object properties, arrays (push, pop, join, length), loops, and arrow functions.",
+      "summary": "Line-by-line JS output tracing: let/const/var scope, coercion and == vs ===, nested and dynamic object properties, strings, arrays (push, pop, join, length, map, filter, reduce, forEach), loops, and arrow functions.",
       "sources": [
         {
           "extract": "_extracted/github4_cpit405__js-slides__slides_md.txt",
@@ -295,23 +298,26 @@
         "join",
         "reverse",
         "indexOf",
-        "spread operator",
-        "rest parameters",
         "ternary operator",
         "for...of",
         "for...in",
         "function declaration",
-        "arrow function"
+        "arrow function",
+        "map",
+        "filter",
+        "reduce",
+        "forEach"
       ],
       "frequentlyTested": [
         "var vs let vs const Scope & Line-by-Line Output Tracing",
-        "Objects, Nested Access, Dynamic Property Addition & push()",
+        "Objects, Nested Access & Dynamic Property Addition",
+        "Arrays (push, pop, join) & Callback Methods (map, filter, reduce, forEach)",
         "Type Coercion (+ vs -) & == vs ===",
-        "Script Placement (<head> vs <body>, <script src> not <link>)",
-        "Loops (for, for...in, for...of), Arrays, and Arrow Functions"
+        "Loops (for, for...in, for...of) & Arrow Function Returns"
       ],
       "built": true,
-      "alreadyTaughtSummary": "Aligned with Revision Guide JS 3-58 review and all past exams: <script> placement, var/let/const scoping, typeof & coercion, == vs ===, strings (split/reverse/join/toLowerCase/indexOf), objects & nested properties & adding properties to const objects (weather.humidity = 60), arrays (push/pop/join/length/spread), loops (for/for...in/for...of), and functions/arrow functions/rest. Trimmed IIFE and unused Math trivia."
+      "alreadyTaughtSummary": "Rebuilt with A-B-A-B flow and 8 standalone SVGs covering JS 3-58 + array methods 139-146 (map, filter, reduce, forEach), removing spread/rest clutter, with Practice Q7 at top of Checkpoint.",
+      "readMinutes": 55
     },
     {
       "id": "ch-05",
@@ -382,27 +388,25 @@
         "mousedown",
         "keydown",
         "keyup",
-        "load",
-        "document.cookie",
-        "toUTCString"
+        "load"
       ],
       "frequentlyTested": [
-        "DOM Selection (Single vs List: getElementById, querySelector, querySelectorAll, getElementsByTagName)",
-        "Changing DOM Content, Attributes & Styles (textContent, innerHTML, value, style, classList, src)",
-        "Creating & Removing Nodes (createElement, appendChild, removeChild, firstElementChild)",
-        "Events & addEventListener (click, dblclick, input, change, submit, blur, focus, keyup, mouseout, load)",
-        "DOM Tree Drawing & document.cookie"
+        "DOM Tree Drawing (#text Leaf Nodes) & Single vs List Selectors",
+        "Changing textContent, innerHTML, value, style, classList & src",
+        "Creating & Removing Nodes (createElement, appendChild, removeChild, remove)",
+        "Events & addEventListener (click, dblclick, input, change, submit, blur, focus, keyup, mouseout, load)"
       ],
       "built": true,
-      "alreadyTaughtSummary": "Aligned with Revision Guide Focus (JS 59-68, 75-100) and all past exams: DOM tree & node types; single vs list selectors + Array.from().forEach() loop rule (never .style on NodeList); modifying textContent/innerText/innerHTML/value/style (camelCase fontWeight)/classList/src; creating & removing nodes (createElement, appendChild, removeChild, firstElementChild, remove); addEventListener and all exam events (click, dblclick, input, change, submit, blur, focus, mouseout, mouseover, mousedown, keydown, keyup, load); and document.cookie review."
+      "alreadyTaughtSummary": "Rebuilt with A-B-A-B flow and 7 standalone SVGs covering DOM tree, single vs list selectors, modifying content/styles/nodes, and events/addEventListener, with all 4 Revision Guide questions at top of Checkpoint.",
+      "readMinutes": 55
     },
     {
       "id": "ch-06",
       "number": "6",
       "file": "chapter-06.html",
       "examMarks": "~9.5 marks (32% with Ch 1 HTTP)",
-      "title": "JSON, Promises, AJAX, Fetch API, and Array Methods",
-      "summary": "Highest-weight Final Exam Focus (~9.5 marks, 32% + array tracing): JSON syntax and stringify/parse, callbacks vs Promises vs async/await, AJAX & XMLHttpRequest (onload/onreadystatechange), Fetch API with .then()/.catch(), async/await, and response.ok, plus map, filter, reduce, and forEach.",
+      "title": "JSON, Promises, AJAX, XHR, and the Fetch API",
+      "summary": "Highest-weight Final Exam Focus: strict JSON syntax and stringify/parse, sync vs async, callbacks vs Promises vs async/await, AJAX partial updates (JSON or HTML), XMLHttpRequest, and Fetch API with .then()/.catch(), async/await, and response.ok.",
       "sources": [
         {
           "extract": "_extracted/github4_cpit405__js-slides__slides_md.txt",
@@ -448,26 +452,22 @@
         "then",
         "catch",
         "async",
-        "await",
-        "map",
-        "filter",
-        "reduce",
-        "forEach"
+        "await"
       ],
       "frequentlyTested": [
-        "Fetch API with .then()/.catch(), async/await, response.ok (404 Trap), and response.json()",
-        "JSON Syntax (Double Quotes, No Functions/Trailing Commas) & JSON.stringify / JSON.parse",
-        "Callbacks, Creating Promises (resolve/reject), and await",
-        "AJAX Partial Reloads (JSON or HTML) & XMLHttpRequest (onload / status 200)",
-        "Array Methods Output Tracing (map, filter, reduce, forEach)"
+        "JSON Syntax (Double Quotes, No Functions/Trailing Commas) & stringify/parse",
+        "Callbacks, Promises (resolve/reject), and async/await",
+        "AJAX Partial Reloads (JSON or HTML) & XMLHttpRequest (onload / readyState 4)",
+        "Fetch API (.then/.catch, async/await, response.ok 404 Trap, response.json())"
       ],
       "built": true,
-      "alreadyTaughtSummary": "Aligned with Revision Guide #1 Focus (32% exam weight) and all past exams: JSON rules (double quotes, no trailing commas/functions) & stringify/parse; sync vs async, callbacks vs Promises (resolve/reject) vs async/await, AJAX without reload (including HTML/text responses); XMLHttpRequest (onload & onreadystatechange, status 200, responseText, send) and Fetch API (.then/.catch & async/await, response.ok 404 trap, response.json()); and map/filter/reduce/forEach tracing. Removed Higher-Order Function factory theory and some/every."
+      "alreadyTaughtSummary": "Rebuilt with A-B-A-B flow and 6 standalone SVGs focused purely on JSON, Promises, AJAX, XHR, and Fetch API (array methods moved to Ch 4), with all 3 Revision Guide skeletons at top of Checkpoint.",
+      "readMinutes": 50
     },
     {
-      "id": "ch-09",
-      "number": "9",
-      "file": "chapter-09.html",
+      "id": "ch-07",
+      "number": "7",
+      "file": "chapter-07.html",
       "examMarks": "~7 marks (23% of exam)",
       "title": "PHP Basics, Arrays, Forms, Validation, Cookies, and Sessions",
       "summary": "Major Final Exam Focus (~7 marks, 23%): PHP syntax, scopes, operators (dot concatenation), string functions (strlen, strrev, strpos, substr, str_replace, trim, strtoupper), indexed & associative arrays with foreach, functions with default parameters, $_GET/$_POST, filter_var validation, isset/empty/htmlspecialchars, SQL injection, cookies, and sessions.",
@@ -539,12 +539,13 @@
         "PHP Functions with Default Parameters & Variable Scope (global / $GLOBALS)"
       ],
       "built": true,
-      "alreadyTaughtSummary": "Aligned with Revision Guide Section 3 Focus (23% exam weight) and all past exams: PHP syntax/scopes/superglobals (removed Hack/HHVM/frameworks/define constants); operators (dot concatenation), string functions (including trim & strtoupper), control flow & default parameters; indexed & associative arrays (count, adding keys, foreach, manual max loop; removed include/require bloat); forms ($_GET/$_POST, isset && !empty, filter_var FILTER_VALIDATE_INT & EMAIL, htmlspecialchars, header redirect, SQL injection); and cookies (client) vs sessions (server, session_start before output, session_destroy)."
+      "alreadyTaughtSummary": "Renumbered Ch 7 and rebuilt concisely with A-B-A-B flow and 7 standalone SVGs covering PHP syntax/scope/superglobals, dot concat, 7 string functions, default params, arrays/foreach/manual max, form validation/filter_var/SQLi, and cookies vs sessions, with all 4 Revision Guide questions at top of Checkpoint.",
+      "readMinutes": 55
     },
     {
-      "id": "ch-10",
-      "number": "10",
-      "file": "chapter-10.html",
+      "id": "ch-08",
+      "number": "8",
+      "file": "chapter-08.html",
       "examMarks": "~2.5 marks (8% + MCQs/short Qs)",
       "title": "PDO and MySQL: Prepared Statements and CRUD Queries",
       "summary": "100% Pure PDO Focus: connecting with new PDO() and exception error mode, prepared statements with :named placeholders (bindParam, execute, PARAM_INT/STR), SELECT, INSERT, UPDATE, and DELETE with fetch, fetchAll, and rowCount, and SQL injection defense.",
@@ -598,18 +599,16 @@
         "INSERT",
         "UPDATE",
         "DELETE",
-        "SQL injection defense",
-        "MySQLi",
-        "bind_param"
+        "SQL injection defense"
       ],
       "frequentlyTested": [
         "PDO Connection with Exception Error Mode (try/catch PDOException & getMessage)",
         "PDO Prepared Statements (:named placeholders, bindParam, execute, SQL Injection Defense)",
-        "PDO CRUD Queries (SELECT fetch/fetchAll, INSERT, UPDATE, DELETE, rowCount)",
-        "MySQLi Connect & Prepared INSERT (Past Final Coverage)"
+        "PDO CRUD Queries (SELECT fetch/fetchAll, INSERT, UPDATE, DELETE, rowCount)"
       ],
       "built": true,
-      "alreadyTaughtSummary": "Aligned with Revision Guide Section 4 Focus (PHP 63-67) and all past exams: PDO connection & ATTR_ERRMODE/ERRMODE_EXCEPTION try/catch + getMessage(); PDO prepared statements (:named placeholders, bindParam with PARAM_INT/PARAM_STR, execute) and why separating SQL from user data prevents SQL injection; SELECT (fetch vs fetchAll with PDO::FETCH_ASSOC), INSERT, UPDATE, DELETE, and rowCount(); plus concise MySQLi prepared INSERT for Fall 2023 Final Q5.4. Removed Separation of Concerns and RESTful APIs/Postman topic."
+      "alreadyTaughtSummary": "Renumbered Ch 8 and rebuilt cleanly with A-B-A-B flow and 4 standalone SVGs covering 100% pure PDO connection/exceptions, :named prepared statements, SQLi defense, and CRUD with fetch/fetchAll/rowCount, with all 3 Revision Guide questions at top of Checkpoint.",
+      "readMinutes": 40
     }
   ]
 }
